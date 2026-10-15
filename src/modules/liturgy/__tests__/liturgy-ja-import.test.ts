@@ -79,4 +79,10 @@ describe('parseJaLiturgy', () => {
         .saturday![1]!.type,
     ).toBe('presentation')
   })
-})
+}  it('extensão de áudio vira audio', () => {
+    expect(
+      parseJaLiturgy(sample.replaceAll('video.mp4', 'abertura.mp3'))
+        .saturday![1]!.type,
+    ).toBe('audio')
+  })
+)
