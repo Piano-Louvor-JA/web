@@ -1,0 +1,41 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ viewport: { width: 768, height: 900 }, serviceWorkers: 'block' })
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('eula_accepted_v1', 'true')
+    localStorage.setItem('language', 'pt-BR')
+  })
+  await page.route('**/*', route => {
+    const host = new URL(route.request().url()).hostname
+    if (host === 'localhost' || host === '127.0.0.1') return route.continue()
+    return route.fulfill({ json: [] })
+  })
+})
+
+test('link direto no celular redireciona para a Home com o aviso', async ({ page }) => {
+  await page.goto('/liturgy', { waitUntil: 'domcontentloaded' })
+  await expect(page).toHaveURL(new URL('/', page.url()).href)
+  await expect(page.locator('.home-view')).toBeVisible()
+
+  const warning = page.getByRole('dialog', { name: 'Disponível apenas no desktop' })
+  await expect(warning).toBeVisible()
+  await expect(warning).toHaveAccessibleDescription(/esta funcionalidade/i)
+  await warning.getByRole('button', { name: 'Dispensar' }).click()
+  await expect(warning).toHaveCount(0)
+  await expect(page.locator('.home-view')).toBeVisible()
+})
+
+test('no celular, Configurações Gerais abre sem o aviso', async ({ page }) => {
+  await page.goto('/settings/general')
+  await expect(page.locator('.general-settings')).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Disponível apenas no desktop' })).toHaveCount(0)
+})
+
+test('acima de 768 px o link abre a Liturgia diretamente', async ({ page }) => {
+  await page.setViewportSize({ width: 769, height: 900 })
+  await page.goto('/liturgy')
+  await expect(page.locator('.liturgy-view')).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Disponível apenas no desktop' })).toHaveCount(0)
+})
