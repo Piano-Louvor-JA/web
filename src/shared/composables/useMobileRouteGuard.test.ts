@@ -36,8 +36,6 @@ function setMobile(mobile: boolean) {
 
 // Navegação do botão opcional de desktop.
 const pushMock = vi.fn()
-vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }))
-vi.mock('vuetify', () => ({ useDisplay: () => ({ smAndDown: { value: false } }) }))
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push: pushMock }),
 }))

@@ -22,6 +22,7 @@ test('link direto no celular redireciona para a Home com o aviso', async ({ page
   const warning = page.getByRole('dialog', { name: 'Disponível apenas no desktop' })
   await expect(warning).toBeVisible()
   await expect(warning).toHaveAccessibleDescription(/esta funcionalidade/i)
+  await test.info().attach('aviso-mobile-768px', { body: await page.screenshot(), contentType: 'image/png' })
   await warning.getByRole('button', { name: 'Dispensar' }).click()
   await expect(warning).toHaveCount(0)
   await expect(page.locator('.home-view')).toBeVisible()
@@ -64,9 +65,17 @@ test('dispensa no desktop não silencia o próximo aviso no celular na mesma aba
   await expect(page.locator('.liturgy-view')).toBeVisible()
 
   await page.setViewportSize({ width: 768, height: 900 })
-  await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page).toHaveURL(new URL('/', page.url()).href)
   await expect(warning).toBeVisible()
   await page.setViewportSize({ width: 1000, height: 900 })
   await expect(warning).toHaveCount(0)
+})
+
+test('link legado de Mídia volta à Home no celular e abre Aparência no desktop', async ({ page }) => {
+  await page.goto('/settings/media?origem=menu#visual')
+  await expect(page).toHaveURL(new URL('/', page.url()).href)
+  await expect(page.getByRole('dialog', { name: 'Disponível apenas no desktop' })).toBeVisible()
+  await page.setViewportSize({ width: 769, height: 900 })
+  await page.goto('/settings/media?origem=menu#visual')
+  await expect(page).toHaveURL(/\/settings\/appearance\?origem=menu#visual$/)
 })
