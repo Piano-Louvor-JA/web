@@ -15,6 +15,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('link direto no celular redireciona para a Home com o aviso', async ({ page }) => {
+  test.slow() // Inclui o primeiro carregamento, a captura e a segunda navegação completa.
   await page.goto('/liturgy', { waitUntil: 'domcontentloaded' })
   await expect(page).toHaveURL(new URL('/', page.url()).href)
   await expect(page.locator('.home-view')).toBeVisible()
