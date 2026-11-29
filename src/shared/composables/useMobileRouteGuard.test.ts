@@ -121,6 +121,37 @@ describe('createMobileRouteGuard (guard global do router)', () => {
     expect(guard({ meta: {}, name: 'home' } as any)).toBe(true)
   })
 
+  it('reabrir a aplicação mantém a dispensa da rota só na sessão da aba', async () => {
+    setMobile(true)
+    const to = { meta: { desktopOnly: true }, name: 'liturgy' } as any
+    mod.useMobileRouteGuard({ routeKey: 'liturgy' }).dismissWarning()
+    vi.resetModules()
+    const reopened = await import('./useMobileRouteGuard')
+    expect(reopened.createMobileRouteGuard()(to)).toBe(true)
+    expect(reopened.useMobileRouteGuard({ routeKey: 'liturgy' }).shouldShowWarning.value).toBe(false)
+
+    sessionStorage.clear()
+    vi.resetModules()
+    const newSession = await import('./useMobileRouteGuard')
+    expect(newSession.createMobileRouteGuard()(to)).toEqual({ name: 'home', replace: true })
+  })
+
+  it('se a aba bloquear o storage, a dispensa ainda funciona em memória', () => {
+    setMobile(true)
+    const storageError = () => { throw new Error('Storage indisponível') }
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(storageError)
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(storageError)
+    try {
+      const g = mod.useMobileRouteGuard({ routeKey: 'storage-bloqueado' })
+      expect(g.shouldShowWarning.value).toBe(true)
+      g.dismissWarning()
+      expect(g.shouldShowWarning.value).toBe(false)
+    } finally {
+      read.mockRestore()
+      write.mockRestore()
+    }
+  })
+
   it('mobile + desktopOnly → redireciona home + dispara evento', () => {
     setMobile(true)
     const events: CustomEvent[] = []

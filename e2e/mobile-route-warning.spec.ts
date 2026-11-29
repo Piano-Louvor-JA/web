@@ -25,6 +25,18 @@ test('link direto no celular redireciona para a Home com o aviso', async ({ page
   await warning.getByRole('button', { name: 'Dispensar' }).click()
   await expect(warning).toHaveCount(0)
   await expect(page.locator('.home-view')).toBeVisible()
+
+  await page.goto('/liturgy')
+  await expect(page.locator('.liturgy-view')).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.liturgy-view')).toBeVisible()
+
+  await page.goto('/utilities')
+  await expect(page).toHaveURL(new URL('/', page.url()).href)
+  await expect(warning).toBeVisible()
+  await warning.getByRole('button', { name: 'Voltar ao início' }).click()
+  await expect(warning).toHaveCount(0)
+  await expect(page.locator('.home-view')).toBeVisible()
 })
 
 test('no celular, Configurações Gerais abre sem o aviso', async ({ page }) => {
