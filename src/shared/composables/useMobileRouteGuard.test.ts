@@ -34,16 +34,12 @@ function setMobile(mobile: boolean) {
   for (const fn of [...listeners]) fn({ matches })
 }
 
-// mocks dos contextos Vue (composable usa useI18n/useRouter/useDisplay)
+// Navegação do botão opcional de desktop.
 const pushMock = vi.fn()
-vi.mock('vue-i18n', () => ({
-  useI18n: () => ({ t: (k: string) => k }),
-}))
+vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }))
+vi.mock('vuetify', () => ({ useDisplay: () => ({ smAndDown: { value: false } }) }))
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push: pushMock }),
-}))
-vi.mock('vuetify', () => ({
-  useDisplay: () => ({ smAndDown: { value: false } }),
 }))
 
 let mod: typeof import('./useMobileRouteGuard')
@@ -57,7 +53,7 @@ describe('useMobileRouteGuard', () => {
     matches = false
     setMobile(false)
     pushMock.mockReset()
-    // reset do singleton dismissed via nova instância com routeKey única
+    sessionStorage.clear()
   })
 
   it('desktop → checkRoute sempre true', () => {
@@ -75,12 +71,12 @@ describe('useMobileRouteGuard', () => {
     expect(g.shouldShowWarning.value).toBe(true)
   })
 
-  it('dismissWarning → navegação liberada e warning some', () => {
+  it('dispensa mobile fecha somente este aviso e mantém a rota bloqueada', () => {
     setMobile(true)
     const g = mod.useMobileRouteGuard({ routeKey: 'guard-c' })
     expect(g.checkRoute({ meta: {} } as any)).toBe(false)
     g.dismissWarning()
-    expect(g.checkRoute({ meta: {} } as any)).toBe(true)
+    expect(g.checkRoute({ meta: {} } as any)).toBe(false)
     expect(g.shouldShowWarning.value).toBe(false)
   })
 
@@ -121,31 +117,38 @@ describe('createMobileRouteGuard (guard global do router)', () => {
     expect(guard({ meta: {}, name: 'home' } as any)).toBe(true)
   })
 
-  it('reabrir a aplicação mantém a dispensa da rota só na sessão da aba', async () => {
-    setMobile(true)
-    const to = { meta: { desktopOnly: true }, name: 'liturgy' } as any
-    mod.useMobileRouteGuard({ routeKey: 'liturgy' }).dismissWarning()
+  it('dispensa explícita no desktop só silencia aquela rota na viewport desktop', async () => {
+    const pending = () => true
+    const options = { routeKey: 'liturgy' }
+    const desktop = mod.useMobileRouteGuard(options, pending)
+    expect(desktop.shouldShowWarning.value).toBe(true)
+    desktop.dismissWarning()
+    expect(desktop.shouldShowWarning.value).toBe(false)
+    expect(mod.useMobileRouteGuard({ routeKey: 'utilities' }, pending).shouldShowWarning.value).toBe(true)
+
     vi.resetModules()
     const reopened = await import('./useMobileRouteGuard')
-    expect(reopened.createMobileRouteGuard()(to)).toBe(true)
-    expect(reopened.useMobileRouteGuard({ routeKey: 'liturgy' }).shouldShowWarning.value).toBe(false)
-
-    sessionStorage.clear()
-    vi.resetModules()
-    const newSession = await import('./useMobileRouteGuard')
-    expect(newSession.createMobileRouteGuard()(to)).toEqual({ name: 'home', replace: true })
+    const warning = reopened.useMobileRouteGuard(options, pending)
+    expect(warning.shouldShowWarning.value).toBe(false)
+    setMobile(true)
+    expect(warning.shouldShowWarning.value).toBe(true)
+    expect(reopened.createMobileRouteGuard()({ name: 'liturgy', meta: { desktopOnly: true } } as any))
+      .toEqual({ name: 'home', replace: true })
+    setMobile(false)
+    expect(warning.shouldShowWarning.value).toBe(false)
   })
 
-  it('se a aba bloquear o storage, a dispensa ainda funciona em memória', () => {
-    setMobile(true)
-    const storageError = () => { throw new Error('Storage indisponível') }
-    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(storageError)
-    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(storageError)
+  it('dispensa de desktop funciona em memória se o navegador bloquear armazenamento', () => {
+    const denied = () => { throw new Error('storage bloqueado') }
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(denied)
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(denied)
     try {
-      const g = mod.useMobileRouteGuard({ routeKey: 'storage-bloqueado' })
+      const g = mod.useMobileRouteGuard({ routeKey: 'private' }, () => true)
       expect(g.shouldShowWarning.value).toBe(true)
       g.dismissWarning()
       expect(g.shouldShowWarning.value).toBe(false)
+      setMobile(true)
+      expect(g.shouldShowWarning.value).toBe(true)
     } finally {
       read.mockRestore()
       write.mockRestore()
@@ -168,27 +171,22 @@ describe('createMobileRouteGuard (guard global do router)', () => {
     expect((events[0] as CustomEvent).detail.routeKey).toBe('settings-media')
   })
 
-  it('rota já dismissada por routeKey → true', () => {
+  it('duas tentativas mobile da mesma rota redirecionam e emitem dois avisos', () => {
     setMobile(true)
     const guard = mod.createMobileRouteGuard()
-    // 1ª: bloqueia via useMobileRouteGuard.dismissWarning? NÃO — dismissed
-    // é do guard de componente. No global, dismissamos via createMobileRouteGuard
-    // já bloqueado antes... usamos um guard de componente com o MESMO routeKey:
-    const g = mod.useMobileRouteGuard({ routeKey: 'settings-media-2' })
-    void g
-    const guard2 = mod.createMobileRouteGuard()
-    const res1 = guard2({
-      meta: { desktopOnly: true, mobileRouteKey: 'rk-shared' },
-      name: 's',
-    } as any)
-    expect(res1).toEqual({ name: 'home', replace: true })
-    // dismissar via composable com mesma chave
-    mod.useMobileRouteGuard({ routeKey: 'rk-shared' }).dismissWarning()
-    const res2 = guard2({
-      meta: { desktopOnly: true, mobileRouteKey: 'rk-shared' },
-      name: 's',
-    } as any)
-    expect(res2).toBe(true)
+    const to = { meta: { desktopOnly: true, mobileRouteKey: 'rk-shared' }, name: 's' } as any
+    const onBlocked = vi.fn()
+    window.addEventListener('mobile-route-blocked', onBlocked)
+    try {
+      expect(guard(to)).toEqual({ name: 'home', replace: true })
+      mod.useMobileRouteGuard({ routeKey: 'rk-shared' }).dismissWarning()
+      expect(guard(to)).toEqual({ name: 'home', replace: true })
+      expect(onBlocked).toHaveBeenCalledTimes(2)
+      expect(onBlocked.mock.calls[1][0].detail.options.routeKey).toBe('rk-shared')
+      expect(mod.useMobileRouteGuard({ routeKey: 'rk-shared' }).shouldShowWarning.value).toBe(true)
+    } finally {
+      window.removeEventListener('mobile-route-blocked', onBlocked)
+    }
   })
 
 describe('mobileRouteGuard — rota sem name (131)', () => {

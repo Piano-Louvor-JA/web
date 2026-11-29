@@ -26,17 +26,19 @@ test('link direto no celular redireciona para a Home com o aviso', async ({ page
   await expect(warning).toHaveCount(0)
   await expect(page.locator('.home-view')).toBeVisible()
 
-  await page.goto('/liturgy')
-  await expect(page.locator('.liturgy-view')).toBeVisible()
-  await page.reload()
-  await expect(page.locator('.liturgy-view')).toBeVisible()
-
-  await page.goto('/utilities')
+  await page.goto('/liturgy', { waitUntil: 'domcontentloaded' })
   await expect(page).toHaveURL(new URL('/', page.url()).href)
   await expect(warning).toBeVisible()
+})
+
+test('voltar ao início fecha o aviso e a próxima tentativa continua protegida', async ({ page }) => {
+  await page.goto('/utilities')
+  const warning = page.getByRole('dialog', { name: 'Disponível apenas no desktop' })
   await warning.getByRole('button', { name: 'Voltar ao início' }).click()
   await expect(warning).toHaveCount(0)
   await expect(page.locator('.home-view')).toBeVisible()
+  await page.goto('/utilities')
+  await expect(warning).toBeVisible()
 })
 
 test('no celular, Configurações Gerais abre sem o aviso', async ({ page }) => {
@@ -50,4 +52,21 @@ test('acima de 768 px o link abre a Liturgia diretamente', async ({ page }) => {
   await page.goto('/liturgy')
   await expect(page.locator('.liturgy-view')).toBeVisible()
   await expect(page.getByRole('dialog', { name: 'Disponível apenas no desktop' })).toHaveCount(0)
+})
+
+test('dispensa no desktop não silencia o próximo aviso no celular na mesma aba', async ({ page }) => {
+  await page.goto('/liturgy', { waitUntil: 'domcontentloaded' })
+  const warning = page.getByRole('dialog', { name: 'Disponível apenas no desktop' })
+  await expect(warning).toBeVisible()
+  await page.setViewportSize({ width: 1000, height: 900 })
+  await warning.getByRole('button', { name: 'Dispensar' }).click()
+  await page.goto('/liturgy', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('.liturgy-view')).toBeVisible()
+
+  await page.setViewportSize({ width: 768, height: 900 })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(page).toHaveURL(new URL('/', page.url()).href)
+  await expect(warning).toBeVisible()
+  await page.setViewportSize({ width: 1000, height: 900 })
+  await expect(warning).toHaveCount(0)
 })
