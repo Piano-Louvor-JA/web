@@ -315,7 +315,6 @@ export const useBibleStore = defineStore('bible', () => {
       const versionId = pickDefaultVersionId(loadedVersions, saved)
       selectedVersionId.value = versionId
 
-      // Carrega livro e capitulo das preferencias ou usa padrao (Genesis 1)
       const savedBook = getUserPreference<number | null>(
         USER_PREFERENCE_KEYS.bibleSelectedBook,
         null,
@@ -325,8 +324,10 @@ export const useBibleStore = defineStore('bible', () => {
         null,
       )
 
-      selectedBookId.value = savedBook ?? null
-      selectedChapter.value = savedChapter ?? null
+      const firstVisit = savedBook === null && savedChapter === null
+      const genesis = firstVisit ? loadedBooks.find((book) => book.bookNumber === 1) : undefined
+      selectedBookId.value = genesis?.id ?? savedBook
+      selectedChapter.value = genesis ? 1 : savedChapter
 
       // Forçar showNavPanel como true caso não haja livro ou capítulo selecionado
       if (selectedBookId.value === null || selectedChapter.value === null) {
