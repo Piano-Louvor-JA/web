@@ -23,41 +23,26 @@ const {
   shouldShowWarning,
   dismissWarning,
   goToDesktop,
-} = useMobileRouteGuard({
-  routeKey: props.routeKey,
-  desktopRedirectRoute: props.desktopRedirectRoute,
-  customTitle: props.customTitle,
-  customDescription: props.customDescription,
-})
-
-const showDialog = computed({
-  get: () => props.modelValue && shouldShowWarning.value,
-  set: (val) => {
-    if (!val) {
-      dismissWarning()
-    }
-    emit('update:modelValue', val)
-  },
-})
+} = useMobileRouteGuard(props, () => props.modelValue)
 
 const title = computed(() =>
-  props.customTitle || t('settings.projection.mobile.desktopOnly.title')
+  props.customTitle || t('mobile.desktopOnly.title')
 )
 
 const description = computed(() =>
-  props.customDescription || t('settings.projection.mobile.desktopOnly.description')
+  props.customDescription || t('mobile.desktopOnly.description')
 )
 
 const actionLabel = computed(() =>
-  t('settings.projection.mobile.desktopOnly.actionLabel')
+  t('mobile.desktopOnly.actionLabel')
 )
 
 const dismissLabel = computed(() =>
-  t('settings.projection.mobile.desktopOnly.dismiss')
+  t('mobile.desktopOnly.dismiss')
 )
 
 const hint = computed(() =>
-  t('settings.projection.mobile.desktopOnly.hint')
+  t('mobile.desktopOnly.hint')
 )
 
 function onDismiss() {
@@ -66,7 +51,7 @@ function onDismiss() {
 }
 
 function onGoToDesktop() {
-  goToDesktop()
+  if (props.desktopRedirectRoute) goToDesktop()
   emit('update:modelValue', false)
 }
 </script>
@@ -74,9 +59,9 @@ function onGoToDesktop() {
 <template>
   <Teleport to="body">
     <div
-      v-if="showDialog"
+      v-if="shouldShowWarning"
       class="mobile-route-warning-overlay"
-      @click="onDismiss"
+      @click.self="emit('update:modelValue', false)"
       role="dialog"
       aria-modal="true"
       aria-labelledby="mobile-warning-title"

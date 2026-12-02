@@ -36,7 +36,9 @@ export const settingsRoutes: RouteRecordRaw[] = [
       {
         path: 'media',
         name: 'settings-media',
-        redirect: { name: 'settings-appearance' },
+        component: AppearanceView,
+        // O guard global avalia desktopOnly antes de encaminhar este link legado.
+        beforeEnter: to => ({ name: 'settings-appearance', query: to.query, hash: to.hash }),
         meta: {
           desktopOnly: true,
         },
