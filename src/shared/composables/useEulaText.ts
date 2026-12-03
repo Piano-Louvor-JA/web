@@ -3,6 +3,9 @@ import { useI18n } from 'vue-i18n'
 
 // Carrega todos os EULAs traduzidos como texto bruto (eager: arquivo ~7KB
 // por idioma; fallback garantido sem async no primeiro render do gate).
+// Stryker não deve mutar o padrão do glob: mutá-lo quebra o parse do Vite
+// (a string vira chamada de mutante dentro de import.meta.glob).
+// stryker-disable-next-line
 const eulaModules = import.meta.glob<{ default: string }>(
   '../../../docs/LEGAL/eula/*.txt',
   { query: '?raw', import: 'default', eager: true },
