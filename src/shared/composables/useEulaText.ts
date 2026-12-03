@@ -5,11 +5,12 @@ import { useI18n } from 'vue-i18n'
 // por idioma; fallback garantido sem async no primeiro render do gate).
 // Stryker não deve mutar o padrão do glob: mutá-lo quebra o parse do Vite
 // (a string vira chamada de mutante dentro de import.meta.glob).
-// stryker-disable-next-line
+/* stryker-disable */
 const eulaModules = import.meta.glob<{ default: string }>(
   '../../../docs/LEGAL/eula/*.txt',
   { query: '?raw', import: 'default', eager: true },
 )
+/* stryker-enable */
 
 // Map locale -> texto. Chave = nome do arquivo sem extensão.
 const eulaByTexts: Record<string, string> = {}
