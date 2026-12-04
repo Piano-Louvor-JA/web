@@ -6,9 +6,9 @@ export default {
       hint: 'Conecta la app del celular (Enlace Web en Configuración de la app) e informa la dirección mostrada en el QR aquí.',
       connect: 'Conectar',
       disconnect: 'Desconectar',
-      palco: 'Palco (TV)',
-      palcoOn: 'Encender Palco',
-      palcoOff: 'Apagar Palco',
+      palco: 'Escenario (TV)',
+      palcoOn: 'Encender Escenario',
+      palcoOff: 'Apagar Escenario',
       connected: 'Conectado — el celular controla esta pantalla',
       scanQr: 'Escanear QR del celular',
     },
@@ -102,7 +102,7 @@ export default {
       },
     },
     stage: {
-      title: 'Personalizar Palco',
+      title: 'Personalizar Escenario',
       scopeGlobal: 'Predeterminado (global)',
       scope: {
         hymns: 'Himnos',
@@ -214,7 +214,7 @@ export default {
       tvHowTo: 'Conecta una TV con el receiver LouvorJA en la misma red.',
       modules: {
         bible: 'Biblia',
-        media: 'Hinos',
+        media: 'Himnos',
         liturgy: 'Liturgia',
         random: 'Sorteo',
         clock: 'Reloj',
@@ -223,7 +223,7 @@ export default {
       },
     },
     palco: {
-      tvsPlain: 'TVs del Palco',
+      tvsPlain: 'TVs del Escenario',
       receiversPlain: 'Monitores receiver',
       receiverCodeLabel: 'Código de sesión — ábrelo en el monitor receiver',
       receiverConnected: 'Monitor receiver conectado',
