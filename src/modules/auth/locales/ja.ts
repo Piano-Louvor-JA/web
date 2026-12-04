@@ -31,6 +31,23 @@ export default {
     "deletePasswordHint": "確認のためパスワードを入力してください。",
     "deleteGoogleHint": "Google アカウントで確認します。",
     "deleteConfirm": "完全に削除",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    messages: {
+    "welcome": "ようこそ、{name}さん！",
+    "loginFailed": "メールアドレスまたはパスワードが違います",
+    "registerFailed": "アカウントを作成できませんでした（メールは既に登録済み？）",
+    "sessionEnded": "セッションを終了しました",
+    "googleFailed": "Googleでログインできませんでした",
+    "tokenGenerated": "トークンを生成しました — 新しいパスワードを確認してください",
+    "resetTokenHint": "メールが存在する場合、サポートがリセットトークンを持っています",
+    "passwordChanged": "パスワードを変更しました！新しいパスワードでログインしてください",
+    "tokenInvalid": "トークンが無効または期限切れです",
+    "accountDeleted": "アカウントを削除しました",
+    "wrongPassword": "パスワードが違います",
+    "passwordRequired": "確認のためパスワードを入力してください",
+    "sessionExpired": "セッションの有効期限が切れました — アカウント削除には再ログインしてください",
+    "deleteFailed": "アカウントを削除できませんでした",
+    "identityFailed": "本人確認ができませんでした",
+    }
   }
 }

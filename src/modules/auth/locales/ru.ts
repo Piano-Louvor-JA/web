@@ -31,6 +31,23 @@ export default {
     "deletePasswordHint": "Введите пароль для подтверждения.",
     "deleteGoogleHint": "Вы подтвердите через свой аккаунт Google.",
     "deleteConfirm": "Удалить навсегда",
-    "cancel": "Отмена"
+    "cancel": "Отмена",
+    messages: {
+    "welcome": "Добро пожаловать, {name}!",
+    "loginFailed": "Неверный e-mail или пароль",
+    "registerFailed": "Не удалось создать аккаунт (e-mail уже существует?)",
+    "sessionEnded": "Сессия завершена",
+    "googleFailed": "Не удалось войти через Google",
+    "tokenGenerated": "Токен создан — подтвердите новый пароль",
+    "resetTokenHint": "Если e-mail существует, поддержка имеет токен сброса",
+    "passwordChanged": "Пароль изменён! Войдите с новым паролем",
+    "tokenInvalid": "Неверный или истёкший токен",
+    "accountDeleted": "Аккаунт удалён",
+    "wrongPassword": "Неверный пароль",
+    "passwordRequired": "Введите пароль для подтверждения",
+    "sessionExpired": "Сессия истекла — войдите снова, чтобы удалить аккаунт",
+    "deleteFailed": "Не удалось удалить аккаунт",
+    "identityFailed": "Не удалось подтвердить вашу личность",
+    }
   }
 }

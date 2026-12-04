@@ -1,4 +1,5 @@
 import { ref, computed, type ComputedRef } from 'vue'
+import i18n from '@plugins/i18n'
 import {
   deleteAccount,
   getAuthSession,
@@ -28,6 +29,12 @@ let notifyFn: ((message: string, isError?: boolean) => void) | null = null
 
 export function setNotify(fn: (message: string, isError?: boolean) => void): void {
   notifyFn = fn
+}
+
+
+/** Chave auth.messages.* no idioma ativo (toast/notificação). */
+function tm(key: string, params?: Record<string, unknown>): string {
+  return i18n.global.t(`auth.messages.${key}`, params ?? {})
 }
 
 function notify(message: string, isError?: boolean): void {
@@ -61,10 +68,10 @@ export function useAuth(): UseAuthReturn {
     const result = await login(email.trim(), password)
     if (result) {
       session.value = result
-      notify(`Bem-vindo, ${result.user.displayName}!`)
+      notify(tm('welcome', { name: result.user.displayName }))
       return true
     }
-    notify('E-mail ou senha incorretos', true)
+    notify(tm('loginFailed'), true)
     return false
   }
 
@@ -72,10 +79,10 @@ export function useAuth(): UseAuthReturn {
     const result = await register(email.trim(), password, displayName.trim())
     if (result) {
       session.value = result
-      notify(`Bem-vindo, ${result.user.displayName}!`)
+      notify(tm('welcome', { name: result.user.displayName }))
       return true
     }
-    notify('Não foi possível criar a conta (e-mail já existe?)', true)
+    notify(tm('registerFailed'), true)
     return false
   }
 
@@ -83,7 +90,7 @@ export function useAuth(): UseAuthReturn {
     await logout()
     await firebaseLogout()
     session.value = null
-    notify('Sessão encerrada')
+    notify(tm('sessionEnded'))
   }
 
   /** RF-002: login Google (popup — retorna sessão direto). */
@@ -91,10 +98,10 @@ export function useAuth(): UseAuthReturn {
       const result = await firebaseLoginGoogle()
       if (result) {
         session.value = result
-        notify(`Bem-vindo, ${result.user.displayName}!`)
+        notify(tm('welcome', { name: result.user.displayName }))
         return true
       }
-      notify('Não foi possível entrar com o Google', true)
+      notify(tm('googleFailed'), true)
       return false
     }
 
@@ -109,7 +116,7 @@ export function useAuth(): UseAuthReturn {
     const fb = await firebaseLogin(email.trim(), password)
     if (fb) {
       session.value = fb
-      notify(`Bem-vindo, ${fb.user.displayName}!`)
+      notify(tm('welcome', { name: fb.user.displayName }))
       return true
     }
     return doLogin(email, password)
@@ -128,7 +135,7 @@ export function useAuth(): UseAuthReturn {
     )
     if (fb) {
       session.value = fb
-      notify(`Bem-vindo, ${fb.user.displayName}!`)
+      notify(tm('welcome', { name: fb.user.displayName }))
       return true
     }
     return doRegister(email, password, displayName)
@@ -137,21 +144,21 @@ export function useAuth(): UseAuthReturn {
   async function doForgotPassword(email: string): Promise<boolean> {
     const token = await requestPasswordReset(email.trim())
     if (token) {
-      notify('Token gerado — confirme a senha nova')
+      notify(tm('tokenGenerated'))
       return true
     }
     // Resposta neutra da API: não revela se o e-mail existe.
-    notify('Se o e-mail existir, o suporte tem o token de reset')
+    notify(tm('resetTokenHint'))
     return false
   }
 
   async function doResetPassword(token: string, password: string): Promise<boolean> {
     const ok = await resetPassword(token.trim(), password)
     if (ok) {
-      notify('Senha alterada! Entre com a senha nova')
+      notify(tm('passwordChanged'))
       return true
     }
-    notify('Token inválido ou expirado', true)
+    notify(tm('tokenInvalid'), true)
     return false
   }
 
@@ -165,7 +172,7 @@ export function useAuth(): UseAuthReturn {
     if (provider !== 'legacy') {
       const reauth = await firebaseReauthenticate(provider === 'password' ? password : undefined)
       if (reauth !== 'ok') {
-        notify(reauth === 'wrong-password' ? 'Senha incorreta' : 'Não foi possível confirmar sua identidade', true)
+        notify(reauth === 'wrong-password' ? tm('wrongPassword') : tm('identityFailed'), true)
         return false
       }
       token = await firebaseIdToken()
@@ -174,15 +181,19 @@ export function useAuth(): UseAuthReturn {
     if (result === 'ok') {
       await firebaseLogout()
       session.value = null
-      notify('Conta excluída')
+      notify(tm('accountDeleted'))
       return true
     }
-    const messages: Record<string, string> = {
-      'wrong-password': 'Senha incorreta',
-      'password-required': 'Digite sua senha para confirmar',
-      unauthorized: 'Sessão expirada — entre de novo para excluir a conta',
-    }
-    notify(messages[result] ?? 'Não foi possível excluir a conta', true)
+    notify(
+      result === 'wrong-password'
+        ? tm('wrongPassword')
+        : result === 'password-required'
+          ? tm('passwordRequired')
+          : result === 'unauthorized'
+            ? tm('sessionExpired')
+            : tm('deleteFailed'),
+      true,
+    )
     return false
   }
 
