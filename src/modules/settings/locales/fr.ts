@@ -80,7 +80,7 @@ export default {
         "fontColor": "Couleur du texte",
         "fontWeight": "Épaisseur de la police",
         "weight400": "Normal",
-        "weight600": "Semi",
+        "weight600": "Demi-finale",
         "weight700": "Gras",
         "weight900": "Extra",
         "backgroundColor": "Couleur de fond",

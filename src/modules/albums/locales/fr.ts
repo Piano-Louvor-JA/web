@@ -2,7 +2,7 @@
 export default {
   "albums": {
     "title": "Centre multimédia",
-    "subtitle": "Albums & Collections",
+    "subtitle": "Albums et collections",
     "collectionFallback": "Collection",
     "playAll": "Tout lire",
     "back": "Retour aux albums",
@@ -73,7 +73,7 @@ export default {
       "deleteConfirmMessage": "La playlist sera supprimée. Les morceaux et les fichiers téléchargés seront conservés.",
       "deleteConfirmButton": "Supprimer la playlist",
       "removeTrack": "Retirer {name} de la playlist",
-      "title": "Playlists",
+      "title": "Listes de lecture",
       "newPlaceholder": "Nom de la nouvelle playlist...",
       "create": "Créer",
       "empty": "Aucune playlist créée pour le moment.",

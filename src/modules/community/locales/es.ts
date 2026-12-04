@@ -32,7 +32,7 @@ export default {
     noResults: 'Nada encontrado para esta búsqueda.',
   },
   ranking: {
-    title: 'Ranking',
+    title: 'Clasificación',
     subtitle: 'Colaboradores de la Comunidad',
     week: 'Semana',
     all: 'General',

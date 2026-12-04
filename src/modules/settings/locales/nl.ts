@@ -272,7 +272,7 @@ export default {
       webHint:
         "Echte tv’s (ontvanger op de tv). Vereist de desktopapp op hetzelfde netwerk — die verzorgt de uitzending.",
       desktopConnected: "Desktop verbonden",
-      desktopOffline: "Desktop offline",
+      desktopOffline: "Desktop zonder internet",
       connectFirst:
         "Open de desktopapp op hetzelfde netwerk en verbind deze browser ermee via Afstandsbediening (QR) om tv’s te zien. Dit tabblad bestuurt; de desktop zendt uit.",
       senderStatus: "Podium",

@@ -79,7 +79,7 @@ export default {
         fontColor: 'Color del texto',
         fontWeight: 'Peso de la fuente',
         weight400: 'Normal',
-        weight600: 'Semi',
+        weight600: 'Semifinal',
         weight700: 'Negrita',
         weight900: 'Extra',
         backgroundColor: 'Color de fondo',

@@ -267,7 +267,7 @@ export default {
       webHint:
         "TV reali (ricevitore sul televisore). Richiede l'app desktop in esecuzione sulla stessa rete — essa effettua la trasmissione.",
       desktopConnected: "Desktop connesso",
-      desktopOffline: "Desktop offline",
+      desktopOffline: "Desktop senza connessione",
       connectFirst:
         "Per vedere le TV: apri l'app desktop sulla stessa rete e collega questo browser in Controllo remoto (QR). Questa scheda comanda; il desktop trasmette.",
       senderStatus: "Palco",

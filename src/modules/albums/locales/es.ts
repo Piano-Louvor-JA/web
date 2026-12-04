@@ -72,7 +72,7 @@ export default {
       deleteConfirmMessage: 'La lista de reproducción se eliminará. Las canciones y los archivos descargados se conservarán.',
       deleteConfirmButton: 'Eliminar lista',
       removeTrack: 'Quitar {name} de la playlist',
-      title: 'Playlists',
+      title: 'Listas de reproducción',
       newPlaceholder: 'Nombre de la nueva playlist...',
       create: 'Crear',
       empty: 'Aún no hay playlists creadas.',
