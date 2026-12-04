@@ -1,26 +1,11 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-// Carrega todos os EULAs traduzidos como texto bruto (eager: arquivo ~7KB
-// por idioma; fallback garantido sem async no primeiro render do gate).
-// Stryker não deve mutar o padrão do glob: mutá-lo quebra o parse do Vite
-// (a string vira chamada de mutante dentro de import.meta.glob).
-/* stryker-disable */
-const eulaModules = import.meta.glob<{ default: string }>(
-  '../../../docs/LEGAL/eula/*.txt',
-  { query: '?raw', import: 'default', eager: true },
-)
-/* stryker-enable */
+import { eulaRawTexts } from './eula-glob'
 
-// Map locale -> texto. Chave = nome do arquivo sem extensão.
-const eulaByTexts: Record<string, string> = {}
-for (const [path, load] of Object.entries(eulaModules)) {
-  const locale = path.split('/').pop()?.replace('.txt', '')
-  if (locale) {
-    // eager: true já resolveu o loader — o valor é o texto em si.
-    eulaByTexts[locale] = (load as unknown as string) ?? ''
-  }
-}
+// Map locale -> texto. Fonte: eula-glob.ts (arquivo excluído do mutation —
+// Stryker mutaria o padrão do import.meta.glob e o resultado não parseia no Vite).
+const eulaByTexts: Record<string, string> = eulaRawTexts
 
 /** Ordem de preferência do EULA para um locale ativo. */
 function eulaLocaleChain(locale: string): string[] {

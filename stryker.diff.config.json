@@ -15,6 +15,7 @@
     "src/modules/timer/**/*.ts",
     "src/shared/services/*.ts",
     "src/shared/composables/*.ts",
+    "!src/shared/composables/eula-glob.ts",
     "src/modules/albums/services/*.ts"
   ],
   "thresholds": {
