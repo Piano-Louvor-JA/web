@@ -29,7 +29,7 @@ export default {
     albums: "Mediacentrum",
     liturgy: "Liturgie",
     bible: "Bijbel",
-    community: "Community",
+    community: "Gemeenschap",
     utilities: "Hulpmiddelen",
     settings: "Instellingen",
   },

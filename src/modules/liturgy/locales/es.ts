@@ -109,7 +109,7 @@ export default {
       scheduled: 'Elementos Programados',
       prayer: 'Oración',
       audio: 'Audio (MP3)',
-      video: 'Videos',
+      video: 'Vídeos',
       images: 'Imágenes',
       pdf: 'PDFs',
       presentation: 'Presentaciones PPT',
@@ -159,7 +159,7 @@ export default {
       notesPlaceholder: 'Información adicional relevante para la programación',
       urlInvalid: 'Ingrese un enlace válido (ej.: https://youtube.com/...)',
       groups: {
-        default: 'Default',
+        default: 'Predeterminado',
         internal: 'Medios Internos',
         external: 'Medios Externos/Enlace',
         legacy: 'Legado',

@@ -65,7 +65,7 @@ export default {
     "closeConfirmNo": "Non",
     "actions": {
       "sung": "Chanté",
-      "instrumental": "Playback",
+      "instrumental": "Lecture",
       "slides": "Sans audio",
       "lyric": "Paroles",
       "downloadOffline": "Télécharger le média",
@@ -81,7 +81,7 @@ export default {
     },
     "modes": {
       "sung": "Chanté",
-      "instrumental": "Playback",
+      "instrumental": "Lecture",
       "noAudio": "Sans audio"
     },
     "messages": {

@@ -456,7 +456,26 @@ export const SUPPORTED_LOCALES = [
 ] as const;
 
 /** Locale persistido: Settings grava em localStorage['user_data'].language
- * (user-preferences). Fallback pt-BR. */
+ * (user-preferences). Sem preferência salva: detecta o idioma do navegador/SO
+ * (navigator.languages). Fallback pt-BR. */
+export function detectBrowserLocale(
+  candidates: readonly (string | undefined)[] = [],
+  supported: readonly string[] = SUPPORTED_LOCALES,
+): string | null {
+  for (const candidate of candidates) {
+    if (!candidate) continue
+    const lower = candidate.toLowerCase()
+    // 1) Match exato (pt-br -> pt-BR)
+    const exact = supported.find((s) => s.toLowerCase() === lower)
+    if (exact) return exact
+    // 2) Match por prefixo de idioma (ru-UA -> ru)
+    const prefix = lower.split("-")[0]
+    const partial = supported.find((s) => s.toLowerCase().split("-")[0] === prefix)
+    if (partial) return partial
+  }
+  return null
+}
+
 function loadSavedLocale(): string {
   try {
     const stored = localStorage.getItem("user_data");
@@ -467,7 +486,10 @@ function loadSavedLocale(): string {
   } catch {
     // localStorage indisponível — fallback abaixo
   }
-  return "pt-BR";
+  // Primeira visita: idioma do SO/navegador. Depois, pt-BR.
+  return detectBrowserLocale(
+    typeof navigator !== "undefined" ? navigator.languages ?? [navigator.language] : [],
+  ) ?? "pt-BR";
 }
 
 const savedLocale = loadSavedLocale();

@@ -31,6 +31,23 @@ export default {
     "deletePasswordHint": "पुष्टि के लिए अपना पासवर्ड लिखें।",
     "deleteGoogleHint": "आप अपने Google खाते से पुष्टि करेंगे।",
     "deleteConfirm": "स्थायी रूप से हटाएँ",
-    "cancel": "रद्द करें"
+    "cancel": "रद्द करें",
+    messages: {
+    "welcome": "स्वागत है, {name}!",
+    "loginFailed": "ईमेल या पासवर्ड गलत है",
+    "registerFailed": "खाता नहीं बन सका (ईमेल पहले से मौजूद है?)",
+    "sessionEnded": "सत्र समाप्त",
+    "googleFailed": "Google से प्रवेश नहीं हो सका",
+    "tokenGenerated": "टोकन जारी — नया पासवर्ड पुष्टि करें",
+    "resetTokenHint": "ईमेल मौजूद है तो सहायता टीम के पास रीसेट टोकन है",
+    "passwordChanged": "पासवर्ड बदल गया! नए पासवर्ड से लॉगिन करें",
+    "tokenInvalid": "अमान्य या समाप्त टोकन",
+    "accountDeleted": "खाता हटा दिया गया",
+    "wrongPassword": "गलत पासवर्ड",
+    "passwordRequired": "पुष्टि के लिए अपना पासवर्ड टाइप करें",
+    "sessionExpired": "सत्र समाप्त — खाता हटाने के लिए दोबारा लॉगिन करें",
+    "deleteFailed": "खाता नहीं हटा सका",
+    "identityFailed": "आपकी पहचान सत्यापित नहीं हो सकी",
+    }
   }
 }

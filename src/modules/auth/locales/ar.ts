@@ -31,6 +31,23 @@ export default {
     "deletePasswordHint": "اكتب كلمة مرورك للتأكيد.",
     "deleteGoogleHint": "ستؤكد عبر حسابك في Google.",
     "deleteConfirm": "حذف نهائي",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    messages: {
+    "welcome": "مرحبًا {name}!",
+    "loginFailed": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "registerFailed": "تعذّر إنشاء الحساب (البريد موجود بالفعل؟)",
+    "sessionEnded": "انتهت الجلسة",
+    "googleFailed": "تعذّر تسجيل الدخول عبر Google",
+    "tokenGenerated": "تم إنشاء الرمز — أكّد كلمة المرور الجديدة",
+    "resetTokenHint": "إذا كان البريد موجودًا، فالدعم لديه رمز إعادة التعيين",
+    "passwordChanged": "تم تغيير كلمة المرور! سجّل الدخول بكلمة المرور الجديدة",
+    "tokenInvalid": "رمز غير صالح أو منتهي",
+    "accountDeleted": "تم حذف الحساب",
+    "wrongPassword": "كلمة المرور غير صحيحة",
+    "passwordRequired": "اكتب كلمة المرور للتأكيد",
+    "sessionExpired": "انتهت صلاحية الجلسة — سجّل الدخول مرة أخرى لحذف الحساب",
+    "deleteFailed": "تعذّر حذف الحساب",
+    "identityFailed": "تعذّر التحقق من هويتك",
+    }
   }
 }

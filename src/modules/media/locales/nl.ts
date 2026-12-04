@@ -76,7 +76,7 @@ export default {
     closeConfirmNo: "Nee",
     actions: {
       sung: "Gezongen",
-      instrumental: "Playback",
+      instrumental: "Afspelen",
       slides: "Geen audio",
       lyric: "Songtekst",
       downloadOffline: "Media downloaden",
@@ -93,7 +93,7 @@ export default {
     },
     modes: {
       sung: "Gezongen",
-      instrumental: "Playback",
+      instrumental: "Afspelen",
       noAudio: "Geen audio",
     },
     messages: {

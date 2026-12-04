@@ -33,6 +33,15 @@ const locales = [
   { value: "it", label: "Italiano" },
   { value: "nl", label: "Nederlands" },
   { value: "pl", label: "Polski" },
+  { value: "ru", label: "Русский (Russkiy)" },
+  { value: "uk", label: "Українська (Ukrainska)" },
+  { value: "fr", label: "Français" },
+  { value: "tr", label: "Türkçe" },
+  { value: "hi", label: "हिन्दी (Hindi)" },
+  { value: "ar", label: "العربية (Arabiyya)" },
+  { value: "ja", label: "日本語 (Nihongo)" },
+  { value: "ko", label: "한국어 (Hangugeo)" },
+  { value: "zh", label: "中文 (Zhōngwén)" },
   // { value: 'en', label: 'English' },
 ] as const;
 
