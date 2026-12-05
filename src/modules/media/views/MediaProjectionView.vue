@@ -155,10 +155,16 @@ const boxStyle = computed(() =>
       <p
         v-if="lyric && !runtime.isCover"
         class="media-projection__lyric"
-        :class="boxClass"
+        :class="[boxClass, { 'media-projection__lyric--repeated': runtime.isRepeated }]"
         :style="[boxStyle, lyricStyle]"
       >
         {{ lyric }}
+      </p>
+      <p
+        v-if="runtime.auxLyric && !runtime.isCover"
+        class="media-projection__lyric-aux"
+      >
+        {{ runtime.auxLyric }}
       </p>
     </div>
   </div>
@@ -242,5 +248,27 @@ const boxStyle = computed(() =>
   line-height: 1.1;
   letter-spacing: -0.01em;
   text-shadow: 0 10px 30px rgb(0 0 0 / 0.9), 0 2px 6px rgb(0 0 0 / 0.7);
+}
+
+/* RF-1 (SPEC rep-pausas-vozes v1.0.0): estrofe repetida — cor "texto
+   repetido" do Delphi ($000b4ef ~ azul menos saturado). */
+.media-projection__lyric--repeated {
+  color: rgb(79 132 235);
+  opacity: 0.72;
+}
+
+/* RF-3: linha auxiliar de vozes (HOMENS:/MULHERES:/TODOS:) — abaixo da
+   letra, ~55% do corpo, cor repetido (paridade Delphi LETRA_AUX). */
+.media-projection__lyric-aux {
+  margin: 0;
+  max-width: 86vw;
+  color: rgb(79 132 235);
+  font-size: clamp(1rem, 4.1vmin, 4.4rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: pre-line;
 }
 </style>
