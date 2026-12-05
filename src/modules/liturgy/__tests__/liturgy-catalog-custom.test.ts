@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 // e as oficiais NUNCA são sobrescritas pelas customs.
 
 vi.mock('@shared/services/remote-catalog', () => ({
-  readOrFetchCatalogJson: vi.fn(async () => null),
+  readOrFetchCatalogJson: vi.fn(async () => null)
 }))
 
 const customMusics: Array<Record<string, unknown>> = []
@@ -12,7 +12,7 @@ vi.mock('@modules/media/services/custom-catalog', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@modules/media/services/custom-catalog')>()
   return {
     ...actual,
-    listAllCustomMusics: vi.fn(async () => customMusics),
+    listAllCustomMusics: vi.fn(async () => customMusics)
   }
 })
 
@@ -39,7 +39,7 @@ describe('loadLiturgyMusicOptions — inclui músicas custom (RF-2)', () => {
       audioUrl: '/file/audio.mp3',
       officialMusicId: null,
       collectionId: 7,
-      collectionName: 'Importações .slja',
+      collectionName: 'Importações .slja'
     })
     const options = await loadLiturgyMusicOptions()
     const custom = options.find((o) => o.id === 42 + CUSTOM_MUSIC_ID_OFFSET)

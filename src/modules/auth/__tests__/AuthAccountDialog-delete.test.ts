@@ -9,25 +9,28 @@ vi.mock('vuetify/components', () => ({
   VCard: { template: '<div v-bind="$attrs"><slot /></div>' },
   VDialog: {
     props: { modelValue: Boolean },
-    template: '<div v-if="modelValue" v-bind="$attrs"><slot /></div>',
+    template: '<div v-if="modelValue" v-bind="$attrs"><slot /></div>'
   },
   VIcon: { template: '<i v-bind="$attrs"><slot /></i>' },
   VTextField: {
     props: { modelValue: { type: String, default: '' }, label: String, type: String },
     emits: ['update:modelValue'],
     template: `<input :type="type || 'text'" :placeholder="label" :value="modelValue"
-      @input="$emit('update:modelValue', $event.target.value)" />`,
-  },
+      @input="$emit('update:modelValue', $event.target.value)" />`
+  }
 }))
 
 const auth = vi.hoisted(() => ({
   accountProvider: vi.fn(),
-  deleteAccount: vi.fn(),
+  deleteAccount: vi.fn()
 }))
 
 vi.mock('../composables/useAuth', () => ({
   useAuth: () => ({
-    session: ref({ token: 't', user: { id_user: 1, email: 'ana@example.org', displayName: 'Ana' } }),
+    session: ref({
+      token: 't',
+      user: { id_user: 1, email: 'ana@example.org', displayName: 'Ana' }
+    }),
     isLoggedIn: { value: true },
     userName: { value: 'Ana' },
     userEmail: { value: 'ana@example.org' },
@@ -38,14 +41,20 @@ vi.mock('../composables/useAuth', () => ({
     forgotPassword: vi.fn(),
     resetPassword: vi.fn(),
     accountProvider: auth.accountProvider,
-    deleteAccount: auth.deleteAccount,
-  }),
+    deleteAccount: auth.deleteAccount
+  })
 }))
 
 import AuthAccountDialog from '../components/AuthAccountDialog.vue'
 
-const i18n = createI18n({ legacy: false, locale: 'pt', missingWarn: false, fallbackWarn: false, messages: { pt: {} } })
-const flush = () => new Promise(resolve => setTimeout(resolve, 0))
+const i18n = createI18n({
+  legacy: false,
+  locale: 'pt',
+  missingWarn: false,
+  fallbackWarn: false,
+  messages: { pt: {} }
+})
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
 
 function mountDialog() {
   return mount(AuthAccountDialog, { props: { modelValue: true }, global: { plugins: [i18n] } })
@@ -56,7 +65,9 @@ describe('AuthAccountDialog — excluir conta (paridade app)', () => {
     auth.accountProvider.mockReturnValue('password')
     auth.deleteAccount.mockResolvedValue(true)
   })
-  afterEach(() => { vi.clearAllMocks() })
+  afterEach(() => {
+    vi.clearAllMocks()
+  })
 
   it('pede a senha, só exclui com senha e fecha no sucesso', async () => {
     const wrapper = mountDialog()

@@ -5,14 +5,14 @@ import { useI18n } from 'vue-i18n'
 import {
   getPopupRoute,
   setPopupRoute,
-  type PopupRoutableModule,
+  type PopupRoutableModule
 } from '@shared/services/popup-routing'
 import { getPopupCount } from '@shared/services/projection-preferences'
 import { listScreens, type WebScreen } from '@shared/services/display-service-web'
 import {
   assignScreenToSlot,
   loadSlotAssignments,
-  pickSlotForScreen,
+  pickSlotForScreen
 } from '@shared/services/slot-monitors'
 import { useStageRelay } from '../../remote/services/stage-relay'
 
@@ -33,12 +33,13 @@ const relay = useStageRelay()
 const receiverTargets = computed(() => relay.receivers())
 
 function slotLabel(slotId: number): string {
-  const base = slotId === 1
-    ? t('settings.screens.mainScreen')
-    : t('settings.screens.screenN', { n: slotId })
+  const base =
+    slotId === 1 ? t('settings.screens.mainScreen') : t('settings.screens.screenN', { n: slotId })
   const screenId = loadSlotAssignments()[String(slotId)]
   const screen = detectedScreens.value.find((item) => item.id === screenId)
-  return screen ? `${base} — ${screen.label || t('settings.screens.monitorN', { n: detectedScreens.value.indexOf(screen) + 1 })}` : base
+  return screen
+    ? `${base} — ${screen.label || t('settings.screens.monitorN', { n: detectedScreens.value.indexOf(screen) + 1 })}`
+    : base
 }
 
 onMounted(() => {

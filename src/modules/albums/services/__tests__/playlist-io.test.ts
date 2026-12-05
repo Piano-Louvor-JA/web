@@ -1,8 +1,4 @@
-import {
-  parsePlaylistsImport,
-  serializePlaylists,
-  type PlaylistsExport,
-} from '../playlist-io'
+import { parsePlaylistsImport, serializePlaylists, type PlaylistsExport } from '../playlist-io'
 import type { Playlist } from '../playlist-storage'
 
 function makePlaylist(overrides: Partial<Playlist> = {}): Playlist {
@@ -12,7 +8,7 @@ function makePlaylist(overrides: Partial<Playlist> = {}): Playlist {
     items: [{ musicId: 10, albumId: 2, title: 'Falar com Deus' }],
     createdAt: '2026-08-28T10:00:00.000Z',
     updatedAt: '2026-08-28T10:00:00.000Z',
-    ...overrides,
+    ...overrides
   }
 }
 
@@ -57,7 +53,7 @@ describe('playlist-io', () => {
 
     it('rejeita envelope sem array de playlists', () => {
       const result = parsePlaylistsImport(
-        JSON.stringify({ version: 1, kind: 'playlists', playlists: 'x' }),
+        JSON.stringify({ version: 1, kind: 'playlists', playlists: 'x' })
       )
       expect(result.ok).toBe(false)
     })
@@ -67,7 +63,7 @@ describe('playlist-io', () => {
         version: 1,
         exported_at: new Date().toISOString(),
         kind: 'playlists',
-        playlists: [{ ...makePlaylist(), name: '  ' }],
+        playlists: [{ ...makePlaylist(), name: '  ' }]
       }
       const result = parsePlaylistsImport(JSON.stringify(payload))
       expect(result.ok).toBe(false)
@@ -85,10 +81,10 @@ describe('playlist-io', () => {
               { musicId: 1, albumId: null, title: 'Valida' },
               { musicId: 'x', albumId: null, title: 'Id invalido' },
               { musicId: 2, albumId: 3, title: '' },
-              null,
-            ] as Playlist['items'],
-          },
-        ],
+              null
+            ] as Playlist['items']
+          }
+        ]
       }
       const result = parsePlaylistsImport(JSON.stringify(payload))
       expect(result.ok).toBe(true)
@@ -101,9 +97,7 @@ describe('playlist-io', () => {
         version: 1,
         exported_at: new Date().toISOString(),
         kind: 'playlists',
-        playlists: [
-          { id: 'pl-2', name: 'Sem datas', items: [] } as unknown as Playlist,
-        ],
+        playlists: [{ id: 'pl-2', name: 'Sem datas', items: [] } as unknown as Playlist]
       }
       const result = parsePlaylistsImport(JSON.stringify(payload))
       expect(result.ok).toBe(true)

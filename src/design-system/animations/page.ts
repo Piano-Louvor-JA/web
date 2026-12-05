@@ -5,14 +5,14 @@
 export const pageTransition = {
   fade: {
     name: 'page-fade',
-    durationMs: 450,
+    durationMs: 450
   },
   dynamic: {
     name: 'page-dynamic',
-    durationMs: 280,
+    durationMs: 280
   },
   mist: {
     name: 'page-mist',
-    durationMs: 520,
-  },
+    durationMs: 520
+  }
 } as const

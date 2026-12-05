@@ -11,7 +11,7 @@ const lsStore = new Map<string, string>()
 vi.stubGlobal('localStorage', {
   getItem: (k: string) => lsStore.get(k) ?? null,
   setItem: (k: string, v: string) => void lsStore.set(k, v),
-  removeItem: (k: string) => void lsStore.delete(k),
+  removeItem: (k: string) => void lsStore.delete(k)
 })
 
 function clearPersistedQueue() {
@@ -25,7 +25,7 @@ import {
   subscribeDownloadQueue,
   cancelDownload,
   clearFinishedDownloads,
-  retryDownload,
+  retryDownload
 } from '../download-queue-service'
 
 describe('fila de downloads (app#338 core)', () => {
@@ -38,7 +38,7 @@ describe('fila de downloads (app#338 core)', () => {
       id: 'album:7',
       label: 'Provai e Vede 2026',
       priority: 'user',
-      task: async () => {},
+      task: async () => {}
     })
     expect(pendingCount()).toBe(1)
     // persistência é debounced (300ms)
@@ -49,8 +49,23 @@ describe('fila de downloads (app#338 core)', () => {
   it('processa em ordem de prioridade: user antes de bg', async () => {
     const order: string[] = []
     // bg entra PRIMEIRO — user tem que furar a fila
-    enqueueDownload({ id: 'bg:1', label: 'capas', priority: 'bg', task: async () => { await new Promise((r) => setTimeout(r, 30)); order.push('bg:1') } })
-    enqueueDownload({ id: 'user:1', label: 'álbum pedido', priority: 'user', task: async () => { order.push('user:1') } })
+    enqueueDownload({
+      id: 'bg:1',
+      label: 'capas',
+      priority: 'bg',
+      task: async () => {
+        await new Promise((r) => setTimeout(r, 30))
+        order.push('bg:1')
+      }
+    })
+    enqueueDownload({
+      id: 'user:1',
+      label: 'álbum pedido',
+      priority: 'user',
+      task: async () => {
+        order.push('user:1')
+      }
+    })
     await vi.waitFor(() => expect(pendingCount()).toBe(0), { timeout: 2000 })
     expect(order).toEqual(['user:1', 'bg:1'])
   })
@@ -69,7 +84,14 @@ describe('fila de downloads (app#338 core)', () => {
   })
 
   it('erro no task marca failed (não derruba a fila)', async () => {
-    enqueueDownload({ id: 'bad:1', label: 'x', priority: 'user', task: async () => { throw new Error('boom') } })
+    enqueueDownload({
+      id: 'bad:1',
+      label: 'x',
+      priority: 'user',
+      task: async () => {
+        throw new Error('boom')
+      }
+    })
     enqueueDownload({ id: 'ok:1', label: 'y', priority: 'bg', task: async () => {} })
     await vi.waitFor(() => expect(pendingCount()).toBe(0))
     const snap = downloadQueueSnapshot()
@@ -103,7 +125,7 @@ describe('fila de downloads (app#338 core)', () => {
       id: 'c1',
       label: 'running',
       priority: 'user',
-      task: () => gate,
+      task: () => gate
     })
     enqueueDownload({ id: 'c2', label: 'pending', priority: 'bg', task: async () => {} })
     cancelDownload('c2')
@@ -126,7 +148,7 @@ describe('fila de downloads (app#338 core)', () => {
       id: 'f2',
       label: 'fica',
       priority: 'bg',
-      task: () => new Promise<void>(() => {}), // nunca termina = segue na fila
+      task: () => new Promise<void>(() => {}) // nunca termina = segue na fila
     })
     await vi.waitFor(() => {
       expect(downloadQueueSnapshot().find((q) => q.id === 'f1')?.status).toBe('done')

@@ -16,16 +16,13 @@ const mql = {
   removeEventListener: (_: string, fn: (e: { matches: boolean }) => void) => {
     const i = listeners.indexOf(fn)
     if (i >= 0) listeners.splice(i, 1)
-  },
+  }
 }
-if (
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia !== 'function'
-) {
+if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
     configurable: true,
-    value: () => mql,
+    value: () => mql
   })
 }
 
@@ -37,7 +34,7 @@ function setMobile(mobile: boolean) {
 // Navegação do botão opcional de desktop.
 const pushMock = vi.fn()
 vi.mock('vue-router', () => ({
-  useRouter: () => ({ push: pushMock }),
+  useRouter: () => ({ push: pushMock })
 }))
 
 let mod: typeof import('./useMobileRouteGuard')
@@ -82,7 +79,7 @@ describe('useMobileRouteGuard', () => {
     setMobile(true)
     const g = mod.useMobileRouteGuard({
       routeKey: 'guard-d',
-      desktopRedirectRoute: 'home',
+      desktopRedirectRoute: 'home'
     })
     g.goToDesktop()
     expect(pushMock).toHaveBeenCalledWith('home')
@@ -122,7 +119,9 @@ describe('createMobileRouteGuard (guard global do router)', () => {
     expect(desktop.shouldShowWarning.value).toBe(true)
     desktop.dismissWarning()
     expect(desktop.shouldShowWarning.value).toBe(false)
-    expect(mod.useMobileRouteGuard({ routeKey: 'utilities' }, pending).shouldShowWarning.value).toBe(true)
+    expect(
+      mod.useMobileRouteGuard({ routeKey: 'utilities' }, pending).shouldShowWarning.value
+    ).toBe(true)
 
     vi.resetModules()
     const reopened = await import('./useMobileRouteGuard')
@@ -130,14 +129,17 @@ describe('createMobileRouteGuard (guard global do router)', () => {
     expect(warning.shouldShowWarning.value).toBe(false)
     setMobile(true)
     expect(warning.shouldShowWarning.value).toBe(true)
-    expect(reopened.createMobileRouteGuard()({ name: 'liturgy', meta: { desktopOnly: true } } as any))
-      .toEqual({ name: 'home', replace: true })
+    expect(
+      reopened.createMobileRouteGuard()({ name: 'liturgy', meta: { desktopOnly: true } } as any)
+    ).toEqual({ name: 'home', replace: true })
     setMobile(false)
     expect(warning.shouldShowWarning.value).toBe(false)
   })
 
   it('dispensa de desktop funciona em memória se o navegador bloquear armazenamento', () => {
-    const denied = () => { throw new Error('storage bloqueado') }
+    const denied = () => {
+      throw new Error('storage bloqueado')
+    }
     const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(denied)
     const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(denied)
     try {
@@ -156,13 +158,11 @@ describe('createMobileRouteGuard (guard global do router)', () => {
   it('mobile + desktopOnly → redireciona home + dispara evento', () => {
     setMobile(true)
     const events: CustomEvent[] = []
-    window.addEventListener('mobile-route-blocked', (e) =>
-      events.push(e as CustomEvent),
-    )
+    window.addEventListener('mobile-route-blocked', (e) => events.push(e as CustomEvent))
     const guard = mod.createMobileRouteGuard()
     const res = guard({
       meta: { desktopOnly: true },
-      name: 'settings-media',
+      name: 'settings-media'
     } as any)
     expect(res).toEqual({ name: 'home', replace: true })
     expect(events.length).toBe(1)
@@ -187,24 +187,25 @@ describe('createMobileRouteGuard (guard global do router)', () => {
     }
   })
 
-describe('mobileRouteGuard — rota sem name (131)', () => {
-  it('mobile + desktopOnly sem mobileRouteKey e sem to.name → routeKey "unknown" + redirect', () => {
-    setMobile(true)
-    const events: CustomEvent[] = []
-    window.addEventListener('mobile-route-blocked', (e) => events.push(e as CustomEvent))
-    const guard = mod.createMobileRouteGuard()
-    const res = guard({ meta: { desktopOnly: true }, name: undefined } as any)
-    expect(res).toMatchObject({ name: 'home', replace: true })
-    expect(events).toHaveLength(1)
-    expect(events[0].detail.routeKey).toBe('unknown')
-  })
+  describe('mobileRouteGuard — rota sem name (131)', () => {
+    it('mobile + desktopOnly sem mobileRouteKey e sem to.name → routeKey "unknown" + redirect', () => {
+      setMobile(true)
+      const events: CustomEvent[] = []
+      window.addEventListener('mobile-route-blocked', (e) => events.push(e as CustomEvent))
+      const guard = mod.createMobileRouteGuard()
+      const res = guard({ meta: { desktopOnly: true }, name: undefined } as any)
+      expect(res).toMatchObject({ name: 'home', replace: true })
+      expect(events).toHaveLength(1)
+      expect(events[0].detail.routeKey).toBe('unknown')
+    })
 
-  it('mobile + desktopOnly com to.name (sem mobileRouteKey) → routeKey do name', () => {
-    setMobile(true)
-    const events: CustomEvent[] = []
-    window.addEventListener('mobile-route-blocked', (e) => events.push(e as CustomEvent))
-    const guard = mod.createMobileRouteGuard()
-    guard({ meta: { desktopOnly: true }, name: 'rota-x' } as any)
-    expect(events[0].detail.routeKey).toBe('rota-x')
+    it('mobile + desktopOnly com to.name (sem mobileRouteKey) → routeKey do name', () => {
+      setMobile(true)
+      const events: CustomEvent[] = []
+      window.addEventListener('mobile-route-blocked', (e) => events.push(e as CustomEvent))
+      const guard = mod.createMobileRouteGuard()
+      guard({ meta: { desktopOnly: true }, name: 'rota-x' } as any)
+      expect(events[0].detail.routeKey).toBe('rota-x')
+    })
   })
-})})
+})

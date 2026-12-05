@@ -9,9 +9,9 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-const pkg = JSON.parse(
-  readFileSync(new URL('./package.json', import.meta.url), 'utf-8'),
-) as { version: string }
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')) as {
+  version: string
+}
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
   return {
     base,
     define: {
-      __APP_VERSION__: JSON.stringify(pkg.version),
+      __APP_VERSION__: JSON.stringify(pkg.version)
     },
     server: {
       allowedHosts: true,
@@ -34,21 +34,21 @@ export default defineConfig(({ mode }) => {
               '/tunnel-file': {
                 target: env.VITE_DEV_MEDIA_PROXY,
                 changeOrigin: true,
-                rewrite: (p) => p.replace(/^\/tunnel-file/, '/file'),
-              },
+                rewrite: (p) => p.replace(/^\/tunnel-file/, '/file')
+              }
             }
           : {}),
         // API custom (Minhas Coletâneas) em dev: same-origin via proxy local
         '/v1/custom': {
           target: env.VITE_DEV_CUSTOM_API ?? 'http://localhost:3100',
-          changeOrigin: true,
+          changeOrigin: true
         },
         // Mídia custom (áudio/imagens de coletâneas): mesmo alvo do /v1/custom
         '/file/custom': {
           target: env.VITE_DEV_CUSTOM_API ?? 'http://localhost:3100',
-          changeOrigin: true,
-        },
-      },
+          changeOrigin: true
+        }
+      }
     },
     plugins: [
       vue(),
@@ -60,7 +60,7 @@ export default defineConfig(({ mode }) => {
         // (que mudam a cada HMR), polui o console com "Precaching did not
         // find a match" e serve código stale do cache.
         devOptions: {
-          enabled: false,
+          enabled: false
         },
         workbox: {
           globPatterns: ['**/*.{html,js,css,svg,png,woff,woff2,ttf}'],
@@ -73,14 +73,14 @@ export default defineConfig(({ mode }) => {
                 cacheName: 'piano-fonts',
                 expiration: {
                   maxEntries: 20,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                  maxAgeSeconds: 60 * 60 * 24 * 365
                 },
                 cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-          ],
+                  statuses: [0, 200]
+                }
+              }
+            }
+          ]
         },
         manifest: {
           name: 'LouvorJA - PIANO',
@@ -95,41 +95,41 @@ export default defineConfig(({ mode }) => {
             {
               src: `${base}ico/favicon-16x16.png`,
               sizes: '16x16',
-              type: 'image/png',
+              type: 'image/png'
             },
             {
               src: `${base}ico/favicon-32x32.png`,
               sizes: '32x32',
-              type: 'image/png',
+              type: 'image/png'
             },
             {
               src: `${base}ico/favicon-144x144.png`,
               sizes: '144x144',
-              type: 'image/png',
+              type: 'image/png'
             },
             {
               src: `${base}ico/favicon-152x152.png`,
               sizes: '152x152',
-              type: 'image/png',
+              type: 'image/png'
             },
             {
               src: `${base}ico/favicon-180x180.png`,
               sizes: '180x180',
-              type: 'image/png',
+              type: 'image/png'
             },
             {
               src: `${base}ico/favicon-192x192.png`,
               sizes: '192x192',
-              type: 'image/png',
+              type: 'image/png'
             },
             {
               src: `${base}ico/favicon-512x512.png`,
               sizes: '512x512',
-              type: 'image/png',
-            },
-          ],
-        },
-      }),
+              type: 'image/png'
+            }
+          ]
+        }
+      })
     ],
     resolve: {
       alias: {
@@ -143,38 +143,29 @@ export default defineConfig(({ mode }) => {
         '@themes': path.resolve(__dirname, './src/design-system/themes'),
         '@assets': path.resolve(__dirname, './src/assets'),
         '@styles': path.resolve(__dirname, './src/styles'),
-        '@locales': fileURLToPath(new URL('./src/locales', import.meta.url)),
-      },
+        '@locales': fileURLToPath(new URL('./src/locales', import.meta.url))
+      }
     },
     test: {
       globals: true,
       environment: 'jsdom',
-      include: [
-        'src/**/__tests__/**/*.test.ts',
-        'src/__tests__/**/*.test.ts',
-      ],
+      include: ['src/**/__tests__/**/*.test.ts', 'src/__tests__/**/*.test.ts'],
       coverage: {
         provider: 'v8',
         reporter: ['text', 'text-summary', 'html', 'lcov'],
         include: [
           'src/App.vue',
           'src/shared/composables/useEula.ts',
-          'src/shared/components/EulaDialog.vue',
+          'src/shared/components/EulaDialog.vue'
         ],
-        exclude: [
-          'src/locales/**',
-          'docs/**',
-          '**/__tests__/**',
-          '**/*.test.ts',
-          'e2e/**',
-        ],
+        exclude: ['src/locales/**', 'docs/**', '**/__tests__/**', '**/*.test.ts', 'e2e/**'],
         thresholds: {
           statements: 100,
           branches: 100,
           functions: 100,
-          lines: 100,
-        },
-      },
-    },
+          lines: 100
+        }
+      }
+    }
   }
 })

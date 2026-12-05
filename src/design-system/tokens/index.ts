@@ -8,13 +8,13 @@ export {
   blurPxFromIntensity,
   glassFillFromIntensity,
   blurTokenFromIntensity,
-  intensityFromBlurToken,
+  intensityFromBlurToken
 } from './blur'
 export { spacing } from './spacing'
 export { zIndex } from './zIndex'
 export {
   breakpoints,
-  breakpointPx,
+  breakpointPx
 } from './breakpoints'
 
 export type { ColorPalette } from './colors'

@@ -15,7 +15,7 @@ const items: UtilityHubItem[] = [
     descriptionKey: 'utilities.clockDescription',
     icon: 'ti-clock',
     to: '/utilities/clock',
-    available: true,
+    available: true
   },
   {
     key: 'timer',
@@ -23,7 +23,7 @@ const items: UtilityHubItem[] = [
     descriptionKey: 'utilities.timerDescription',
     icon: 'ti-clock',
     to: '/utilities/timer',
-    available: true,
+    available: true
   },
   {
     key: 'countdown',
@@ -31,8 +31,8 @@ const items: UtilityHubItem[] = [
     descriptionKey: 'utilities.countdownDescription',
     icon: 'ti-hourglass',
     to: '/utilities/countdown',
-    available: true,
-  },
+    available: true
+  }
 ]
 
 function goBack() {

@@ -18,22 +18,17 @@ export default defineConfig({
       '@themes': path.resolve(__dirname, './src/design-system/themes'),
       '@assets': path.resolve(__dirname, './src/assets'),
       '@styles': path.resolve(__dirname, './src/styles'),
-      '@locales': fileURLToPath(new URL('./src/locales', import.meta.url)),
-    },
+      '@locales': fileURLToPath(new URL('./src/locales', import.meta.url))
+    }
   },
   test: {
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./src/test-setup-stryker.ts'],
     environmentOptions: {
-      jsdom: { url: 'http://localhost/' },
+      jsdom: { url: 'http://localhost/' }
     },
     include: ['src/**/*.test.ts'],
-    exclude: [
-      'node_modules/**',
-      'site/**',
-      'dist/**',
-      '.stryker-tmp/**',
-    ],
-  },
+    exclude: ['node_modules/**', 'site/**', 'dist/**', '.stryker-tmp/**']
+  }
 })

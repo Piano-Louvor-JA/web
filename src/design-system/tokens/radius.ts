@@ -14,7 +14,7 @@ export const radius = {
   /** Cards / containers grandes (Stitch) */
   lg: '16px 0 16px 0',
   xl: '24px 0 24px 0',
-  full: '9999px',
+  full: '9999px'
 } as const
 
 export type RadiusToken = keyof typeof radius

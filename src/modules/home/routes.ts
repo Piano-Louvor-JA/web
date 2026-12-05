@@ -8,7 +8,7 @@ export const homeRoutes: RouteRecordRaw[] = [
     name: 'home',
     component: HomeView,
     meta: {
-      navKey: 'home',
-    },
-  },
+      navKey: 'home'
+    }
+  }
 ]

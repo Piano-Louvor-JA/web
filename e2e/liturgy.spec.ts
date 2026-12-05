@@ -10,7 +10,7 @@ const mockMusicCatalog = [
     albumNames: 'Hinário Adventista',
     displayLabel: 'Grandioso És Tu — Hinário Adventista (faixa 1)',
     durationMs: 240000,
-    hasInstrumental: true,
+    hasInstrumental: true
   },
   {
     id: 102,
@@ -19,7 +19,7 @@ const mockMusicCatalog = [
     albumNames: 'Hinário Adventista',
     displayLabel: 'Sublime Graça — Hinário Adventista (faixa 103)',
     durationMs: 180000,
-    hasInstrumental: true,
+    hasInstrumental: true
   },
   {
     id: 103,
@@ -28,8 +28,8 @@ const mockMusicCatalog = [
     albumNames: 'Hinário Adventista',
     displayLabel: 'Castelo Forte — Hinário Adventista (faixa 337)',
     durationMs: 210000,
-    hasInstrumental: false,
-  },
+    hasInstrumental: false
+  }
 ]
 
 const mockBibleBooks = [
@@ -37,7 +37,7 @@ const mockBibleBooks = [
   { id: 2, name: 'Êxodo', chapters: 40 },
   { id: 19, name: 'Salmos', chapters: 150 },
   { id: 23, name: 'Isaías', chapters: 66 },
-  { id: 43, name: 'João', chapters: 21 },
+  { id: 43, name: 'João', chapters: 21 }
 ]
 
 test.describe('Liturgia — Fluxos E2E', () => {
@@ -49,8 +49,8 @@ test.describe('Liturgia — Fluxos E2E', () => {
         'auth_session',
         JSON.stringify({
           token: 'test-token',
-          user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' },
-        }),
+          user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' }
+        })
       )
     })
 
@@ -117,7 +117,9 @@ test.describe('Liturgia — Fluxos E2E', () => {
 
     // Verifica se a música apareceu dentro da categoria
     const categoryItem = page.locator('.liturgy-timeline__item').first()
-    await expect(categoryItem.locator('.liturgy-timeline__children')).toContainText('Grandioso És Tu')
+    await expect(categoryItem.locator('.liturgy-timeline__children')).toContainText(
+      'Grandioso És Tu'
+    )
   })
 
   test('adiciona item de leitura bíblica', async ({ page }) => {
@@ -159,7 +161,9 @@ test.describe('Liturgia — Fluxos E2E', () => {
     await page.click('.liturgy-item-dialog__save')
     await expect(page.locator('.liturgy-item-dialog')).toHaveCount(0)
 
-    await expect(page.locator('.liturgy-timeline__item:has-text("Aviso Importante")')).toContainText('15h')
+    await expect(
+      page.locator('.liturgy-timeline__item:has-text("Aviso Importante")')
+    ).toContainText('15h')
   })
 
   test('remove item com confirmação', async ({ page }) => {
@@ -171,13 +175,17 @@ test.describe('Liturgia — Fluxos E2E', () => {
     await expect(page.locator('.liturgy-item-dialog')).toHaveCount(0)
 
     // Remove o item
-    await page.click('.liturgy-timeline__item:has-text("Item para remover") .liturgy-timeline__remove')
+    await page.click(
+      '.liturgy-timeline__item:has-text("Item para remover") .liturgy-timeline__remove'
+    )
     await expect(page.locator('.app-confirm-dialog')).toBeVisible()
     await page.click('.app-confirm-dialog__confirm')
     await expect(page.locator('.app-confirm-dialog')).toHaveCount(0)
 
     // Verifica que sumiu
-    await expect(page.locator('.liturgy-timeline__item:has-text("Item para remover")')).toHaveCount(0)
+    await expect(page.locator('.liturgy-timeline__item:has-text("Item para remover")')).toHaveCount(
+      0
+    )
   })
 
   test('alterna dias da semana', async ({ page }) => {
@@ -194,7 +202,9 @@ test.describe('Liturgia — Fluxos E2E', () => {
 
     // Volta para segunda
     await page.click('.liturgy-day-tabs__tab:has-text("Seg")')
-    await expect(page.locator('.liturgy-timeline__item:has-text("Segunda-feira item")')).toBeVisible()
+    await expect(
+      page.locator('.liturgy-timeline__item:has-text("Segunda-feira item")')
+    ).toBeVisible()
   })
 
   test('cria liturgia personalizada (custom)', async ({ page }) => {
@@ -372,7 +382,9 @@ test.describe('Liturgia — Fluxos E2E', () => {
     await expect(page.locator('.liturgy-item-dialog')).toHaveCount(0)
 
     // Verifica na timeline
-    await expect(page.locator('.liturgy-timeline__item:has-text("Grandioso És Tu")')).toContainText('4:00')
+    await expect(page.locator('.liturgy-timeline__item:has-text("Grandioso És Tu")')).toContainText(
+      '4:00'
+    )
   })
 
   test('clona liturgia de outro dia', async ({ page }) => {
@@ -410,8 +422,8 @@ test.describe('Liturgia — Projeção Web', () => {
         'auth_session',
         JSON.stringify({
           token: 'test-token',
-          user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' },
-        }),
+          user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' }
+        })
       )
     })
 
@@ -441,11 +453,15 @@ test.describe('Liturgia — Projeção Web', () => {
     await expect(page.locator('.liturgy-item-dialog')).toHaveCount(0)
 
     // Clica no botão de projetar do item
-    await page.click('.liturgy-timeline__item:has-text("Site da Igreja") .liturgy-timeline__play-screens')
+    await page.click(
+      '.liturgy-timeline__item:has-text("Site da Igreja") .liturgy-timeline__play-screens'
+    )
 
     // Verifica que o popup foi aberto (checa se runtime foi publicado)
     // O indicador visual de projeção deve aparecer
-    await expect(page.locator('.liturgy-timeline__item:has-text("Site da Igreja")')).toHaveClass(/liturgy-timeline__item--projecting/)
+    await expect(page.locator('.liturgy-timeline__item:has-text("Site da Igreja")')).toHaveClass(
+      /liturgy-timeline__item--projecting/
+    )
   })
 
   test('projeta item de vídeo online (YouTube)', async ({ page }) => {
@@ -457,8 +473,12 @@ test.describe('Liturgia — Projeção Web', () => {
     await expect(page.locator('.liturgy-item-dialog')).toHaveCount(0)
 
     // Projeta
-    await page.click('.liturgy-timeline__item:has-text("Vídeo de Louvor") .liturgy-timeline__play-screens')
-    await expect(page.locator('.liturgy-timeline__item:has-text("Vídeo de Louvor")')).toHaveClass(/liturgy-timeline__item--projecting/)
+    await page.click(
+      '.liturgy-timeline__item:has-text("Vídeo de Louvor") .liturgy-timeline__play-screens'
+    )
+    await expect(page.locator('.liturgy-timeline__item:has-text("Vídeo de Louvor")')).toHaveClass(
+      /liturgy-timeline__item--projecting/
+    )
   })
 
   test('encerra projeção via botão limpar projeção', async ({ page }) => {
@@ -469,12 +489,18 @@ test.describe('Liturgia — Projeção Web', () => {
     await page.fill('input[placeholder*="URL"]', 'https://example.com')
     await page.click('.liturgy-item-dialog__save')
 
-    await page.click('.liturgy-timeline__item:has-text("Site Teste") .liturgy-timeline__play-screens')
-    await expect(page.locator('.liturgy-timeline__item:has-text("Site Teste")')).toHaveClass(/liturgy-timeline__item--projecting/)
+    await page.click(
+      '.liturgy-timeline__item:has-text("Site Teste") .liturgy-timeline__play-screens'
+    )
+    await expect(page.locator('.liturgy-timeline__item:has-text("Site Teste")')).toHaveClass(
+      /liturgy-timeline__item--projecting/
+    )
 
     // Clica no botão global de limpar projeção (no header/sidebar)
     await page.click('.liturgy-sidebar__clear-projection')
-    await expect(page.locator('.liturgy-timeline__item:has-text("Site Teste")')).not.toHaveClass(/liturgy-timeline__item--projecting/)
+    await expect(page.locator('.liturgy-timeline__item:has-text("Site Teste")')).not.toHaveClass(
+      /liturgy-timeline__item--projecting/
+    )
   })
 })
 
@@ -486,8 +512,8 @@ test.describe('Liturgia — Notas e Observações', () => {
         'auth_session',
         JSON.stringify({
           token: 'test-token',
-          user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' },
-        }),
+          user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' }
+        })
       )
     })
 
@@ -554,6 +580,8 @@ test.describe('Liturgia — Sem Login', () => {
     // Tenta adicionar música — catálogo vazio deve mostrar estado vazio
     await page.click('.liturgy-view__add')
     await page.click('.liturgy-type-chip:has-text("Música")')
-    await expect(page.locator('.liturgy-item-dialog')).toContainText(/catálogo vazio|nenhuma música/i)
+    await expect(page.locator('.liturgy-item-dialog')).toContainText(
+      /catálogo vazio|nenhuma música/i
+    )
   })
 })

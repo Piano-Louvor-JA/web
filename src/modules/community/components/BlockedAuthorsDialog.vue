@@ -29,13 +29,13 @@ async function load(): Promise<void> {
 
 watch(
   () => props.open,
-  open => {
+  (open) => {
     if (open) {
       changed.value = false
       void load()
     }
   },
-  { immediate: true },
+  { immediate: true }
 )
 
 async function unblock(author: BlockedAuthor): Promise<void> {
@@ -43,7 +43,7 @@ async function unblock(author: BlockedAuthor): Promise<void> {
   busyId.value = author.id
   try {
     if (await unblockAuthor(author.id, getAuthSession()?.token ?? null)) {
-      authors.value = (authors.value ?? []).filter(a => a.id !== author.id)
+      authors.value = (authors.value ?? []).filter((a) => a.id !== author.id)
       changed.value = true
     } else {
       failed.value = true

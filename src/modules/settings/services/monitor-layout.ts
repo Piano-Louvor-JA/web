@@ -34,14 +34,17 @@ const PRIMARY_SCALE_BOOST = 1.04
 
 function resolveVirtualBounds(
   display: WebScreen,
-  arrangement: ArrangementSlot[],
+  arrangement: ArrangementSlot[]
 ): { x: number; y: number; width: number; height: number } {
   const custom = arrangement.find((slot) => slot.displayId === display.id)
-  if (!custom) return { x: display.left, y: display.top, width: display.width, height: display.height }
+  if (!custom)
+    return { x: display.left, y: display.top, width: display.width, height: display.height }
   return { x: custom.x, y: custom.y, width: display.width, height: display.height }
 }
 
-function computeWorldBox(boundsList: Array<{ x: number; y: number; width: number; height: number }>) {
+function computeWorldBox(
+  boundsList: Array<{ x: number; y: number; width: number; height: number }>
+) {
   const minX = Math.min(...boundsList.map((b) => b.x))
   const minY = Math.min(...boundsList.map((b) => b.y))
   const maxX = Math.max(...boundsList.map((b) => b.x + b.width))
@@ -50,7 +53,7 @@ function computeWorldBox(boundsList: Array<{ x: number; y: number; width: number
     minX,
     minY,
     width: Math.max(1, maxX - minX),
-    height: Math.max(1, maxY - minY),
+    height: Math.max(1, maxY - minY)
   }
 }
 
@@ -63,7 +66,7 @@ export function buildMonitorLayout(
   displays: WebScreen[],
   arrangement: ArrangementSlot[],
   stageWidth: number,
-  stageHeight: number,
+  stageHeight: number
 ): MonitorLayoutPlan {
   if (displays.length === 0 || stageWidth <= 0 || stageHeight <= 0) {
     return {
@@ -72,7 +75,7 @@ export function buildMonitorLayout(
       canvasHeight: stageHeight,
       scale: 1,
       worldMinX: 0,
-      worldMinY: 0,
+      worldMinY: 0
     }
   }
 
@@ -81,8 +84,7 @@ export function buildMonitorLayout(
 
   const availableW = Math.max(1, stageWidth - CANVAS_PADDING * 2)
   const availableH = Math.max(1, stageHeight - CANVAS_PADDING * 2)
-  const scale =
-    Math.min(availableW / world.width, availableH / world.height) * FIT_FACTOR
+  const scale = Math.min(availableW / world.width, availableH / world.height) * FIT_FACTOR
 
   const contentW = world.width * scale
   const contentH = world.height * scale
@@ -92,20 +94,15 @@ export function buildMonitorLayout(
   const tiles: MonitorLayoutTile[] = displays.map((display, index) => {
     const virtual = resolveVirtualBounds(display, arrangement)
     let width = Math.max(MIN_TILE, virtual.width * scale)
-    let height = Math.max(
-      MIN_TILE * (virtual.height / virtual.width),
-      virtual.height * scale,
-    )
+    let height = Math.max(MIN_TILE * (virtual.height / virtual.width), virtual.height * scale)
 
     if (display.isPrimary) {
       width *= PRIMARY_SCALE_BOOST
       height *= PRIMARY_SCALE_BOOST
     }
 
-    const centerX =
-      offsetX + (virtual.x - world.minX + virtual.width / 2) * scale
-    const centerY =
-      offsetY + (virtual.y - world.minY + virtual.height / 2) * scale
+    const centerX = offsetX + (virtual.x - world.minX + virtual.width / 2) * scale
+    const centerY = offsetY + (virtual.y - world.minY + virtual.height / 2) * scale
 
     return {
       id: display.id,
@@ -117,7 +114,7 @@ export function buildMonitorLayout(
       top: centerY - height / 2,
       width,
       height,
-      virtual,
+      virtual
     }
   })
 
@@ -127,7 +124,7 @@ export function buildMonitorLayout(
     canvasHeight: stageHeight,
     scale,
     worldMinX: world.minX,
-    worldMinY: world.minY,
+    worldMinY: world.minY
   }
 }
 
@@ -135,12 +132,12 @@ export function buildMonitorLayout(
 export function canvasDeltaToVirtual(
   deltaX: number,
   deltaY: number,
-  scale: number,
+  scale: number
 ): { x: number; y: number } {
   if (scale <= 0) return { x: 0, y: 0 }
   return {
     x: deltaX / scale,
-    y: deltaY / scale,
+    y: deltaY / scale
   }
 }
 
@@ -148,7 +145,7 @@ export function upsertArrangementSlot(
   arrangement: ArrangementSlot[],
   displayId: string,
   x: number,
-  y: number,
+  y: number
 ): ArrangementSlot[] {
   const next = arrangement.filter((slot) => slot.displayId !== displayId)
   next.push({ displayId, x, y })
@@ -158,7 +155,7 @@ export function upsertArrangementSlot(
 /** Remove slots de monitores que não existem mais. */
 export function pruneArrangement(
   arrangement: ArrangementSlot[],
-  displayIds: string[],
+  displayIds: string[]
 ): ArrangementSlot[] {
   const valid = new Set(displayIds)
   return arrangement.filter((slot) => valid.has(slot.displayId))

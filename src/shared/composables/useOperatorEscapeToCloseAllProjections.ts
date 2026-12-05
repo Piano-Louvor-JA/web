@@ -35,10 +35,7 @@ export function useOperatorEscapeToCloseAllProjections(): void {
     if (bible.isProjecting) closers.push(() => bible.clearProjectionWindow())
 
     const liturgy = useLiturgyStore()
-    if (
-      liturgy.siteProjectionItemId != null ||
-      liturgy.videoProjectionItemId != null
-    ) {
+    if (liturgy.siteProjectionItemId != null || liturgy.videoProjectionItemId != null) {
       closers.push(() => liturgy.clearWebProjection())
     }
 
@@ -65,9 +62,7 @@ export function useOperatorEscapeToCloseAllProjections(): void {
     const target = event.target as HTMLElement | null
     if (
       target &&
-      (target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' ||
-        target.isContentEditable)
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
     ) {
       return
     }
@@ -90,7 +85,7 @@ export function useOperatorEscapeToCloseAllProjections(): void {
         title: 'Encerrar projeção?',
         message: 'Há uma projeção ativa. Encerrar agora?',
         confirmLabel: 'Encerrar',
-        danger: true,
+        danger: true
       })
       if (ok) {
         for (const close of closers) {

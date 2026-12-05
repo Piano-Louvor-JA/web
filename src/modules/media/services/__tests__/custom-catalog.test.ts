@@ -6,7 +6,7 @@ import {
   createCustomMusic,
   loadCustomMusicTrack,
   resolveMediaTrack,
-  toCustomMusicId,
+  toCustomMusicId
 } from '../custom-catalog'
 
 describe('custom-catalog', () => {
@@ -32,7 +32,7 @@ describe('custom-catalog', () => {
                 time: '00:15',
                 instrumental_time: '00:00',
                 show_slide: 1,
-                order: 1,
+                order: 1
               },
               {
                 id_lyric: 2,
@@ -40,11 +40,11 @@ describe('custom-catalog', () => {
                 aux_lyric: 'tradução',
                 time: '00:30',
                 show_slide: 1,
-                order: 2,
-              },
-            ],
-          }),
-      }),
+                order: 2
+              }
+            ]
+          })
+      })
     )
 
     const track = await loadCustomMusicTrack(10)
@@ -61,10 +61,7 @@ describe('custom-catalog', () => {
   })
 
   it('retorna null quando API falha', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({ ok: false, status: 404 }),
-    )
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404 }))
     const track = await loadCustomMusicTrack(999)
     expect(track).toBeNull()
     vi.unstubAllGlobals()
@@ -82,18 +79,18 @@ describe('custom-catalog', () => {
     vi.stubGlobal('localStorage', {
       getItem: vi.fn((key: string) => storage.get(key) ?? null),
       setItem: vi.fn((key: string, value: string) => storage.set(key, value)),
-      removeItem: vi.fn((key: string) => storage.delete(key)),
+      removeItem: vi.fn((key: string) => storage.delete(key))
     })
     saveSession({
       token: 'test-token',
-      user: { id_user: 1, email: 'test@louvorja.com', displayName: 'Test' },
+      user: { id_user: 1, email: 'test@louvorja.com', displayName: 'Test' }
     })
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ id_collection: 5 }),
-      }),
+        json: () => Promise.resolve({ id_collection: 5 })
+      })
     )
     const result = await createCustomCollection('Nova', 'desc')
     expect(result).toEqual({ id: 5 })
@@ -104,12 +101,15 @@ describe('custom-catalog', () => {
     vi.stubGlobal('localStorage', {
       getItem: vi.fn((key: string) => storage.get(key) ?? null),
       setItem: vi.fn((key: string, value: string) => storage.set(key, value)),
-      removeItem: vi.fn((key: string) => storage.delete(key)),
+      removeItem: vi.fn((key: string) => storage.delete(key))
     })
 
     const collection = await createCustomCollection('Local')
     expect(collection?.id).toBeLessThan(0)
-    const music = await createCustomMusic(collection!.id, { name: 'Hino local', lyric: 'estrofe local' })
+    const music = await createCustomMusic(collection!.id, {
+      name: 'Hino local',
+      lyric: 'estrofe local'
+    })
     expect(music?.id).toBeLessThan(0)
     expect(toCustomMusicId(music!.id)).toBe(music!.id)
 
@@ -118,5 +118,4 @@ describe('custom-catalog', () => {
     expect(track?.lyrics[0]?.lyric).toBe('estrofe local')
     vi.unstubAllGlobals()
   })
-
 })

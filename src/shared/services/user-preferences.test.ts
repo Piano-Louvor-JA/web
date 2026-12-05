@@ -6,7 +6,7 @@ import {
   getUserPreference,
   loadUserPreferences,
   setUserPreference,
-  saveUserPreferences,
+  saveUserPreferences
 } from './user-preferences'
 
 const KEY = 'user_data'

@@ -61,9 +61,7 @@ let dragGhostEl: HTMLElement | null = null
 const isCategory = computed(() => props.item.type === 'category')
 const isLinked = computed(() => Boolean(props.linked))
 const executable = computed(() => isExecutableItem(props.item))
-const isMusicItem = computed(
-  () => props.item.type === 'music' && props.item.musicId != null,
-)
+const isMusicItem = computed(() => props.item.type === 'music' && props.item.musicId != null)
 const categoryTimeRange = computed(() => {
   const start = props.item.startTime?.trim()
   const end = props.item.endTime?.trim()
@@ -83,12 +81,10 @@ const isVideoRemote = computed(
     isLocalVideo.value ||
     isLocalImages.value ||
     isLocalPdf.value ||
-    isLocalPresentation.value,
+    isLocalPresentation.value
 )
 const isSiteItem = computed(() => props.item.type === 'site')
-const isDimmed = computed(
-  () => Boolean(props.reorderActive) && !props.isDragSource,
-)
+const isDimmed = computed(() => Boolean(props.reorderActive) && !props.isDragSource)
 
 const showInProgress = computed(() => {
   if (props.item.done) return false
@@ -98,7 +94,7 @@ const showInProgress = computed(() => {
 })
 
 const showWaiting = computed(
-  () => isCategory.value && Boolean(props.sectionWaiting) && !props.item.done,
+  () => isCategory.value && Boolean(props.sectionWaiting) && !props.item.done
 )
 
 const statusKey = computed(() => {
@@ -109,15 +105,11 @@ const statusKey = computed(() => {
 })
 
 const doneLabel = computed(() =>
-  props.item.done
-    ? t('liturgy.actions.markPending')
-    : t('liturgy.actions.markDone'),
+  props.item.done ? t('liturgy.actions.markPending') : t('liturgy.actions.markDone')
 )
 
 const collapseLabel = computed(() =>
-  props.collapsed
-    ? t('liturgy.actions.expandCategory')
-    : t('liturgy.actions.collapseCategory'),
+  props.collapsed ? t('liturgy.actions.expandCategory') : t('liturgy.actions.collapseCategory')
 )
 
 function clearDragGhost() {
@@ -150,14 +142,8 @@ function onHandleDragStart(event: DragEvent) {
       document.body.appendChild(ghost)
       dragGhostEl = ghost
 
-      const offsetX = Math.min(
-        Math.max(event.clientX - rect.left, 0),
-        rect.width,
-      )
-      const offsetY = Math.min(
-        Math.max(event.clientY - rect.top, 0),
-        rect.height,
-      )
+      const offsetX = Math.min(Math.max(event.clientX - rect.left, 0), rect.width)
+      const offsetY = Math.min(Math.max(event.clientY - rect.top, 0), rect.height)
       event.dataTransfer.setDragImage(ghost, offsetX, offsetY)
     }
   }

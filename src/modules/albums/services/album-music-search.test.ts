@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  filterAlbumMusicIndex,
-  parseHymnalNumber,
-} from './album-music-search'
+import { filterAlbumMusicIndex, parseHymnalNumber } from './album-music-search'
 import type { AlbumSearchHit } from '../types/albums'
 
 const hit: AlbumSearchHit = {
@@ -15,13 +12,12 @@ const hit: AlbumSearchHit = {
   albumNames: 'Hinário Adventista',
   displayTitle: 'Santo, Santo, Santo',
   isHymnal: true,
-  hymnalTracks: [1],
+  hymnalTracks: [1]
 }
 
 describe('busca de hinos', () => {
-  it.each(['1', '001', 'H1', 'h 1', 'HA 1', 'hino 1'])(
-    'extrai número de %s',
-    (query) => expect(parseHymnalNumber(query)).toBe(1),
+  it.each(['1', '001', 'H1', 'h 1', 'HA 1', 'hino 1'])('extrai número de %s', (query) =>
+    expect(parseHymnalNumber(query)).toBe(1)
   )
 
   it('não trata número dentro de título como número de hinário', () => {

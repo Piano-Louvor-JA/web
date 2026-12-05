@@ -12,7 +12,7 @@ export const breakpoints = {
   /** Desktop — abaixo de 1280px */
   lg: 1280,
   /** Wide — abaixo de 1920px */
-  xl: 1920,
+  xl: 1920
 } as const
 
 export type BreakpointKey = keyof typeof breakpoints
@@ -25,7 +25,7 @@ export const breakpointPx = {
   sm: `${breakpoints.sm}px`,
   md: `${breakpoints.md}px`,
   lg: `${breakpoints.lg}px`,
-  xl: `${breakpoints.xl}px`,
+  xl: `${breakpoints.xl}px`
 } as const
 
 export type BreakpointPx = keyof typeof breakpointPx

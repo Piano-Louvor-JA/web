@@ -31,11 +31,17 @@ export async function readBundleSnapshot(key: string): Promise<Snapshot | null> 
         request.onerror = () => reject(request.error)
       })
       if (value) return value
-    } catch { /* cache legado permanece disponível se IndexedDB não puder ser lido */ }
-    finally { database?.close() }
+    } catch {
+      /* cache legado permanece disponível se IndexedDB não puder ser lido */
+    } finally {
+      database?.close()
+    }
   }
-  try { return JSON.parse(localStorage.getItem(key) ?? 'null') as Snapshot | null }
-  catch { return null }
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? 'null') as Snapshot | null
+  } catch {
+    return null
+  }
 }
 
 export async function writeBundleSnapshot(key: string, snapshot: Snapshot): Promise<void> {
@@ -53,6 +59,12 @@ export async function writeBundleSnapshot(key: string, snapshot: Snapshot): Prom
       transaction.objectStore(STORE).put(snapshot, key)
     })
     // Remove apenas o snapshot legado depois de confirmar o commit da transação.
-    try { localStorage.removeItem(key) } catch { /* limpeza não invalida o commit */ }
-  } finally { database.close() }
+    try {
+      localStorage.removeItem(key)
+    } catch {
+      /* limpeza não invalida o commit */
+    }
+  } finally {
+    database.close()
+  }
 }

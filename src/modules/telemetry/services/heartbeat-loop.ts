@@ -65,7 +65,7 @@ export function startHeartbeatLoop(): void {
         debounceId = null
         safeSend()
       }, LOCATION_DEBOUNCE_MS)
-    },
+    }
   )
 }
 

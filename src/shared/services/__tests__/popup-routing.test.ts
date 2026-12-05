@@ -5,7 +5,7 @@ import {
   getPopupRoutes,
   isCloudDestinationRoute,
   resolveSlotsForModule,
-  setPopupRoute,
+  setPopupRoute
 } from '../popup-routing'
 
 describe('popup-routing (WT-4a — módulo por popup)', () => {

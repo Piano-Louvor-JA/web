@@ -24,10 +24,8 @@ export async function startTelemetry(): Promise<void> {
       sendDefaultPii: false,
       tracesSampleRate: 0,
       beforeSend(event: { level?: string }) {
-        return !event.level || event.level === 'error' || event.level === 'fatal'
-          ? event
-          : null
-      },
+        return !event.level || event.level === 'error' || event.level === 'fatal' ? event : null
+      }
     })
     captureException = sentry.captureException
   } catch {

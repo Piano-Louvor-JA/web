@@ -25,12 +25,9 @@ import {
   movePlaylistItem,
   renamePlaylist,
   savePlaylists,
-  type Playlist,
+  type Playlist
 } from '../services/playlist-storage'
-import {
-  parsePlaylistsImport,
-  serializePlaylists,
-} from '../services/playlist-io'
+import { parsePlaylistsImport, serializePlaylists } from '../services/playlist-io'
 import { useMediaStore } from '../../media/stores/useMediaStore'
 import PopupRouteSelect from '../../settings/components/PopupRouteSelect.vue'
 
@@ -53,13 +50,9 @@ const addMusicSearchResults = computed(() => {
 })
 
 function isMusicInOpenPlaylist(musicId: number): boolean {
-  const playlist = playlists.value.find(
-    (item) => item.id === addMusicPlaylistId.value,
-  )
+  const playlist = playlists.value.find((item) => item.id === addMusicPlaylistId.value)
 
-  return playlist?.items.some(
-    (item) => item.musicId === musicId,
-  ) ?? false
+  return playlist?.items.some((item) => item.musicId === musicId) ?? false
 }
 
 function openAddMusicSearch(playlistId: string) {
@@ -75,23 +68,23 @@ function addMusicToOpenPlaylist(hit: { musicId: number; name: string }) {
   const result = addPlaylistItem(playlistId, {
     musicId: hit.musicId,
     albumId: null,
-    title: hit.name,
+    title: hit.name
   })
 
   playlists.value = listPlaylists()
 
-if (result?.added) {
-  showAddMusicFeedback(t('albums.playlists.musicAdded'))
-} else {
-  showAddMusicFeedback(t('albums.playlists.musicAlreadyAdded'))
-}
+  if (result?.added) {
+    showAddMusicFeedback(t('albums.playlists.musicAdded'))
+  } else {
+    showAddMusicFeedback(t('albums.playlists.musicAlreadyAdded'))
+  }
 }
 
 function openPlaylistPicker(hit: { musicId: number; name: string }) {
   selectedPlaylistTrack.value = {
     musicId: hit.musicId,
     albumId: null,
-    title: hit.name,
+    title: hit.name
   }
   playlists.value = listPlaylists()
 }
@@ -104,11 +97,11 @@ function addSelectedTrackToPlaylist(playlistId: string) {
   playlists.value = listPlaylists()
   selectedPlaylistTrack.value = null
 
-if (result?.added) {
-  showImportFeedback(t('albums.playlists.musicAdded'))
-} else {
-  showImportFeedback(t('albums.playlists.musicAlreadyAdded'))
-}
+  if (result?.added) {
+    showImportFeedback(t('albums.playlists.musicAdded'))
+  } else {
+    showImportFeedback(t('albums.playlists.musicAlreadyAdded'))
+  }
 }
 const newPlaylistName = ref('')
 const renamingPlaylistId = ref<string | null>(null)
@@ -187,7 +180,7 @@ function onImportFileChange(event: Event) {
       }
       for (const item of imported.items) {
         const dup = existing.items.some(
-          (i) => i.musicId === item.musicId && i.albumId === item.albumId,
+          (i) => i.musicId === item.musicId && i.albumId === item.albumId
         )
         if (!dup) {
           existing.items.push(item)
@@ -201,19 +194,15 @@ function onImportFileChange(event: Event) {
     }
     const summary: string[] = []
     if (newLists > 0) {
-      summary.push(
-        t('albums.playlists.newLists', { count: newLists }),
-      )
+      summary.push(t('albums.playlists.newLists', { count: newLists }))
     }
     if (addedTracks > 0) {
-      summary.push(
-        t('albums.playlists.addedTracks', { count: addedTracks }),
-      )
+      summary.push(t('albums.playlists.addedTracks', { count: addedTracks }))
     }
     showImportFeedback(
       summary.length > 0
         ? t('albums.playlists.imported', { summary: summary.join(', ') })
-        : t('albums.playlists.nothingToImport'),
+        : t('albums.playlists.nothingToImport')
     )
   })
 }
@@ -237,7 +226,7 @@ import {
   uploadCustomFile,
   customFileUrl,
   type CustomCollectionSummary,
-  toCustomCollectionId,
+  toCustomCollectionId
 } from '@modules/media/services/custom-catalog'
 
 const customCollections = ref<CustomCollectionSummary[]>([])
@@ -254,8 +243,8 @@ const customCollectionCards = computed<AlbumCollection[]>(() =>
     coverUrl: c.coverUrl ? customFileUrl(c.coverUrl) : null,
     trackCount: c.musicsCount,
     catalogKey: `custom_collection_${c.id}`,
-    isCustom: true,
-  })),
+    isCustom: true
+  }))
 )
 
 // Modais compactos (Playlists / Minhas Coletâneas)
@@ -290,15 +279,13 @@ async function hydrateCustomCollections() {
 }
 
 const showCustomCollections = computed(
-  () =>
-    customCollections.value.length > 0 ||
-    isLoadingCustomCollections.value === true,
+  () => customCollections.value.length > 0 || isLoadingCustomCollections.value === true
 )
 
 function openCustomCollection(id: number) {
   router.push({
     name: 'albums-collection',
-    params: { collectionId: String(toCustomCollectionId(id)) },
+    params: { collectionId: String(toCustomCollectionId(id)) }
   })
 }
 
@@ -314,7 +301,7 @@ async function removePlaylist(id: string) {
     title: t('albums.playlists.deleteConfirmTitle', { name: playlist.name }),
     message: t('albums.playlists.deleteConfirmMessage'),
     confirmLabel: t('albums.playlists.deleteConfirmButton'),
-    danger: true,
+    danger: true
   })
 
   if (!confirmed) return
@@ -355,11 +342,7 @@ function removePlaylistTrack(id: string, index: number) {
   playlists.value = listPlaylists()
 }
 
-function movePlaylistTrack(
-  playlistId: string,
-  fromIndex: number,
-  toIndex: number,
-) {
+function movePlaylistTrack(playlistId: string, fromIndex: number, toIndex: number) {
   const result = movePlaylistItem(playlistId, fromIndex, toIndex)
 
   if (!result) return
@@ -372,11 +355,7 @@ const draggedPlaylistTrack = ref<{
   index: number
 } | null>(null)
 
-function onPlaylistTrackDragStart(
-  playlistId: string,
-  index: number,
-  event: DragEvent,
-) {
+function onPlaylistTrackDragStart(playlistId: string, index: number, event: DragEvent) {
   draggedPlaylistTrack.value = { playlistId, index }
 
   if (event.dataTransfer) {
@@ -384,10 +363,7 @@ function onPlaylistTrackDragStart(
   }
 }
 
-function onPlaylistTrackDrop(
-  playlistId: string,
-  targetIndex: number,
-) {
+function onPlaylistTrackDrop(playlistId: string, targetIndex: number) {
   const dragged = draggedPlaylistTrack.value
 
   if (!dragged || dragged.playlistId !== playlistId) return
@@ -426,20 +402,14 @@ async function playPlaylistShuffle(playlist: Playlist) {
 
   for (let i = shuffledItems.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
-    ;[shuffledItems[i], shuffledItems[j]] = [
-      shuffledItems[j]!,
-      shuffledItems[i]!,
-    ]
+    ;[shuffledItems[i], shuffledItems[j]] = [shuffledItems[j]!, shuffledItems[i]!]
   }
 
   await mediaStore.playQueue(shuffledItems, 0)
   void router.push({ name: 'media' })
 }
 
-async function playPlaylistTrack(
-  playlist: Playlist,
-  trackIndex: number,
-) {
+async function playPlaylistTrack(playlist: Playlist, trackIndex: number) {
   await mediaStore.playQueue(playlist.items, trackIndex)
   void router.push({ name: 'media' })
 }
@@ -467,7 +437,7 @@ const {
   playInstrumental,
   playSlides,
   openLyric,
-  closeLyric,
+  closeLyric
 } = useAlbums()
 
 const albumCoverByName = computed(() => {
@@ -477,10 +447,7 @@ const albumCoverByName = computed(() => {
     for (const collection of category.collections) {
       if (!collection.coverUrl) continue
 
-      covers.set(
-        collection.name.trim().toLocaleLowerCase(),
-        collection.coverUrl,
-      )
+      covers.set(collection.name.trim().toLocaleLowerCase(), collection.coverUrl)
     }
   }
 
@@ -506,10 +473,7 @@ function isHymnalsCategory(category: AlbumCategory) {
 
 function categoryTitle(category: AlbumCategory) {
   if (isHymnalsCategory(category)) return t('albums.categories.hymnals')
-  if (
-    category.name === 'CDs Oficiais/Ano' ||
-    /cds?\s*oficiais/i.test(category.name)
-  ) {
+  if (category.name === 'CDs Oficiais/Ano' || /cds?\s*oficiais/i.test(category.name)) {
     return t('albums.categories.youthAlbums')
   }
   return category.name
@@ -517,10 +481,7 @@ function categoryTitle(category: AlbumCategory) {
 
 function categorySubtitle(category: AlbumCategory) {
   if (isHymnalsCategory(category)) return t('albums.categories.hymnalsSubtitle')
-  if (
-    category.name === 'CDs Oficiais/Ano' ||
-    /cds?\s*oficiais/i.test(category.name)
-  ) {
+  if (category.name === 'CDs Oficiais/Ano' || /cds?\s*oficiais/i.test(category.name)) {
     return t('albums.categories.albumsSubtitle')
   }
   return t('albums.categories.defaultSubtitle')
@@ -529,7 +490,7 @@ function categorySubtitle(category: AlbumCategory) {
 function openCollection(collectionId: string | number) {
   router.push({
     name: 'albums-collection',
-    params: { collectionId: String(collectionId) },
+    params: { collectionId: String(collectionId) }
   })
 }
 
@@ -549,10 +510,7 @@ function playSingleHubResult(): void {
   void runAction(hit.musicId, () => playSung(hit.musicId))
 }
 
-async function runAction(
-  musicId: number,
-  action: () => Promise<boolean | void>,
-) {
+async function runAction(musicId: number, action: () => Promise<boolean | void>) {
   busyMusicId.value = musicId
   try {
     await action()

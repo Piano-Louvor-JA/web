@@ -1,8 +1,5 @@
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
 import {
   DEFAULT_RANDOM_DISPLAY_CONFIG,
@@ -17,7 +14,7 @@ import {
   type RandomDrawMode,
   type RandomModePool,
   type RandomSessionState,
-  type RandomTextTransform,
+  type RandomTextTransform
 } from '../types/random'
 
 export const RANDOM_CONFIG_CHANNEL = 'louvorja-random-config'
@@ -68,8 +65,7 @@ function asModePool(raw: unknown): RandomModePool {
   return {
     available: asStringArray(source.available),
     drawn: asStringArray(source.drawn),
-    currentDisplay:
-      typeof source.currentDisplay === 'string' ? source.currentDisplay : '',
+    currentDisplay: typeof source.currentDisplay === 'string' ? source.currentDisplay : ''
   }
 }
 
@@ -81,17 +77,11 @@ export function normalizeRandomDisplayConfig(raw: unknown): RandomDisplayConfig 
   const source = raw as Record<string, unknown>
 
   return {
-    bgColor: asString(
-      source.bgColor ?? source.background,
-      DEFAULT_RANDOM_DISPLAY_CONFIG.bgColor,
-    ),
-    textColor: asString(
-      source.textColor ?? source.color,
-      DEFAULT_RANDOM_DISPLAY_CONFIG.textColor,
-    ),
+    bgColor: asString(source.bgColor ?? source.background, DEFAULT_RANDOM_DISPLAY_CONFIG.bgColor),
+    textColor: asString(source.textColor ?? source.color, DEFAULT_RANDOM_DISPLAY_CONFIG.textColor),
     fontSizePc: asFontSize(source.fontSizePc),
     textTransform: asTextTransform(source.textTransform),
-    animationSpeed: asAnimationSpeed(source.animationSpeed),
+    animationSpeed: asAnimationSpeed(source.animationSpeed)
   }
 }
 
@@ -100,7 +90,7 @@ export function normalizeRandomSession(raw: unknown): RandomSessionState {
     return {
       ...DEFAULT_RANDOM_SESSION,
       names: emptyModePool(),
-      numbers: emptyModePool(),
+      numbers: emptyModePool()
     }
   }
 
@@ -114,7 +104,7 @@ export function normalizeRandomSession(raw: unknown): RandomSessionState {
       names: asModePool(source.names),
       numbers: asModePool(source.numbers),
       numberMin: asNumber(source.numberMin, DEFAULT_RANDOM_SESSION.numberMin),
-      numberMax: asNumber(source.numberMax, DEFAULT_RANDOM_SESSION.numberMax),
+      numberMax: asNumber(source.numberMax, DEFAULT_RANDOM_SESSION.numberMax)
     }
   }
 
@@ -122,7 +112,7 @@ export function normalizeRandomSession(raw: unknown): RandomSessionState {
   const legacyPool: RandomModePool = {
     available: asStringArray(source.available),
     drawn: asStringArray(source.drawn),
-    currentDisplay: '',
+    currentDisplay: ''
   }
 
   return {
@@ -130,7 +120,7 @@ export function normalizeRandomSession(raw: unknown): RandomSessionState {
     names: mode === 'names' ? legacyPool : emptyModePool(),
     numbers: mode === 'numbers' ? legacyPool : emptyModePool(),
     numberMin: asNumber(source.numberMin, DEFAULT_RANDOM_SESSION.numberMin),
-    numberMax: asNumber(source.numberMax, DEFAULT_RANDOM_SESSION.numberMax),
+    numberMax: asNumber(source.numberMax, DEFAULT_RANDOM_SESSION.numberMax)
   }
 }
 
@@ -162,14 +152,14 @@ export function saveRandomSession(session: RandomSessionState): void {
     names: {
       available: [...session.names.available],
       drawn: [...session.names.drawn],
-      currentDisplay: session.names.currentDisplay,
+      currentDisplay: session.names.currentDisplay
     },
     numbers: {
       available: [...session.numbers.available],
       drawn: [...session.numbers.drawn],
-      currentDisplay: session.numbers.currentDisplay,
+      currentDisplay: session.numbers.currentDisplay
     },
     numberMin: session.numberMin,
-    numberMax: session.numberMax,
+    numberMax: session.numberMax
   })
 }

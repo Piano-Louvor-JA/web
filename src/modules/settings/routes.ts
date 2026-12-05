@@ -11,7 +11,7 @@ export const settingsRoutes: RouteRecordRaw[] = [
     component: SettingsView,
     meta: {
       navKey: 'settings',
-      desktopOnly: false,
+      desktopOnly: false
     },
     redirect: { name: 'settings-appearance' },
     children: [
@@ -21,8 +21,8 @@ export const settingsRoutes: RouteRecordRaw[] = [
         component: AppearanceView,
         meta: {
           navKey: 'settings',
-          desktopOnly: false,
-        },
+          desktopOnly: false
+        }
       },
       {
         path: 'general',
@@ -30,18 +30,18 @@ export const settingsRoutes: RouteRecordRaw[] = [
         component: () => import('./views/GeneralView.vue'),
         meta: {
           navKey: 'settings',
-          desktopOnly: false,
-        },
+          desktopOnly: false
+        }
       },
       {
         path: 'media',
         name: 'settings-media',
         component: AppearanceView,
         // O guard global avalia desktopOnly antes de encaminhar este link legado.
-        beforeEnter: to => ({ name: 'settings-appearance', query: to.query, hash: to.hash }),
+        beforeEnter: (to) => ({ name: 'settings-appearance', query: to.query, hash: to.hash }),
         meta: {
-          desktopOnly: true,
-        },
+          desktopOnly: true
+        }
       },
       {
         path: 'projection',
@@ -49,10 +49,10 @@ export const settingsRoutes: RouteRecordRaw[] = [
         component: ProjectionView,
         meta: {
           navKey: 'settings',
-          desktopOnly: true,
-        },
+          desktopOnly: true
+        }
       },
-      ...remoteRoutes,
-    ],
-  },
+      ...remoteRoutes
+    ]
+  }
 ]

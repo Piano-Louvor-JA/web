@@ -10,21 +10,19 @@ const props = withDefaults(
     level?: BlurToken
   }>(),
   {
-    level: undefined,
-  },
+    level: undefined
+  }
 )
 
 const { backdropFilter, currentBlur } = useBlurSystem()
 
 const style = computed(() => {
   const amount = props.level ? blurTokens[props.level] : currentBlur.value
-  const filter = props.level
-    ? `blur(${amount}) saturate(140%)`
-    : backdropFilter.value
+  const filter = props.level ? `blur(${amount}) saturate(140%)` : backdropFilter.value
 
   return {
     backdropFilter: filter,
-    WebkitBackdropFilter: filter,
+    WebkitBackdropFilter: filter
   }
 })
 </script>

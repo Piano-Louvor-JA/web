@@ -5,5 +5,9 @@ it('resolve o cancelamento do seletor de arquivo sem bloquear novas importaçõe
   const click = vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(function () {
     this.dispatchEvent(new Event('cancel'))
   })
-  try { await expect(importLouvorjaFile()).resolves.toBeNull() } finally { click.mockRestore() }
+  try {
+    await expect(importLouvorjaFile()).resolves.toBeNull()
+  } finally {
+    click.mockRestore()
+  }
 })

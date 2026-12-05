@@ -21,18 +21,18 @@ export default {
       published: 'Corrección publicada — esperando el concilio.',
       publishFailed: 'No se pudo publicar: {error}',
       statusPublished: 'Publicada',
-      statusDraft: 'Borrador',
-    },
+      statusDraft: 'Borrador'
+    }
   },
   nav: {
-      home: 'Inicio',
-      albums: 'Centro de Medios',
-      liturgy: 'Liturgia',
-      bible: 'Biblia',
-      community: 'Comunidad',
-      utilities: 'Utilidades',
-      settings: 'Configuración'
-    },
+    home: 'Inicio',
+    albums: 'Centro de Medios',
+    liturgy: 'Liturgia',
+    bible: 'Biblia',
+    community: 'Comunidad',
+    utilities: 'Utilidades',
+    settings: 'Configuración'
+  },
   popupCount: {
     label: 'Pantallas',
     tooltip: 'Seleccionar pantallas de proyección'
@@ -67,7 +67,7 @@ export default {
       description: 'Este recurso está disponible solo en la versión de escritorio.',
       actionLabel: 'Volver al inicio',
       dismiss: 'Cerrar',
-      hint: 'Algunos recursos de proyección requieren la aplicación de escritorio.',
+      hint: 'Algunos recursos de proyección requieren la aplicación de escritorio.'
     },
     projection: {
       desktopOnly: {
@@ -75,14 +75,14 @@ export default {
         description: 'La proyección está disponible solo en la versión de escritorio de Louvor JA.',
         actionLabel: 'Volver al inicio',
         dismiss: 'Descartar',
-        hint: 'Use la aplicación de escritorio para proyectar.',
-      },
-    },
+        hint: 'Use la aplicación de escritorio para proyectar.'
+      }
+    }
   },
   uiZoom: {
     label: 'Zoom de página',
     zoomIn: 'Aumentar zoom',
-    zoomOut: 'Disminuir zoom',
+    zoomOut: 'Disminuir zoom'
   },
   countdown: {
     title: 'Cuenta regresiva',
@@ -104,14 +104,14 @@ export default {
     sabbathSchedule: 'Agenda Escuela Sabática',
     sabbathScheduleHint: 'Defina la hora de término (obligatorio) y opcionalmente la de inicio',
     scheduleEndOnly: 'Solo término',
-    scheduleStartEnd: 'Inicio y término',
+    scheduleStartEnd: 'Inicio y término'
   },
   sync: {
     downloadQueue: {
       title: 'Descargas',
       clearFinished: 'Limpiar finalizadas',
       retry: 'Reintentar',
-      cancel: 'Cancelar',
-    },
-  },
+      cancel: 'Cancelar'
+    }
+  }
 }

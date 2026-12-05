@@ -4,7 +4,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
   getPopupCount,
   getTargetPopupSlots,
-  toggleTargetPopupSlot,
+  toggleTargetPopupSlot
 } from '@shared/services/projection-preferences'
 
 const props = defineProps<{
@@ -48,13 +48,9 @@ const seekRatio = computed(() => {
   return Math.min(1, Math.max(0, props.currentTime / props.duration))
 })
 
-const timeLabel = computed(
-  () => `${formatTime(props.currentTime)} / ${formatTime(props.duration)}`,
-)
+const timeLabel = computed(() => `${formatTime(props.currentTime)} / ${formatTime(props.duration)}`)
 
-const projectTitle = computed(() =>
-  props.projecting ? 'Retirar projeção' : 'Projetar nas telas',
-)
+const projectTitle = computed(() => (props.projecting ? 'Retirar projeção' : 'Projetar nas telas'))
 
 function formatTime(seconds: number): string {
   const total = Math.max(0, Math.floor(seconds || 0))

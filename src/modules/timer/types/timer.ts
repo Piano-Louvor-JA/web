@@ -1,8 +1,4 @@
-export type TimerTimeFormat =
-  | 'hh:mm:ss.ms'
-  | 'hh:mm:ss'
-  | 'mm:ss.ms'
-  | 'mm:ss'
+export type TimerTimeFormat = 'hh:mm:ss.ms' | 'hh:mm:ss' | 'mm:ss.ms' | 'mm:ss'
 
 export type TimerStatus = 'idle' | 'running' | 'paused'
 
@@ -24,21 +20,21 @@ export interface TimerRuntimeState {
 export const DEFAULT_TIMER_DISPLAY_CONFIG: TimerDisplayConfig = {
   timeFormat: 'hh:mm:ss.ms',
   bgColor: '#000000',
-  textColor: '#FFFFFF',
+  textColor: '#FFFFFF'
 }
 
 export const DEFAULT_TIMER_RUNTIME: TimerRuntimeState = {
   status: 'idle',
   segmentStartedAt: null,
   accumulatedMs: 0,
-  savedTimesMs: [],
+  savedTimesMs: []
 }
 
 export const TIMER_TIME_FORMATS: TimerTimeFormat[] = [
   'hh:mm:ss.ms',
   'hh:mm:ss',
   'mm:ss.ms',
-  'mm:ss',
+  'mm:ss'
 ]
 
 export const TIMER_BG_PRESETS = [
@@ -49,7 +45,7 @@ export const TIMER_BG_PRESETS = [
   '#388E3C',
   '#D32F2F',
   '#F57C00',
-  '#7B1FA2',
+  '#7B1FA2'
 ] as const
 
 export const TIMER_TEXT_PRESETS = [
@@ -60,5 +56,5 @@ export const TIMER_TEXT_PRESETS = [
   '#4ECDC4',
   '#96CEB4',
   '#FFEAA7',
-  '#0097d7',
+  '#0097d7'
 ] as const

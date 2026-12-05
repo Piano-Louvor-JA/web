@@ -2,20 +2,32 @@ import { expect, test } from '@playwright/test'
 
 test('playlists: criar → adicionar → renomear → tocar → excluir', async ({ page }) => {
   // All external requests are mocked: no production or staging writes.
-  await page.route('**/*', async route => {
+  await page.route('**/*', async (route) => {
     const url = new URL(route.request().url())
     if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return route.continue()
     const file = url.pathname.split('/').pop()
-    if (file?.endsWith('_categories')) return route.fulfill({ json: [
-      { id_category: 1, name: 'Álbuns', albums: [{ id_album: 900, name: 'Álbum de teste' }] },
-    ] })
-    if (file === 'album_900') return route.fulfill({ json: {
-      name: 'Álbum de teste', musics: [{ id_music: 901, name: 'Faixa de teste', track: 1 }],
-    } })
-    if (file === 'music_901') return route.fulfill({ json: {
-      id_music: 901, name: 'Faixa de teste', url_music: null,
-      lyric: [{ order: 1, lyric: 'Louvor', show_slide: 1 }],
-    } })
+    if (file?.endsWith('_categories'))
+      return route.fulfill({
+        json: [
+          { id_category: 1, name: 'Álbuns', albums: [{ id_album: 900, name: 'Álbum de teste' }] }
+        ]
+      })
+    if (file === 'album_900')
+      return route.fulfill({
+        json: {
+          name: 'Álbum de teste',
+          musics: [{ id_music: 901, name: 'Faixa de teste', track: 1 }]
+        }
+      })
+    if (file === 'music_901')
+      return route.fulfill({
+        json: {
+          id_music: 901,
+          name: 'Faixa de teste',
+          url_music: null,
+          lyric: [{ order: 1, lyric: 'Louvor', show_slide: 1 }]
+        }
+      })
     return route.fulfill({ json: [] })
   })
   await page.addInitScript(() => {
@@ -54,7 +66,9 @@ test('playlists: criar → adicionar → renomear → tocar → excluir', async 
   await page.getByTestId('playlist-delete').click()
   await confirmation.getByRole('button', { name: 'Excluir playlist', exact: true }).click()
   await expect(page.locator('.albums-view__playlist')).toHaveCount(0)
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('louvorja-playlists-v1') ?? '[]'))).toEqual([])
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('louvorja-playlists-v1') ?? '[]'))
+  ).toEqual([])
   await page.reload()
   await openPanel()
   await expect(page.locator('.albums-view__playlist')).toHaveCount(0)

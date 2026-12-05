@@ -10,8 +10,8 @@ const props = withDefaults(
     size?: 'lg' | 'md'
   }>(),
   {
-    size: 'lg',
-  },
+    size: 'lg'
+  }
 )
 
 const emit = defineEmits<{
@@ -41,7 +41,7 @@ watch(
       editing.value = true
       draft.value = ''
     }
-  },
+  }
 )
 
 async function startEdit() {

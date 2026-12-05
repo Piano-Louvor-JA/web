@@ -10,7 +10,7 @@ export const blur = {
   high: '28px',
   glow: '120px',
   /** Valor inicial sugerido para glassmorphism */
-  default: '16px',
+  default: '16px'
 } as const
 
 export type BlurToken = keyof typeof blur
@@ -24,7 +24,7 @@ const TOKEN_TO_INTENSITY: Record<BlurToken, number> = {
   medium: 50,
   default: 60,
   high: 85,
-  glow: 100,
+  glow: 100
 }
 
 export function clampGlassIntensity(value: number): number {

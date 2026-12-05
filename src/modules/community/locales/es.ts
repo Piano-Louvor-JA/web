@@ -5,7 +5,8 @@ export default {
     back: 'Volver',
     blockAuthor: 'Bloquear autor',
     blockConfirmTitle: '¿Bloquear a {name}?',
-    blockConfirmMessage: 'Las colecciones de este autor dejarán de aparecer para ti en la Comunidad. Puedes desbloquear después en "Usuarios bloqueados".',
+    blockConfirmMessage:
+      'Las colecciones de este autor dejarán de aparecer para ti en la Comunidad. Puedes desbloquear después en "Usuarios bloqueados".',
     blockConfirm: 'Bloquear',
     blockDone: '{name} bloqueado.',
     blockFailed: 'Error al bloquear — verifica conexión/login',
@@ -29,7 +30,7 @@ export default {
     pagination: 'Paginación de la Comunidad',
     searchPlaceholder: 'Buscar colección o autor...',
     clearSearch: 'Limpiar búsqueda',
-    noResults: 'Nada encontrado para esta búsqueda.',
+    noResults: 'Nada encontrado para esta búsqueda.'
   },
   ranking: {
     title: 'Ranking',
@@ -45,11 +46,11 @@ export default {
     loginToSeePosition: 'Inicia sesión para ver tu posición en el ranking.',
     report: 'Reportar',
     reportPrompt: 'Describe el motivo del reporte (mín. 3 caracteres):',
-    reportTooShort: 'Motivo demasiado corto (mín. {min} caracteres).',
+    reportTooShort: 'Motivo demasiado corto (mín. {min} caracteres).'
   },
   notifications: {
     title: 'Notificaciones',
     markRead: 'Marcar todas como leídas',
-    empty: 'Aún no hay notificaciones.',
-  },
+    empty: 'Aún no hay notificaciones.'
+  }
 }

@@ -9,7 +9,7 @@ const mocks = {
   createdMusics: [] as Array<{ id: number }>,
   createdLyrics: [] as Array<{ musicId: number; lyric: string; time: string }>,
   uploads: [] as Array<{ name: string; folder: string }>,
-  nextMusicId: 500,
+  nextMusicId: 500
 }
 
 vi.mock('@modules/media/services/custom-catalog', () => ({
@@ -26,28 +26,24 @@ vi.mock('@modules/media/services/custom-catalog', () => ({
     mocks.createdMusics.push({ id })
     return { id }
   }),
-  createCustomLyric: vi.fn(
-    async (musicId: number, opts: { lyric: string; time: string }) => {
-      mocks.createdLyrics.push({ musicId, lyric: opts.lyric, time: opts.time })
-      return { id: mocks.createdLyrics.length }
-    },
-  ),
+  createCustomLyric: vi.fn(async (musicId: number, opts: { lyric: string; time: string }) => {
+    mocks.createdLyrics.push({ musicId, lyric: opts.lyric, time: opts.time })
+    return { id: mocks.createdLyrics.length }
+  }),
   listCustomCollections: vi.fn(async () => mocks.collections),
-  uploadCustomFile: vi.fn(
-    async (bytes: Uint8Array, name: string, folder: string) => {
-      mocks.uploads.push({ name, folder })
-      void bytes
-      return { url: `https://stg/${folder}/${name}`, idFile: mocks.uploads.length + 100 }
-    },
-  ),
-  updateCustomMusic: vi.fn(async () => ({ id: 1 })),
+  uploadCustomFile: vi.fn(async (bytes: Uint8Array, name: string, folder: string) => {
+    mocks.uploads.push({ name, folder })
+    void bytes
+    return { url: `https://stg/${folder}/${name}`, idFile: mocks.uploads.length + 100 }
+  }),
+  updateCustomMusic: vi.fn(async () => ({ id: 1 }))
 }))
 
 import { importSljaAsCustomMusic } from '../services/import-slja'
 import { getAuthSession } from '@modules/auth/services/auth-client'
 
 vi.mock('@modules/auth/services/auth-client', () => ({
-  getAuthSession: vi.fn(() => ({ token: 't', user: { id_user: 1, email: 'e', displayName: 'd' } })),
+  getAuthSession: vi.fn(() => ({ token: 't', user: { id_user: 1, email: 'e', displayName: 'd' } }))
 }))
 
 const mockGetAuthSession = vi.mocked(getAuthSession)
@@ -59,11 +55,11 @@ vi.mock('@shared/services/slja', () => ({
     slides: [
       { lyric: 'Santo Espírito', timeMs: 0, order: 1 },
       { lyric: 'Vem habitar', timeMs: 30_000, order: 2 },
-      { lyric: '', timeMs: 60_000, order: 3 }, // vazio → ignorado
+      { lyric: '', timeMs: 60_000, order: 3 } // vazio → ignorado
     ],
     audio: { name: 'audio.mp3', bytes: new Uint8Array([1, 2, 3]) },
-    assets: [{ path: 'fundo.jpg', bytes: new Uint8Array([4]) }],
-  })),
+    assets: [{ path: 'fundo.jpg', bytes: new Uint8Array([4]) }]
+  }))
 }))
 
 const mockParse = vi.mocked(parseSlja)
@@ -100,7 +96,7 @@ describe('importSljaAsCustomMusic (RF-1/B1)', () => {
     expect(mocks.createdLyrics).toHaveLength(2) // slide vazio ignorado
     expect(mocks.createdLyrics[0]).toMatchObject({
       lyric: 'Santo Espírito',
-      time: '00:00',
+      time: '00:00'
     })
     expect(mocks.createdLyrics[1]?.time).toBe('00:30')
   })
@@ -133,12 +129,15 @@ describe('importSljaAsCustomMusic (RF-1/B1)', () => {
   })
 
   it('título genérico do parser cai pro nome do arquivo', async () => {
-    mockParse.mockImplementationOnce(async () => ({
-      title: 'v1.2',
-      slides: [{ lyric: 'Texto', timeMs: 0, order: 1 }],
-      audio: null,
-      assets: [],
-    }) as never)
+    mockParse.mockImplementationOnce(
+      async () =>
+        ({
+          title: 'v1.2',
+          slides: [{ lyric: 'Texto', timeMs: 0, order: 1 }],
+          audio: null,
+          assets: []
+        }) as never
+    )
     const result = await importSljaAsCustomMusic(makeFile('meu-hino.slja'))
     expect(result.name).toBe('meu-hino')
   })

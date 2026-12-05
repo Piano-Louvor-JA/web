@@ -23,7 +23,7 @@ import {
   signOut,
   updateProfile,
   type Auth,
-  type UserCredential,
+  type UserCredential
 } from 'firebase/auth'
 import { getAuthSession, saveSession, type AuthSession } from './auth-client'
 
@@ -36,9 +36,8 @@ function getFirebaseAuth(): Auth {
       authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN as string,
       projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID as string,
       storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET as string,
-      messagingSenderId: import.meta.env
-        .VITE_FIREBASE_MESSAGING_SENDER_ID as string,
-      appId: import.meta.env.VITE_FIREBASE_APP_ID as string,
+      messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID as string,
+      appId: import.meta.env.VITE_FIREBASE_APP_ID as string
     }
     if (!config.apiKey || !config.projectId) {
       throw new Error('Firebase não configurado (VITE_FIREBASE_*)')
@@ -55,8 +54,8 @@ function toSession(credential: UserCredential): AuthSession {
     user: {
       id_user: 0, // id real vem do upsert na API; 0 = placeholder pós-login
       email: user.email ?? '',
-      displayName: user.displayName ?? (user.email ?? '').split('@')[0],
-    },
+      displayName: user.displayName ?? (user.email ?? '').split('@')[0]
+    }
   }
 }
 
@@ -68,46 +67,42 @@ async function persistSession(credential: UserCredential): Promise<AuthSession |
   try {
     // Produção: URL absoluta da API (VITE_URL_DATABASE). URL relativa só
     // funciona em dev (proxy do Vite) — no deploy o host do web não tem /v1.
-    const base = (import.meta.env.VITE_URL_DATABASE as string | undefined)?.replace(/\/+$/, '').replace(/\/json_db$/, '') ?? ''
+    const base =
+      (import.meta.env.VITE_URL_DATABASE as string | undefined)
+        ?.replace(/\/+$/, '')
+        .replace(/\/json_db$/, '') ?? ''
     const url = `${base}/v1/custom/auth/firebase-session`
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { authorization: `Bearer ${idToken}` },
-      })
-      console.debug('[auth] persistSession: API response status:', response.status)
-      const respText = await response.text()
-      console.debug('[auth] persistSession: API response body:', respText)
-      if (response.ok) {
-        const json = JSON.parse(respText) as AuthSession
-        if (json?.token && json?.user?.id_user) {
-          saveSession(json)
-          return getAuthSession()
-        }
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${idToken}` }
+    })
+    console.debug('[auth] persistSession: API response status:', response.status)
+    const respText = await response.text()
+    console.debug('[auth] persistSession: API response body:', respText)
+    if (response.ok) {
+      const json = JSON.parse(respText) as AuthSession
+      if (json?.token && json?.user?.id_user) {
+        saveSession(json)
+        return getAuthSession()
       }
-    } catch (e) {
-      // API indisponível → cai no fallback local abaixo
-      console.warn('[auth] persistSession: API falhou, fallback placeholder:', e)
     }
-    // Fallback local (API offline): sessão placeholder sem id_user —
-    // getAuthSession() vai rejeitar, mas não corrompe o storage.
-    const session = toSession(credential)
-    session.token = idToken
-    saveSession(session)
-    console.warn('[auth] persistSession: FALLBACK placeholder salvo (id_user=0)')
-    return getAuthSession()
+  } catch (e) {
+    // API indisponível → cai no fallback local abaixo
+    console.warn('[auth] persistSession: API falhou, fallback placeholder:', e)
+  }
+  // Fallback local (API offline): sessão placeholder sem id_user —
+  // getAuthSession() vai rejeitar, mas não corrompe o storage.
+  const session = toSession(credential)
+  session.token = idToken
+  saveSession(session)
+  console.warn('[auth] persistSession: FALLBACK placeholder salvo (id_user=0)')
+  return getAuthSession()
 }
 
 /** Login email/senha via Firebase. Retorna a sessão ou null. */
-export async function firebaseLogin(
-  email: string,
-  password: string,
-): Promise<AuthSession | null> {
+export async function firebaseLogin(email: string, password: string): Promise<AuthSession | null> {
   try {
-    const credential = await signInWithEmailAndPassword(
-      getFirebaseAuth(),
-      email,
-      password,
-    )
+    const credential = await signInWithEmailAndPassword(getFirebaseAuth(), email, password)
     return await persistSession(credential)
   } catch {
     return null
@@ -118,14 +113,10 @@ export async function firebaseLogin(
 export async function firebaseRegister(
   email: string,
   password: string,
-  displayName: string,
+  displayName: string
 ): Promise<AuthSession | null> {
   try {
-    const credential = await createUserWithEmailAndPassword(
-      getFirebaseAuth(),
-      email,
-      password,
-    )
+    const credential = await createUserWithEmailAndPassword(getFirebaseAuth(), email, password)
     if (displayName) {
       await updateProfile(credential.user, { displayName })
     }
@@ -177,7 +168,7 @@ export function currentAccountProvider(): AccountProvider {
   try {
     const user = getFirebaseAuth().currentUser
     if (!user) return 'legacy'
-    return user.providerData.some(p => p.providerId === 'password') ? 'password' : 'google'
+    return user.providerData.some((p) => p.providerId === 'password') ? 'password' : 'google'
   } catch {
     return 'legacy'
   }
@@ -185,7 +176,11 @@ export function currentAccountProvider(): AccountProvider {
 
 export type ReauthResult = 'ok' | 'wrong-password' | 'failed'
 
-const WRONG_PASSWORD_CODES = new Set(['auth/wrong-password', 'auth/invalid-credential', 'auth/invalid-login-credentials'])
+const WRONG_PASSWORD_CODES = new Set([
+  'auth/wrong-password',
+  'auth/invalid-credential',
+  'auth/invalid-login-credentials'
+])
 
 /**
  * Exclusão de conta (paridade app): confirma a identidade antes da ação
@@ -202,7 +197,8 @@ export async function firebaseReauthenticate(password?: string): Promise<ReauthR
     }
     return 'ok'
   } catch (e) {
-    const code = e && typeof e === 'object' && 'code' in e ? String((e as { code: unknown }).code) : ''
+    const code =
+      e && typeof e === 'object' && 'code' in e ? String((e as { code: unknown }).code) : ''
     return WRONG_PASSWORD_CODES.has(code) ? 'wrong-password' : 'failed'
   }
 }

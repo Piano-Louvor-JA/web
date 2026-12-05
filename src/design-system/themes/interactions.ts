@@ -7,21 +7,21 @@ export const interactions = {
     id: 'dynamic',
     duration: '280ms',
     easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-    pageTransition: 'page-dynamic',
+    pageTransition: 'page-dynamic'
   },
   soft: {
     id: 'soft',
     duration: '450ms',
     easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-    pageTransition: 'page-fade',
+    pageTransition: 'page-fade'
   },
   /** Fade + blur — combina com a estética glass do app. */
   mist: {
     id: 'mist',
     duration: '520ms',
     easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-    pageTransition: 'page-mist',
-  },
+    pageTransition: 'page-mist'
+  }
 } as const
 
 export type InteractionKey = keyof typeof interactions

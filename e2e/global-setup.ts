@@ -5,7 +5,11 @@
 // server do Vite/Playwright usa para carregar esses arquivos). Se qualquer
 // uma apontar para api.pianolouvorja.com.br, a suíte INTEIRA aborta aqui —
 // nenhum request sai para produção (critério A4 da SPEC guardrail-e2e).
-import { assertNoProdApiUrl, repoRootEnvLayers, resolveEffectiveApiUrls } from './helpers/prod-url-guard'
+import {
+  assertNoProdApiUrl,
+  repoRootEnvLayers,
+  resolveEffectiveApiUrls
+} from './helpers/prod-url-guard'
 
 export default function globalSetup(): void {
   for (const { key, url, source } of resolveEffectiveApiUrls(process.env, repoRootEnvLayers())) {

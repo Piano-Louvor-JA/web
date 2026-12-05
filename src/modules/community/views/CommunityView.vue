@@ -1,167 +1,155 @@
 <script setup lang="ts">
-import { GlassCard } from "@design-system/index";
-import { getAuthSession } from "@/modules/auth/services/auth-client";
+import { GlassCard } from '@design-system/index'
+import { getAuthSession } from '@/modules/auth/services/auth-client'
 
-import ReportDialog from "../components/ReportDialog.vue";
-import BlockedAuthorsDialog from "../components/BlockedAuthorsDialog.vue";
-import { blockAuthor } from "../services/blocks";
-import { appConfirm } from "@/shared/composables/useAppConfirm";
-import { computed, onMounted, ref } from "vue";
-import { useI18n } from "vue-i18n";
-import { useRouter } from "vue-router";
+import ReportDialog from '../components/ReportDialog.vue'
+import BlockedAuthorsDialog from '../components/BlockedAuthorsDialog.vue'
+import { blockAuthor } from '../services/blocks'
+import { appConfirm } from '@/shared/composables/useAppConfirm'
+import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
 import {
   type CommunityCollectionSummary,
   listCommunityCollectionsPage,
-  saveCommunityCopy,
-} from "../services/community-catalog";
-import { registerUse, reportCollection } from "../services/ranking";
-import {
-  getSeasonalEvent,
-  type SeasonalEventBanner,
-} from "../services/seasonal-event";
-import { getWeeklyTasks, type WeeklyTask } from "../services/weekly-tasks";
-import {
-  type AppNotification,
-  getNotifications,
-} from "../services/notifications";
-import NotificationsDropdown from "../components/NotificationsDropdown.vue";
-import MyEditsPanel from "@/modules/community-edits/views/MyEditsPanel.vue";
+  saveCommunityCopy
+} from '../services/community-catalog'
+import { registerUse, reportCollection } from '../services/ranking'
+import { getSeasonalEvent, type SeasonalEventBanner } from '../services/seasonal-event'
+import { getWeeklyTasks, type WeeklyTask } from '../services/weekly-tasks'
+import { type AppNotification, getNotifications } from '../services/notifications'
+import NotificationsDropdown from '../components/NotificationsDropdown.vue'
+import MyEditsPanel from '@/modules/community-edits/views/MyEditsPanel.vue'
 
-const { t } = useI18n();
-const router = useRouter();
+const { t } = useI18n()
+const router = useRouter()
 
-const collections = ref<CommunityCollectionSummary[]>([]);
-const isLoading = ref(true);
-const copyingId = ref<number | null>(null);
-const savedId = ref<number | null>(null);
-const savedError = ref<number | null>(null);
-const weeklyTasks = ref<WeeklyTask[]>([]);
-const viewEl = ref<HTMLElement | null>(null);
-const searchQuery = ref("");
-const page = ref(1);
-const lastPage = ref(1);
-const total = ref(0);
+const collections = ref<CommunityCollectionSummary[]>([])
+const isLoading = ref(true)
+const copyingId = ref<number | null>(null)
+const savedId = ref<number | null>(null)
+const savedError = ref<number | null>(null)
+const weeklyTasks = ref<WeeklyTask[]>([])
+const viewEl = ref<HTMLElement | null>(null)
+const searchQuery = ref('')
+const page = ref(1)
+const lastPage = ref(1)
+const total = ref(0)
 
-const PER_PAGE = 24;
-const hasPrev = computed(() => page.value > 1);
-const hasNext = computed(() => page.value < lastPage.value);
+const PER_PAGE = 24
+const hasPrev = computed(() => page.value > 1)
+const hasNext = computed(() => page.value < lastPage.value)
 const filteredCollections = computed(() => {
-  const q = searchQuery.value.trim().toLowerCase();
-  if (!q) return collections.value;
+  const q = searchQuery.value.trim().toLowerCase()
+  if (!q) return collections.value
   return collections.value.filter(
-    (c) =>
-      c.name.toLowerCase().includes(q) ||
-      (c.authorName ?? "").toLowerCase().includes(q),
-  );
-});
-const reportTarget = ref<CommunityCollectionSummary | null>(null);
-const notifications = ref<AppNotification[]>([]);
-const showNotifications = ref(false);
-const isLogged = ref(false);
+    (c) => c.name.toLowerCase().includes(q) || (c.authorName ?? '').toLowerCase().includes(q)
+  )
+})
+const reportTarget = ref<CommunityCollectionSummary | null>(null)
+const notifications = ref<AppNotification[]>([])
+const showNotifications = ref(false)
+const isLogged = ref(false)
 
 /* ---------- App Store 1.2: bloquear autor (paridade app desktop/apk) ---------- */
-const blockedDialogOpen = ref(false);
-const moderationMsg = ref<{ text: string; error: boolean } | null>(null);
-let moderationTimer: ReturnType<typeof setTimeout> | null = null;
+const blockedDialogOpen = ref(false)
+const moderationMsg = ref<{ text: string; error: boolean } | null>(null)
+let moderationTimer: ReturnType<typeof setTimeout> | null = null
 
 function notifyModeration(text: string, error = false): void {
-  moderationMsg.value = { text, error };
-  if (moderationTimer) clearTimeout(moderationTimer);
-  moderationTimer = setTimeout(() => (moderationMsg.value = null), 4000);
+  moderationMsg.value = { text, error }
+  if (moderationTimer) clearTimeout(moderationTimer)
+  moderationTimer = setTimeout(() => (moderationMsg.value = null), 4000)
 }
 
 function isMine(collection: CommunityCollectionSummary): boolean {
-  const me = getAuthSession()?.user?.id_user;
-  return me != null && collection.authorId === me;
+  const me = getAuthSession()?.user?.id_user
+  return me != null && collection.authorId === me
 }
 
 async function requestBlock(collection: CommunityCollectionSummary): Promise<void> {
-  const token = getAuthSession()?.token ?? null;
+  const token = getAuthSession()?.token ?? null
   if (!token) {
-    notifyModeration(t("community.loginToModerate"), true);
-    return;
+    notifyModeration(t('community.loginToModerate'), true)
+    return
   }
-  const name = collection.authorName || t("community.blockedNoName");
+  const name = collection.authorName || t('community.blockedNoName')
   const ok = await appConfirm({
-    title: t("community.blockConfirmTitle", { name }),
-    message: t("community.blockConfirmMessage"),
-    confirmLabel: t("community.blockConfirm"),
-    danger: true,
-  });
-  if (!ok) return;
+    title: t('community.blockConfirmTitle', { name }),
+    message: t('community.blockConfirmMessage'),
+    confirmLabel: t('community.blockConfirm'),
+    danger: true
+  })
+  if (!ok) return
   if (await blockAuthor(collection.id, token)) {
-    notifyModeration(t("community.blockDone", { name }));
-    await load(); // a API já filtra o autor bloqueado
+    notifyModeration(t('community.blockDone', { name }))
+    await load() // a API já filtra o autor bloqueado
   } else {
-    notifyModeration(t("community.blockFailed"), true);
+    notifyModeration(t('community.blockFailed'), true)
   }
 }
 
 async function closeBlockedDialog(changed: boolean): Promise<void> {
-  blockedDialogOpen.value = false;
-  if (changed) await load();
+  blockedDialogOpen.value = false
+  if (changed) await load()
 }
-const seasonalEvent = ref<SeasonalEventBanner | null>(null);
+const seasonalEvent = ref<SeasonalEventBanner | null>(null)
 
 async function load() {
-  isLoading.value = true;
+  isLoading.value = true
   const [result, tasks, notifs, seasonal] = await Promise.all([
     listCommunityCollectionsPage(page.value, PER_PAGE),
     getWeeklyTasks(),
     getNotifications(),
-    getSeasonalEvent(),
-  ]);
-  collections.value = result.items;
-  page.value = result.page;
-  lastPage.value = result.lastPage;
-  total.value = result.total;
-  if (tasks) weeklyTasks.value = tasks;
-  notifications.value = notifs;
-  isLogged.value = Boolean(getAuthSession()?.token);
-  seasonalEvent.value = seasonal;
-  isLoading.value = false;
-  viewEl.value?.scrollTo({ top: 0, behavior: "smooth" });
+    getSeasonalEvent()
+  ])
+  collections.value = result.items
+  page.value = result.page
+  lastPage.value = result.lastPage
+  total.value = result.total
+  if (tasks) weeklyTasks.value = tasks
+  notifications.value = notifs
+  isLogged.value = Boolean(getAuthSession()?.token)
+  seasonalEvent.value = seasonal
+  isLoading.value = false
+  viewEl.value?.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 function goTo(p: number) {
-  if (p < 1 || p > lastPage.value || p === page.value) return;
-  page.value = p;
-  load();
+  if (p < 1 || p > lastPage.value || p === page.value) return
+  page.value = p
+  load()
 }
 
 function openReport(collection: CommunityCollectionSummary) {
-  reportTarget.value = collection;
+  reportTarget.value = collection
 }
 
 async function submitReport(reason: string) {
-  const target = reportTarget.value;
-  if (!target) return;
-  const ok = await reportCollection(
-    target.id,
-    reason,
-    getAuthSession()?.token ?? null,
-  );
-  reportTarget.value = null;
+  const target = reportTarget.value
+  if (!target) return
+  const ok = await reportCollection(target.id, reason, getAuthSession()?.token ?? null)
+  reportTarget.value = null
   if (ok) {
-    await load();
+    await load()
   }
 }
 
 async function saveCopy(collection: CommunityCollectionSummary) {
-  copyingId.value = collection.id;
-  await registerUse(collection.id, getAuthSession()?.token ?? null);
-  const localId = await saveCommunityCopy(collection);
-  copyingId.value = null;
+  copyingId.value = collection.id
+  await registerUse(collection.id, getAuthSession()?.token ?? null)
+  const localId = await saveCommunityCopy(collection)
+  copyingId.value = null
   if (localId !== null) {
-    savedId.value = collection.id;
-    await load();
+    savedId.value = collection.id
+    await load()
   } else {
-    savedError.value = collection.id;
+    savedError.value = collection.id
   }
 }
 
-onMounted(load);
+onMounted(load)
 </script>
 
 <template>

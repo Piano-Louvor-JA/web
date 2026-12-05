@@ -24,7 +24,7 @@ export function parseSlideTimeToSeconds(raw: string | null | undefined): number 
 
 export function buildMediaSlides(
   track: MediaTrackRecord,
-  options?: { showTitleSlide?: boolean },
+  options?: { showTitleSlide?: boolean }
 ): MediaLyricSlide[] {
   const showTitle = options?.showTitleSlide !== false
   const cover: MediaLyricSlide = {
@@ -35,7 +35,7 @@ export function buildMediaSlides(
     instrumentalTime: '00:00:00',
     imageUrl: track.coverUrl,
     imagePosition: track.coverPosition,
-    isCover: true,
+    isCover: true
   }
 
   let prevImage = track.coverUrl
@@ -56,28 +56,20 @@ export function buildMediaSlides(
         ...slide,
         imageUrl: prevImage,
         imagePosition: prevPosition,
-        isCover: false,
+        isCover: false
       }
     })
 
   return [cover, ...lyricSlides]
 }
 
-export function buildSlideTimesSec(
-  slides: MediaLyricSlide[],
-  mode: MediaPlaybackMode,
-): number[] {
+export function buildSlideTimesSec(slides: MediaLyricSlide[], mode: MediaPlaybackMode): number[] {
   return slides.map((slide) =>
-    parseSlideTimeToSeconds(
-      mode === 'instrumental' ? slide.instrumentalTime : slide.time,
-    ),
+    parseSlideTimeToSeconds(mode === 'instrumental' ? slide.instrumentalTime : slide.time)
   )
 }
 
-export function resolveSlideIndexForTime(
-  timesSec: number[],
-  currentTimeSec: number,
-): number {
+export function resolveSlideIndexForTime(timesSec: number[], currentTimeSec: number): number {
   if (timesSec.length === 0) return 0
 
   let index = 0

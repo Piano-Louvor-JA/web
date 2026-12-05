@@ -15,7 +15,7 @@ export default {
       number: '#',
       title: 'Título / Colección',
       duration: 'Duración',
-      actions: 'Acciones',
+      actions: 'Acciones'
     },
     trackCount: '{count} pistas',
     loading: 'Cargando…',
@@ -26,16 +26,16 @@ export default {
       hymnalsSubtitle: 'Colecciones litúrgicas completas para uso sin conexión.',
       youthAlbums: 'CDs Jóvenes & Colecciones',
       albumsSubtitle: 'Álbumes anuales y producciones especiales.',
-      defaultSubtitle: 'Álbumes y producciones especiales.',
+      defaultSubtitle: 'Álbumes y producciones especiales.'
     },
     hymnal: {
       edition1996Name: 'Himnario Adventista - Edición 1996',
       officialSubtitle: '{count} himnos con partituras y letras',
-      edition1996Subtitle: 'Histórico - {count} himnos tradicionales',
+      edition1996Subtitle: 'Histórico - {count} himnos tradicionales'
     },
     lyric: {
       title: 'Letra',
-      close: 'Cerrar letra',
+      close: 'Cerrar letra'
     },
     messages: {
       catalogEmpty: 'No se encontró ninguna colección en el catálogo local.',
@@ -46,7 +46,7 @@ export default {
       tracksFailed: 'No se pudieron cargar las pistas.',
       searchEmpty: 'No se encontró ninguna canción.',
       lyricMissing: 'Letra no disponible para esta pista.',
-      projectionFailed: 'No se pudo abrir la proyección en las pantallas configuradas.',
+      projectionFailed: 'No se pudo abrir la proyección en las pantallas configuradas.'
     },
     playlists: {
       rename: 'Renombrar playlist {name}',
@@ -58,7 +58,8 @@ export default {
       close: 'Cerrar',
       searchPlaceholder: 'Buscar aquí...',
       searchMusic: 'Buscar canciones',
-      searchHint: 'La búsqueda incluye el título, la colección y la letra de la canción. Algunos resultados pueden coincidir solo con una parte de la letra.',
+      searchHint:
+        'La búsqueda incluye el título, la colección y la letra de la canción. Algunos resultados pueden coincidir solo con una parte de la letra.',
       searchEmptyPrompt: 'Escribe el nombre o número de una canción para buscar.',
       searchNoResults: 'No se encontraron canciones.',
       tableTitleCollection: 'TÍTULO / COLECCIÓN',
@@ -69,7 +70,8 @@ export default {
       play: 'Reproducir {name}',
       remove: 'Eliminar playlist {name}',
       deleteConfirmTitle: '¿Eliminar la lista de reproducción “{name}”?',
-      deleteConfirmMessage: 'La lista de reproducción se eliminará. Las canciones y los archivos descargados se conservarán.',
+      deleteConfirmMessage:
+        'La lista de reproducción se eliminará. Las canciones y los archivos descargados se conservarán.',
       deleteConfirmButton: 'Eliminar lista',
       removeTrack: 'Quitar {name} de la playlist',
       title: 'Playlists',
@@ -94,7 +96,7 @@ export default {
       playShuffle: 'Reproducir {name} aleatoriamente',
       newName: 'Nuevo nombre de la playlist',
       saveName: 'Guardar',
-      emptyPlaylistFeedback: 'Playlist vacía — añade pistas antes de reproducir.',
+      emptyPlaylistFeedback: 'Playlist vacía — añade pistas antes de reproducir.'
     },
     custom: {
       title: 'Mis Colecciones',
@@ -106,7 +108,7 @@ export default {
       trackCount: '{count} pista(s)',
       empty: 'Aún no hay colecciones. Crea una para agrupar himnos a tu manera.',
       newPlaceholder: 'Nombre de la colección',
-      create: 'Crear',
-    },
-  },
+      create: 'Crear'
+    }
+  }
 }

@@ -7,7 +7,7 @@ import { BROWSER_STORAGE_KEYS } from '@shared/constants/storage-keys'
 import type { StageSettings } from '../../settings/types/stage-settings'
 import {
   readEffectiveStageSettings,
-  subscribeStageSettings,
+  subscribeStageSettings
 } from '../../settings/services/stage-settings-runtime'
 import { resolveBackgroundImage } from '../../settings/types/stage-settings'
 
@@ -15,24 +15,21 @@ import TimerPreview from '../components/TimerPreview.vue'
 import {
   TIMER_CONFIG_CHANNEL,
   loadTimerDisplayConfig,
-  normalizeTimerDisplayConfig,
+  normalizeTimerDisplayConfig
 } from '../services/timer-preferences'
 import {
   TIMER_RUNTIME_CHANNEL,
   TIMER_RUNTIME_STORAGE_KEY,
   normalizeTimerRuntime,
-  readTimerRuntimeFromStorage,
+  readTimerRuntimeFromStorage
 } from '../services/timer-runtime'
 import type { TimerDisplayConfig, TimerRuntimeState } from '../types/timer'
-import {
-  DEFAULT_TIMER_DISPLAY_CONFIG,
-  DEFAULT_TIMER_RUNTIME,
-} from '../types/timer'
+import { DEFAULT_TIMER_DISPLAY_CONFIG, DEFAULT_TIMER_RUNTIME } from '../types/timer'
 
 const config = ref<TimerDisplayConfig>({ ...DEFAULT_TIMER_DISPLAY_CONFIG })
 const runtime = ref<TimerRuntimeState>({
   ...DEFAULT_TIMER_RUNTIME,
-  savedTimesMs: [],
+  savedTimesMs: []
 })
 
 const stage = ref<StageSettings>(readEffectiveStageSettings('timer'))
@@ -110,7 +107,7 @@ const stageStyle = computed(() => ({
     ? `url(${resolveBackgroundImage(stage.value.backgroundImage)})`
     : undefined,
   backgroundSize: 'cover',
-  backgroundPosition: 'center',
+  backgroundPosition: 'center'
 }))
 
 const stageAlign = computed(() => ({
@@ -125,7 +122,7 @@ const stageAlign = computed(() => ({
       ? 'flex-start'
       : stage.value.textAlign === 'right'
         ? 'flex-end'
-        : 'center',
+        : 'center'
 }))
 
 // Características do módulo vindas do StageSettings (fonte única).

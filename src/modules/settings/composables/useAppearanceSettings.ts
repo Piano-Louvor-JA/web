@@ -8,12 +8,12 @@ import type { ThemeMode } from '../types/settings'
 
 const modeToTheme: Record<ThemeMode, ThemeKey> = {
   light: 'luminousClarity',
-  dark: 'etherealLumens',
+  dark: 'etherealLumens'
 }
 
 const themeToMode: Record<ThemeKey, ThemeMode> = {
   luminousClarity: 'light',
-  etherealLumens: 'dark',
+  etherealLumens: 'dark'
 }
 
 /** Preferências de aparência via design-system. */
@@ -31,7 +31,7 @@ export function useAppearanceSettings() {
     interactions,
     setInteraction,
     autoBrightness,
-    setAutoBrightness,
+    setAutoBrightness
   } = useThemeManager()
 
   const {
@@ -42,19 +42,17 @@ export function useAppearanceSettings() {
     backdropFilter,
     blurTokens,
     setBlurLevel,
-    setGlassIntensity,
+    setGlassIntensity
   } = useBlurSystem()
 
-  const themeMode = computed<ThemeMode>(
-    () => themeToMode[themeKey.value] ?? 'dark',
-  )
+  const themeMode = computed<ThemeMode>(() => themeToMode[themeKey.value] ?? 'dark')
 
   const isDark = computed(() => currentTheme.value.mode === 'dark')
 
   /** Slider contínuo 0–100 (Suave → Profundo). */
   const blurSlider = computed({
     get: () => glassIntensity.value,
-    set: (value: number) => setGlassIntensity(value),
+    set: (value: number) => setGlassIntensity(value)
   })
 
   function setThemeMode(mode: ThemeMode) {
@@ -97,6 +95,6 @@ export function useAppearanceSettings() {
     interactions,
     setInteractionMode,
     autoBrightness,
-    setAutoBrightness,
+    setAutoBrightness
   }
 }

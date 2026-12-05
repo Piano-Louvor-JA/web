@@ -17,15 +17,18 @@ vi.stubGlobal('localStorage', {
   getItem: (k: string) => lsStore.get(k) ?? null,
   setItem: (k: string, v: string) => void lsStore.set(k, v),
   removeItem: (k: string) => void lsStore.delete(k),
-  clear: () => void lsStore.clear(),
+  clear: () => void lsStore.clear()
 })
 
 const sessionState = { token: null as string | null, userId: 42 }
 vi.doMock('@modules/auth/services/auth-client', () => ({
   getAuthSession: () =>
     sessionState.token
-      ? { token: sessionState.token, user: { id_user: sessionState.userId, email: 'r@x', displayName: 'R' } }
-      : null,
+      ? {
+          token: sessionState.token,
+          user: { id_user: sessionState.userId, email: 'r@x', displayName: 'R' }
+        }
+      : null
 }))
 
 const fetchMock = vi.fn()
@@ -66,9 +69,14 @@ describe('outbox do estado do operador (web#188)', () => {
     sessionState.token = 'tok-123'
     fetchMock.mockResolvedValue(
       new Response(
-        JSON.stringify({ server_time: 1, applied: { created: 1, updated: 0 }, collections: [], operator_state: [] }),
-        { status: 200 },
-      ),
+        JSON.stringify({
+          server_time: 1,
+          applied: { created: 1, updated: 0 },
+          collections: [],
+          operator_state: []
+        }),
+        { status: 200 }
+      )
     )
     enqueueOperatorState('scheduled', 'items', { categories: [], items: [] })
     await flushOutbox()
@@ -86,7 +94,7 @@ describe('outbox do estado do operador (web#188)', () => {
   it('flush marca LWW por namespace (scheduled e prefs independentes)', async () => {
     sessionState.token = 'tok-123'
     fetchMock.mockResolvedValue(
-      new Response(JSON.stringify({ operator_state: [] }), { status: 200 }),
+      new Response(JSON.stringify({ operator_state: [] }), { status: 200 })
     )
     enqueueOperatorState('scheduled', 'items', { categories: [], items: [] })
     enqueueOperatorState('prefs', 'values', { theme: 'dark' })
@@ -122,12 +130,12 @@ describe('outbox do estado do operador (web#188)', () => {
               key: 'items',
               value_json: JSON.stringify({ categories: [{ id: 'c9', name: 'X' }], items: [] }),
               updated_at_ms: Date.now() + 10_000,
-              deleted_at: null,
-            },
-          ],
+              deleted_at: null
+            }
+          ]
         }),
-        { status: 200 },
-      ),
+        { status: 200 }
+      )
     )
     enqueueOperatorState('prefs', 'values', { theme: 'dark' })
     const server = await flushOutbox()
@@ -155,7 +163,12 @@ describe('outbox do estado do operador (web#188)', () => {
   it('preserva edição feita enquanto o envio aguarda resposta', async () => {
     sessionState.token = 'tok'
     let complete!: (r: Response) => void
-    fetchMock.mockImplementation(() => new Promise<Response>(resolve => { complete = resolve }))
+    fetchMock.mockImplementation(
+      () =>
+        new Promise<Response>((resolve) => {
+          complete = resolve
+        })
+    )
     enqueueOperatorState('scheduled', 'items', { categories: [], items: ['antes'] })
     const pending = flushOutbox()
     await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
@@ -168,7 +181,9 @@ describe('outbox do estado do operador (web#188)', () => {
 
   it('fila vazia com sessão consulta o estado remoto', async () => {
     sessionState.token = 'tok'
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ operator_state: [] }), { status: 200 }))
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ operator_state: [] }), { status: 200 })
+    )
     await flushOutbox()
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).operator_state).toEqual([])
   })
@@ -194,28 +209,46 @@ describe('outbox do estado do operador (web#188)', () => {
       setUserPreference('theme', 'dark')
       setUserPreference('language', 'en')
       const box = JSON.parse(lsStore.get('pianolouvorja:sync:outbox')!)
-      expect(JSON.parse(box['prefs::values'].value_json)).toMatchObject({ theme: 'dark', language: 'en' })
+      expect(JSON.parse(box['prefs::values'].value_json)).toMatchObject({
+        theme: 'dark',
+        language: 'en'
+      })
       clearOutbox()
-      applyOperatorState([{ client_uuid: 'remote', namespace: 'prefs', key: 'values',
-        value_json: JSON.stringify({ theme: 'light' }), updated_at_ms: Date.now() + 10000, deleted_at: null }])
+      applyOperatorState([
+        {
+          client_uuid: 'remote',
+          namespace: 'prefs',
+          key: 'values',
+          value_json: JSON.stringify({ theme: 'light' }),
+          updated_at_ms: Date.now() + 10000,
+          deleted_at: null
+        }
+      ])
       expect(outboxCount()).toBe(0)
-    } finally { stop(); vi.clearAllTimers(); vi.useRealTimers() }
+    } finally {
+      stop()
+      vi.clearAllTimers()
+      vi.useRealTimers()
+    }
   })
 
   it('dados compartilhados usam identidade remota diferente em cada conta', async () => {
     sessionState.token = 'conta-42'
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ operator_state: [] }), { status: 200 }))
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ operator_state: [] }), { status: 200 })
+    )
     enqueueOperatorState('prefs', 'values', { theme: 'dark' })
     await flushOutbox()
     const first = JSON.parse(fetchMock.mock.calls[0][1].body).operator_state[0]
     sessionState.userId = 43
     sessionState.token = 'conta-43'
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ operator_state: [] }), { status: 200 }))
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ operator_state: [] }), { status: 200 })
+    )
     enqueueOperatorState('prefs', 'values', { theme: 'dark' })
     await flushOutbox()
     const second = JSON.parse(fetchMock.mock.calls[1][1].body).operator_state[0]
     expect(first.client_uuid).not.toBe(second.client_uuid)
     expect(first.value_json).toBe(second.value_json)
   })
-
 })

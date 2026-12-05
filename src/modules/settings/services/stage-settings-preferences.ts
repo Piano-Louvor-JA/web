@@ -1,10 +1,13 @@
-import { migrateLegacyLyricCustomization, type LegacyLyricCustomization } from './legacy-lyric-migration'
+import {
+  migrateLegacyLyricCustomization,
+  type LegacyLyricCustomization
+} from './legacy-lyric-migration'
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
 import {
   getUserPreference,
   loadUserPreferences,
   saveUserPreferences,
-  setUserPreference,
+  setUserPreference
 } from '@shared/services/user-preferences'
 
 import {
@@ -12,7 +15,7 @@ import {
   parseStageSettings,
   serializeStageSettings,
   type StageModuleScope,
-  type StageSettings,
+  type StageSettings
 } from '../types/stage-settings'
 
 /**
@@ -33,7 +36,10 @@ function keyFor(scope: StageScope): string {
 export function loadStageSettingsOptional(scope: StageScope): StageSettings | null {
   let stored = getUserPreference<unknown>(keyFor(scope), null)
   if (scope === 'global' && stored == null) {
-    const legacy = getUserPreference<LegacyLyricCustomization | null>(USER_PREFERENCE_KEYS.projectionSettings, null)
+    const legacy = getUserPreference<LegacyLyricCustomization | null>(
+      USER_PREFERENCE_KEYS.projectionSettings,
+      null
+    )
     if (legacy?.customTextFormat === true) {
       const migrated = { ...DEFAULT_STAGE_SETTINGS, ...migrateLegacyLyricCustomization(legacy) }
       saveStageSettings('global', migrated)

@@ -46,7 +46,7 @@ export type CheckResult =
 const STATE_PREFIX = 'piano:bundle-sync:state:'
 const CACHE_KEY: Record<BundleKind, string> = {
   catalog: 'piano:bundle:catalog',
-  bible: 'piano:bundle:bible',
+  bible: 'piano:bundle:bible'
 }
 const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
 const MD5_PATTERN = /^[a-f0-9]{32}$/
@@ -58,7 +58,11 @@ export const DEFAULT_BUNDLES_ORIGIN = 'https://api.louvorja.com.br'
 export function bundlesOrigin(): string {
   const raw = import.meta.env.VITE_URL_BUNDLES
   if (typeof raw === 'string' && raw.trim()) {
-    try { return new URL(raw.trim()).origin } catch { /* cai no default */ }
+    try {
+      return new URL(raw.trim()).origin
+    } catch {
+      /* cai no default */
+    }
   }
   return DEFAULT_BUNDLES_ORIGIN
 }
@@ -78,16 +82,18 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 
 function isSafeJsonName(file: string): boolean {
   return (
-    file.endsWith('.json')
-    && !file.includes('/')
-    && !file.includes('..')
-    && !file.includes('\\')
-    && !/[\x00-\x1f]/.test(file)
+    file.endsWith('.json') &&
+    !file.includes('/') &&
+    !file.includes('..') &&
+    !file.includes('\\') &&
+    ![...file].some((c) => c.charCodeAt(0) < 0x20)
   )
 }
 
 /** ADR-09: valida o array entry-wise inteiro; 1 violação invalida TUDO. */
-export function parseManifest(raw: unknown): { catalog: ManifestEntry[]; bible: ManifestEntry[] } | null {
+export function parseManifest(
+  raw: unknown
+): { catalog: ManifestEntry[]; bible: ManifestEntry[] } | null {
   if (!Array.isArray(raw) || raw.length === 0) return null
   const catalog: ManifestEntry[] = []
   const bible: ManifestEntry[] = []
@@ -127,26 +133,31 @@ function readState(kind: BundleKind): BundleArtifactState | null {
   try {
     const state: unknown = JSON.parse(localStorage.getItem(`${STATE_PREFIX}${kind}`) ?? 'null')
     // digest '' = tentativa com falha (sem aplicação ainda) — válido só para inibir retry <24h.
-    return isPlainObject(state)
-      && typeof state.manifestDigest === 'string'
-      && (state.manifestDigest === '' || SHA256_PATTERN.test(state.manifestDigest))
-      && typeof state.checkedAtEpochMs === 'number'
-      && typeof state.appliedAtEpochMs === 'number'
-      && state.schema === 2
-      ? state as BundleArtifactState
+    return isPlainObject(state) &&
+      typeof state.manifestDigest === 'string' &&
+      (state.manifestDigest === '' || SHA256_PATTERN.test(state.manifestDigest)) &&
+      typeof state.checkedAtEpochMs === 'number' &&
+      typeof state.appliedAtEpochMs === 'number' &&
+      state.schema === 2
+      ? (state as BundleArtifactState)
       : null
-  } catch { return null }
+  } catch {
+    return null
+  }
 }
 
 function putState(kind: BundleKind, digest: string, applied: boolean): void {
   const prior = readState(kind)
   const now = Date.now()
-  localStorage.setItem(`${STATE_PREFIX}${kind}`, JSON.stringify({
-    manifestDigest: digest,
-    checkedAtEpochMs: now,
-    appliedAtEpochMs: applied ? now : prior?.appliedAtEpochMs ?? 0,
-    schema: 2,
-  } satisfies BundleArtifactState))
+  localStorage.setItem(
+    `${STATE_PREFIX}${kind}`,
+    JSON.stringify({
+      manifestDigest: digest,
+      checkedAtEpochMs: now,
+      appliedAtEpochMs: applied ? now : (prior?.appliedAtEpochMs ?? 0),
+      schema: 2
+    } satisfies BundleArtifactState)
+  )
 }
 
 function shouldCheck(kind: BundleKind): boolean {
@@ -155,12 +166,17 @@ function shouldCheck(kind: BundleKind): boolean {
 }
 
 /** Leitura offline do snapshot completo, um commit IndexedDB por artifact. */
-export async function readCachedBundleJson<T = unknown>(kind: BundleKind, key: string): Promise<T | null> {
+export async function readCachedBundleJson<T = unknown>(
+  kind: BundleKind,
+  key: string
+): Promise<T | null> {
   try {
     const snapshot: unknown = await readBundleSnapshot(CACHE_KEY[kind])
     if (!isPlainObject(snapshot) || typeof snapshot[key] !== 'string') return null
     return JSON.parse(snapshot[key]) as T
-  } catch { return null }
+  } catch {
+    return null
+  }
 }
 
 /**
@@ -171,21 +187,26 @@ export async function readCachedBundleJson<T = unknown>(kind: BundleKind, key: s
 async function stageBundle(
   kind: BundleKind,
   buffer: ArrayBuffer,
-  entries: ManifestEntry[],
+  entries: ManifestEntry[]
 ): Promise<Record<string, string>> {
   const { unzip, strFromU8 } = await import('fflate')
   const files = await new Promise<Record<string, Uint8Array>>((resolve, reject) => {
-    unzip(new Uint8Array(buffer), (error, data) => error ? reject(error) : resolve(data))
+    unzip(new Uint8Array(buffer), (error, data) => (error ? reject(error) : resolve(data)))
   })
 
   for (const name of Object.keys(files)) {
-    if (name.startsWith('/') || name.includes('..') || name.includes('\\')) throw new Error('bundle-path-forbidden')
+    if (name.startsWith('/') || name.includes('..') || name.includes('\\'))
+      throw new Error('bundle-path-forbidden')
   }
 
   const bundleManifestRaw = files['_bundle_manifest.json']
   if (!bundleManifestRaw) throw new Error('bundle-manifest-missing')
   let bundleManifest: { schema_version?: unknown; kind?: unknown }
-  try { bundleManifest = JSON.parse(strFromU8(bundleManifestRaw)) as typeof bundleManifest } catch { throw new Error('bundle-manifest-invalid') }
+  try {
+    bundleManifest = JSON.parse(strFromU8(bundleManifestRaw)) as typeof bundleManifest
+  } catch {
+    throw new Error('bundle-manifest-invalid')
+  }
   if (bundleManifest.schema_version !== 1) throw new Error('bundle-manifest-schema')
   if (bundleManifest.kind !== kind) throw new Error('bundle-manifest-kind')
 
@@ -195,7 +216,11 @@ async function stageBundle(
     if (name === '_bundle_manifest.json') continue
     if (!name.endsWith('.json')) continue // fora do padrão: ignorado (ADR-10 item 6)
     const text = strFromU8(content)
-    try { JSON.parse(text) } catch { throw new Error('bundle-json-invalid') }
+    try {
+      JSON.parse(text)
+    } catch {
+      throw new Error('bundle-json-invalid')
+    }
     const expected = byFile.get(name)
     if (expected !== undefined) {
       const { md5Hex } = await import('./md5')
@@ -238,19 +263,24 @@ export async function checkForUpdates(options: { force?: boolean } = {}): Promis
   if (!due.length) return { ok: true, checked: [], applied: [] }
 
   let manifest: { catalog: ManifestEntry[]; bible: ManifestEntry[] }
-  try { manifest = await fetchManifest() } catch (error) {
+  try {
+    manifest = await fetchManifest()
+  } catch (error) {
     // Registro da tentativa mesmo sem estado anterior (inibe retry <24h, ADR-03).
     for (const kind of due) {
       const prior = readState(kind)
       if (prior) putState(kind, prior.manifestDigest, false)
       else {
         const now = Date.now()
-        localStorage.setItem(`${STATE_PREFIX}${kind}`, JSON.stringify({
-          manifestDigest: '',
-          checkedAtEpochMs: now,
-          appliedAtEpochMs: 0,
-          schema: 2,
-        }))
+        localStorage.setItem(
+          `${STATE_PREFIX}${kind}`,
+          JSON.stringify({
+            manifestDigest: '',
+            checkedAtEpochMs: now,
+            appliedAtEpochMs: 0,
+            schema: 2
+          })
+        )
       }
     }
     return { ok: false, reason: error instanceof Error ? error.message : 'manifest-network-error' }
@@ -258,7 +288,7 @@ export async function checkForUpdates(options: { force?: boolean } = {}): Promis
 
   const digests = {
     catalog: await manifestDigest(manifest.catalog),
-    bible: await manifestDigest(manifest.bible),
+    bible: await manifestDigest(manifest.bible)
   }
 
   const applied: BundleKind[] = []

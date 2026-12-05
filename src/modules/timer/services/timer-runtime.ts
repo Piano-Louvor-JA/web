@@ -1,8 +1,4 @@
-import {
-  DEFAULT_TIMER_RUNTIME,
-  type TimerRuntimeState,
-  type TimerStatus,
-} from '../types/timer'
+import { DEFAULT_TIMER_RUNTIME, type TimerRuntimeState, type TimerStatus } from '../types/timer'
 
 export const TIMER_RUNTIME_CHANNEL = 'louvorja-timer-runtime'
 export const TIMER_RUNTIME_STORAGE_KEY = 'louvorja-timer-runtime-state'
@@ -36,7 +32,7 @@ export function normalizeTimerRuntime(raw: unknown): TimerRuntimeState {
     status: asStatus(source.status),
     segmentStartedAt: asNumberOrNull(source.segmentStartedAt),
     accumulatedMs: asNumber(source.accumulatedMs, 0),
-    savedTimesMs: asNumberArray(source.savedTimesMs),
+    savedTimesMs: asNumberArray(source.savedTimesMs)
   }
 }
 

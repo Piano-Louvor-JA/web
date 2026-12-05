@@ -14,17 +14,17 @@ vi.mock('vuetify/components', () => ({
   VCardActions: { template: '<div v-bind="$attrs"><slot /></div>' },
   VDialog: {
     props: { modelValue: Boolean },
-    template: '<div v-if="modelValue" v-bind="$attrs"><slot /></div>',
+    template: '<div v-if="modelValue" v-bind="$attrs"><slot /></div>'
   },
   VIcon: { template: '<i v-bind="$attrs"><slot /></i>' },
   VTextField: {
     props: { modelValue: { type: String, default: '' }, label: String, type: String },
     emits: ['update:modelValue'],
     template: `<input :type="type || 'text'" :placeholder="label" :value="modelValue"
-      @input="$emit('update:modelValue', $event.target.value)" />`,
+      @input="$emit('update:modelValue', $event.target.value)" />`
   },
   VForm: { template: '<form v-bind="$attrs" @submit.prevent><slot /></form>' },
-  VSpacer: { template: '<span />' },
+  VSpacer: { template: '<span />' }
 }))
 
 vi.mock('../composables/useAuth', () => ({
@@ -38,8 +38,8 @@ vi.mock('../composables/useAuth', () => ({
     loginGoogle: vi.fn(async () => true),
     logout: vi.fn(async () => {}),
     forgotPassword: vi.fn(async () => true),
-    resetPassword: vi.fn(async () => true),
-  }),
+    resetPassword: vi.fn(async () => true)
+  })
 }))
 
 const i18n = createI18n({ legacy: false, messages: { pt: {} } })
@@ -47,7 +47,7 @@ const i18n = createI18n({ legacy: false, messages: { pt: {} } })
 function mountDialog(modelValue = true) {
   return mount(AuthAccountDialog, {
     props: { modelValue },
-    global: { plugins: [i18n] },
+    global: { plugins: [i18n] }
   })
 }
 

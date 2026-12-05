@@ -15,7 +15,7 @@ export default {
     timer: 'Cronómetro',
     timerDescription: 'Cuenta progresiva proyectada en pantalla',
     countdown: 'Temporizador',
-    countdownDescription: 'Cuenta regresiva proyectada en pantalla',
+    countdownDescription: 'Cuenta regresiva proyectada en pantalla'
   },
   clock: {
     title: 'Reloj',
@@ -40,6 +40,6 @@ export default {
     project: 'Proyectar',
     clearProjection: 'Quitar de la proyección',
     projecting: 'En proyección',
-    backToUtilities: 'Volver al Temporizador',
-  },
+    backToUtilities: 'Volver al Temporizador'
+  }
 }

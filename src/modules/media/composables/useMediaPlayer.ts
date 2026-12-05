@@ -36,8 +36,8 @@ export function useMediaPlayer() {
     durationLabel,
     slideCount,
     queue,
-    queueIndex,
-} = storeToRefs(store)
+    queueIndex
+  } = storeToRefs(store)
 
   async function openTrack(params: MediaOpenParams): Promise<MediaOpenResult> {
     return store.open(params)
@@ -79,7 +79,7 @@ export function useMediaPlayer() {
     slideCount,
     queue,
     queueIndex,
-  openTrack,
+    openTrack,
     play: store.play,
     pause: store.pause,
     togglePlay: store.togglePlay,
@@ -88,7 +88,7 @@ export function useMediaPlayer() {
     goToSlide: store.goToSlide,
     nextSlide: store.nextSlide,
     previousSlide: store.previousSlide,
-  jumpToQueue: store.jumpToQueue,
+    jumpToQueue: store.jumpToQueue,
     setVolume: store.setVolume,
     minimize: store.minimize,
     maximize: store.maximize,
@@ -102,6 +102,6 @@ export function useMediaPlayer() {
     toggleProjection: store.toggleProjection,
     close: store.close,
     clearError: store.clearError,
-    syncProjectionFlag: store.syncProjectionFlag,
+    syncProjectionFlag: store.syncProjectionFlag
   }
 }

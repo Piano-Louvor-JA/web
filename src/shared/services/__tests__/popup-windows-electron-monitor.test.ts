@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
   getTargetPopupSlots: vi.fn(() => [1]),
   getBrowserItem: vi.fn(() => ''),
   setBrowserItem: vi.fn(),
-  refs: [] as Array<Window & { __popupSlot?: number }>,
+  refs: [] as Array<Window & { __popupSlot?: number }>
 }))
 
 vi.mock('@shared/services/popup-layout', () => ({
@@ -24,25 +24,25 @@ vi.mock('@shared/services/popup-layout', () => ({
   requestWindowManagementPermission: mocks.permission,
   resolveBoundsForSlot: vi.fn(() => null),
   saveSlotBounds: vi.fn(),
-  scheduleRestoreOnWindow: mocks.scheduleRestore,
+  scheduleRestoreOnWindow: mocks.scheduleRestore
 }))
 
 vi.mock('@shared/services/projection-preferences', () => ({
   getPopupCount: mocks.getPopupCount,
   getProjectionFullscreenMode: mocks.getProjectionFullscreenMode,
-  getTargetPopupSlots: mocks.getTargetPopupSlots,
+  getTargetPopupSlots: mocks.getTargetPopupSlots
 }))
 
 vi.mock('../popup-routing', () => ({
   POPUP_ROUTABLE_MODULES: ['bible'],
-  getPopupRoute: vi.fn(() => 'mirror'),
+  getPopupRoute: vi.fn(() => 'mirror')
 }))
 
 // slot-monitors real sobre storage mockado (setBrowserItem alimenta getBrowserItem)
 const storage = new Map<string, string>()
 vi.mock('@shared/services/browser-storage', () => ({
   getBrowserItem: (key: string) => storage.get(key) ?? '',
-  setBrowserItem: (key: string, value: unknown) => storage.set(key, JSON.stringify(value)),
+  setBrowserItem: (key: string, value: unknown) => storage.set(key, JSON.stringify(value))
 }))
 
 vi.mock('./popup-registry', () => ({
@@ -50,7 +50,7 @@ vi.mock('./popup-registry', () => ({
   setPopupRefs: (refs: Array<Window & { __popupSlot?: number }>) => {
     mocks.refs.splice(0, mocks.refs.length, ...refs)
     return refs
-  },
+  }
 }))
 
 import { openPopupModule } from '../popup-windows'
@@ -65,16 +65,28 @@ describe('openPopupWindow > monitor=<displayId> no Electron', () => {
     storage.clear()
     mocks.refs.length = 0
     mocks.permission.mockReset().mockResolvedValue()
-    vi.stubGlobal('BroadcastChannel', class {
-      postMessage() {}
-      close() {}
-    })
+    vi.stubGlobal(
+      'BroadcastChannel',
+      class {
+        postMessage() {}
+        close() {}
+      }
+    )
   })
 
   it('sem bridge Electron: features não recebem monitor=', async () => {
     bridgeFor(undefined)
-    const popup = { closed: false, close: vi.fn(), focus: vi.fn(), postMessage: vi.fn() } as unknown as Window
-    const open = vi.spyOn(window, 'open').mockImplementation(((_url: string, _name: string, features: string) => {
+    const popup = {
+      closed: false,
+      close: vi.fn(),
+      focus: vi.fn(),
+      postMessage: vi.fn()
+    } as unknown as Window
+    const open = vi.spyOn(window, 'open').mockImplementation(((
+      _url: string,
+      _name: string,
+      features: string
+    ) => {
       expect(features).not.toContain('monitor=')
       return popup
     }) as typeof window.open)
@@ -86,12 +98,21 @@ describe('openPopupWindow > monitor=<displayId> no Electron', () => {
   it('com bridge + slot atribuído: injeta monitor=<displayId>', async () => {
     const displays = [
       { id: 7, bounds: { x: 0, y: 0 } },
-      { id: 42, bounds: { x: 1920, y: 0 } },
+      { id: 42, bounds: { x: 1920, y: 0 } }
     ]
     bridgeFor({ isElectron: true, displays: { list: () => Promise.resolve(displays) } })
 
-    const popup = { closed: false, close: vi.fn(), focus: vi.fn(), postMessage: vi.fn() } as unknown as Window
-    const open = vi.spyOn(window, 'open').mockImplementation(((_url: string, _name: string, features: string) => {
+    const popup = {
+      closed: false,
+      close: vi.fn(),
+      focus: vi.fn(),
+      postMessage: vi.fn()
+    } as unknown as Window
+    const open = vi.spyOn(window, 'open').mockImplementation(((
+      _url: string,
+      _name: string,
+      features: string
+    ) => {
       expect(features).toContain('monitor=42')
       return popup
     }) as typeof window.open)

@@ -1,4 +1,3 @@
-
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { createI18n } from 'vue-i18n'
@@ -29,8 +28,8 @@ vi.mock('../composables/useAlbums', () => {
       retry: vi.fn(),
       clearError: vi.fn(),
       clearActionMessage: vi.fn(),
-      clearSearch: vi.fn(),
-    }),
+      clearSearch: vi.fn()
+    })
   }
 })
 
@@ -49,11 +48,11 @@ const i18n = createI18n({
         playlists: {
           title: 'Playlists',
           rename: 'Renomear',
-          renamed: 'Playlist renomeada',
-        },
-      },
-    },
-  },
+          renamed: 'Playlist renomeada'
+        }
+      }
+    }
+  }
 })
 
 beforeEach(() => {
@@ -68,33 +67,54 @@ afterEach(() => {
 })
 
 describe('AlbumsView — painel de playlists', () => {
-  it.each([['pt-BR', ptBR], ['en', en], ['es', es]] as const)('traduz os controles e feedback em %s', async (locale, messages) => {
+  it.each([
+    ['pt-BR', ptBR],
+    ['en', en],
+    ['es', es]
+  ] as const)('traduz os controles e feedback em %s', async (locale, messages) => {
     savePlaylists([{ id: 'empty', name: 'Culto', items: [], createdAt: '', updatedAt: '' }])
     const localized = createI18n({ legacy: false, locale, messages: { [locale]: messages } })
-    const wrapper = mount(AlbumsView, { attachTo: document.body, global: { plugins: [localized, createPinia()] } })
+    const wrapper = mount(AlbumsView, {
+      attachTo: document.body,
+      global: { plugins: [localized, createPinia()] }
+    })
     await flushPromises()
     await wrapper.get('.albums-view__toolbar-btn').trigger('click')
-    expect(document.querySelector('[data-testid="playlist-rename"]')?.getAttribute('aria-label')).toBe(messages.albums.playlists.rename.replace('{name}', 'Culto'))
+    expect(
+      document.querySelector('[data-testid="playlist-rename"]')?.getAttribute('aria-label')
+    ).toBe(messages.albums.playlists.rename.replace('{name}', 'Culto'))
     document.querySelector<HTMLButtonElement>('.albums-view__playlist-play')!.click()
     await flushPromises()
-    expect(document.querySelector('[role="status"]')?.textContent).toContain(messages.albums.playlists.emptyPlayback)
+    expect(document.querySelector('[role="status"]')?.textContent).toContain(
+      messages.albums.playlists.emptyPlayback
+    )
   })
   it('informa playlist vazia sem reproduzir ou navegar', async () => {
     savePlaylists([{ id: 'empty', name: 'Vazia', items: [], createdAt: '', updatedAt: '' }])
-    const wrapper = mount(AlbumsView, { attachTo: document.body, global: { plugins: [i18n, createPinia()] } })
+    const wrapper = mount(AlbumsView, {
+      attachTo: document.body,
+      global: { plugins: [i18n, createPinia()] }
+    })
     await flushPromises()
     await wrapper.get('.albums-view__toolbar-btn').trigger('click')
     document.querySelector<HTMLButtonElement>('.albums-view__playlist-play')!.click()
     await flushPromises()
-    expect(document.querySelector('[role="status"]')?.textContent).toContain('albums.playlists.emptyPlayback')
+    expect(document.querySelector('[role="status"]')?.textContent).toContain(
+      'albums.playlists.emptyPlayback'
+    )
     expect(playQueue).not.toHaveBeenCalled()
     expect(push).not.toHaveBeenCalled()
     wrapper.unmount()
   })
 
   it('exclui a ativa entre três playlists e mantém as demais após remontar', async () => {
-    savePlaylists(['A', 'B', 'C'].map(id => ({ id, name: id, items: [], createdAt: '', updatedAt: '' })))
-    const wrapper = mount(AlbumsView, { attachTo: document.body, global: { plugins: [i18n, createPinia()] } })
+    savePlaylists(
+      ['A', 'B', 'C'].map((id) => ({ id, name: id, items: [], createdAt: '', updatedAt: '' }))
+    )
+    const wrapper = mount(AlbumsView, {
+      attachTo: document.body,
+      global: { plugins: [i18n, createPinia()] }
+    })
     await flushPromises()
     await wrapper.get('.albums-view__toolbar-btn').trigger('click')
     document.querySelectorAll<HTMLButtonElement>('.albums-view__playlist-toggle')[1]!.click()
@@ -107,13 +127,16 @@ describe('AlbumsView — painel de playlists', () => {
     document.querySelector<HTMLButtonElement>('.app-confirm__btn--primary')!.click()
 
     // Aguarda a animação de fechamento do modal
-    await new Promise(resolve => setTimeout(resolve, 70))
+    await new Promise((resolve) => setTimeout(resolve, 70))
     await flushPromises()
     expect(document.querySelectorAll('.albums-view__playlist')).toHaveLength(2)
     expect(document.querySelectorAll('[aria-expanded="true"]')).toHaveLength(0)
-    expect(listPlaylists().map(p => p.id)).toEqual(['A', 'C'])
+    expect(listPlaylists().map((p) => p.id)).toEqual(['A', 'C'])
     wrapper.unmount()
-    const remounted = mount(AlbumsView, { attachTo: document.body, global: { plugins: [i18n, createPinia()] } })
+    const remounted = mount(AlbumsView, {
+      attachTo: document.body,
+      global: { plugins: [i18n, createPinia()] }
+    })
     await flushPromises()
     await remounted.get('.albums-view__toolbar-btn').trigger('click')
     expect(document.querySelectorAll('.albums-view__playlist')).toHaveLength(2)
@@ -121,9 +144,15 @@ describe('AlbumsView — painel de playlists', () => {
   })
 
   it('reproduz as faixas em ordem e navega para mídia', async () => {
-    const items = [{ musicId: 1, albumId: null, title: 'A' }, { musicId: 2, albumId: null, title: 'B' }]
+    const items = [
+      { musicId: 1, albumId: null, title: 'A' },
+      { musicId: 2, albumId: null, title: 'B' }
+    ]
     savePlaylists([{ id: 'play', name: 'Culto', items, createdAt: '', updatedAt: '' }])
-    const wrapper = mount(AlbumsView, { attachTo: document.body, global: { plugins: [i18n, createPinia()] } })
+    const wrapper = mount(AlbumsView, {
+      attachTo: document.body,
+      global: { plugins: [i18n, createPinia()] }
+    })
     await flushPromises()
     await wrapper.get('.albums-view__toolbar-btn').trigger('click')
     document.querySelector<HTMLButtonElement>('[data-testid="playlist-play"]')!.click()
@@ -139,26 +168,24 @@ describe('AlbumsView — painel de playlists', () => {
         name: 'Culto',
         items: [
           { musicId: 1, albumId: null, title: 'Música A' },
-          { musicId: 2, albumId: null, title: 'Música B' },
+          { musicId: 2, albumId: null, title: 'Música B' }
         ],
         createdAt: '2026-01-01T00:00:00.000Z',
-        updatedAt: '2026-01-01T00:00:00.000Z',
-      },
+        updatedAt: '2026-01-01T00:00:00.000Z'
+      }
     ])
 
     mount(AlbumsView, {
       attachTo: document.body,
-      global: { plugins: [i18n, createPinia()] },
+      global: { plugins: [i18n, createPinia()] }
     })
     await flushPromises()
 
-    document.querySelector<HTMLButtonElement>(
-      '.albums-view__toolbar-btn',
-    )?.click()
+    document.querySelector<HTMLButtonElement>('.albums-view__toolbar-btn')?.click()
     await flushPromises()
 
     const renameButton = document.querySelector<HTMLButtonElement>(
-      '[data-testid="playlist-rename"]',
+      '[data-testid="playlist-rename"]'
     )
 
     expect(renameButton).not.toBeNull()
@@ -166,9 +193,7 @@ describe('AlbumsView — painel de playlists', () => {
     renameButton?.click()
     await flushPromises()
 
-    const input = document.querySelector<HTMLInputElement>(
-      '[data-testid="playlist-rename-input"]',
-    )
+    const input = document.querySelector<HTMLInputElement>('[data-testid="playlist-rename-input"]')
 
     expect(input).not.toBeNull()
 
@@ -176,9 +201,7 @@ describe('AlbumsView — painel de playlists', () => {
     input!.dispatchEvent(new Event('input', { bubbles: true }))
     await flushPromises()
 
-    document.querySelector<HTMLButtonElement>(
-      '[data-testid="playlist-rename-save"]',
-    )?.click()
+    document.querySelector<HTMLButtonElement>('[data-testid="playlist-rename-save"]')?.click()
     await flushPromises()
 
     expect(document.body.textContent).toContain('Culto Jovem')
@@ -198,16 +221,16 @@ describe('AlbumsView — painel de playlists', () => {
         items: [
           { musicId: 1, albumId: null, title: 'Música A' },
           { musicId: 2, albumId: null, title: 'Música B' },
-          { musicId: 3, albumId: null, title: 'Música C' },
+          { musicId: 3, albumId: null, title: 'Música C' }
         ],
         createdAt: '2026-01-01T00:00:00.000Z',
-        updatedAt: '2026-01-01T00:00:00.000Z',
-      },
+        updatedAt: '2026-01-01T00:00:00.000Z'
+      }
     ])
 
     mount(AlbumsView, {
       attachTo: document.body,
-      global: { plugins: [i18n, createPinia()] },
+      global: { plugins: [i18n, createPinia()] }
     })
 
     await flushPromises()
@@ -217,8 +240,9 @@ describe('AlbumsView — painel de playlists', () => {
 
     expect(document.body.textContent).toContain('Louvores de Sábado')
 
-    const deleteButton =
-      document.querySelector<HTMLButtonElement>('[data-testid="playlist-delete"]')
+    const deleteButton = document.querySelector<HTMLButtonElement>(
+      '[data-testid="playlist-delete"]'
+    )
 
     expect(deleteButton).not.toBeNull()
 
@@ -226,15 +250,14 @@ describe('AlbumsView — painel de playlists', () => {
     await flushPromises()
 
     // Confirma a exclusão da playlist no modal
-    const confirmButton =
-      document.querySelector<HTMLButtonElement>('.app-confirm__btn--primary')
+    const confirmButton = document.querySelector<HTMLButtonElement>('.app-confirm__btn--primary')
 
     expect(confirmButton).not.toBeNull()
 
     confirmButton?.click()
 
     // Aguarda o fechamento do modal antes de verificar a exclusão
-    await new Promise(resolve => setTimeout(resolve, 70))
+    await new Promise((resolve) => setTimeout(resolve, 70))
     await flushPromises()
 
     expect(document.body.textContent).not.toContain('Louvores de Sábado')

@@ -1,7 +1,4 @@
-import {
-  DEFAULT_RANDOM_RUNTIME,
-  type RandomRuntimeState,
-} from '../types/random'
+import { DEFAULT_RANDOM_RUNTIME, type RandomRuntimeState } from '../types/random'
 import { publishToStageRelay } from '@shared/services/palco-cloud-bridge'
 
 export const RANDOM_RUNTIME_CHANNEL = 'louvorja-random-runtime'
@@ -20,7 +17,7 @@ export function normalizeRandomRuntime(raw: unknown): RandomRuntimeState {
 
   return {
     currentDisplay: asString(source.currentDisplay, ''),
-    isDrawing: source.isDrawing === true,
+    isDrawing: source.isDrawing === true
   }
 }
 

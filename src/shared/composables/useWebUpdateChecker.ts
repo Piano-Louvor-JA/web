@@ -42,7 +42,7 @@ export function useWebUpdateChecker() {
   const releaseNotes = ref<string | null>(null)
   const error = ref<string | null>(null)
   const dismissed = ref(
-    typeof sessionStorage !== 'undefined' && sessionStorage.getItem('update-dismissed') === 'true',
+    typeof sessionStorage !== 'undefined' && sessionStorage.getItem('update-dismissed') === 'true'
   )
 
   function dismiss() {
@@ -82,6 +82,6 @@ export function useWebUpdateChecker() {
     dismissed,
     dismiss,
     checkForUpdates,
-    init,
+    init
   }
 }

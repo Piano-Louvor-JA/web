@@ -23,17 +23,26 @@ import { createHash } from 'node:crypto'
 type ManifestEntry = { file: string; table: string; path: string; hash: string }
 const md5Hex = (bytes: Uint8Array): string => createHash('md5').update(bytes).digest('hex')
 
-async function makeZip(entries: Record<string, unknown>, kind: 'catalog' | 'bible' = 'catalog'): Promise<Uint8Array> {
+async function makeZip(
+  entries: Record<string, unknown>,
+  kind: 'catalog' | 'bible' = 'catalog'
+): Promise<Uint8Array> {
   const { strToU8, zipSync } = await import('fflate')
   const files: Record<string, Uint8Array> = {}
   for (const [name, value] of Object.entries(entries)) {
     files[name] = strToU8(typeof value === 'string' ? value : JSON.stringify(value))
   }
-  files['_bundle_manifest.json'] = strToU8(JSON.stringify({
-    schema_version: 1,
-    kind,
-    files: Object.keys(entries).map((name) => ({ name, bytes: files[name].length, sha256: createHash('sha256').update(files[name]).digest('hex') })),
-  }))
+  files['_bundle_manifest.json'] = strToU8(
+    JSON.stringify({
+      schema_version: 1,
+      kind,
+      files: Object.keys(entries).map((name) => ({
+        name,
+        bytes: files[name].length,
+        sha256: createHash('sha256').update(files[name]).digest('hex')
+      }))
+    })
+  )
   return new Uint8Array(zipSync(files, { level: 0 }))
 }
 
@@ -41,7 +50,7 @@ async function makeZip(entries: Record<string, unknown>, kind: 'catalog' | 'bibl
 async function scenario(
   catalogFiles: Record<string, unknown>,
   bibleFiles: Record<string, unknown>,
-  opts: { dropCatalogEntry?: string; corruptCatalog?: string } = {},
+  opts: { dropCatalogEntry?: string; corruptCatalog?: string } = {}
 ): Promise<{ manifest: ManifestEntry[]; catalogZip: Uint8Array; bibleZip: Uint8Array }> {
   const catalogZip = await makeZip(catalogFiles, 'catalog')
   const bibleZip = await makeZip(bibleFiles, 'bible')
@@ -49,14 +58,21 @@ async function scenario(
   const { strToU8 } = await import('fflate')
   const entryFor = (file: string, value: unknown): ManifestEntry => {
     const bytes = strToU8(typeof value === 'string' ? value : JSON.stringify(value))
-    return { file, table: file.replace(/\.json$/, ''), path: `/db/${file.replace(/\.json$/, '')}`, hash: md5Hex(bytes) }
+    return {
+      file,
+      table: file.replace(/\.json$/, ''),
+      path: `/db/${file.replace(/\.json$/, '')}`,
+      hash: md5Hex(bytes)
+    }
   }
   let manifest: ManifestEntry[] = [
     ...Object.entries(catalogFiles).map(([f, v]) => entryFor(f, v)),
-    ...Object.entries(bibleFiles).map(([f, v]) => entryFor(f, v)),
+    ...Object.entries(bibleFiles).map(([f, v]) => entryFor(f, v))
   ]
   if (opts.corruptCatalog) {
-    manifest = manifest.map((e) => (e.file === opts.corruptCatalog ? { ...e, hash: md5Hex(strToU8('adulterado')) } : e))
+    manifest = manifest.map((e) =>
+      e.file === opts.corruptCatalog ? { ...e, hash: md5Hex(strToU8('adulterado')) } : e
+    )
   }
   if (opts.dropCatalogEntry) {
     manifest = manifest.filter((e) => e.file !== opts.dropCatalogEntry)
@@ -67,7 +83,7 @@ async function scenario(
 function zipResponse(bytes: Uint8Array, status = 200, headers: Record<string, string> = {}) {
   return new Response(bytes as unknown as ArrayBuffer, {
     status,
-    headers: { 'Content-Type': 'application/zip', ...headers },
+    headers: { 'Content-Type': 'application/zip', ...headers }
   })
 }
 
@@ -99,7 +115,9 @@ class MemoryStorage implements Storage {
 }
 
 let localStorageMock: MemoryStorage
-let fetchMock: ReturnType<typeof vi.fn<(input: string | URL, init?: RequestInit) => Promise<Response>>>
+let fetchMock: ReturnType<
+  typeof vi.fn<(input: string | URL, init?: RequestInit) => Promise<Response>>
+>
 let warnSpy: ReturnType<typeof vi.spyOn>
 
 type BundleSync = typeof import('./bundle-sync')
@@ -116,7 +134,7 @@ async function prime(
     cache?: Record<string, unknown>
     envBundles?: string
     envDatabase?: string
-  } = {},
+  } = {}
 ): Promise<void> {
   void bs
   if (opts.envBundles !== undefined) vi.stubEnv('VITE_URL_BUNDLES', opts.envBundles)
@@ -127,7 +145,10 @@ async function prime(
     }
   }
   if (opts.cache) {
-    const snapshots: Record<'catalog' | 'bible', Record<string, string>> = { catalog: {}, bible: {} }
+    const snapshots: Record<'catalog' | 'bible', Record<string, string>> = {
+      catalog: {},
+      bible: {}
+    }
     for (const [k, v] of Object.entries(opts.cache)) {
       const kind: 'catalog' | 'bible' = k.startsWith('bible_') ? 'bible' : 'catalog'
       snapshots[kind][k] = JSON.stringify(v)
@@ -160,20 +181,21 @@ const SCHEMA_2 = (digest: string, checkedAt = Date.now(), appliedAt = checkedAt)
   manifestDigest: digest,
   checkedAtEpochMs: checkedAt,
   appliedAtEpochMs: appliedAt,
-  schema: 2,
+  schema: 2
 })
 
 const MIN_CATALOG = {
   'pt_categories.json': [{ id: 1 }],
   'pt_musics.json': [{ id_music: 1 }],
-  'config.json': { version: 1 },
+  'config.json': { version: 1 }
 }
 const MIN_BIBLE = { 'bible_10_100_1.json': { 1: 'No princípio' } }
 
 function wireFetch(manifest: unknown, catalogZip: Uint8Array, bibleZip: Uint8Array): void {
   fetchMock.mockImplementation((input: string | URL): Promise<Response> => {
     const url = String(input)
-    if (url.endsWith('/db/manifest')) return Promise.resolve(new Response(JSON.stringify(manifest), { status: 200 }))
+    if (url.endsWith('/db/manifest'))
+      return Promise.resolve(new Response(JSON.stringify(manifest), { status: 200 }))
     if (url.endsWith('/db/catalog-bundle')) return Promise.resolve(zipResponse(catalogZip))
     if (url.endsWith('/db/bible-bundle')) return Promise.resolve(zipResponse(bibleZip))
     return Promise.reject(new Error(`URL inesperada: ${url}`))
@@ -197,22 +219,40 @@ describe('bundle-sync — parseManifest entry-wise (ADR-09 / RF-19)', () => {
     ['não é array', { schema: 1 }],
     ['array vazio', []],
     ['entry não é objeto', [1]],
-    ['hash não MD5', [{ file: 'pt_musics.json', table: 'pt_musics', path: '/db/pt_musics', hash: 'XYZ' }]],
-    ['file duplicado', [
-      { file: 'pt_musics.json', table: 'pt_musics', path: '/db/pt_musics', hash: 'a'.repeat(32) },
-      { file: 'pt_musics.json', table: 'pt_musics', path: '/db/pt_musics', hash: 'a'.repeat(32) },
-    ]],
-    ['file com traversal', [{ file: '../evil.json', table: 'evil', path: '/db/evil', hash: 'a'.repeat(32) }]],
-    ['file sem .json', [{ file: 'pt_musics', table: 'pt_musics', path: '/db/pt_musics', hash: 'a'.repeat(32) }]],
-    ['hash uppercase', [{ file: 'pt_musics.json', table: 'pt_musics', path: '/db/pt_musics', hash: 'A'.repeat(32) }]],
-    ['campos faltando', [{ file: 'pt_musics.json', hash: 'a'.repeat(32) }]],
-  ])('manifest inválido (%s) → sync aborta, 1 request só (0 ZIP)', async (_label: string, manifest: unknown) => {
-    fetchMock.mockResolvedValue(new Response(JSON.stringify(manifest), { status: 200 }))
-    const bs = await load()
-    const result = await bs.checkForUpdates({ force: true })
-    expect(result.ok).toBe(false)
-    expect(fetchMock).toHaveBeenCalledTimes(1)
-  })
+    [
+      'hash não MD5',
+      [{ file: 'pt_musics.json', table: 'pt_musics', path: '/db/pt_musics', hash: 'XYZ' }]
+    ],
+    [
+      'file duplicado',
+      [
+        { file: 'pt_musics.json', table: 'pt_musics', path: '/db/pt_musics', hash: 'a'.repeat(32) },
+        { file: 'pt_musics.json', table: 'pt_musics', path: '/db/pt_musics', hash: 'a'.repeat(32) }
+      ]
+    ],
+    [
+      'file com traversal',
+      [{ file: '../evil.json', table: 'evil', path: '/db/evil', hash: 'a'.repeat(32) }]
+    ],
+    [
+      'file sem .json',
+      [{ file: 'pt_musics', table: 'pt_musics', path: '/db/pt_musics', hash: 'a'.repeat(32) }]
+    ],
+    [
+      'hash uppercase',
+      [{ file: 'pt_musics.json', table: 'pt_musics', path: '/db/pt_musics', hash: 'A'.repeat(32) }]
+    ],
+    ['campos faltando', [{ file: 'pt_musics.json', hash: 'a'.repeat(32) }]]
+  ])(
+    'manifest inválido (%s) → sync aborta, 1 request só (0 ZIP)',
+    async (_label: string, manifest: unknown) => {
+      fetchMock.mockResolvedValue(new Response(JSON.stringify(manifest), { status: 200 }))
+      const bs = await load()
+      const result = await bs.checkForUpdates({ force: true })
+      expect(result.ok).toBe(false)
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+    }
+  )
 })
 
 describe('bundle-sync — gate condicional por digest (ADR-09 / RF-20)', () => {
@@ -223,14 +263,18 @@ describe('bundle-sync — gate condicional por digest (ADR-09 / RF-20)', () => {
     const digest = await bs.manifestDigest(catalogEntries)
     const canonical = [...catalogEntries]
       .sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0))
-      .map((e) => `${e.file}\t${e.hash}\n`).join('')
+      .map((e) => `${e.file}\t${e.hash}\n`)
+      .join('')
     expect(digest).toBe(createHash('sha256').update(canonical).digest('hex'))
     expect(digest).toMatch(/^[a-f0-9]{64}$/)
     // ordem de entrada não muda o digest
     const shuffled = await bs.manifestDigest([...catalogEntries].reverse())
     expect(shuffled).toBe(digest)
     // um hash mudando muda o digest
-    const altered = await bs.manifestDigest([{ ...catalogEntries[0], hash: 'f'.repeat(32) }, ...catalogEntries.slice(1)])
+    const altered = await bs.manifestDigest([
+      { ...catalogEntries[0], hash: 'f'.repeat(32) },
+      ...catalogEntries.slice(1)
+    ])
     expect(altered).not.toBe(digest)
   })
 
@@ -253,8 +297,8 @@ describe('bundle-sync — gate condicional por digest (ADR-09 / RF-20)', () => {
     await prime(bs, {
       state: {
         catalog: SCHEMA_2(catDigest, Date.now() - 25 * 60 * 60 * 1000, appliedAt),
-        bible: SCHEMA_2(bibDigest, Date.now() - 25 * 60 * 60 * 1000, appliedAt),
-      },
+        bible: SCHEMA_2(bibDigest, Date.now() - 25 * 60 * 60 * 1000, appliedAt)
+      }
     })
     fetchMock.mockResolvedValue(new Response(JSON.stringify(manifest), { status: 200 }))
     const result = await bs.checkForUpdates()
@@ -273,7 +317,8 @@ describe('bundle-sync — cold/changed e validação entry-wise (ADR-10 / RF-21)
     const { manifest, catalogZip, bibleZip } = await scenario(MIN_CATALOG, MIN_BIBLE)
     fetchMock.mockImplementation((input: string | URL): Promise<Response> => {
       const url = String(input)
-      if (url.endsWith('/db/manifest')) return Promise.resolve(new Response(JSON.stringify(manifest), { status: 200 }))
+      if (url.endsWith('/db/manifest'))
+        return Promise.resolve(new Response(JSON.stringify(manifest), { status: 200 }))
       if (url.endsWith('/db/catalog-bundle')) {
         // estado ainda não pode existir ANTES do commit
         expect(localStorageMock.getItem('piano:bundle-sync:state:catalog')).toBeNull()
@@ -293,7 +338,9 @@ describe('bundle-sync — cold/changed e validação entry-wise (ADR-10 / RF-21)
   })
 
   it('um arquivo com MD5 divergente do manifest → invalida o ZIP INTEIRO', async () => {
-    const { manifest, catalogZip, bibleZip } = await scenario(MIN_CATALOG, MIN_BIBLE, { corruptCatalog: 'pt_musics.json' })
+    const { manifest, catalogZip, bibleZip } = await scenario(MIN_CATALOG, MIN_BIBLE, {
+      corruptCatalog: 'pt_musics.json'
+    })
     wireFetch(manifest, catalogZip, bibleZip)
     const bs = await load()
     const result = await bs.checkForUpdates({ force: true })
@@ -307,10 +354,13 @@ describe('bundle-sync — cold/changed e validação entry-wise (ADR-10 / RF-21)
   it('entry do subset ausente no ZIP (incompleto) → invalida', async () => {
     // ZIP sem pt_categories.json que o manifest anuncia
     const { manifest, bibleZip } = await scenario(MIN_CATALOG, MIN_BIBLE)
-    const partial = await makeZip({
-      'pt_musics.json': [{ id_music: 1 }],
-      'config.json': { version: 1 },
-    }, 'catalog')
+    const partial = await makeZip(
+      {
+        'pt_musics.json': [{ id_music: 1 }],
+        'config.json': { version: 1 }
+      },
+      'catalog'
+    )
     wireFetch(manifest, partial, bibleZip)
     const bs = await load()
     const result = await bs.checkForUpdates({ force: true })
@@ -329,15 +379,20 @@ describe('bundle-sync — cold/changed e validação entry-wise (ADR-10 / RF-21)
   })
 
   it('essenciais ausentes no catalog ZIP (config) → invalida', async () => {
-    const { manifest, catalogZip: noConfig, bibleZip } = await scenario(
-      { 'pt_musics.json': [], 'pt_categories.json': [] }, MIN_BIBLE,
-    )
+    const {
+      manifest,
+      catalogZip: noConfig,
+      bibleZip
+    } = await scenario({ 'pt_musics.json': [], 'pt_categories.json': [] }, MIN_BIBLE)
     wireFetch(manifest, noConfig, bibleZip)
     const bs = await load()
     const result = await bs.checkForUpdates({ force: true })
     expect(result.ok).toBe(false)
     expect(localStorageMock.getItem('piano:bundle:catalog')).toBeNull()
-    expect(warnSpy).toHaveBeenCalledWith('[bundle-sync] catalog indisponível', expect.objectContaining({ message: 'bundle-essential-missing:config' }))
+    expect(warnSpy).toHaveBeenCalledWith(
+      '[bundle-sync] catalog indisponível',
+      expect.objectContaining({ message: 'bundle-essential-missing:config' })
+    )
   })
 
   it('ZIP truncado → bundle rejeitado, cache anterior intacto (ADR-03)', async () => {
@@ -346,7 +401,8 @@ describe('bundle-sync — cold/changed e validação entry-wise (ADR-10 / RF-21)
     const { manifest } = await scenario(MIN_CATALOG, MIN_BIBLE)
     fetchMock.mockImplementation((input: string | URL): Promise<Response> => {
       const url = String(input)
-      if (url.endsWith('/db/manifest')) return Promise.resolve(new Response(JSON.stringify(manifest), { status: 200 }))
+      if (url.endsWith('/db/manifest'))
+        return Promise.resolve(new Response(JSON.stringify(manifest), { status: 200 }))
       return Promise.resolve(zipResponse(new Uint8Array([0x50, 0x4b, 0x03, 0x04, 1, 2, 3])))
     })
     const result = await bs.checkForUpdates({ force: true })
@@ -366,7 +422,9 @@ describe('bundle-sync — cold/changed e validação entry-wise (ADR-10 / RF-21)
     const result = await bs.checkForUpdates({ force: true })
     spy.mockRestore()
     expect(result.ok).toBe(false)
-    expect(JSON.parse(localStorageMock.getItem('piano:bundle-sync:state:catalog') ?? '')).toEqual(old)
+    expect(JSON.parse(localStorageMock.getItem('piano:bundle-sync:state:catalog') ?? '')).toEqual(
+      old
+    )
     expect(await bs.readCachedBundleJson('catalog', 'pt_musics')).toEqual([{ id_music: 1 }])
   })
 })
@@ -396,7 +454,9 @@ describe('bundle-sync — erros e fallback lazy (ADR-03)', () => {
     vi.useFakeTimers()
     try {
       const bs = await load()
-      fetchMock.mockResolvedValue(new Response('{}', { status: 429, headers: { 'Retry-After': '120' } }))
+      fetchMock.mockResolvedValue(
+        new Response('{}', { status: 429, headers: { 'Retry-After': '120' } })
+      )
       const result = await bs.checkForUpdates({ force: true })
       expect(result.ok).toBe(false)
       expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -436,7 +496,11 @@ describe('bundle-sync — origem dos bundles (ADR-11 / RF-22)', () => {
 
   it('nenhuma URL é tomada do payload (path/table hostis ignorados)', async () => {
     const { manifest, catalogZip, bibleZip } = await scenario(MIN_CATALOG, MIN_BIBLE)
-    const hostile = manifest.map((e, i) => (i === 0 ? { ...e, path: 'https://evil.example/db/pt_musics', table: 'https://evil.example' } : e))
+    const hostile = manifest.map((e, i) =>
+      i === 0
+        ? { ...e, path: 'https://evil.example/db/pt_musics', table: 'https://evil.example' }
+        : e
+    )
     wireFetch(hostile, catalogZip, bibleZip)
     const bs = await load()
     await bs.checkForUpdates({ force: true })
@@ -451,16 +515,21 @@ describe('bundle-sync — chaves bible 3 segmentos e paridade de leitura (RF-03/
       'pt_bible_book.json': [{ id_bible_book: 1, name: 'Gênesis' }],
       'pt_musics.json': [],
       'pt_categories.json': [],
-      'config.json': {},
+      'config.json': {}
     }
-    const bibleFiles = { 'bible_10_100_1.json': { 1: 'No princípio' }, 'bible_10_100_2.json': { 1: 'v2' } }
+    const bibleFiles = {
+      'bible_10_100_1.json': { 1: 'No princípio' },
+      'bible_10_100_2.json': { 1: 'v2' }
+    }
     const { manifest, catalogZip, bibleZip } = await scenario(catalogFiles, bibleFiles)
     wireFetch(manifest, catalogZip, bibleZip)
     const bs = await load()
     const result = await bs.checkForUpdates({ force: true })
     expect(result.ok).toBe(true)
     expect(await bs.readCachedBundleJson('bible', 'bible_10_100_1')).toEqual({ 1: 'No princípio' })
-    expect(await bs.readCachedBundleJson('catalog', 'pt_bible_book')).toEqual([{ id_bible_book: 1, name: 'Gênesis' }])
+    expect(await bs.readCachedBundleJson('catalog', 'pt_bible_book')).toEqual([
+      { id_bible_book: 1, name: 'Gênesis' }
+    ])
   })
 
   it('cache de bundle persistente alimenta a leitura sem request', async () => {
@@ -479,7 +548,7 @@ describe('bundle-sync — proteção de dados e recuperação de falhas', () => 
     { file: 'pt_musics.json', hash: 4, table: 'x', path: '/x' },
     { file: 'pt_musics.json', hash: 'a'.repeat(32), table: 'x', path: 4 },
     null,
-    [],
+    []
   ])('rejeita campos inválidos do manifest sem baixar ZIP', async (entry) => {
     const bs = await load()
     fetchMock.mockResolvedValue(new Response(JSON.stringify([entry])))
@@ -491,13 +560,22 @@ describe('bundle-sync — proteção de dados e recuperação de falhas', () => 
     const { manifest } = await scenario(MIN_CATALOG, MIN_BIBLE)
     const bs = await load()
     expect(bs.parseManifest(manifest.filter((e) => !e.file.startsWith('bible_')))).toBeNull()
-    expect(bs.parseManifest([...manifest, { file: 'unused.json', hash: 'a'.repeat(32), table: 'unused', path: '/unused' }])).toEqual(bs.parseManifest(manifest))
+    expect(
+      bs.parseManifest([
+        ...manifest,
+        { file: 'unused.json', hash: 'a'.repeat(32), table: 'unused', path: '/unused' }
+      ])
+    ).toEqual(bs.parseManifest(manifest))
   })
 
   it('digest contabiliza todas as linhas recebidas, inclusive entradas iguais', async () => {
     const bs = await load()
     const entry = { file: 'config.json', hash: 'a'.repeat(32) }
-    expect(await bs.manifestDigest([entry, entry])).toBe(createHash('sha256').update(`config.json\t${entry.hash}\nconfig.json\t${entry.hash}\n`).digest('hex'))
+    expect(await bs.manifestDigest([entry, entry])).toBe(
+      createHash('sha256')
+        .update(`config.json\t${entry.hash}\nconfig.json\t${entry.hash}\n`)
+        .digest('hex')
+    )
   })
 
   it('estado e conteúdo corrompidos são recuperáveis sem quebrar a leitura', async () => {
@@ -513,9 +591,15 @@ describe('bundle-sync — proteção de dados e recuperação de falhas', () => 
 
   it('falha de rede sem Error preserva digest aplicado e registra tentativa', async () => {
     const bs = await load()
-    await prime(bs, { state: { catalog: SCHEMA_2('a'.repeat(64), 1, 1) }, cache: { config: { version: 1 } } })
+    await prime(bs, {
+      state: { catalog: SCHEMA_2('a'.repeat(64), 1, 1) },
+      cache: { config: { version: 1 } }
+    })
     fetchMock.mockRejectedValue('offline')
-    expect(await bs.checkForUpdates({ force: true })).toEqual({ ok: false, reason: 'manifest-network-error' })
+    expect(await bs.checkForUpdates({ force: true })).toEqual({
+      ok: false,
+      reason: 'manifest-network-error'
+    })
     const state = JSON.parse(localStorageMock.getItem('piano:bundle-sync:state:catalog')!)
     expect(state.manifestDigest).toBe('a'.repeat(64))
     expect(state.appliedAtEpochMs).toBe(1)
@@ -527,33 +611,61 @@ describe('bundle-sync — proteção de dados e recuperação de falhas', () => 
     fetchMock.mockResolvedValue(jsonStatusResponse(503))
     const bs = await load()
     await bs.checkForUpdates({ force: true })
-    expect(fetchMock).toHaveBeenCalledWith(expect.any(String), { headers: { 'Api-Token': 'test-bundle-token' } })
+    expect(fetchMock).toHaveBeenCalledWith(expect.any(String), {
+      headers: { 'Api-Token': 'test-bundle-token' }
+    })
     vi.stubEnv('VITE_API_TOKEN', '')
     fetchMock.mockClear()
     await bs.checkForUpdates({ force: true })
     expect(fetchMock).toHaveBeenCalledWith(expect.any(String), { headers: undefined })
   })
 
-  it.each(['status', 'missing-type', 'wrong-type'])('resposta de ZIP inválida (%s) preserva cache', async (variant) => {
-    const bs = await load()
-    await prime(bs, { cache: { config: { version: 0 } } })
-    const { manifest, catalogZip, bibleZip } = await scenario(MIN_CATALOG, MIN_BIBLE)
-    wireFetch(manifest, catalogZip, bibleZip)
-    const normal = fetchMock.getMockImplementation()!
-    fetchMock.mockImplementation((input, init) => String(input).endsWith('/db/catalog-bundle')
-      ? Promise.resolve(variant === 'status' ? jsonStatusResponse(503) : new Response(catalogZip as unknown as ArrayBuffer, { headers: variant === 'wrong-type' ? { 'Content-Type': 'text/plain' } : {} }))
-      : normal(input, init))
-    expect((await bs.checkForUpdates({ force: true })).ok).toBe(false)
-    expect(await bs.readCachedBundleJson('catalog', 'config')).toEqual({ version: 0 })
-  })
+  it.each(['status', 'missing-type', 'wrong-type'])(
+    'resposta de ZIP inválida (%s) preserva cache',
+    async (variant) => {
+      const bs = await load()
+      await prime(bs, { cache: { config: { version: 0 } } })
+      const { manifest, catalogZip, bibleZip } = await scenario(MIN_CATALOG, MIN_BIBLE)
+      wireFetch(manifest, catalogZip, bibleZip)
+      const normal = fetchMock.getMockImplementation()!
+      fetchMock.mockImplementation((input, init) =>
+        String(input).endsWith('/db/catalog-bundle')
+          ? Promise.resolve(
+              variant === 'status'
+                ? jsonStatusResponse(503)
+                : new Response(catalogZip as unknown as ArrayBuffer, {
+                    headers: variant === 'wrong-type' ? { 'Content-Type': 'text/plain' } : {}
+                  })
+            )
+          : normal(input, init)
+      )
+      expect((await bs.checkForUpdates({ force: true })).ok).toBe(false)
+      expect(await bs.readCachedBundleJson('catalog', 'config')).toEqual({ version: 0 })
+    }
+  )
 
-  it.each(['missing-manifest', 'invalid-manifest', 'wrong-schema', '/unsafe.json', '../unsafe.json', 'unsafe\\file.json', 'invalid-json'])('ZIP rejeitado (%s) mantém snapshot anterior', async (variant) => {
+  it.each([
+    'missing-manifest',
+    'invalid-manifest',
+    'wrong-schema',
+    '/unsafe.json',
+    '../unsafe.json',
+    'unsafe\\file.json',
+    'invalid-json'
+  ])('ZIP rejeitado (%s) mantém snapshot anterior', async (variant) => {
     const { strToU8, zipSync } = await import('fflate')
     const bs = await load()
     await prime(bs, { cache: { config: { version: 0 } } })
     const { manifest, bibleZip } = await scenario(MIN_CATALOG, MIN_BIBLE)
-    const files: Record<string, Uint8Array> = Object.fromEntries(Object.entries(MIN_CATALOG).map(([name, value]) => [name, strToU8(JSON.stringify(value))]))
-    if (variant !== 'missing-manifest') files['_bundle_manifest.json'] = strToU8(variant === 'invalid-manifest' ? '{' : JSON.stringify({ schema_version: variant === 'wrong-schema' ? 2 : 1, kind: 'catalog' }))
+    const files: Record<string, Uint8Array> = Object.fromEntries(
+      Object.entries(MIN_CATALOG).map(([name, value]) => [name, strToU8(JSON.stringify(value))])
+    )
+    if (variant !== 'missing-manifest')
+      files['_bundle_manifest.json'] = strToU8(
+        variant === 'invalid-manifest'
+          ? '{'
+          : JSON.stringify({ schema_version: variant === 'wrong-schema' ? 2 : 1, kind: 'catalog' })
+      )
     if (variant.endsWith('unsafe.json') || variant.includes('\\')) files[variant] = strToU8('{}')
     if (variant === 'invalid-json') files['pt_musics.json'] = strToU8('{')
     wireFetch(manifest, new Uint8Array(zipSync(files)), bibleZip)

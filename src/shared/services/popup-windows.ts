@@ -9,25 +9,18 @@ import {
   requestWindowManagementPermission,
   resolveBoundsForSlot,
   saveSlotBounds,
-  scheduleRestoreOnWindow,
+  scheduleRestoreOnWindow
 } from '@shared/services/popup-layout'
 import {
   getPopupCount,
   getProjectionFullscreenMode,
-  getTargetPopupSlots,
+  getTargetPopupSlots
 } from '@shared/services/projection-preferences'
 import { getPopupRoute, POPUP_ROUTABLE_MODULES, type PopupRoutableModule } from './popup-routing'
 import { excludeOperatorSlots, loadSlotAssignments } from '@shared/services/slot-monitors'
-import {
-  getBrowserItem,
-  setBrowserItem,
-} from '@shared/services/browser-storage'
+import { getBrowserItem, setBrowserItem } from '@shared/services/browser-storage'
 
-import {
-  getPopupRefs,
-  setPopupRefs,
-  type PopupWindowRef,
-} from './popup-registry'
+import { getPopupRefs, setPopupRefs, type PopupWindowRef } from './popup-registry'
 
 export const POPUP_STATE_CHANNEL = 'louvorja-popup-state'
 export const LITURGY_CONTROL_WINDOW_NAME = 'LiturgyWebControl'
@@ -57,7 +50,8 @@ function primeElectronDisplays(): void {
 
 /** Mapeia slot atribuído (screenId "left:top") → displayId do Electron. */
 function electronMonitorIdForSlot(slotId: string): number | null {
-  if (!(window as unknown as { louvorja?: LouvorjaElectronBridge }).louvorja?.isElectron) return null
+  if (!(window as unknown as { louvorja?: LouvorjaElectronBridge }).louvorja?.isElectron)
+    return null
   const screenId = loadSlotAssignments()[slotId]
   if (!screenId) return null
   const [leftRaw, topRaw] = screenId.split(':')
@@ -112,13 +106,13 @@ function closeLocalScreenRefs(): void {
 function buildPopupUrl(
   slot: number,
   moduleId?: string,
-  role: 'screen' | 'control' = 'screen',
+  role: 'screen' | 'control' = 'screen'
 ): string {
   const base = import.meta.env.BASE_URL ?? '/'
   const normalizedBase = base.endsWith('/') ? base : `${base}/`
   const params = new URLSearchParams({
     slot: String(slot),
-    role,
+    role
   })
   const module = moduleId || getActiveModule()
   if (module) params.set('module', module)
@@ -130,7 +124,7 @@ function buildControlUrl(moduleId: string): string {
   const normalizedBase = base.endsWith('/') ? base : `${base}/`
   const params = new URLSearchParams({
     module: moduleId,
-    role: 'control',
+    role: 'control'
   })
   return `${normalizedBase}popup?${params.toString()}`
 }
@@ -140,14 +134,13 @@ function openPopupWindow(slot: number, moduleId?: string): PopupWindowRef | null
   // NATIVO no display certo (main.mjs: borderless + setBounds + alwaysOnTop).
   // Path web (requestFullscreen) continua como fallback do browser puro.
   const monitorId = electronMonitorIdForSlot(String(slot))
-  const features = monitorId != null
-    ? `${getOpenFeatures(slot)},monitor=${monitorId}`
-    : getOpenFeatures(slot)
+  const features =
+    monitorId != null ? `${getOpenFeatures(slot)},monitor=${monitorId}` : getOpenFeatures(slot)
 
   const win = window.open(
     buildPopupUrl(slot, moduleId, 'screen'),
     getPopupSlotId(slot),
-    features,
+    features
   ) as PopupWindowRef | null
 
   if (win) {
@@ -196,9 +189,7 @@ function broadcastState(payload: PopupSyncPayload): void {
 function syncStateTo(popup: PopupWindowRef | null | undefined): void {
   if (!popup || popup.closed) return
 
-  const payloads: PopupSyncPayload[] = [
-    { param: 'popup_module', value: getActiveModule() },
-  ]
+  const payloads: PopupSyncPayload[] = [{ param: 'popup_module', value: getActiveModule() }]
 
   payloads.forEach((payload) => {
     try {
@@ -242,7 +233,7 @@ function requestBoundsReport(popup: PopupWindowRef): void {
   try {
     popup.postMessage(
       { action: 'report-bounds' } satisfies PopupActionPayload,
-      window.location.origin,
+      window.location.origin
     )
   } catch (error) {
     console.log(error)
@@ -257,15 +248,12 @@ function saveOpenPopupLayouts(): void {
   })
 }
 
-function ensurePopups(
-  moduleId?: string,
-  slotOverride?: number[],
-): PopupWindowRef[] {
+function ensurePopups(moduleId?: string, slotOverride?: number[]): PopupWindowRef[] {
   const availableCount = getPopupCount()
   // Operador é uma tela de controle, nunca destino de projeção. Ao clicar
   // Projetar, abre imediatamente TODOS os slots selecionados restantes.
   const targetSlots = excludeOperatorSlots(slotOverride ?? getTargetPopupSlots()).filter(
-    (slot) => slot >= 1 && slot <= availableCount,
+    (slot) => slot >= 1 && slot <= availableCount
   )
   let popups = getPopupRefs()
 
@@ -299,7 +287,7 @@ function ensurePopups(
   const openSlots = new Set(
     popups
       .map((popup) => popup.__popupSlot)
-      .filter((slot): slot is number => typeof slot === 'number' && slot > 0),
+      .filter((slot): slot is number => typeof slot === 'number' && slot > 0)
   )
 
   for (const slot of targetSlots) {
@@ -313,7 +301,7 @@ function ensurePopups(
 
   popups = persistPopups(
     // Janelas preservadas pertencem a targetSlots; as novas recebem slot ao abrir.
-    [...popups].sort((a, b) => a.__popupSlot! - b.__popupSlot!),
+    [...popups].sort((a, b) => a.__popupSlot! - b.__popupSlot!)
   )
 
   popups.forEach((popup) => {
@@ -366,7 +354,7 @@ export function openLiturgyControlWindow(moduleId = 'liturgy-web'): boolean {
   const win = window.open(
     buildControlUrl(moduleId),
     LITURGY_CONTROL_WINDOW_NAME,
-    getControlOpenFeatures(),
+    getControlOpenFeatures()
   ) as PopupWindowRef | null
 
   if (!win) {
@@ -401,7 +389,7 @@ export function closeLiturgyControlWindow(): void {
 
 export async function openPopupModule(
   moduleId: string,
-  options?: { slots?: number[] },
+  options?: { slots?: number[] }
 ): Promise<boolean> {
   // Define o módulo antes de abrir, para a popup ler no boot (URL + storage).
   setActiveModule(moduleId)
@@ -491,7 +479,7 @@ export function syncPopupWindows(): PopupWindowRef[] {
 
 export function handlePopupBoundsMessage(
   slotId: string,
-  bounds: Parameters<typeof saveSlotBounds>[1],
+  bounds: Parameters<typeof saveSlotBounds>[1]
 ): void {
   saveSlotBounds(slotId, bounds)
 }

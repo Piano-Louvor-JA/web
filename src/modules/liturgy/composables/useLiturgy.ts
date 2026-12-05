@@ -8,10 +8,7 @@ import type { MediaPlaybackMode } from '@modules/media/types/media'
 import { appConfirm } from '@shared/composables/useAppConfirm'
 
 import { formatMomentDuration } from '../services/liturgy-item-helpers'
-import {
-  decodeJaBytes,
-  parseJaLiturgy,
-} from '../services/liturgy-ja-import'
+import { decodeJaBytes, parseJaLiturgy } from '../services/liturgy-ja-import'
 import { useLiturgyStore } from '../stores/useLiturgyStore'
 import { useScheduledStore } from '../stores/useScheduledStore'
 import type { LiturgyDayKey } from '../types/liturgy'
@@ -59,7 +56,7 @@ export function useLiturgy() {
     filteredMusic,
     selectedMusic,
     musicCatalogEmpty,
-    musicList,
+    musicList
   } = storeToRefs(store)
 
   const { lyricOpen, lyricDoc, isLoadingLyric } = storeToRefs(albumsStore)
@@ -78,7 +75,7 @@ export function useLiturgy() {
     () => currentStartTime.value,
     () => currentEndTime.value,
     () => countdownRunning.value,
-    () => sessionStartedAt.value,
+    () => sessionStartedAt.value
   )
 
   let syncTimer: number | null = null
@@ -112,17 +109,20 @@ export function useLiturgy() {
   const startLabels = computed(() => currentItems.value.map(() => '—'))
 
   const durationLabels = computed(() =>
-    currentItems.value.map((item) => formatMomentDuration(item.durationMs)),
+    currentItems.value.map((item) => formatMomentDuration(item.durationMs))
   )
 
   async function confirmClearLiturgy() {
     if (currentItems.value.length === 0 || deletionLocked.value) return
-    if (!await appConfirm({
-      title: t('liturgy.clearLiturgy'),
-      message: t('liturgy.messages.confirmClear'),
-      confirmLabel: t('liturgy.ok'),
-      danger: true,
-    })) return
+    if (
+      !(await appConfirm({
+        title: t('liturgy.clearLiturgy'),
+        message: t('liturgy.messages.confirmClear'),
+        confirmLabel: t('liturgy.ok'),
+        danger: true
+      }))
+    )
+      return
     store.clearAllItems()
   }
 
@@ -133,23 +133,29 @@ export function useLiturgy() {
       item?.type === 'category'
         ? t('liturgy.messages.confirmDeleteCategory')
         : t('liturgy.messages.confirmDelete')
-    if (!await appConfirm({
-      title: t('liturgy.editItem'),
-      message,
-      confirmLabel: t('liturgy.ok'),
-      danger: true,
-    })) return
+    if (
+      !(await appConfirm({
+        title: t('liturgy.editItem'),
+        message,
+        confirmLabel: t('liturgy.ok'),
+        danger: true
+      }))
+    )
+      return
     store.removeItem(index)
   }
 
   async function confirmRemoveCustom(index: number) {
     const name = customLiturgies.value[index]?.name ?? ''
-    if (!await appConfirm({
-      title: t('liturgy.clearLiturgy'),
-      message: t('liturgy.messages.confirmDeleteCustom', { name }),
-      confirmLabel: t('liturgy.ok'),
-      danger: true,
-    })) return
+    if (
+      !(await appConfirm({
+        title: t('liturgy.clearLiturgy'),
+        message: t('liturgy.messages.confirmDeleteCustom', { name }),
+        confirmLabel: t('liturgy.ok'),
+        danger: true
+      }))
+    )
+      return
     store.removeCustomLiturgy(index)
   }
 
@@ -213,31 +219,31 @@ export function useLiturgy() {
       await appConfirm({
         title: t('liturgy.importJa'),
         message: t('liturgy.importJaReadError'),
-        confirmLabel: t('liturgy.ok'),
+        confirmLabel: t('liturgy.ok')
       })
       return
     }
-    let parsed
+    let parsed: ReturnType<typeof parseJaLiturgy> | undefined
     try {
       parsed = parseJaLiturgy(decodeJaBytes(bytes))
     } catch {
       await appConfirm({
         title: t('liturgy.importJa'),
         message: t('liturgy.importJaInvalid'),
-        confirmLabel: t('liturgy.ok'),
+        confirmLabel: t('liturgy.ok')
       })
       return
     }
     const duplicates = store.countJaDuplicates(parsed)
     let mode: 'merge' | 'overwrite' = 'merge'
     if (duplicates > 0) {
-      mode = await appConfirm({
+      mode = (await appConfirm({
         title: t('liturgy.importJaOverwriteTitle'),
         message: t('liturgy.importJaOverwriteAsk', { count: duplicates }),
         confirmLabel: t('liturgy.importJaOverwrite'),
         cancelLabel: t('liturgy.importJaKeep'),
-        danger: true,
-      })
+        danger: true
+      }))
         ? 'overwrite'
         : 'merge'
     }
@@ -249,7 +255,7 @@ export function useLiturgy() {
         mode === 'overwrite'
           ? t('liturgy.importJaOverwritten', { added, days: days.length })
           : t('liturgy.importJaDone', { added, skipped, days: days.length }),
-      confirmLabel: t('liturgy.ok'),
+      confirmLabel: t('liturgy.ok')
     })
   }
 
@@ -264,7 +270,7 @@ export function useLiturgy() {
       await appConfirm({
         title: t('liturgy.scheduled.import'),
         message: t('liturgy.scheduled.notPorted', { name: cats.name }),
-        confirmLabel: t('liturgy.ok'),
+        confirmLabel: t('liturgy.ok')
       })
       return
     }
@@ -274,7 +280,7 @@ export function useLiturgy() {
     await appConfirm({
       title: t('liturgy.scheduled.import'),
       message: t('liturgy.scheduled.imported', { count: n }),
-      confirmLabel: t('liturgy.ok'),
+      confirmLabel: t('liturgy.ok')
     })
   }
 
@@ -282,17 +288,13 @@ export function useLiturgy() {
     await appConfirm({
       title: t('liturgy.team.title'),
       message: t('liturgy.team.comingSoon'),
-      confirmLabel: t('liturgy.ok'),
+      confirmLabel: t('liturgy.ok')
     })
   }
 
-  async function runMusicAction(
-    index: number,
-    action: () => Promise<boolean | void>,
-  ) {
+  async function runMusicAction(index: number, action: () => Promise<boolean | void>) {
     const item = currentItems.value[index]
-    const musicId =
-      item?.type === 'music' && item.musicId != null ? item.musicId : null
+    const musicId = item?.type === 'music' && item.musicId != null ? item.musicId : null
     busyMusicId.value = musicId
     try {
       await action()
@@ -303,22 +305,18 @@ export function useLiturgy() {
 
   function onMusicSung(index: number) {
     albumsStore.closeLyric()
-    void runMusicAction(index, () =>
-      store.playMusicMode(index, 'audio', router),
-    )
+    void runMusicAction(index, () => store.playMusicMode(index, 'audio', router))
   }
 
   function onMusicInstrumental(index: number) {
     albumsStore.closeLyric()
-    void runMusicAction(index, () =>
-      store.playMusicMode(index, 'instrumental', router),
-    )
+    void runMusicAction(index, () => store.playMusicMode(index, 'instrumental', router))
   }
 
   function onMusicSlides(index: number) {
     albumsStore.closeLyric()
     void runMusicAction(index, () =>
-      store.playMusicMode(index, 'no_audio' satisfies MediaPlaybackMode, router),
+      store.playMusicMode(index, 'no_audio' satisfies MediaPlaybackMode, router)
     )
   }
 
@@ -434,6 +432,6 @@ export function useLiturgy() {
     onMusicSlides,
     onMusicLyric,
     closeLyric: albumsStore.closeLyric,
-    refreshProjectionState,
+    refreshProjectionState
   }
 }

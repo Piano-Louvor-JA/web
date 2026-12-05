@@ -14,8 +14,8 @@ const mocks = vi.hoisted(() => ({
   clock: { isProjecting: false, clearProjection: vi.fn() },
   liturgy: {
     isProjecting: false,
-    clearWebProjection: vi.fn(),
-  },
+    clearWebProjection: vi.fn()
+  }
 }))
 
 vi.mock('pinia', async () => {
@@ -24,38 +24,38 @@ vi.mock('pinia', async () => {
 })
 
 vi.mock('@modules/media/stores/useMediaStore', () => ({
-  useMediaStore: () => mocks.media,
+  useMediaStore: () => mocks.media
 }))
 vi.mock('@modules/bible/stores/useBibleStore', () => ({
-  useBibleStore: () => mocks.bible,
+  useBibleStore: () => mocks.bible
 }))
 vi.mock('@modules/random/stores/useRandomStore', () => ({
-  useRandomStore: () => mocks.random,
+  useRandomStore: () => mocks.random
 }))
 vi.mock('@modules/timer/stores/useTimerStore', () => ({
-  useTimerStore: () => mocks.timer,
+  useTimerStore: () => mocks.timer
 }))
 vi.mock('@modules/countdown/stores/useCountdownStore', () => ({
-  useCountdownStore: () => mocks.countdown,
+  useCountdownStore: () => mocks.countdown
 }))
 vi.mock('@modules/clock/stores/useClockStore', () => ({
-  useClockStore: () => mocks.clock,
+  useClockStore: () => mocks.clock
 }))
 vi.mock('@modules/liturgy/stores/useLiturgyStore', () => ({
-  useLiturgyStore: () => mocks.liturgy,
+  useLiturgyStore: () => mocks.liturgy
 }))
 
 vi.mock('@shared/services/popup-windows', () => ({
-  hasScreenPopups: vi.fn(() => false),
+  hasScreenPopups: vi.fn(() => false)
 }))
 
 const routerPush = vi.fn()
 const { useRouteMock } = vi.hoisted(() => ({
-  useRouteMock: vi.fn(() => ({ name: 'media' })),
+  useRouteMock: vi.fn(() => ({ name: 'media' }))
 }))
 vi.mock('vue-router', () => ({
   useRoute: () => useRouteMock(),
-  useRouter: () => ({ push: routerPush }),
+  useRouter: () => ({ push: routerPush })
 }))
 
 vi.mock('../useAppConfirm', () => ({ appConfirm: vi.fn() }))
@@ -69,9 +69,9 @@ function mountHook() {
       setup() {
         useOperatorEscapeToCloseAllProjections()
         return () => h('div')
-      },
+      }
     }),
-    { global: { plugins: [createPinia()] } },
+    { global: { plugins: [createPinia()] } }
   )
 }
 
@@ -232,7 +232,11 @@ describe('useOperatorEscapeToCloseAllProjections', () => {
 
   it('reentrada durante confirm é bloqueada (handling)', async () => {
     let resolveConfirm!: (v: boolean) => void
-    vi.mocked(appConfirm).mockReturnValue(new Promise((r) => { resolveConfirm = r }))
+    vi.mocked(appConfirm).mockReturnValue(
+      new Promise((r) => {
+        resolveConfirm = r
+      })
+    )
     mocks.media.isProjecting = true
     const wrapper = mountHook()
 

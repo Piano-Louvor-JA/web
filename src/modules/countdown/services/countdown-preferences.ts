@@ -1,14 +1,11 @@
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
 import {
   COUNTDOWN_TIME_FORMATS,
   DEFAULT_COUNTDOWN_DISPLAY_CONFIG,
   type CountdownDisplayConfig,
-  type CountdownTimeFormat,
+  type CountdownTimeFormat
 } from '../types/countdown'
 
 export const COUNTDOWN_CONFIG_CHANNEL = 'louvorja-countdown-config'
@@ -33,7 +30,7 @@ export function normalizeCountdownDisplayConfig(raw: unknown): CountdownDisplayC
   return {
     timeFormat: asTimeFormat(source.timeFormat),
     bgColor: asString(source.bgColor, DEFAULT_COUNTDOWN_DISPLAY_CONFIG.bgColor),
-    textColor: asString(source.textColor, DEFAULT_COUNTDOWN_DISPLAY_CONFIG.textColor),
+    textColor: asString(source.textColor, DEFAULT_COUNTDOWN_DISPLAY_CONFIG.textColor)
   }
 }
 

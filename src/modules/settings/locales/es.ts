@@ -10,21 +10,21 @@ export default {
       palcoOn: 'Encender Palco',
       palcoOff: 'Apagar Palco',
       connected: 'Conectado — el celular controla esta pantalla',
-      scanQr: 'Escanear QR del celular',
+      scanQr: 'Escanear QR del celular'
     },
     sectionTitle: {
       appearance: 'Configuraciones de Apariencia',
       general: 'Configuraciones Generales',
       media: 'Medios & Reproductor',
       projection: 'Proyección & Pantallas',
-      remote: 'Control Remoto',
+      remote: 'Control Remoto'
     },
     tabs: {
       appearance: 'Apariencia',
       general: 'General',
       media: 'Medios & Reproductor',
       projection: 'Proyección & Pantallas',
-      remote: 'Control Remoto',
+      remote: 'Control Remoto'
     },
     appearance: {
       experienceTitle: 'Experiencia Visual',
@@ -46,8 +46,10 @@ export default {
       preview: 'Vista previa',
       previewHint: 'Este es un ejemplo de cómo se mostrará su interfaz durante las presentaciones.',
       tipTitle: 'Consejo de Rendimiento',
-      tipDark: 'El Modo Oscuro reduce el consumo de energía en pantallas OLED y disminuye la fatiga visual en entornos de culto.',
-      tipLight: 'El Modo Claro ofrece mejor legibilidad en entornos muy iluminados durante cultos diurnos.',
+      tipDark:
+        'El Modo Oscuro reduce el consumo de energía en pantallas OLED y disminuye la fatiga visual en entornos de culto.',
+      tipLight:
+        'El Modo Claro ofrece mejor legibilidad en entornos muy iluminados durante cultos diurnos.'
     },
     projection: {
       monitors: {
@@ -57,7 +59,7 @@ export default {
         extended: 'Extendido',
         empty: 'Ningún monitor detectado.',
         resetLayout: 'Restablecer disposición',
-        hint: 'Arrastre los monitores para reorganizar su posición física.',
+        hint: 'Arrastre los monitores para reorganizar su posición física.'
       },
       popupScreens: 'Pantallas de Proyección (popups de este navegador)',
       popupScreensDesc: 'Cantidad de pantallas disponibles para proyección (como monitores).',
@@ -86,20 +88,21 @@ export default {
         backgroundImage: 'Imagen de fondo',
         selectImage: 'Haga clic para seleccionar una imagen',
         removeImage: 'Eliminar imagen',
-        changeImage: 'Cambiar imagen',
+        changeImage: 'Cambiar imagen'
       },
       errors: {
-        backgroundImage: 'No se pudo cargar la imagen de fondo.',
+        backgroundImage: 'No se pudo cargar la imagen de fondo.'
       },
       mobile: {
         desktopOnly: {
           title: 'Solo desktop',
-          description: 'La proyección está disponible solo en la versión de escritorio de Louvor JA.',
+          description:
+            'La proyección está disponible solo en la versión de escritorio de Louvor JA.',
           actionLabel: 'Volver al inicio',
           dismiss: 'Descartar',
-          hint: 'Usa la aplicación de escritorio para proyectar.',
-        },
-      },
+          hint: 'Usa la aplicación de escritorio para proyectar.'
+        }
+      }
     },
     stage: {
       title: 'Personalizar Palco',
@@ -111,9 +114,10 @@ export default {
         timer: 'Temporizador',
         random: 'Sorteo',
         clock: 'Reloj',
-        countdown: 'Cuenta regresiva',
+        countdown: 'Cuenta regresiva'
       },
-      inheritingHint: 'Este módulo hereda el patrón global. Cualquier cambio aquí crea una personalización propia.',
+      inheritingHint:
+        'Este módulo hereda el patrón global. Cualquier cambio aquí crea una personalización propia.',
       backgroundColor: 'Color de fondo',
       backgroundImage: 'Imagen de fondo',
       officialBackground: 'Fondo oficial',
@@ -167,17 +171,18 @@ export default {
       transformNone: 'Normal',
       speedSlow: 'Lenta',
       speedNormal: 'Normal',
-      speedFast: 'Rápida',
+      speedFast: 'Rápida'
     },
     placeholder: {
       general: 'Preferencias generales de la aplicación próximamente.',
-      media: 'Configuraciones de audio, video y reproductor próximamente.',
+      media: 'Configuraciones de audio, video y reproductor próximamente.'
     },
     screens: {
       title: 'Escenario (Pantallas)',
       subtitle: 'Proyecta en las pantallas de este navegador — cada una con contenido propio',
       screensOfStage: 'Pantallas del Escenario',
-      screensHint: 'Las pantallas abiertas aparecen aquí. Ábrelas desde el botón de proyectar en cada módulo.',
+      screensHint:
+        'Las pantallas abiertas aparecen aquí. Ábrelas desde el botón de proyectar en cada módulo.',
       mainScreen: 'Pantalla principal',
       screenN: 'Pantalla {n}',
       waitingScreen: 'Lista para proyectar',
@@ -190,12 +195,16 @@ export default {
       routeTv: 'Solo escenario (TV/monitor)',
       route: 'Destino de pantallas',
       routeAria: 'Destino de proyección de {module}',
-      noPopups: 'Ninguna pantalla abierta. Usa el botón de proyectar en un módulo (hinos, biblia...) para abrir las pantallas.',
+      noPopups:
+        'Ninguna pantalla abierta. Usa el botón de proyectar en un módulo (hinos, biblia...) para abrir las pantallas.',
       localNote: 'Las pantallas funcionan en este navegador, sin necesidad de nada más.',
       detectedTitle: 'Pantallas detectadas',
-      permissionHint: 'Permiso concedido, pero solo se detectó esta pantalla. Asegúrate de que todos los monitores estén conectados y visibles.',
-      unsupportedHint: 'Tu navegador no soporta la detección automática de monitores. Usa el modo espejo o conecta monitores adicionales manualmente.',
-      detectedHint: 'Pantallas detectadas vía Window Management API. Usa "Identificar" para ver números en cada monitor.',
+      permissionHint:
+        'Permiso concedido, pero solo se detectó esta pantalla. Asegúrate de que todos los monitores estén conectados y visibles.',
+      unsupportedHint:
+        'Tu navegador no soporta la detección automática de monitores. Usa el modo espejo o conecta monitores adicionales manualmente.',
+      detectedHint:
+        'Pantallas detectadas vía Window Management API. Usa "Identificar" para ver números en cada monitor.',
       monitorN: 'Monitor {n}',
       operatorMonitor: 'Monitor del operador',
       operatorNone: 'Ninguno — todos pueden proyectar',
@@ -204,13 +213,15 @@ export default {
       detecting: 'Detectando…',
       identify: 'Identificar pantallas',
       identifying: 'Identificando…',
-      unchanged: 'Inventario reverificado — sin cambios. Si falta un monitor, revisa su conexión o la configuración de pantalla del sistema.',
+      unchanged:
+        'Inventario reverificado — sin cambios. Si falta un monitor, revisa su conexión o la configuración de pantalla del sistema.',
       assignSlot: 'Asignar Pantalla {n} a este monitor',
       assignSlotAria: 'Monitor de la Pantalla {n}',
       monitorAuto: 'Automático (monitor actual)',
       clearAssignment: 'Quitar esta asignación de pantalla',
       slotsAssigned: 'Pantallas: {slots}',
-      copyDiagnostics: 'Copiar diagnóstico (pega de vuelta en el chat para que el equipo investigue)',
+      copyDiagnostics:
+        'Copiar diagnóstico (pega de vuelta en el chat para que el equipo investigue)',
       tvHowTo: 'Conecta una TV con el receiver LouvorJA en la misma red.',
       modules: {
         bible: 'Biblia',
@@ -219,8 +230,8 @@ export default {
         random: 'Sorteo',
         clock: 'Reloj',
         timer: 'Cronómetro',
-        countdown: 'Cuenta regresiva',
-      },
+        countdown: 'Cuenta regresiva'
+      }
     },
     palco: {
       tvsPlain: 'TVs del Palco',
@@ -249,10 +260,12 @@ export default {
       start: 'Encender',
       stop: 'Apagar',
       tvs: 'TVs (vía Desktop)',
-      webHint: 'TVs reales (receiver en la TV). Requiere la app desktop abierta en la misma red — es ella quien transmite.',
+      webHint:
+        'TVs reales (receiver en la TV). Requiere la app desktop abierta en la misma red — es ella quien transmite.',
       desktopConnected: 'Desktop conectado',
       desktopOffline: 'Desktop desconectado',
-      connectFirst: 'Para ver las TVs: abre la app desktop en la misma red y conecta este navegador a ella en Control Remoto (QR). Esta pestaña comanda; el desktop transmite.',
+      connectFirst:
+        'Para ver las TVs: abre la app desktop en la misma red y conecta este navegador a ella en Control Remoto (QR). Esta pestaña comanda; el desktop transmite.',
       senderStatus: 'Escenario',
       senderOn: 'encendido',
       senderOff: 'apagado',
@@ -265,20 +278,22 @@ export default {
       toggleError: 'Error al ejecutar el comando en el desktop.',
       actionOn: 'Encender',
       actionOff: 'Apagar',
-      actionIdle: 'Pantalla de espera',
+      actionIdle: 'Pantalla de espera'
     },
     general: {
       languageTitle: 'Idioma',
       languageHint: 'Elija el idioma de la interfaz de la aplicación.',
       syncTitle: 'Sincronización',
-      syncHint: 'Exporta o importa un paquete .louvorja con su liturgia. Úselo para transferir entre móvil, escritorio y web.',
+      syncHint:
+        'Exporta o importa un paquete .louvorja con su liturgia. Úselo para transferir entre móvil, escritorio y web.',
       syncExport: 'Exportar paquete',
       syncImport: 'Importar paquete',
       syncExported: 'Paquete exportado exitosamente.',
       syncImported: 'Paquete importado: {applied}.',
-      syncNothingToApply: 'Nada que importar — los datos locales ya están actualizados (local: {localModified}; paquete: {packageModified}).',
+      syncNothingToApply:
+        'Nada que importar — los datos locales ya están actualizados (local: {localModified}; paquete: {packageModified}).',
       syncInvalid: 'Archivo .louvorja inválido o de versión incompatible.',
-      syncCancelled: 'Operación cancelada.',
-    },
-  },
+      syncCancelled: 'Operación cancelada.'
+    }
+  }
 }

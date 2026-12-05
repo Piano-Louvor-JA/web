@@ -29,7 +29,7 @@ describe('sha256ToUuid', () => {
   it('mesmo hash do app → mesmo uuid (paridade de dedup: import no app e no web não duplicam entre si)', () => {
     // vetor do app: sha256ToUuid('00112233445566778899aabbccddeeff' + '0'.repeat(32))
     expect(sha256ToUuid('00112233445566778899aabbccddeeff')).toBe(
-      '00112233-4455-6677-8899-aabbccddeeff',
+      '00112233-4455-6677-8899-aabbccddeeff'
     )
   })
 

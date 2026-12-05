@@ -13,7 +13,7 @@ const {
   sliderFill,
   decrementPopupCount,
   incrementPopupCount,
-  onPopupCountInput,
+  onPopupCountInput
 } = useProjectionSettings()
 </script>
 

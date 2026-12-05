@@ -16,13 +16,13 @@ vi.stubGlobal('localStorage', {
   getItem: (k: string) => lsStore.get(k) ?? null,
   setItem: (k: string, v: string) => void lsStore.set(k, v),
   removeItem: (k: string) => void lsStore.delete(k),
-  clear: () => void lsStore.clear(),
+  clear: () => void lsStore.clear()
 })
 import {
   applyOperatorState,
   markLocalScheduledPushed,
   markLocalPrefsPushed,
-  SYNCABLE_PREF_KEYS,
+  SYNCABLE_PREF_KEYS
 } from '../operator-state-apply'
 
 const USER_DATA_KEY = 'user_data'
@@ -36,7 +36,7 @@ function serverItem(namespace: string, key: string, value: unknown, updatedAtMs:
     key,
     value_json: JSON.stringify(value),
     updated_at_ms: updatedAtMs,
-    deleted_at: null,
+    deleted_at: null
   }
 }
 
@@ -61,9 +61,9 @@ const LOCAL_STATE = {
       name: 'Programa',
       filePath: '',
       isRelativePath: false,
-      notes: '',
-    },
-  ],
+      notes: ''
+    }
+  ]
 }
 
 beforeEach(() => {
@@ -83,7 +83,9 @@ describe('pull scheduled::items (LWW)', () => {
   it('servidor mais velho → local vence (nada muda)', () => {
     writeScheduled(LOCAL_STATE)
     localStorage.setItem(SCHEDULED_META_KEY, '5000')
-    const applied = applyOperatorState([serverItem('scheduled', 'items', { ...LOCAL_STATE, items: [] }, 1000)])
+    const applied = applyOperatorState([
+      serverItem('scheduled', 'items', { ...LOCAL_STATE, items: [] }, 1000)
+    ])
     expect(applied).toBe(false)
     expect(readScheduled().items).toHaveLength(1)
   })
@@ -112,7 +114,9 @@ describe('pull scheduled::items (LWW)', () => {
   it('markLocalScheduledPushed protege o push local no próximo pull', () => {
     writeScheduled(LOCAL_STATE)
     markLocalScheduledPushed(7000)
-    const applied = applyOperatorState([serverItem('scheduled', 'items', { ...LOCAL_STATE, items: [] }, 5000)])
+    const applied = applyOperatorState([
+      serverItem('scheduled', 'items', { ...LOCAL_STATE, items: [] }, 5000)
+    ])
     expect(applied).toBe(false)
   })
 })
@@ -121,7 +125,7 @@ describe('pull prefs::values (LWW + whitelist)', () => {
   it('servidor mais novo → aplica keys da whitelist e registra meta', () => {
     localStorage.setItem(PREFS_META_KEY, '1000')
     const applied = applyOperatorState([
-      serverItem('prefs', 'values', { theme: 'dark', language: 'en', 'ui.zoom': 1.2 }, 2000),
+      serverItem('prefs', 'values', { theme: 'dark', language: 'en', 'ui.zoom': 1.2 }, 2000)
     ])
     expect(applied).toBe(true)
     const userData = JSON.parse(localStorage.getItem(USER_DATA_KEY) ?? '{}')
@@ -145,9 +149,16 @@ describe('pull prefs::values (LWW + whitelist)', () => {
       serverItem(
         'prefs',
         'values',
-        { theme: 'dark', token: 'EVIL', 'session.x': 1, liturgyState: {}, scheduledState: {}, 'random.session': {} },
-        9999,
-      ),
+        {
+          theme: 'dark',
+          token: 'EVIL',
+          'session.x': 1,
+          liturgyState: {},
+          scheduledState: {},
+          'random.session': {}
+        },
+        9999
+      )
     ])
     const userData = JSON.parse(localStorage.getItem(USER_DATA_KEY) ?? '{}')
     expect(userData.theme).toBe('dark') // whitelist aplicou
@@ -160,7 +171,17 @@ describe('pull prefs::values (LWW + whitelist)', () => {
   })
 
   it('whitelist cobre o contrato app#349 (paridade app/web)', () => {
-    for (const key of ['theme', 'blur', 'accent', 'language', 'ui.zoom', 'clock.config', 'timer.config', 'countdown.config', 'random.config']) {
+    for (const key of [
+      'theme',
+      'blur',
+      'accent',
+      'language',
+      'ui.zoom',
+      'clock.config',
+      'timer.config',
+      'countdown.config',
+      'random.config'
+    ]) {
       expect(SYNCABLE_PREF_KEYS.has(key)).toBe(true)
     }
     for (const key of ['token', 'random.session', 'liturgy.state', 'scheduled.state']) {
@@ -186,7 +207,7 @@ describe('resiliência', () => {
       key: 'items',
       value_json: '{not json',
       updated_at_ms: 9999,
-      deleted_at: null,
+      deleted_at: null
     }
     expect(applyOperatorState([item])).toBe(false)
   })
@@ -196,7 +217,7 @@ describe('resiliência', () => {
     localStorage.setItem(SCHEDULED_META_KEY, '100')
     const applied = applyOperatorState([
       serverItem('stage', 'settings', { anything: true }, 9999),
-      serverItem('scheduled', 'items', { ...LOCAL_STATE, items: [] }, 50), // mais velho → local vence
+      serverItem('scheduled', 'items', { ...LOCAL_STATE, items: [] }, 50) // mais velho → local vence
     ])
     expect(applied).toBe(false)
     expect(readScheduled().items).toHaveLength(1)

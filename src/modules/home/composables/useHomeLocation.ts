@@ -1,9 +1,6 @@
 import { computed, ref } from 'vue'
 
-import {
-  loadHomeLocation,
-  saveHomeLocation,
-} from '../services/home-preferences'
+import { loadHomeLocation, saveHomeLocation } from '../services/home-preferences'
 import type { HomeLocationProfile } from '../types/home'
 
 /**
@@ -22,7 +19,7 @@ export function useHomeLocation() {
   function persist(next: HomeLocationProfile) {
     const normalized: HomeLocationProfile = {
       district: next.district.trim(),
-      church: next.church.trim(),
+      church: next.church.trim()
     }
     profile.value = normalized
     saveHomeLocation(normalized)
@@ -46,6 +43,6 @@ export function useHomeLocation() {
     hasChurch,
     setDistrict,
     setChurch,
-    setLocation,
+    setLocation
   }
 }

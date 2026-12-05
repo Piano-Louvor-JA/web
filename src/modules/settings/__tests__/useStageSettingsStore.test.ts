@@ -11,22 +11,24 @@ import { useStageSettingsStore } from '../stores/useStageSettingsStore'
 const mockPrefs: Record<string, any> = {}
 
 vi.mock('@shared/services/user-preferences', () => ({
-  getUserPreference: vi.fn(<T,>(key: string, fallback: T): T =>
-    (key in mockPrefs ? (mockPrefs[key] as T) : fallback),
+  getUserPreference: vi.fn(
+    <T>(key: string, fallback: T): T => (key in mockPrefs ? (mockPrefs[key] as T) : fallback)
   ),
   loadUserPreferences: vi.fn(() => ({ ...mockPrefs })),
   saveUserPreferences: vi.fn((prefs: Record<string, any>) => {
-    Object.keys(mockPrefs).forEach(k => delete mockPrefs[k])
+    Object.keys(mockPrefs).forEach((k) => {
+      delete mockPrefs[k]
+    })
     Object.assign(mockPrefs, prefs)
   }),
   setUserPreference: vi.fn((key: string, value: any) => {
     mockPrefs[key] = value
-  }),
+  })
 }))
 
 // Mock notifyStageSettingsChanged (BroadcastChannel)
 vi.mock('../services/stage-settings-runtime', () => ({
-  notifyStageSettingsChanged: vi.fn(),
+  notifyStageSettingsChanged: vi.fn()
 }))
 
 const KEY_GLOBAL = 'stage.settings.global'
@@ -42,7 +44,9 @@ describe('useStageSettingsStore', () => {
   }
 
   beforeEach(() => {
-    Object.keys(mockPrefs).forEach(k => delete mockPrefs[k])
+    Object.keys(mockPrefs).forEach((k) => {
+      delete mockPrefs[k]
+    })
     localStorage.clear()
     vi.clearAllMocks()
     freshStore()

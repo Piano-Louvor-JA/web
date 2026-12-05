@@ -10,8 +10,8 @@ async function login(page: Page) {
       'louvorja.custom.auth',
       JSON.stringify({
         token: 'test-token',
-        user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' },
-      }),
+        user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' }
+      })
     )
   })
   await page.route('**/*', async (route) => {
@@ -22,7 +22,10 @@ async function login(page: Page) {
 }
 
 async function openPlaylistsModal(page: Page) {
-  await page.getByRole('button', { name: /playlists/i }).first().click()
+  await page
+    .getByRole('button', { name: /playlists/i })
+    .first()
+    .click()
   await expect(page.getByRole('dialog', { name: 'Playlists' })).toBeVisible()
 }
 
@@ -50,7 +53,7 @@ test.describe('Playlists — painel do hub Albums', () => {
 
     // Storage reflete o rename (playlist-storage / updatedAt)
     const stored = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('louvorja-playlists-v1') ?? '[]'),
+      JSON.parse(localStorage.getItem('louvorja-playlists-v1') ?? '[]')
     )
     const names = (stored as { name: string }[]).map((p) => p.name)
     expect(names).toContain('Culto Renomeado')
@@ -62,11 +65,14 @@ test.describe('Playlists — painel do hub Albums', () => {
 
     // 4. Excluir
     await page.getByTestId('playlist-delete').click()
-    await page.getByRole('dialog').getByRole('button', { name: 'Excluir playlist', exact: true }).click()
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Excluir playlist', exact: true })
+      .click()
     await expect(page.getByText('Culto Renomeado')).toBeHidden()
 
     const after = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('louvorja-playlists-v1') ?? '[]'),
+      JSON.parse(localStorage.getItem('louvorja-playlists-v1') ?? '[]')
     )
     expect((after as unknown[]).length).toBe(0)
   })

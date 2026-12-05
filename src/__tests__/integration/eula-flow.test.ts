@@ -12,19 +12,19 @@ vi.mock('vuetify/components', () => ({
     name: 'VBtn',
     emits: ['click'],
     props: { variant: String, size: String, disabled: Boolean },
-    template: '<button :disabled="disabled" @click="$emit(\'click\')"><slot /></button>',
-  },
+    template: '<button :disabled="disabled" @click="$emit(\'click\')"><slot /></button>'
+  }
 }))
 
 vi.mock('@design-system/index', () => ({
   GlassCard: {
     name: 'GlassCard',
-    template: '<div class="glass-card-stub"><slot /></div>',
-  },
+    template: '<div class="glass-card-stub"><slot /></div>'
+  }
 }))
 
 vi.mock('../../../docs/LEGAL/eula/pt-BR.txt?raw', () => ({
-  default: 'Mocked EULA text',
+  default: 'Mocked EULA text'
 }))
 
 import { _resetEulaState } from '@shared/composables/useEula'
@@ -34,13 +34,13 @@ const HomeView = { template: '<div data-testid="home">Home Page</div>' }
 
 const router = createRouter({
   history: createMemoryHistory(),
-  routes: [{ path: '/', component: HomeView }],
+  routes: [{ path: '/', component: HomeView }]
 })
 
 const i18n = createI18n({
   legacy: false,
   locale: 'pt-BR',
-  messages: { 'pt-BR': ptBR },
+  messages: { 'pt-BR': ptBR }
 })
 
 async function makeWrapper() {
@@ -49,9 +49,9 @@ async function makeWrapper() {
     global: {
       plugins: [router, i18n],
       stubs: {
-        Teleport: { template: '<div class="teleport-stub"><slot /></div>' },
-      },
-    },
+        Teleport: { template: '<div class="teleport-stub"><slot /></div>' }
+      }
+    }
   })
 }
 

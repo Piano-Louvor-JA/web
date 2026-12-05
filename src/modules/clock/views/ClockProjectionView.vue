@@ -7,7 +7,7 @@ import { BROWSER_STORAGE_KEYS } from '@shared/constants/storage-keys'
 import type { StageSettings } from '../../settings/types/stage-settings'
 import {
   readEffectiveStageSettings,
-  subscribeStageSettings,
+  subscribeStageSettings
 } from '../../settings/services/stage-settings-runtime'
 import { resolveBackgroundImage } from '../../settings/types/stage-settings'
 
@@ -15,7 +15,7 @@ import ClockPreview from '../components/ClockPreview.vue'
 import {
   CLOCK_CONFIG_CHANNEL,
   loadClockConfig,
-  normalizeClockConfig,
+  normalizeClockConfig
 } from '../services/clock-preferences'
 import type { ClockConfig } from '../types/clock'
 import { DEFAULT_CLOCK_CONFIG } from '../types/clock'
@@ -44,9 +44,9 @@ onMounted(() => {
   refreshConfig()
   window.addEventListener('storage', onStorage)
 
-unsubStage = subscribeStageSettings(() => {
-  stage.value = readEffectiveStageSettings('clock')
-})
+  unsubStage = subscribeStageSettings(() => {
+    stage.value = readEffectiveStageSettings('clock')
+  })
 
   try {
     channel = new BroadcastChannel(CLOCK_CONFIG_CHANNEL)
@@ -58,8 +58,8 @@ unsubStage = subscribeStageSettings(() => {
 
 onUnmounted(() => {
   window.removeEventListener('storage', onStorage)
-unsubStage?.()
-unsubStage = null
+  unsubStage?.()
+  unsubStage = null
   channel?.removeEventListener('message', onChannelMessage)
   channel?.close()
   channel = null
@@ -71,7 +71,7 @@ const stageStyle = computed(() => ({
     ? `url(${resolveBackgroundImage(stage.value.backgroundImage)})`
     : undefined,
   backgroundSize: 'cover',
-  backgroundPosition: 'center',
+  backgroundPosition: 'center'
 }))
 
 const stageAlign = computed(() => ({
@@ -86,7 +86,7 @@ const stageAlign = computed(() => ({
       ? 'flex-start'
       : stage.value.textAlign === 'right'
         ? 'flex-end'
-        : 'center',
+        : 'center'
 }))
 
 // Características do módulo vindas do StageSettings (fonte única).

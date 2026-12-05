@@ -15,7 +15,7 @@ import {
   MOMENT_DURATION_STEP_MS,
   type LiturgyItemDraft,
   type LiturgyItemType,
-  type LiturgyMusicOption,
+  type LiturgyMusicOption
 } from '../types/liturgy'
 import { formatMomentDuration, isValidLiturgyUrl } from '../services/liturgy-item-helpers'
 import { normalizeLiturgyTimeHHmm } from '../services/liturgy-format'
@@ -77,7 +77,7 @@ async function onImportSljaFile(event: Event): Promise<void> {
         title: t('liturgy.slja.uploadTitle', { name: file.name.replace(/\.slja$/i, '') }),
         message: t('liturgy.slja.uploadMessage'),
         confirmLabel: t('liturgy.slja.uploadConfirm'),
-        cancelLabel: t('liturgy.slja.uploadCancel'),
+        cancelLabel: t('liturgy.slja.uploadCancel')
       })
       localOnly = !ok
     }
@@ -91,16 +91,16 @@ async function onImportSljaFile(event: Event): Promise<void> {
     patch({
       musicId: imported.musicId,
       durationMs: imported.durationMs > 0 ? imported.durationMs : props.draft.durationMs,
-      ...(props.draft.name.trim() ? {} : { name: imported.name }),
+      ...(props.draft.name.trim() ? {} : { name: imported.name })
     })
     sljaMessage.value = imported.local
       ? t('liturgy.slja.importedLocal', {
           name: imported.name,
-          slides: imported.slides,
+          slides: imported.slides
         })
       : t('liturgy.slja.imported', {
           name: imported.name,
-          slides: imported.slides,
+          slides: imported.slides
         })
   } catch {
     sljaError.value = true
@@ -114,25 +114,22 @@ const hasTypeSelection = computed(() => props.draft.type != null)
 const isCategory = computed(() => props.draft.type === 'category')
 const isMusic = computed(() => props.draft.type === 'music')
 
-const musicRequiredMissing = computed(
-  () => isMusic.value && props.draft.musicId == null,
-)
+const musicRequiredMissing = computed(() => isMusic.value && props.draft.musicId == null)
 const nameRequiredMissing = computed(() => props.draft.name.trim().length === 0)
 const startTimeRequiredMissing = computed(
-  () => isCategory.value && !normalizeLiturgyTimeHHmm(props.draft.startTime),
+  () => isCategory.value && !normalizeLiturgyTimeHHmm(props.draft.startTime)
 )
 const endTimeRequiredMissing = computed(
-  () => isCategory.value && !normalizeLiturgyTimeHHmm(props.draft.endTime),
+  () => isCategory.value && !normalizeLiturgyTimeHHmm(props.draft.endTime)
 )
 const categoryRequiredMissing = computed(
-  () => hasTypeSelection.value && !isCategory.value && !props.draft.categoryId,
+  () => hasTypeSelection.value && !isCategory.value && !props.draft.categoryId
 )
 
 const durationLabel = computed(() => formatMomentDuration(props.draft.durationMs))
 
 const showFilePath = computed(
-  () =>
-    props.draft.type != null && INTERNAL_FILE_TYPES.includes(props.draft.type),
+  () => props.draft.type != null && INTERNAL_FILE_TYPES.includes(props.draft.type)
 )
 
 const isImagesType = computed(() => props.draft.type === 'images')
@@ -148,65 +145,37 @@ const fileButtonLabel = computed(() => {
   const type = props.draft.type
 
   if (type === 'images') {
-    return hasFile
-      ? t('liturgy.fields.changeFilesButton')
-      : t('liturgy.fields.selectFilesButton')
+    return hasFile ? t('liturgy.fields.changeFilesButton') : t('liturgy.fields.selectFilesButton')
   }
   if (type === 'audio') {
-    return hasFile
-      ? t('liturgy.fields.changeAudioButton')
-      : t('liturgy.fields.selectAudioButton')
+    return hasFile ? t('liturgy.fields.changeAudioButton') : t('liturgy.fields.selectAudioButton')
   }
   if (type === 'video') {
-    return hasFile
-      ? t('liturgy.fields.changeVideoButton')
-      : t('liturgy.fields.selectVideoButton')
+    return hasFile ? t('liturgy.fields.changeVideoButton') : t('liturgy.fields.selectVideoButton')
   }
   if (type === 'pdf') {
-    return hasFile
-      ? t('liturgy.fields.changePdfButton')
-      : t('liturgy.fields.selectPdfButton')
+    return hasFile ? t('liturgy.fields.changePdfButton') : t('liturgy.fields.selectPdfButton')
   }
   if (type === 'presentation') {
     return hasFile
       ? t('liturgy.fields.changePresentationButton')
       : t('liturgy.fields.selectPresentationButton')
   }
-  return hasFile
-    ? t('liturgy.fields.changeFileButton')
-    : t('liturgy.fields.selectFileButton')
+  return hasFile ? t('liturgy.fields.changeFileButton') : t('liturgy.fields.selectFileButton')
 })
 
-const showUrl = computed(
-  () => props.draft.type === 'site' || props.draft.type === 'online_video',
-)
+const showUrl = computed(() => props.draft.type === 'site' || props.draft.type === 'online_video')
 
-const urlRequiredMissing = computed(
-  () => showUrl.value && !isValidLiturgyUrl(props.draft.url),
-)
+const urlRequiredMissing = computed(() => showUrl.value && !isValidLiturgyUrl(props.draft.url))
 
-const nameFieldError = computed(
-  () => showValidation.value && nameRequiredMissing.value,
-)
-const startTimeFieldError = computed(
-  () => showValidation.value && startTimeRequiredMissing.value,
-)
-const endTimeFieldError = computed(
-  () => showValidation.value && endTimeRequiredMissing.value,
-)
-const musicFieldError = computed(
-  () => showValidation.value && musicRequiredMissing.value,
-)
-const categoryFieldError = computed(
-  () => showValidation.value && categoryRequiredMissing.value,
-)
-const urlFieldError = computed(
-  () => showValidation.value && urlRequiredMissing.value,
-)
+const nameFieldError = computed(() => showValidation.value && nameRequiredMissing.value)
+const startTimeFieldError = computed(() => showValidation.value && startTimeRequiredMissing.value)
+const endTimeFieldError = computed(() => showValidation.value && endTimeRequiredMissing.value)
+const musicFieldError = computed(() => showValidation.value && musicRequiredMissing.value)
+const categoryFieldError = computed(() => showValidation.value && categoryRequiredMissing.value)
+const urlFieldError = computed(() => showValidation.value && urlRequiredMissing.value)
 
-const showMusicResults = computed(
-  () => isMusic.value && props.musicQuery.trim().length > 0,
-)
+const showMusicResults = computed(() => isMusic.value && props.musicQuery.trim().length > 0)
 
 const momentNameLabel = computed(() => {
   if (isCategory.value) return t('liturgy.dialog.categoryMomentName')
@@ -235,7 +204,7 @@ const typeGroups = computed(() => {
     ...group,
     types: props.lockCategory
       ? group.types.filter((chip) => chip.value !== 'category')
-      : [...group.types],
+      : [...group.types]
   })).filter((group) => group.types.length > 0)
 
   if (props.draft.type === 'verse') {
@@ -245,20 +214,18 @@ const typeGroups = computed(() => {
         id: 'legacy' as const,
         labelKey: 'liturgy.dialog.groups.legacy',
         toneClass: 'primary' as const,
-        types: [{ value: 'verse' as LiturgyItemType, dot: '#9ecaff' }],
-      },
+        types: [{ value: 'verse' as LiturgyItemType, dot: '#9ecaff' }]
+      }
     ]
   }
   return groups
 })
 
 const showCategoryField = computed(
-  () => hasTypeSelection.value && !isCategory.value && !props.lockCategory,
+  () => hasTypeSelection.value && !isCategory.value && !props.lockCategory
 )
 
-const showDurationTitleRow = computed(
-  () => hasTypeSelection.value && !isCategory.value,
-)
+const showDurationTitleRow = computed(() => hasTypeSelection.value && !isCategory.value)
 
 watch(
   () => props.open,
@@ -267,16 +234,15 @@ watch(
       showValidation.value = false
       filePickerError.value = null
     }
-  },
+  }
 )
 
 watch(
   () => props.draft.type,
   () => {
     showValidation.value = false
-  },
+  }
 )
-
 
 function patch(partial: Partial<LiturgyItemDraft>) {
   emit('update:draft', { ...props.draft, ...partial })
@@ -288,7 +254,7 @@ function selectType(type: LiturgyItemType) {
   const previousType = props.draft.type
   const next: Partial<LiturgyItemDraft> = {
     type,
-    accentColor: getTypeDotColor(type),
+    accentColor: getTypeDotColor(type)
   }
   if (type === 'category') {
     next.durationMs = 0
@@ -296,9 +262,7 @@ function selectType(type: LiturgyItemType) {
   } else {
     if (previousType === 'category' || previousType == null) {
       next.durationMs =
-        props.draft.durationMs > 0
-          ? props.draft.durationMs
-          : DEFAULT_MOMENT_DURATION_MS
+        props.draft.durationMs > 0 ? props.draft.durationMs : DEFAULT_MOMENT_DURATION_MS
     }
     next.categoryId = props.draft.categoryId ?? null
     next.startTime = ''
@@ -317,10 +281,7 @@ function selectType(type: LiturgyItemType) {
 
 function bumpDuration(deltaSteps: number) {
   const next = props.draft.durationMs + deltaSteps * MOMENT_DURATION_STEP_MS
-  const clamped = Math.min(
-    MOMENT_DURATION_MAX_MS,
-    Math.max(MOMENT_DURATION_MIN_MS, next),
-  )
+  const clamped = Math.min(MOMENT_DURATION_MAX_MS, Math.max(MOMENT_DURATION_MIN_MS, next))
   patch({ durationMs: clamped })
 }
 
@@ -395,16 +356,13 @@ function onLocalFilesSelected(event: Event) {
   filePickerBusy.value = true
   filePickerError.value = null
   try {
-    const previous = [
-      ...selectedFilePaths.value,
-      props.draft.filePath.trim(),
-    ].filter(Boolean)
+    const previous = [...selectedFilePaths.value, props.draft.filePath.trim()].filter(Boolean)
     revokeBlobUrls(previous)
 
     const urls = files.map((file) => URL.createObjectURL(file))
     const next: Partial<LiturgyItemDraft> = {
       filePath: urls[0] ?? '',
-      filePaths: multiple ? urls : [],
+      filePaths: multiple ? urls : []
     }
     if (!props.draft.name.trim()) {
       if (multiple && files.length > 1) {

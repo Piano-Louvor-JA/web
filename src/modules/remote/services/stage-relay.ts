@@ -60,19 +60,23 @@ function resolveDefaultApiBase(): string {
     if (q) return q
     const stored = localStorage.getItem('palcoApiBase')
     if (stored) return stored
-  } catch { /* SSR/privacy mode */ }
+  } catch {
+    /* SSR/privacy mode */
+  }
   const configured = import.meta.env.VITE_PALCO_API_URL
   if (configured) return `${configured.replace(/\/$/, '')}/v1/palco`
-  return import.meta.env.DEV
-    ? 'http://localhost:3100/v1/palco'
-    : '/v1/palco'
+  return import.meta.env.DEV ? 'http://localhost:3100/v1/palco' : '/v1/palco'
 }
 let apiBase = resolveDefaultApiBase()
 let keepalive: ReturnType<typeof setInterval> | null = null
 let lastState: PalcoStatusInfo | null = null
 let receiversCount = 0
 // WT-5: TVs individualmente conectadas (youare.receiverList do relay)
-interface ReceiverEntry { id: string; label: string; slot?: number }
+interface ReceiverEntry {
+  id: string
+  label: string
+  slot?: number
+}
 let receiverList: ReceiverEntry[] = []
 
 function resolveApi(httpBase: string): string {
@@ -135,7 +139,9 @@ export function publishAudio(payload: {
   try {
     if (!ws || ws.readyState !== WebSocket.OPEN || !code.value) return
     ws.send(JSON.stringify({ v: 2, type: 'audio', ...payload }))
-  } catch { /* relay indisponível — áudio local segue */ }
+  } catch {
+    /* relay indisponível — áudio local segue */
+  }
 }
 
 export function useStageRelay(): StageRelayState {
@@ -147,7 +153,10 @@ export function useStageRelay(): StageRelayState {
   let attachGen = 0
   async function attachCode(c: string, base?: string): Promise<boolean> {
     if (base) apiBase = base
-    const clean = c.trim().toUpperCase().replace(/[^A-Z0-9]/g, '')
+    const clean = c
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '')
     if (clean.length !== 6) return false
     const gen = ++attachGen
     stopKeepalive()
@@ -157,7 +166,11 @@ export function useStageRelay(): StageRelayState {
       ws.onmessage = null
       ws.onclose = null
       ws.onerror = null
-      try { ws.close(1000) } catch { /* já fechado */ }
+      try {
+        ws.close(1000)
+      } catch {
+        /* já fechado */
+      }
       ws = null
     }
     connected.value = false
@@ -166,10 +179,18 @@ export function useStageRelay(): StageRelayState {
       // cid estável: servidor reconhece a reconexão e limpa o socket morto
       // (sem cid, reconexão tomava 4409 operator_already_present em loop).
       let cid = ''
-      try { cid = localStorage.getItem('palcoOperatorCid') ?? '' } catch { /* storage restrito */ }
+      try {
+        cid = localStorage.getItem('palcoOperatorCid') ?? ''
+      } catch {
+        /* storage restrito */
+      }
       if (!cid) {
         cid = `op-${Math.random().toString(36).slice(2, 10)}`
-        try { localStorage.setItem('palcoOperatorCid', cid) } catch { /* ignore */ }
+        try {
+          localStorage.setItem('palcoOperatorCid', cid)
+        } catch {
+          /* ignore */
+        }
       }
       const url = `${resolveApi(apiBase)}/relay/${clean}?token=${encodeURIComponent(token)}&role=operator&cid=${encodeURIComponent(cid)}`
       ws = new WebSocket(url)
@@ -180,14 +201,28 @@ export function useStageRelay(): StageRelayState {
         retryMs = 1000
         startKeepalive()
         // Sessão persiste o reload do navegador — operator reconecta sozinho.
-        try { localStorage.setItem(SESSION_CODE_KEY, clean) } catch { /* ignore */ }
+        try {
+          localStorage.setItem(SESSION_CODE_KEY, clean)
+        } catch {
+          /* ignore */
+        }
         // WT-5: registra o send NESTA instância do módulo — o bridge consome
         // via window (Vite em dev duplica módulos com ?t= e o import estático
         // do bridge pegava instância connected:false — hinos não projetavam).
-        ;(window as unknown as { __palcoRelaySend?: (s: Record<string, unknown>, to?: string) => void }).__palcoRelaySend =
-          (state, to) => { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ v: 2, ...(to ? { to } : {}), ...state })) }
-        ;(window as unknown as { __palcoRelayAudio?: (a: Record<string, unknown>) => void }).__palcoRelayAudio =
-          (audio) => { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ v: 2, type: 'audio', ...audio })) }
+        ;(
+          window as unknown as {
+            __palcoRelaySend?: (s: Record<string, unknown>, to?: string) => void
+          }
+        ).__palcoRelaySend = (state, to) => {
+          if (ws && ws.readyState === WebSocket.OPEN)
+            ws.send(JSON.stringify({ v: 2, ...(to ? { to } : {}), ...state }))
+        }
+        ;(
+          window as unknown as { __palcoRelayAudio?: (a: Record<string, unknown>) => void }
+        ).__palcoRelayAudio = (audio) => {
+          if (ws && ws.readyState === WebSocket.OPEN)
+            ws.send(JSON.stringify({ v: 2, type: 'audio', ...audio }))
+        }
       }
       ws.onmessage = (ev) => {
         if (gen !== attachGen) return
@@ -199,21 +234,33 @@ export function useStageRelay(): StageRelayState {
               receiverList = (msg.receiverList as ReceiverEntry[]).map((r) => ({
                 id: String(r.id),
                 label: String(r.label ?? r.id),
-                slot: typeof r.slot === 'number' ? r.slot : undefined,
+                slot: typeof r.slot === 'number' ? r.slot : undefined
               }))
             }
           }
-        } catch { /* ignora mensagem não-JSON */ }
+        } catch {
+          /* ignora mensagem não-JSON */
+        }
       }
       ws.onclose = (ev) => {
         if (gen !== attachGen) return
         connected.value = false
         stopKeepalive()
-        try { delete (window as unknown as { __palcoRelaySend?: unknown }).__palcoRelaySend } catch { /* ignore */ }
-        try { delete (window as unknown as { __palcoRelayAudio?: unknown }).__palcoRelayAudio } catch { /* ignore */ }
+        try {
+          delete (window as unknown as { __palcoRelaySend?: unknown }).__palcoRelaySend
+        } catch {
+          /* ignore */
+        }
+        try {
+          delete (window as unknown as { __palcoRelayAudio?: unknown }).__palcoRelayAudio
+        } catch {
+          /* ignore */
+        }
         if (ev.code !== 4404 && ev.code !== 1000) scheduleReconnect()
       }
-      ws.onerror = () => { /* onclose dispara depois */ }
+      ws.onerror = () => {
+        /* onclose dispara depois */
+      }
       return true
     } catch {
       return false
@@ -257,14 +304,28 @@ export function useStageRelay(): StageRelayState {
     }, 20000)
   }
   function stopKeepalive(): void {
-    if (keepalive) { clearInterval(keepalive); keepalive = null }
+    if (keepalive) {
+      clearInterval(keepalive)
+      keepalive = null
+    }
   }
 
   function detach(): void {
     stopKeepalive()
     // detach é intencional (botão encerrar) — sessão não volta no reload
-    try { localStorage.removeItem(SESSION_CODE_KEY) } catch { /* ignore */ }
-    if (ws) { try { ws.close(1000) } catch { /* já fechado */ } ws = null }
+    try {
+      localStorage.removeItem(SESSION_CODE_KEY)
+    } catch {
+      /* ignore */
+    }
+    if (ws) {
+      try {
+        ws.close(1000)
+      } catch {
+        /* já fechado */
+      }
+      ws = null
+    }
     connected.value = false
     code.value = null
     lastState = null
@@ -287,26 +348,59 @@ export function useStageRelay(): StageRelayState {
       running: true,
       clients: 1,
       httpPort: 0,
-      wsPort: 0,
+      wsPort: 0
     }))
   }
 
-  async function turnOn(): Promise<boolean> { publish({ type: 'idle', msg: 'Palco ligado' }); return connected.value }
-  async function turnOff(): Promise<boolean> { publish({ type: 'idle', msg: '' }); return connected.value }
-  async function idle(): Promise<boolean> { publish({ type: 'idle', msg: 'Aguardando conteúdo…' }); return connected.value }
+  async function turnOn(): Promise<boolean> {
+    publish({ type: 'idle', msg: 'Palco ligado' })
+    return connected.value
+  }
+  async function turnOff(): Promise<boolean> {
+    publish({ type: 'idle', msg: '' })
+    return connected.value
+  }
+  async function idle(): Promise<boolean> {
+    publish({ type: 'idle', msg: 'Aguardando conteúdo…' })
+    return connected.value
+  }
 
   // Sem gestão de slots na cloud — cada TV entra/dentro sozinha com o código.
-  async function createTv(): Promise<boolean> { return connected.value }
-  async function removeTv(): Promise<boolean> { return connected.value }
-  async function startTv(): Promise<boolean> { return connected.value }
-  async function stopTv(): Promise<boolean> { return connected.value }
+  async function createTv(): Promise<boolean> {
+    return connected.value
+  }
+  async function removeTv(): Promise<boolean> {
+    return connected.value
+  }
+  async function startTv(): Promise<boolean> {
+    return connected.value
+  }
+  async function stopTv(): Promise<boolean> {
+    return connected.value
+  }
 
   // WT-6A: receivers ativos com slot — alimenta o PopupRouteSelect.
   function receivers(): Array<{ id: string; label: string; slot?: number }> {
     return receiverList.map((r) => ({ ...r }))
   }
 
-  return { connected, code, attachCode, createSession, detach, fetchStatus, fetchSlots, turnOn, turnOff, idle, createTv, removeTv, startTv, stopTv, receivers }
+  return {
+    connected,
+    code,
+    attachCode,
+    createSession,
+    detach,
+    fetchStatus,
+    fetchSlots,
+    turnOn,
+    turnOff,
+    idle,
+    createTv,
+    removeTv,
+    startTv,
+    stopTv,
+    receivers
+  }
 }
 
 void lastState

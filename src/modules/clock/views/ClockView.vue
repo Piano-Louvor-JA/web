@@ -4,9 +4,11 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import { GlassCard } from '@design-system/index'
-import { readEffectiveStageSettings, subscribeStageSettings } from '../../settings/services/stage-settings-runtime'
+import {
+  readEffectiveStageSettings,
+  subscribeStageSettings
+} from '../../settings/services/stage-settings-runtime'
 import { resolveBackgroundImage, type StageSettings } from '../../settings/types/stage-settings'
-
 
 import StageCustomizationDialog from '../../settings/components/StageCustomizationDialog.vue'
 import ClockConfigDialog from '../components/ClockConfigDialog.vue'
@@ -31,7 +33,7 @@ const {
   openConfig,
   closeConfig,
   toggleProjection,
-  clearProjection,
+  clearProjection
 } = useClockFeature()
 
 function goBack() {
@@ -57,7 +59,7 @@ const stageBg = computed(() => ({
     ? `url(${resolveBackgroundImage(stage.value.backgroundImage)})`
     : undefined,
   backgroundSize: 'cover',
-  backgroundPosition: 'center',
+  backgroundPosition: 'center'
 }))
 
 // Características do módulo vindas do StageSettings (fonte única).

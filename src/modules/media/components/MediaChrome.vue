@@ -25,7 +25,7 @@ const {
   toggleProjection,
   clearProjection,
   togglePlay,
-  maximize,
+  maximize
 } = useMediaPlayer()
 
 const visible = computed(() => hasSession.value && minimized.value)

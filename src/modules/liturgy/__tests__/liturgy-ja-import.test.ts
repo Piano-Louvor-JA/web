@@ -27,7 +27,7 @@ const sample = [
   '',
   '[Geral]',
   '7=item_20260704084840569;item_20260704085317501;item_20260704085517828;',
-  '6=item_20260704084840569_d6_i0;',
+  '6=item_20260704084840569_d6_i0;'
 ].join('\r\n')
 
 describe('decodeJaBytes', () => {
@@ -74,9 +74,8 @@ describe('parseJaLiturgy', () => {
   })
 
   it('extensão decide tipo', () => {
-    expect(
-      parseJaLiturgy(sample.replaceAll('video.mp4', 'slides.pptx'))
-        .saturday![1]!.type,
-    ).toBe('presentation')
+    expect(parseJaLiturgy(sample.replaceAll('video.mp4', 'slides.pptx')).saturday![1]!.type).toBe(
+      'presentation'
+    )
   })
 })

@@ -6,7 +6,7 @@ function fetchMock(status: number, body: unknown) {
   return vi.fn().mockResolvedValue({
     ok: status < 400,
     status,
-    json: () => Promise.resolve(body),
+    json: () => Promise.resolve(body)
   })
 }
 
@@ -21,14 +21,14 @@ describe('createCustomMusic — dedup .slja (web#187, paridade app#336 fase 3)',
 
     const result = await createCustomMusic(7, {
       name: 'Hino X',
-      client_uuid: '00112233-4455-6677-8899-aabbccddeeff',
+      client_uuid: '00112233-4455-6677-8899-aabbccddeeff'
     })
 
     expect(result).toEqual({ id: 42, existed: false })
     const [, init] = mock.mock.calls[0] as [string, RequestInit]
     expect(JSON.parse(String(init.body))).toEqual({
       name: 'Hino X',
-      client_uuid: '00112233-4455-6677-8899-aabbccddeeff',
+      client_uuid: '00112233-4455-6677-8899-aabbccddeeff'
     })
   })
 
@@ -37,7 +37,7 @@ describe('createCustomMusic — dedup .slja (web#187, paridade app#336 fase 3)',
 
     const result = await createCustomMusic(7, {
       name: 'Hino X',
-      client_uuid: '00112233-4455-6677-8899-aabbccddeeff',
+      client_uuid: '00112233-4455-6677-8899-aabbccddeeff'
     })
 
     expect(result).toEqual({ id: 42, existed: true })

@@ -30,6 +30,6 @@ export const etherealLumens = {
     '--ds-radius-full': radius.full,
     '--ds-blur-default': blur.default,
     '--ds-spacing-page': spacing.marginPage,
-    '--ds-dock-height': spacing.bottomNavHeight,
-  },
+    '--ds-dock-height': spacing.bottomNavHeight
+  }
 } as const

@@ -37,7 +37,7 @@ const {
   toggleBooks,
   toggleChapters,
   onBookSelected,
-  onChapterSelected,
+  onChapterSelected
 } = useBibleNavCollapse()
 
 const allCollapsed = computed(() => booksCollapsed.value && chaptersCollapsed.value)

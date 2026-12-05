@@ -11,8 +11,8 @@ const props = withDefaults(
     preview?: boolean
   }>(),
   {
-    preview: false,
-  },
+    preview: false
+  }
 )
 
 const containerRef = useTemplateRef<HTMLElement>('container')
@@ -21,7 +21,7 @@ const sizeHeight = ref(0)
 
 const { formattedTime } = useTimerDisplay(
   () => props.config,
-  () => props.runtime,
+  () => props.runtime
 )
 
 const digitalFontSize = computed(() => {
@@ -33,7 +33,7 @@ const digitalFontSize = computed(() => {
 
 const surfaceStyle = computed(() => ({
   background: 'transparent',
-  color: props.preview ? 'var(--ds-color-on-surface)' : props.config.textColor,
+  color: props.preview ? 'var(--ds-color-on-surface)' : props.config.textColor
 }))
 
 function measure() {

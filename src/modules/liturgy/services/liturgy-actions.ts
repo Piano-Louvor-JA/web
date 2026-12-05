@@ -19,11 +19,17 @@ import {
   playLiturgyLocalImageOnScreens,
   playLiturgyLocalPdfOnScreens,
   playLiturgyLocalVideoOnScreens,
-  playLiturgyWebOnConfiguredScreens,
+  playLiturgyWebOnConfiguredScreens
 } from './liturgy-web-projection'
 
-const FAIL_DESKTOP: LiturgyActionResult = { ok: false, messageKey: 'liturgy.messages.mediaDesktopOnly' }
-const FAIL_PROJECTION: LiturgyActionResult = { ok: false, messageKey: 'liturgy.messages.projectionFailed' }
+const FAIL_DESKTOP: LiturgyActionResult = {
+  ok: false,
+  messageKey: 'liturgy.messages.mediaDesktopOnly'
+}
+const FAIL_PROJECTION: LiturgyActionResult = {
+  ok: false,
+  messageKey: 'liturgy.messages.projectionFailed'
+}
 const FAIL_URL: LiturgyActionResult = { ok: false, messageKey: 'liturgy.messages.urlMissing' }
 
 function labelOrFallback(item: LiturgyItem, fallback: string): string {
@@ -36,9 +42,7 @@ function requireBrowsableFile(filePath: string | undefined | null): LiturgyActio
   return null
 }
 
-async function tryOpenOnScreens(
-  fn: () => Promise<boolean>,
-): Promise<LiturgyActionResult> {
+async function tryOpenOnScreens(fn: () => Promise<boolean>): Promise<LiturgyActionResult> {
   return (await fn()) ? { ok: true } : FAIL_PROJECTION
 }
 
@@ -74,7 +78,7 @@ function hasBrowsableMedia(paths: string[]): boolean {
 export async function openLiturgyMusicPlayer(
   item: LiturgyItem,
   mode: MediaPlaybackMode,
-  options?: { project?: boolean },
+  options?: { project?: boolean }
 ): Promise<LiturgyActionResult> {
   const musicId = resolveMusicId(item)
   if (musicId == null) {
@@ -84,7 +88,7 @@ export async function openLiturgyMusicPlayer(
   const result = await openMusicPlayer({
     musicId,
     mode,
-    project: options?.project,
+    project: options?.project
   })
 
   if (!result.ok) {
@@ -95,11 +99,9 @@ export async function openLiturgyMusicPlayer(
 }
 
 /** Abre música no player e projeta nas telas (fluxo legado do clique único). */
-export async function openLiturgyMusicOnScreens(
-  item: LiturgyItem,
-): Promise<LiturgyActionResult> {
+export async function openLiturgyMusicOnScreens(item: LiturgyItem): Promise<LiturgyActionResult> {
   return openLiturgyMusicPlayer(item, item.musicMode ?? 'audio', {
-    project: true,
+    project: true
   })
 }
 
@@ -124,7 +126,7 @@ async function executeVerseItem(item: LiturgyItem, router: Router): Promise<Litu
 
 async function executeFileItem(
   item: LiturgyItem,
-  type: 'audio' | 'video' | 'images' | 'pdf', // NOSONAR
+  type: 'audio' | 'video' | 'images' | 'pdf' // NOSONAR
 ): Promise<LiturgyActionResult> {
   const filePath = item.filePath?.trim()
   if (!filePath) return FAIL_DESKTOP
@@ -144,13 +146,13 @@ async function executeFileItem(
   const paths = resolveImagePaths(item)
   if (!hasBrowsableMedia(paths)) return FAIL_DESKTOP
   return tryOpenOnScreens(() =>
-    openLiturgyLocalImageControl(paths, labelOrFallback(item, paths[0] || 'Imagens')),
+    openLiturgyLocalImageControl(paths, labelOrFallback(item, paths[0] || 'Imagens'))
   )
 }
 
 async function executeUrlItem(
   item: LiturgyItem,
-  type: 'online_video' | 'site',
+  type: 'online_video' | 'site'
 ): Promise<LiturgyActionResult> {
   const url = extractUrl(item)
   if (!url) return FAIL_URL
@@ -160,7 +162,7 @@ async function executeUrlItem(
 
 export async function executeLiturgyItem(
   item: LiturgyItem,
-  router: Router,
+  router: Router
 ): Promise<LiturgyActionResult> {
   if (!isExecutableItem(item)) return { ok: true }
 
@@ -193,13 +195,13 @@ export async function executeLiturgyItem(
 /** Abre o controle (se preciso) e dá play — telas (popups) seguem. */
 async function playFileOnScreens(
   item: LiturgyItem,
-  type: 'audio' | 'video' | 'images' | 'pdf', // NOSONAR
+  type: 'audio' | 'video' | 'images' | 'pdf' // NOSONAR
 ): Promise<LiturgyActionResult> {
   if (type === 'images') {
     const paths = resolveImagePaths(item)
     if (!hasBrowsableMedia(paths)) return FAIL_DESKTOP
     return tryOpenOnScreens(() =>
-      playLiturgyLocalImageOnScreens(paths, labelOrFallback(item, paths[0] || 'Imagens')),
+      playLiturgyLocalImageOnScreens(paths, labelOrFallback(item, paths[0] || 'Imagens'))
     )
   }
 
@@ -211,12 +213,12 @@ async function playFileOnScreens(
       : type === 'video'
         ? playLiturgyLocalVideoOnScreens
         : playLiturgyLocalPdfOnScreens
-  return tryOpenOnScreens(() => playFn(item.filePath!.trim(), labelOrFallback(item, item.filePath!.trim())))
+  return tryOpenOnScreens(() =>
+    playFn(item.filePath!.trim(), labelOrFallback(item, item.filePath!.trim()))
+  )
 }
 
-export async function playLiturgyItemOnScreens(
-  item: LiturgyItem,
-): Promise<LiturgyActionResult> {
+export async function playLiturgyItemOnScreens(item: LiturgyItem): Promise<LiturgyActionResult> {
   switch (item.type) {
     case 'music':
       return openLiturgyMusicOnScreens(item)
@@ -233,7 +235,8 @@ export async function playLiturgyItemOnScreens(
     case 'site': {
       const url = extractUrl(item)
       if (!url) return FAIL_URL
-      const playFn = item.type === 'site' ? openLiturgySiteOnScreens : playLiturgyWebOnConfiguredScreens
+      const playFn =
+        item.type === 'site' ? openLiturgySiteOnScreens : playLiturgyWebOnConfiguredScreens
       return tryOpenOnScreens(() => playFn(url, labelOrFallback(item, url)))
     }
     default:

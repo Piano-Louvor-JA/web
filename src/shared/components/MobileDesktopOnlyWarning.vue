@@ -7,7 +7,7 @@ import { VBtn } from 'vuetify/components'
 
 import {
   DESKTOP_ONLY_MESSAGE,
-  type DesktopOnlyRouteName,
+  type DesktopOnlyRouteName
 } from '@shared/composables/useMobileDetection'
 
 const props = defineProps<{
@@ -28,9 +28,13 @@ const { t } = useI18n()
 
 const message = computed(() => ({
   title: props.customMessage?.title ?? t('mobile.desktopOnly.title', DESKTOP_ONLY_MESSAGE.title),
-  description: props.customMessage?.description ?? t('mobile.desktopOnly.description', DESKTOP_ONLY_MESSAGE.description),
-  actionLabel: props.customMessage?.actionLabel ?? t('mobile.desktopOnly.actionLabel', DESKTOP_ONLY_MESSAGE.actionLabel),
-  actionHref: props.customMessage?.actionHref ?? DESKTOP_ONLY_MESSAGE.actionHref,
+  description:
+    props.customMessage?.description ??
+    t('mobile.desktopOnly.description', DESKTOP_ONLY_MESSAGE.description),
+  actionLabel:
+    props.customMessage?.actionLabel ??
+    t('mobile.desktopOnly.actionLabel', DESKTOP_ONLY_MESSAGE.actionLabel),
+  actionHref: props.customMessage?.actionHref ?? DESKTOP_ONLY_MESSAGE.actionHref
 }))
 
 function onDismiss() {

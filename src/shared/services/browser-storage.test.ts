@@ -4,7 +4,7 @@ import {
   getBrowserItem,
   removeBrowserItem,
   removeBrowserItemsByPrefix,
-  setBrowserItem,
+  setBrowserItem
 } from './browser-storage'
 
 describe('browser-storage', () => {

@@ -5,25 +5,28 @@ import { ProjectionBackground } from '@design-system/index'
 import { BROWSER_STORAGE_KEYS } from '@shared/constants/storage-keys'
 
 import RandomPreview from '../components/RandomPreview.vue'
-import { readEffectiveStageSettings, subscribeStageSettings } from '../../settings/services/stage-settings-runtime'
+import {
+  readEffectiveStageSettings,
+  subscribeStageSettings
+} from '../../settings/services/stage-settings-runtime'
 import type { StageSettings } from '../../settings/types/stage-settings'
 import { resolveBackgroundImage } from '../../settings/types/stage-settings'
 import {
   RANDOM_CONFIG_CHANNEL,
   loadRandomDisplayConfig,
-  normalizeRandomDisplayConfig,
+  normalizeRandomDisplayConfig
 } from '../services/random-preferences'
 import {
   RANDOM_RUNTIME_CHANNEL,
   RANDOM_RUNTIME_STORAGE_KEY,
   normalizeRandomRuntime,
-  readRandomRuntimeFromStorage,
+  readRandomRuntimeFromStorage
 } from '../services/random-runtime'
 import {
   DEFAULT_RANDOM_DISPLAY_CONFIG,
   DEFAULT_RANDOM_RUNTIME,
   type RandomDisplayConfig,
-  type RandomRuntimeState,
+  type RandomRuntimeState
 } from '../types/random'
 
 const config = ref<RandomDisplayConfig>({ ...DEFAULT_RANDOM_DISPLAY_CONFIG })
@@ -106,7 +109,7 @@ const surfaceStyle = computed(() => ({
     ? `url(${resolveBackgroundImage(stage.value.backgroundImage)})`
     : undefined,
   backgroundSize: 'cover',
-  backgroundPosition: 'center',
+  backgroundPosition: 'center'
 }))
 
 // Características do módulo vindas do StageSettings (fonte única).

@@ -2,21 +2,14 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
 import { breakpoints } from '@design-system/tokens/breakpoints'
-import {
-  exitPopupModule,
-  isPopupModuleOpen,
-  openPopupModule,
-} from '@shared/services/popup-windows'
+import { exitPopupModule, isPopupModuleOpen, openPopupModule } from '@shared/services/popup-windows'
 import {
   getPopupRoute,
   isCloudDestinationRoute,
-  type PopupRoutableModule,
+  type PopupRoutableModule
 } from '@shared/services/popup-routing'
 
-import {
-  resolveNext,
-  type QueueItem,
-} from '../services/media-queue'
+import { resolveNext, type QueueItem } from '../services/media-queue'
 import {
   attachMediaAudioListeners,
   detachMediaAudioListeners,
@@ -30,22 +23,17 @@ import {
   resolveMusicAudioUrl,
   resolveSlideImageUrl,
   stopAllMediaAudio,
-  switchMediaAudioElement,
+  switchMediaAudioElement
 } from '../services/media-audio'
-import {
-  resolveAlbumSubtitle,
-} from '../services/media-catalog'
+import { resolveAlbumSubtitle } from '../services/media-catalog'
 import { resolveMediaTrack } from '../services/custom-catalog'
-import {
-  clearMediaRuntime,
-  publishMediaRuntime,
-} from '../services/media-runtime'
+import { clearMediaRuntime, publishMediaRuntime } from '../services/media-runtime'
 import {
   buildMediaSlides,
   buildSlideTimesSec,
   lyricPreviewSnippet,
   resolveSlideIndexForTime,
-  stripHtmlBreaks,
+  stripHtmlBreaks
 } from '../services/media-slides'
 import type {
   MediaOpenParams,
@@ -53,7 +41,7 @@ import type {
   MediaPlaybackMode,
   MediaPlayerStatus,
   MediaProjectionRuntime,
-  MediaSession,
+  MediaSession
 } from '../types/media'
 import { DEFAULT_MEDIA_PROJECTION } from '../types/media'
 import { readEffectiveStageSettings } from '@modules/settings/services/stage-settings-runtime'
@@ -157,10 +145,7 @@ export const useMediaStore = defineStore('media', () => {
     }
 
     if (end <= start) return 0
-    return Math.min(
-      1,
-      Math.max(0, (currentTimeSec.value - start) / (end - start)),
-    )
+    return Math.min(1, Math.max(0, (currentTimeSec.value - start) / (end - start)))
   })
 
   const currentTimeLabel = computed(() => formatMediaClock(currentTimeSec.value))
@@ -222,7 +207,9 @@ export const useMediaStore = defineStore('media', () => {
         // WT-5/WT-6A: 'Só TV (nuvem)' e `palco:N` (receiver PWA) não têm popup — não é 'parado'
         try {
           if (isCloudDestinationRoute('media')) return
-        } catch { /* routing indisponível */ }
+        } catch {
+          /* routing indisponível */
+        }
         // If we are supposed to be projecting (not minimized by user) and popup closed unexpectedly,
         // attempt to reopen it to keep the projection alive.
         if (isProjecting.value && !minimized.value && !reopening.value) {
@@ -275,7 +262,7 @@ export const useMediaStore = defineStore('media', () => {
       imagePosition: slide.imagePosition,
       isCover: slide.isCover,
       slideIndex: slideIndex.value,
-      slideCount: session.value.slides.length,
+      slideCount: session.value.slides.length
     }
   }
 
@@ -301,14 +288,15 @@ export const useMediaStore = defineStore('media', () => {
     ondemandNoticeMusicId = null
   }
 
-  async function startOndemandDownload(_musicId: number) { // NOSONAR
+  async function startOndemandDownload(_musicId: number) {
+    // NOSONAR
     // Web: streaming direto da API — sem download sob demanda.
   }
 
-  async function maybeStartOndemandDownload(_musicId: number) { // NOSONAR
+  async function maybeStartOndemandDownload(_musicId: number) {
+    // NOSONAR
     // Web: streaming direto da API — sem download sob demanda.
   }
-
 
   function unbindAudio() {
     if (!audioHandlers || !boundAudioElement) {
@@ -365,23 +353,25 @@ export const useMediaStore = defineStore('media', () => {
       onError: () => {
         status.value = 'error'
         lastErrorKey.value = 'media.messages.playbackFailed'
-      },
+      }
     }
 
     attachMediaAudioListeners(audio, audioHandlers)
   }
 
-  function pickSourceUrl( // NOSONAR
+  function pickSourceUrl(
+    // NOSONAR
     mode: MediaPlaybackMode,
     audioUrl: string | null,
-    instrumentalUrl: string | null,
+    instrumentalUrl: string | null
   ): string | null {
     if (mode === 'no_audio') return null
     if (mode === 'instrumental') return instrumentalUrl ?? audioUrl
     return audioUrl ?? instrumentalUrl
   }
 
-  async function open(params: MediaOpenParams): Promise<MediaOpenResult> { // NOSONAR
+  async function open(params: MediaOpenParams): Promise<MediaOpenResult> {
+    // NOSONAR
     const musicId = params.musicId
     if (!Number.isFinite(musicId) || musicId <= 0) {
       return { ok: false, messageKey: 'media.messages.trackMissing' }
@@ -479,7 +469,7 @@ export const useMediaStore = defineStore('media', () => {
       audioUrl: playbackUrl,
       hasInstrumental: Boolean(track.instrumentalUrl?.trim()),
       slides,
-      slideTimesSec,
+      slideTimesSec
     }
 
     showPlaylist.value = !isMobileOperatorViewport()
@@ -513,7 +503,9 @@ export const useMediaStore = defineStore('media', () => {
             img.src = bgToWarm
             setTimeout(resolve, 3000) // teto: nunca segurar o som mais que isso
           })
-        } catch { /* nunca bloquear o play por causa do preload */ }
+        } catch {
+          /* nunca bloquear o play por causa do preload */
+        }
       }
       await new Promise((r) => setTimeout(r, 400)) // settle de renderização no receiver
 
@@ -543,7 +535,9 @@ export const useMediaStore = defineStore('media', () => {
   // bg do escopo liturgy; fallback final é o bg-fallback.png do receiver.
   function mirrorAudioToTv(action: 'play' | 'pause' | 'stop', positionMs?: number): void {
     try {
-      const sendAudio = (window as unknown as { __palcoRelayAudio?: (a: Record<string, unknown>) => void }).__palcoRelayAudio
+      const sendAudio = (
+        window as unknown as { __palcoRelayAudio?: (a: Record<string, unknown>) => void }
+      ).__palcoRelayAudio
       if (!sendAudio) return
       const ses = session.value
       let background: string | undefined = resolvedSlideImageUrl.value ?? undefined
@@ -551,7 +545,9 @@ export const useMediaStore = defineStore('media', () => {
         try {
           const st = readEffectiveStageSettings('liturgy')
           background = resolveBackgroundImage(st.backgroundImage) ?? undefined
-        } catch { /* settings indisponíveis — receiver usa fallback */ }
+        } catch {
+          /* settings indisponíveis — receiver usa fallback */
+        }
       }
       sendAudio({
         action,
@@ -560,9 +556,11 @@ export const useMediaStore = defineStore('media', () => {
         title: ses?.title ?? undefined,
         subtitle: ses?.subtitle ?? undefined,
         cover: background,
-        background,
+        background
       })
-    } catch { /* TV fora — áudio local segue */ }
+    } catch {
+      /* TV fora — áudio local segue */
+    }
   }
 
   async function play(): Promise<void> {
@@ -613,7 +611,7 @@ export const useMediaStore = defineStore('media', () => {
     const audio = getMediaAudioElement()
     const clamped = Math.min(
       Math.max(0, seconds),
-      Number.isFinite(audio.duration) ? audio.duration : seconds,
+      Number.isFinite(audio.duration) ? audio.duration : seconds
     )
     audio.currentTime = clamped
     currentTimeSec.value = clamped
@@ -650,7 +648,7 @@ export const useMediaStore = defineStore('media', () => {
       musicId: item.musicId,
       mode: target,
       albumId: item.albumId,
-      project: undefined,
+      project: undefined
     })
     if (queue.value.length === 0 && currentQueue.length > 0) {
       queue.value = currentQueue
@@ -659,7 +657,11 @@ export const useMediaStore = defineStore('media', () => {
     queueIndex.value = queue.value.findIndex((q) => q.musicId === item.musicId)
   }
 
-  async function playQueue(items: QueueItem[], startIndex = 0, mode?: MediaPlaybackMode): Promise<void> {
+  async function playQueue(
+    items: QueueItem[],
+    startIndex = 0,
+    mode?: MediaPlaybackMode
+  ): Promise<void> {
     queue.value = items
     const first = items[startIndex]
     if (!first) return
@@ -728,7 +730,8 @@ export const useMediaStore = defineStore('media', () => {
     closeConfirmOpen.value = false
   }
 
-  async function switchMode(mode: MediaPlaybackMode): Promise<MediaOpenResult> { // NOSONAR
+  async function switchMode(mode: MediaPlaybackMode): Promise<MediaOpenResult> {
+    // NOSONAR
     if (!session.value) {
       return { ok: false, messageKey: 'media.messages.trackMissing' }
     }
@@ -770,7 +773,7 @@ export const useMediaStore = defineStore('media', () => {
         mode: 'no_audio',
         audioUrl: current.audioUrl,
         hasInstrumental,
-        slideTimesSec,
+        slideTimesSec
       }
 
       if (current.audioUrl) {
@@ -813,17 +816,13 @@ export const useMediaStore = defineStore('media', () => {
     const slideTimesSec = buildSlideTimesSec(current.slides, nextMode)
 
     // Mesma fonte já carregada (ex.: sair de Sem áudio): só restaura o volume.
-    if (
-      playbackUrl &&
-      current.audioUrl === playbackUrl &&
-      current.mode === 'no_audio'
-    ) {
+    if (playbackUrl && current.audioUrl === playbackUrl && current.mode === 'no_audio') {
       session.value = {
         ...current,
         mode: nextMode,
         audioUrl: playbackUrl,
         hasInstrumental,
-        slideTimesSec,
+        slideTimesSec
       }
 
       try {
@@ -858,7 +857,7 @@ export const useMediaStore = defineStore('media', () => {
       mode: nextMode,
       audioUrl: playbackUrl,
       hasInstrumental,
-      slideTimesSec,
+      slideTimesSec
     }
 
     if (playbackUrl) {
@@ -900,7 +899,7 @@ export const useMediaStore = defineStore('media', () => {
       durationSec.value = Number.isFinite(audio.duration) ? audio.duration : 0
       const clamped = Math.min(
         Math.max(0, savedTime),
-        durationSec.value > 0 ? durationSec.value : savedTime,
+        durationSec.value > 0 ? durationSec.value : savedTime
       )
       audio.currentTime = clamped
       currentTimeSec.value = clamped
@@ -1018,9 +1017,7 @@ export const useMediaStore = defineStore('media', () => {
     publishProjectionState()
   }
 
-  const hasInstrumental = computed(
-    () => Boolean(session.value?.hasInstrumental),
-  )
+  const hasInstrumental = computed(() => Boolean(session.value?.hasInstrumental))
   const playbackMode = computed(() => session.value?.mode ?? 'audio')
 
   return {
@@ -1084,6 +1081,6 @@ export const useMediaStore = defineStore('media', () => {
     close,
     clearError,
     syncProjectionFlag,
-    publishProjectionState,
+    publishProjectionState
   }
 })

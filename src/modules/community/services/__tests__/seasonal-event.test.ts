@@ -7,13 +7,21 @@ function respond(body: unknown, ok = true) {
 }
 
 describe('seasonal-event — contrato /v1/custom', () => {
-  beforeEach(() => { delete import.meta.env.VITE_PALCO_API_URL })
-  afterEach(() => { vi.unstubAllGlobals() })
+  beforeEach(() => {
+    delete import.meta.env.VITE_PALCO_API_URL
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
 
   it('GET /seasonal-event ativo → banner', async () => {
     const f = respond({ active: true, name: 'Semana do Hinário', description: '2x', multiplier: 2 })
     vi.stubGlobal('fetch', f)
-    expect(await getSeasonalEvent()).toEqual({ name: 'Semana do Hinário', description: '2x', multiplier: 2 })
+    expect(await getSeasonalEvent()).toEqual({
+      name: 'Semana do Hinário',
+      description: '2x',
+      multiplier: 2
+    })
     expect(f.mock.calls[0][0]).toBe('/v1/custom/seasonal-event')
   })
 
@@ -25,7 +33,7 @@ describe('seasonal-event — contrato /v1/custom', () => {
   it.each([
     ['inativo', () => respond({ active: false })],
     ['HTTP de erro', () => respond({}, false)],
-    ['rede caiu', () => vi.fn().mockRejectedValue(new Error('x'))],
+    ['rede caiu', () => vi.fn().mockRejectedValue(new Error('x'))]
   ])('%s → null', async (_label, make) => {
     vi.stubGlobal('fetch', make())
     expect(await getSeasonalEvent()).toBeNull()
