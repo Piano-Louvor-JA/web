@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
  */
 import type { MediaTrackRecord } from '../types/media'
 
-import { buildMediaSlides, buildSlideTimesSec, hasDistinctSlideTimes } from './media-slides'
+import { buildMediaSlides, buildSlideTimesSec } from './media-slides'
 
 const track = (over: Partial<MediaTrackRecord> = {}): MediaTrackRecord =>
   ({
