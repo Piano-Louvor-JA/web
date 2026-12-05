@@ -17,8 +17,8 @@ export function serializePlaylists(playlists: Playlist[]): PlaylistsExport {
     playlists: playlists.map((playlist) => ({
       ...playlist,
       // Deep copy: o array original não pode ser mutado via payload.
-      items: playlist.items.map((item) => ({ ...item })),
-    })),
+      items: playlist.items.map((item) => ({ ...item }))
+    }))
   }
 }
 
@@ -26,9 +26,11 @@ function isValidItem(raw: unknown): raw is PlaylistItem {
   if (!raw || typeof raw !== 'object') return false
   const item = raw as Record<string, unknown>
   return (
-    typeof item.musicId === 'number' && Number.isFinite(item.musicId) &&
+    typeof item.musicId === 'number' &&
+    Number.isFinite(item.musicId) &&
     (item.albumId === null || typeof item.albumId === 'number') &&
-    typeof item.title === 'string' && item.title.trim().length > 0
+    typeof item.title === 'string' &&
+    item.title.trim().length > 0
   )
 }
 
@@ -37,7 +39,8 @@ function isValidPlaylist(raw: unknown): raw is Playlist {
   const playlist = raw as Record<string, unknown>
   return (
     typeof playlist.id === 'string' &&
-    typeof playlist.name === 'string' && playlist.name.trim().length > 0 &&
+    typeof playlist.name === 'string' &&
+    playlist.name.trim().length > 0 &&
     Array.isArray(playlist.items)
   )
 }
@@ -77,7 +80,7 @@ export function parsePlaylistsImport(raw: string): ParseResult {
       name: entry.name.trim(),
       items,
       createdAt: typeof entry.createdAt === 'string' ? entry.createdAt : new Date().toISOString(),
-      updatedAt: typeof entry.updatedAt === 'string' ? entry.updatedAt : new Date().toISOString(),
+      updatedAt: typeof entry.updatedAt === 'string' ? entry.updatedAt : new Date().toISOString()
     })
   }
 

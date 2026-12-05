@@ -13,7 +13,7 @@ const items: UtilityHubItem[] = [
     descriptionKey: 'utilities.temporizadorDescription',
     icon: 'ti-clock-cog',
     to: '/utilities/temporizador',
-    available: true,
+    available: true
   },
   {
     key: 'random',
@@ -21,7 +21,7 @@ const items: UtilityHubItem[] = [
     descriptionKey: 'utilities.randomDescription',
     icon: 'ti-ticket',
     to: '/utilities/random',
-    available: true,
+    available: true
   },
   {
     key: 'draw',
@@ -29,8 +29,8 @@ const items: UtilityHubItem[] = [
     descriptionKey: 'utilities.drawDescription',
     icon: 'ti-pencil',
     to: null,
-    available: false,
-  },
+    available: false
+  }
 ]
 </script>
 

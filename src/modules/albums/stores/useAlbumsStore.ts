@@ -8,35 +8,25 @@ import {
   fromCustomCollectionId,
   fromCustomMusicId,
   isCustomCollectionId,
-    isCustomMusicId,
-    enrichDurations,
-    listCustomCollections,
-    listCustomMusics,
-    loadCustomMusicTrack,
-    toCustomMusicId,
-  } from '@modules/media/services/custom-catalog'
+  isCustomMusicId,
+  enrichDurations,
+  listCustomCollections,
+  listCustomMusics,
+  loadCustomMusicTrack,
+  toCustomMusicId
+} from '@modules/media/services/custom-catalog'
 
-import {
-  findCollectionById,
-  loadAlbumCategories,
-} from '../services/album-catalog'
+import { findCollectionById, loadAlbumCategories } from '../services/album-catalog'
 import { customFileUrl } from '@modules/media/services/custom-catalog'
 import { formatCatalogDuration } from '../services/album-tracks'
-import {
-  filterAlbumMusicIndex,
-  loadAlbumMusicIndex,
-} from '../services/album-music-search'
-import {
-  filterAlbumTracks,
-  loadAlbumLyric,
-  loadCollectionTracks,
-} from '../services/album-tracks'
+import { filterAlbumMusicIndex, loadAlbumMusicIndex } from '../services/album-music-search'
+import { filterAlbumTracks, loadAlbumLyric, loadCollectionTracks } from '../services/album-tracks'
 import type {
   AlbumCategory,
   AlbumCollection,
   AlbumLyricDocument,
   AlbumSearchHit,
-  AlbumTrack,
+  AlbumTrack
 } from '../types/albums'
 
 export const useAlbumsStore = defineStore('albums', () => {
@@ -56,12 +46,10 @@ export const useAlbumsStore = defineStore('albums', () => {
   const lyricDoc = ref<AlbumLyricDocument | null>(null)
   const isLoadingLyric = ref(false)
 
-  const filteredTracks = computed(() =>
-    filterAlbumTracks(tracks.value, searchQuery.value),
-  )
+  const filteredTracks = computed(() => filterAlbumTracks(tracks.value, searchQuery.value))
 
   const hubSearchResults = computed(() =>
-    filterAlbumMusicIndex(musicIndex.value, hubSearchQuery.value),
+    filterAlbumMusicIndex(musicIndex.value, hubSearchQuery.value)
   )
 
   const isHubSearching = computed(() => hubSearchQuery.value.trim().length > 0)
@@ -126,24 +114,20 @@ export const useAlbumsStore = defineStore('albums', () => {
           kind: 'album',
           name: summary.name,
           subtitle: summary.description ?? '',
-          coverUrl: summary.coverUrl
-            ? customFileUrl(summary.coverUrl)
-            : null,
+          coverUrl: summary.coverUrl ? customFileUrl(summary.coverUrl) : null,
           trackCount: summary.musicsCount,
-          catalogKey: `custom_collection_${customId}`,
+          catalogKey: `custom_collection_${customId}`
         }
         const musics = await listCustomMusics(customId)
         // Faixa-link de hino oficial: musicId = id oficial (sem offset) —
         // resolveMediaTrack despacha pro catálogo JSON; capa/duração vêm de lá.
         tracks.value = musics.map((music, index) => ({
           musicId:
-            music.officialMusicId != null
-              ? music.officialMusicId
-              : toCustomMusicId(music.id),
+            music.officialMusicId != null ? music.officialMusicId : toCustomMusicId(music.id),
           name: music.name ?? `Hino oficial #${music.officialMusicId ?? music.id}`,
           track: index + 1,
           durationLabel: formatCustomDuration(music.duration),
-          hasInstrumental: false,
+          hasInstrumental: false
         }))
         // API não traz duração: probeAudioDuration lê metadata do MP3 em bg.
         // Quando completar, re-atribui tracks p/ Vue re-renderizar com m:ss.
@@ -151,13 +135,11 @@ export const useAlbumsStore = defineStore('albums', () => {
           if (!enriched || tracks.value.length !== musics.length) return
           tracks.value = musics.map((music, index) => ({
             musicId:
-              music.officialMusicId != null
-                ? music.officialMusicId
-                : toCustomMusicId(music.id),
+              music.officialMusicId != null ? music.officialMusicId : toCustomMusicId(music.id),
             name: music.name ?? `Hino oficial #${music.officialMusicId ?? music.id}`,
             track: index + 1,
             durationLabel: formatCustomDuration(music.duration),
-            hasInstrumental: false,
+            hasInstrumental: false
           }))
         })
         if (tracks.value.length === 0) {
@@ -207,7 +189,7 @@ export const useAlbumsStore = defineStore('albums', () => {
 
   /** Documento de letra de música custom (Minhas Coletâneas). */
   async function loadCustomLyricDocument(
-    customMusicId: number,
+    customMusicId: number
   ): Promise<AlbumLyricDocument | null> {
     const track = await loadCustomMusicTrack(customMusicId)
     if (!track) return null
@@ -218,13 +200,13 @@ export const useAlbumsStore = defineStore('albums', () => {
         text: slide.lyric
           .replace(/<br\s*\/?>/gi, '\n')
           .replace(/<[a-zA-Z][^>]*>/g, '')
-          .trim(),
+          .trim()
       }))
       .filter((line) => line.text.length > 0)
     return {
       musicId: track.id,
       title: track.name,
-      lines,
+      lines
     }
   }
 
@@ -239,7 +221,7 @@ export const useAlbumsStore = defineStore('albums', () => {
   async function playTrack(
     musicId: number,
     mode: MediaPlaybackMode,
-    options?: { project?: boolean },
+    options?: { project?: boolean }
   ) {
     // Música custom (Minhas Coletâneas): sem albumId do catálogo oficial;
     // o playback resolve pela API custom via resolveMediaTrack.
@@ -253,7 +235,7 @@ export const useAlbumsStore = defineStore('albums', () => {
       musicId,
       mode,
       albumId: Number.isFinite(albumId) ? albumId : null,
-      project: options?.project,
+      project: options?.project
     })
 
     if (!result.ok) {
@@ -317,6 +299,6 @@ export const useAlbumsStore = defineStore('albums', () => {
     clearActionMessage,
     playTrack,
     openLyric,
-    closeLyric,
+    closeLyric
   }
 })

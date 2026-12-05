@@ -12,7 +12,7 @@ import { parsePlaylistsImport, serializePlaylists } from '../playlist-io'
  */
 const fixtureRaw = readFileSync(
   join(dirname(__filename), '../../../../../tests/fixtures/playlists/v1.json'),
-  'utf-8',
+  'utf-8'
 )
 
 describe('playlist-io — compat fixture v1 (PW-3)', () => {
@@ -28,7 +28,7 @@ describe('playlist-io — compat fixture v1 (PW-3)', () => {
     expect(first?.name).toBe('Culto de Adoracao')
     expect(first?.items).toEqual([
       { musicId: 101, albumId: 3, title: 'Quero Adorar' },
-      { musicId: 205, albumId: null, title: 'Gratos' },
+      { musicId: 205, albumId: null, title: 'Gratos' }
     ])
     expect(first?.createdAt).toBe('2026-10-01T10:00:00.000Z')
     expect(first?.updatedAt).toBe('2026-11-03T09:30:00.000Z')

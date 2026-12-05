@@ -46,10 +46,7 @@ describe('popup-routing', () => {
   })
 
   it('boot carrega rotas salvas do localStorage', async () => {
-    localStorage.setItem(
-      'louvorja-popup-routing-v1',
-      JSON.stringify({ bible: '3', timer: 'tv' }),
-    )
+    localStorage.setItem('louvorja-popup-routing-v1', JSON.stringify({ bible: '3', timer: 'tv' }))
     vi.resetModules()
     const fresh = await import('./popup-routing')
     expect(fresh.getPopupRoute('bible')).toBe('3')

@@ -12,8 +12,8 @@ const props = withDefaults(
     preview?: boolean
   }>(),
   {
-    preview: false,
-  },
+    preview: false
+  }
 )
 
 const { t } = useI18n()
@@ -21,10 +21,11 @@ const containerRef = useTemplateRef<HTMLElement>('container')
 const sizeWidth = ref(0)
 const sizeHeight = ref(0)
 
-const { formattedTime, formattedTimeWithSign, isUrgent, isFinished, isNegative } = useCountdownDisplay(
-  () => props.config,
-  () => props.runtime,
-)
+const { formattedTime, formattedTimeWithSign, isUrgent, isFinished, isNegative } =
+  useCountdownDisplay(
+    () => props.config,
+    () => props.runtime
+  )
 
 const digitalFontSize = computed(() => {
   const v = Math.min(sizeWidth.value, sizeHeight.value)
@@ -49,7 +50,7 @@ const surfaceStyle = computed(() => ({
         ? '#ff6b6b'
         : isUrgent.value // NOSONAR
           ? '#ffa726'
-          : props.config.textColor,
+          : props.config.textColor
 }))
 
 function measure() {

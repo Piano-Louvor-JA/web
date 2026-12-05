@@ -30,7 +30,7 @@ declare global {
             onReady?: (event: { target: YT.Player }) => void
             onStateChange?: (event: { data: number; target: YT.Player }) => void
           }
-        },
+        }
       ) => YT.Player
       PlayerState: {
         ENDED: number

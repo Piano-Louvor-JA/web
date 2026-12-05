@@ -170,20 +170,17 @@ function readPath(source: unknown, outer: string, inner: string): unknown {
 async function executeBible(
   bible: BibleStoreLike,
   action: string,
-  msg: Record<string, unknown>,
+  msg: Record<string, unknown>
 ): Promise<boolean> {
   switch (action) {
     case 'bible.open': {
       console.info(
-        `[remote] bible.open RECEBIDO book=${msg.bookId} (${typeof msg.bookId}) cap=${msg.chapter} verse=${msg.verse} version=${msg.versionId}`,
+        `[remote] bible.open RECEBIDO book=${msg.bookId} (${typeof msg.bookId}) cap=${msg.chapter} verse=${msg.verse} version=${msg.versionId}`
       )
       const bookId = msg.bookId
       if (!isNum(bookId)) return false
       // readField: pinia setup-store desembrulha refs (books.value não existe).
-      const books = readField<Array<{ id: number; chapters: number }>>(
-        bible,
-        'books',
-      ) ?? []
+      const books = readField<Array<{ id: number; chapters: number }>>(bible, 'books') ?? []
       const book = books.find((b) => b.id === bookId)
       if (!book) return false
       const chapter = isNum(msg.chapter) ? msg.chapter : 1
@@ -198,7 +195,7 @@ async function executeBible(
       // selecionar, senão a seleção fica vazia.
       const got = await waitForVerse(bible, verse)
       console.info(
-        `[remote] bible.open book=${bookId} cap=${chapter} verse=${verse} version=${msg.versionId ?? '-'} verseLoaded=${got}`,
+        `[remote] bible.open book=${bookId} cap=${chapter} verse=${verse} version=${msg.versionId ?? '-'} verseLoaded=${got}`
       )
       if (!got) return false
       bible.selectVerse(verse)
@@ -223,9 +220,11 @@ async function executeBible(
 
 function snapshotBible(bible: BibleStoreLike): Record<string, unknown> {
   // readField tolera Ref e valor desembrulhado (pinia setup-store).
-  const books = readField<BibleStoreLike['books'] extends RefLike<infer T> ? T : never>(bible, 'books') ?? []
+  const books =
+    readField<BibleStoreLike['books'] extends RefLike<infer T> ? T : never>(bible, 'books') ?? []
   const versions =
-    readField<BibleStoreLike['versions'] extends RefLike<infer T> ? T : never>(bible, 'versions') ?? []
+    readField<BibleStoreLike['versions'] extends RefLike<infer T> ? T : never>(bible, 'versions') ??
+    []
   return {
     bookId: readField<number>(bible, 'selectedBookId') ?? null,
     chapter: readField<number>(bible, 'selectedChapter') ?? null,
@@ -237,9 +236,9 @@ function snapshotBible(bible: BibleStoreLike): Record<string, unknown> {
       id: b.id,
       name: b.name,
       chapters: b.chapters,
-      number: b.bookNumber,
+      number: b.bookNumber
     })),
-    versions: versions.map((v) => ({ id: v.id, abbreviation: v.abbreviation })),
+    versions: versions.map((v) => ({ id: v.id, abbreviation: v.abbreviation }))
   }
 }
 
@@ -247,10 +246,7 @@ function snapshotBible(bible: BibleStoreLike): Record<string, unknown> {
  * Espera até o versículo existir no capítulo carregado (refreshChapter
  * async) — máx 5s, polling 100ms.
  */
-async function waitForVerse(
-  bible: BibleStoreLike,
-  verse: number,
-): Promise<boolean> {
+async function waitForVerse(bible: BibleStoreLike, verse: number): Promise<boolean> {
   for (let i = 0; i < 50; i++) {
     const verses = readField<Record<string, unknown>>(bible, 'verses')
     if (verses && verses[String(verse)] != null) return true
@@ -266,7 +262,7 @@ function isProjectingNow(store: unknown): boolean {
 async function executeTimer(
   timer: TimerStoreLike,
   action: string,
-  msg: Record<string, unknown>,
+  msg: Record<string, unknown>
 ): Promise<boolean> {
   switch (action) {
     case 'timer.start':
@@ -306,14 +302,14 @@ function snapshotTimer(timer: TimerStoreLike): Record<string, unknown> {
     status: (rt?.status as string) ?? 'idle',
     accumulatedMs: (rt?.accumulatedMs as number) ?? 0,
     savedTimesMs: [...((rt?.savedTimesMs as number[]) ?? [])],
-    isProjecting: readField<boolean>(timer, 'isProjecting') === true,
+    isProjecting: readField<boolean>(timer, 'isProjecting') === true
   }
 }
 
 async function executeCountdown(
   countdown: CountdownStoreLike,
   action: string,
-  msg: Record<string, unknown>,
+  msg: Record<string, unknown>
 ): Promise<boolean> {
   switch (action) {
     case 'countdown.start':
@@ -345,9 +341,7 @@ async function executeCountdown(
   }
 }
 
-function snapshotCountdown(
-  countdown: CountdownStoreLike,
-): Record<string, unknown> {
+function snapshotCountdown(countdown: CountdownStoreLike): Record<string, unknown> {
   const rt = readField<Record<string, unknown>>(countdown, 'runtime')
   return {
     status: (rt?.status as string) ?? 'idle',
@@ -355,7 +349,7 @@ function snapshotCountdown(
     accumulatedMs: (rt?.accumulatedMs as number) ?? 0,
     finished: rt?.finished === true,
     savedTimesMs: [...((rt?.savedTimesMs as number[]) ?? [])],
-    isProjecting: readField<boolean>(countdown, 'isProjecting') === true,
+    isProjecting: readField<boolean>(countdown, 'isProjecting') === true
   }
 }
 
@@ -366,7 +360,7 @@ let lastSearchQuery = ''
 async function executeMedia(
   media: MediaStoreLike,
   action: string,
-  msg: Record<string, unknown>,
+  msg: Record<string, unknown>
 ): Promise<boolean> {
   switch (action) {
     case 'media.search': {
@@ -393,7 +387,7 @@ async function executeMedia(
       const result = (await media.openMusicPlayer({
         musicId,
         mode: mode ?? 'audio',
-        albumId: isNum(albumId) ? albumId : null,
+        albumId: isNum(albumId) ? albumId : null
       })) as { ok?: boolean } | object
       return (result as { ok?: boolean }).ok === true
     }
@@ -405,7 +399,7 @@ async function executeMedia(
 async function executeClock(
   clock: ClockStoreLike,
   action: string,
-  msg: Record<string, unknown>,
+  msg: Record<string, unknown>
 ): Promise<boolean> {
   switch (action) {
     case 'clock.setConfig': {
@@ -442,14 +436,14 @@ function snapshotClock(clock: ClockStoreLike): Record<string, unknown> {
     style: (cfg?.style as string) ?? 'digital',
     showSeconds: cfg?.showSeconds === true,
     format24h: cfg?.format24h === true,
-    isProjecting: readField<boolean>(clock, 'isProjecting') === true,
+    isProjecting: readField<boolean>(clock, 'isProjecting') === true
   }
 }
 
 async function executeRandom(
   random: RandomStoreLike,
   action: string,
-  msg: Record<string, unknown>,
+  msg: Record<string, unknown>
 ): Promise<boolean> {
   switch (action) {
     case 'random.setNumberRange': {
@@ -529,7 +523,7 @@ function snapshotRandom(random: RandomStoreLike): Record<string, unknown> {
     availableCount: readField<unknown[]>(random, 'available')?.length ?? 0,
     isDrawing: runtime?.isDrawing === true,
     currentDisplay: (runtime?.currentDisplay as string) ?? null,
-    isProjecting: readField<boolean>(random, 'isProjecting') === true,
+    isProjecting: readField<boolean>(random, 'isProjecting') === true
   }
 }
 
@@ -569,7 +563,7 @@ export function createModuleHandlers(deps: ModuleHandlerDeps): ModuleHandlers {
       if (namespace === 'media' && deps.media?.searchMusic) {
         return {
           query: lastSearchQuery,
-          searchResults: lastSearchResults,
+          searchResults: lastSearchResults
         }
       }
       if (namespace === 'clock' && deps.clock) return snapshotClock(deps.clock)
@@ -577,6 +571,6 @@ export function createModuleHandlers(deps: ModuleHandlerDeps): ModuleHandlers {
         return snapshotRandom(deps.random)
       }
       return null
-    },
+    }
   }
 }

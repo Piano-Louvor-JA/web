@@ -25,31 +25,31 @@ const router = createRouter({
       name: 'popup',
       component: PopupHost,
       meta: {
-        bare: true,
-      },
+        bare: true
+      }
     },
     {
-          path: '/',
-          component: AppShell,
-          children: [
-            ...homeRoutes,
-            ...albumsRoutes,
-            ...liturgyRoutes,
-            ...mediaRoutes,
-            ...bibleRoutes,
-            ...utilitiesRoutes,
-            ...timerRoutes,
-            ...countdownRoutes,
-            ...randomRoutes,
-            ...settingsRoutes,
-            ...communityRoutes,
-          ],
-        },
+      path: '/',
+      component: AppShell,
+      children: [
+        ...homeRoutes,
+        ...albumsRoutes,
+        ...liturgyRoutes,
+        ...mediaRoutes,
+        ...bibleRoutes,
+        ...utilitiesRoutes,
+        ...timerRoutes,
+        ...countdownRoutes,
+        ...randomRoutes,
+        ...settingsRoutes,
+        ...communityRoutes
+      ]
+    },
     {
       path: '/:pathMatch(.*)*',
-      redirect: '/',
-    },
-  ],
+      redirect: '/'
+    }
+  ]
 })
 
 // Guard para rotas desktop-only no mobile

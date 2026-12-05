@@ -23,9 +23,7 @@ export function useOperatorEscapeToCloseProjection(options: {
     const target = event.target as HTMLElement | null
     if (
       target &&
-      (target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' ||
-        target.isContentEditable)
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
     ) {
       return
     }
@@ -39,7 +37,7 @@ export function useOperatorEscapeToCloseProjection(options: {
         title: 'Encerrar projeção?',
         message: 'Há uma projeção ativa. Encerrar agora?',
         confirmLabel: 'Encerrar',
-        danger: true,
+        danger: true
       })
       if (ok) {
         options.closeProjection()

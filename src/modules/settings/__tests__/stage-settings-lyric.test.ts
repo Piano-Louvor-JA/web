@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   DEFAULT_STAGE_SETTINGS,
   parseStageSettings,
-  serializeStageSettings,
+  serializeStageSettings
 } from '../types/stage-settings'
 import { migrateLegacyLyricCustomization } from '../services/legacy-lyric-migration'
 
@@ -26,19 +26,19 @@ const CONFIG_TABLE: Record<string, Record<string, unknown>> = {
     lWeight: 400,
     lFg: '#00C1E6',
     lUpper: true,
-    tsOnL: false,
+    tsOnL: false
   },
   overridesParciais: {
     size: 96,
     weight: 600,
-    lSize: 60,
+    lSize: 60
   },
   forasDeFaixa: {
     size: 999,
     lSize: 999,
     lWeight: 9999,
-    lFg: 'vermelho',
-  },
+    lFg: 'vermelho'
+  }
 }
 
 /** Estilo final da estrofe, calculado como a MediaProjectionView faz. */
@@ -49,7 +49,7 @@ function effectiveLyricStyle(raw: Record<string, unknown>) {
     fontWeight: st.lyricFontWeight ?? st.fontWeight,
     color: st.lyricTextColor ?? st.textColor,
     textShadow: st.lyricTextShadow ?? st.textShadow,
-    textTransform: st.lyricUpperCase ? 'uppercase' : 'none',
+    textTransform: st.lyricUpperCase ? 'uppercase' : 'none'
   }
 }
 
@@ -60,7 +60,7 @@ describe('teste-gêmeo web↔app: mesma tabela de configs → mesmo estilo', () 
       fontWeight: 600,
       color: null,
       textShadow: true,
-      textTransform: 'none',
+      textTransform: 'none'
     })
   })
 
@@ -119,7 +119,7 @@ describe('migração do shape legado (useLyricCustomization → canônico)', () 
       lyricFontWeight: null,
       lyricTextColor: null,
       lyricUpperCase: false,
-      lyricTextShadow: null,
+      lyricTextShadow: null
     })
   })
 
@@ -128,7 +128,7 @@ describe('migração do shape legado (useLyricCustomization → canônico)', () 
       customTextFormat: false,
       fontSizePercent: 150,
       fontColor: '#FF0000',
-      fontWeight: '900',
+      fontWeight: '900'
     })
     expect(m.lyricFontSize).toBeNull()
     expect(m.lyricFontWeight).toBeNull()
@@ -140,7 +140,7 @@ describe('migração do shape legado (useLyricCustomization → canônico)', () 
       customTextFormat: true,
       fontSizePercent: 150, // 96 * 1.5 = 144
       fontColor: '#ff0000',
-      fontWeight: '700',
+      fontWeight: '700'
     })
     expect(m.lyricFontSize).toBe(144)
     expect(m.lyricTextColor).toBe('#FF0000')
@@ -150,7 +150,7 @@ describe('migração do shape legado (useLyricCustomization → canônico)', () 
   it('fontSizePercent fora de faixa → clampa 60–160', () => {
     const m = migrateLegacyLyricCustomization({
       customTextFormat: true,
-      fontSizePercent: 200, // 192 → 160
+      fontSizePercent: 200 // 192 → 160
     })
     expect(m.lyricFontSize).toBe(160)
   })
@@ -160,7 +160,7 @@ describe('migração do shape legado (useLyricCustomization → canônico)', () 
       customTextFormat: true,
       fontSizePercent: 'grande',
       fontColor: 'azul',
-      fontWeight: 500,
+      fontWeight: 500
     })
     expect(m.lyricFontSize).toBe(96) // pct default 100 → 96
     expect(m.lyricTextColor).toBeNull()

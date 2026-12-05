@@ -4,19 +4,16 @@ import { createPinia, setActivePinia } from 'pinia'
 import { createI18n } from 'vue-i18n'
 
 import AlbumsView from '../views/AlbumsView.vue'
-import {
-  listPlaylists,
-  savePlaylists,
-} from '../services/playlist-storage'
+import { listPlaylists, savePlaylists } from '../services/playlist-storage'
 
 const { serializePlaylistsMock, parsePlaylistsImportMock } = vi.hoisted(() => ({
   serializePlaylistsMock: vi.fn(),
-  parsePlaylistsImportMock: vi.fn(),
+  parsePlaylistsImportMock: vi.fn()
 }))
 
 vi.mock('../services/playlist-io', () => ({
   serializePlaylists: serializePlaylistsMock,
-  parsePlaylistsImport: parsePlaylistsImportMock,
+  parsePlaylistsImport: parsePlaylistsImportMock
 }))
 
 // useAlbums: service pesado (catálogo/API) — mockar fronteira inteira.
@@ -39,13 +36,13 @@ vi.mock('../composables/useAlbums', () => {
       retry: vi.fn(),
       clearError: vi.fn(),
       clearActionMessage: vi.fn(),
-      clearSearch: vi.fn(),
-    }),
+      clearSearch: vi.fn()
+    })
   }
 })
 
 vi.mock('vue-router', () => ({
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => ({ push: vi.fn() })
 }))
 
 const i18n = createI18n({
@@ -65,17 +62,17 @@ const i18n = createI18n({
           newLists: '{count} playlist(s) nova(s)',
           addedTracks: '{count} faixa(s) adicionada(s)',
           nothingToImport: 'Nada novo para importar.',
-          invalidFile: 'Arquivo de playlists inválido.',
+          invalidFile: 'Arquivo de playlists inválido.'
         },
         trackCount: '{count} faixa(s)',
         dismiss: 'Descartar',
         title: 'Central',
         subtitle: 'Sub',
         messages: { catalogEmpty: 'vazio' },
-        retry: 'Retry',
-      },
-    },
-  },
+        retry: 'Retry'
+      }
+    }
+  }
 })
 
 function makeFile(text: string): File {
@@ -87,7 +84,7 @@ async function mountView() {
   // sem attach ao documento o wrapper não os enxerga.
   const wrapper = mount(AlbumsView, {
     attachTo: document.body,
-    global: { plugins: [i18n, createPinia()] },
+    global: { plugins: [i18n, createPinia()] }
   })
   await flushPromises()
   return wrapper
@@ -102,7 +99,7 @@ beforeEach(() => {
   vi.stubGlobal('URL', {
     ...URL,
     createObjectURL: vi.fn(() => 'blob:mock'),
-    revokeObjectURL: vi.fn(),
+    revokeObjectURL: vi.fn()
   })
 })
 
@@ -119,8 +116,8 @@ describe('AlbumsView — export/import de playlists', () => {
         name: 'Culto',
         items: [{ musicId: 1, albumId: null, title: 'A' }],
         createdAt: 'x',
-        updatedAt: 'x',
-      },
+        updatedAt: 'x'
+      }
     ])
     serializePlaylistsMock.mockReturnValue({ version: 1, kind: 'playlists', playlists: [] })
     await mountView()
@@ -153,8 +150,8 @@ describe('AlbumsView — export/import de playlists', () => {
         name: 'Culto',
         items: [{ musicId: 1, albumId: null, title: 'A' }],
         createdAt: 'x',
-        updatedAt: 'x',
-      },
+        updatedAt: 'x'
+      }
     ])
     parsePlaylistsImportMock.mockReturnValue({
       ok: true,
@@ -162,12 +159,15 @@ describe('AlbumsView — export/import de playlists', () => {
         {
           id: 'pl-2',
           name: 'Culto',
-          items: [{ musicId: 1, albumId: null, title: 'A' }, { musicId: 2, albumId: null, title: 'B' }],
+          items: [
+            { musicId: 1, albumId: null, title: 'A' },
+            { musicId: 2, albumId: null, title: 'B' }
+          ],
           createdAt: 'x',
-          updatedAt: 'x',
-        },
+          updatedAt: 'x'
+        }
       ],
-      discardedItems: 0,
+      discardedItems: 0
     })
 
     await mountView()

@@ -70,9 +70,10 @@ function collectHymnalTracks(row: CatalogMusicIndexRow): number[] {
   return tracks
 }
 
-function preferredHymnalTrack( // NOSONAR
+function preferredHymnalTrack(
+  // NOSONAR
   row: CatalogMusicIndexRow,
-  hymnalTracks: number[],
+  hymnalTracks: number[]
 ): { track: number | null; isHymnal: boolean } {
   // Preferência: Hinário atual → 1996 → qualquer.
   for (const album of row.albums ?? []) {
@@ -123,7 +124,7 @@ function mapMusicIndexRow(row: CatalogMusicIndexRow): AlbumSearchHit | null {
     albumNames,
     displayTitle: name,
     isHymnal,
-    hymnalTracks: [...new Set(hymnalTracks)],
+    hymnalTracks: [...new Set(hymnalTracks)]
   }
 }
 
@@ -138,7 +139,7 @@ function mergeHits(a: AlbumSearchHit, b: AlbumSearchHit): AlbumSearchHit {
       ? a.albumNames
       : [a.albumNames, b.albumNames].filter(Boolean).join(', '),
     hasInstrumental: a.hasInstrumental || b.hasInstrumental,
-    hymnalTracks,
+    hymnalTracks
   }
 }
 
@@ -161,9 +162,7 @@ export function catalogMusicLang(): 'pt' | 'es' {
 
 /** Carrega o índice global de músicas ({lang}_musics) no idioma selecionado. */
 export async function loadAlbumMusicIndex(): Promise<AlbumSearchHit[]> {
-  const rows = await readOrFetchCatalog<CatalogMusicIndexRow[]>(
-    `${catalogMusicLang()}_musics`,
-  )
+  const rows = await readOrFetchCatalog<CatalogMusicIndexRow[]>(`${catalogMusicLang()}_musics`)
   if (!Array.isArray(rows) || rows.length === 0) return []
 
   const byId = new Map<number, AlbumSearchHit>()
@@ -171,10 +170,7 @@ export async function loadAlbumMusicIndex(): Promise<AlbumSearchHit[]> {
     const mapped = mapMusicIndexRow(row)
     if (!mapped) continue
     const existing = byId.get(mapped.musicId)
-    byId.set(
-      mapped.musicId,
-      existing ? mergeHits(existing, mapped) : mapped,
-    )
+    byId.set(mapped.musicId, existing ? mergeHits(existing, mapped) : mapped)
   }
 
   return [...byId.values()]
@@ -190,7 +186,8 @@ function hasHymnalNumber(entry: AlbumSearchHit, num: number): boolean {
 
 function hymnalSortScore(entry: AlbumSearchHit, num: number): number {
   if (!hasHymnalNumber(entry, num)) return 0
-  if (entry.albumNames.includes('Hinário Adventista') && !entry.albumNames.includes('1996')) return 2
+  if (entry.albumNames.includes('Hinário Adventista') && !entry.albumNames.includes('1996'))
+    return 2
   if (entry.albumNames.includes('Hinário Adventista 1996')) return 1
   return 0
 }
@@ -217,10 +214,7 @@ function normalizeSearchText(value: string): string {
     .toLowerCase()
 }
 
-export function filterAlbumMusicIndex(
-  index: AlbumSearchHit[],
-  query: string,
-): AlbumSearchHit[] {
+export function filterAlbumMusicIndex(index: AlbumSearchHit[], query: string): AlbumSearchHit[] {
   const trimmed = query.trim()
   if (!trimmed) return []
 

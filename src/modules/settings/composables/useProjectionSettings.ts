@@ -5,12 +5,9 @@ import {
   getProjectionFullscreenMode,
   PROJECTION_DEFAULTS,
   setPopupCount,
-  setProjectionFullscreenMode,
+  setProjectionFullscreenMode
 } from '@shared/services/projection-preferences'
-import {
-  hasLivePopups,
-  syncPopupWindows,
-} from '@shared/services/popup-windows'
+import { hasLivePopups, syncPopupWindows } from '@shared/services/popup-windows'
 
 const popupCount = ref(getPopupCount())
 
@@ -18,7 +15,7 @@ const popupCount = ref(getPopupCount())
 const hardwareAccel = ref(true)
 const fullscreenMode = computed({
   get: getProjectionFullscreenMode,
-  set: setProjectionFullscreenMode,
+  set: setProjectionFullscreenMode
 })
 
 const countMin = PROJECTION_DEFAULTS.popupCountMin
@@ -62,6 +59,6 @@ export function useProjectionSettings() {
     applyPopupCount,
     decrementPopupCount,
     incrementPopupCount,
-    onPopupCountInput,
+    onPopupCountInput
   }
 }

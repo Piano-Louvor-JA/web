@@ -4,46 +4,41 @@
  * Lista os edits locais do autor com status; publicar chama publishEdit.
  * Paridade comportamental com o MyEditsPanel.vue do desktop.
  */
-import { computed, ref } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-import {
-  listLocalEdits,
-  deleteLocalEdit,
-  type LocalEdit,
-} from '../services/local-edit-store';
-import { publishEdit } from '../services/publish-edit';
+import { listLocalEdits, deleteLocalEdit, type LocalEdit } from '../services/local-edit-store'
+import { publishEdit } from '../services/publish-edit'
 
-const { t } = useI18n();
+const { t } = useI18n()
 
-const edits = ref<LocalEdit[]>(listLocalEdits());
-const publishing = ref<number | null>(null);
-const feedback = ref<string | null>(null);
+const edits = ref<LocalEdit[]>(listLocalEdits())
+const publishing = ref<number | null>(null)
+const feedback = ref<string | null>(null)
 
-const hasEdits = computed(() => edits.value.length > 0);
+const hasEdits = computed(() => edits.value.length > 0)
 
 function refresh(): void {
-  edits.value = listLocalEdits();
+  edits.value = listLocalEdits()
 }
 
 async function onPublish(musicId: number): Promise<void> {
-  publishing.value = musicId;
-  feedback.value = null;
-  const result = await publishEdit(musicId);
-  publishing.value = null;
+  publishing.value = musicId
+  feedback.value = null
+  const result = await publishEdit(musicId)
+  publishing.value = null
   feedback.value = result.published
     ? t('community.edits.published')
-    : t('community.edits.publishFailed', { error: result.error });
-  refresh();
+    : t('community.edits.publishFailed', { error: result.error })
+  refresh()
 }
 
 function onDelete(musicId: number): void {
-  deleteLocalEdit(musicId);
-  refresh();
+  deleteLocalEdit(musicId)
+  refresh()
 }
 
-const statusColor = (status: LocalEdit['status']) =>
-  status === 'published' ? 'success' : 'grey';
+const statusColor = (status: LocalEdit['status']) => (status === 'published' ? 'success' : 'grey')
 </script>
 
 <template>

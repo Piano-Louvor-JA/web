@@ -7,22 +7,24 @@ import { useBibleStore } from '../useBibleStore'
 
 vi.mock('../../services/bible-runtime', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/bible-runtime')>()),
-  publishBibleSelection: vi.fn(),
+  publishBibleSelection: vi.fn()
 }))
 
 vi.mock('../../services/bible-catalog', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../services/bible-catalog')>()
-  const chapter = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [String(i + 1), `verso ${i + 1}`]))
+  const chapter = Object.fromEntries(
+    Array.from({ length: 10 }, (_, i) => [String(i + 1), `verso ${i + 1}`])
+  )
   return {
     ...actual,
     loadBibleBooks: vi.fn().mockResolvedValue([
       { id: 1, name: 'Gênesis', abbreviation: 'Gn', bookNumber: 1, chapters: 50, testament: 'ot' },
-      { id: 2, name: 'Êxodo', abbreviation: 'Ex', bookNumber: 2, chapters: 40, testament: 'ot' },
+      { id: 2, name: 'Êxodo', abbreviation: 'Ex', bookNumber: 2, chapters: 40, testament: 'ot' }
     ]),
     loadBibleVersions: vi.fn().mockResolvedValue([{ id: 1, name: 'Almeida', abbreviation: 'ARC' }]),
     loadChapterVerses: vi.fn().mockResolvedValue(chapter),
     pickDefaultVersionId: actual.pickDefaultVersionId,
-    resolveTestament: actual.resolveTestament,
+    resolveTestament: actual.resolveTestament
   }
 })
 

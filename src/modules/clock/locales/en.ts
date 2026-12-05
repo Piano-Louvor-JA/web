@@ -15,7 +15,7 @@ export default {
     timer: 'Stopwatch',
     timerDescription: 'Progressive count projected on screen',
     countdown: 'Timer',
-    countdownDescription: 'Countdown projected on screen',
+    countdownDescription: 'Countdown projected on screen'
   },
   clock: {
     title: 'Clock',
@@ -40,6 +40,6 @@ export default {
     project: 'Project',
     clearProjection: 'Remove from projection',
     projecting: 'Projecting',
-    backToUtilities: 'Back to Timer',
-  },
+    backToUtilities: 'Back to Timer'
+  }
 }

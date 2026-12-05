@@ -2,7 +2,7 @@ import {
   DEFAULT_STAGE_SETTINGS,
   STAGE_MODULE_SCOPES,
   parseStageSettings,
-  type StageSettings,
+  type StageSettings
 } from '../types/stage-settings'
 
 /**

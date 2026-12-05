@@ -37,13 +37,15 @@ export interface UseMobileRouteGuardReturn {
 /** Controla o aviso atual. A dispensa nunca concede acesso à rota. */
 export function useMobileRouteGuard(
   options: MobileRouteGuardOptions,
-  warningRequested = () => isMobile.value,
+  warningRequested = () => isMobile.value
 ): UseMobileRouteGuardReturn {
   const router = useRouter()
   const mobileNoticeClosed = ref(false)
-  const shouldShowWarning = computed(() => warningRequested() && (
-    isMobile.value ? !mobileNoticeClosed.value : !isDismissedOnDesktop(options.routeKey)
-  ))
+  const shouldShowWarning = computed(
+    () =>
+      warningRequested() &&
+      (isMobile.value ? !mobileNoticeClosed.value : !isDismissedOnDesktop(options.routeKey))
+  )
 
   function dismissWarning() {
     if (isMobile.value) {
@@ -70,7 +72,7 @@ export function useMobileRouteGuard(
     shouldShowWarning,
     dismissWarning,
     goToDesktop,
-    checkRoute: () => !isMobile.value,
+    checkRoute: () => !isMobile.value
   }
 }
 
@@ -80,13 +82,15 @@ export function createMobileRouteGuard(defaultOptions?: Partial<MobileRouteGuard
     if (!isMobile.value || to.meta.desktopOnly !== true) return true
 
     const routeKey = (to.meta.mobileRouteKey as string) || to.name?.toString() || 'unknown'
-    window.dispatchEvent(new CustomEvent('mobile-route-blocked', {
-      detail: {
-        routeKey,
-        to,
-        options: { ...defaultOptions, routeKey },
-      },
-    }))
+    window.dispatchEvent(
+      new CustomEvent('mobile-route-blocked', {
+        detail: {
+          routeKey,
+          to,
+          options: { ...defaultOptions, routeKey }
+        }
+      })
+    )
 
     // Redirect para home — cobre acesso via URL direta e via navegação interna
     return { name: 'home', replace: true }

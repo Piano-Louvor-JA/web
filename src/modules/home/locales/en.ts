@@ -4,6 +4,6 @@ export default {
     churchLabel: 'Church',
     districtPlaceholder: 'Type your district name',
     churchPlaceholder: 'Type the Church/Neighborhood name',
-    editField: 'Edit {field}',
-  },
+    editField: 'Edit {field}'
+  }
 }

@@ -25,9 +25,8 @@ export interface UseBibleNavCollapse {
 
 // ═══ ESTADO SINGLETON (module-level) ═══
 const MOBILE_BREAKPOINT = 768
-const mediaQuery = typeof window !== 'undefined'
-  ? window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`)
-  : null
+const mediaQuery =
+  typeof window !== 'undefined' ? window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`) : null
 
 const isMobileRef = ref(mediaQuery?.matches ?? false)
 const activePanelRef = ref<NavPanel>('books')
@@ -46,11 +45,8 @@ if (typeof window !== 'undefined') {
 }
 
 export function useBibleNavCollapse(): UseBibleNavCollapse {
-
   const isMobile = computed(() => isMobileRef.value)
-  const activePanel = computed(() =>
-    isMobileRef.value ? activePanelRef.value : null,
-  )
+  const activePanel = computed(() => (isMobileRef.value ? activePanelRef.value : null))
 
   const booksCollapsed = computed(() => {
     if (!isMobileRef.value) return false
@@ -90,6 +86,6 @@ export function useBibleNavCollapse(): UseBibleNavCollapse {
     onBookSelected,
     onChapterSelected,
     toggleBooks,
-    toggleChapters,
+    toggleChapters
   }
 }

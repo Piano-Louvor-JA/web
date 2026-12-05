@@ -12,32 +12,32 @@ export const accentsLegacy = {
     id: 'azure',
     label: 'Azure',
     primary: '#2196f3',
-    soft: '#9ecaff',
+    soft: '#9ecaff'
   },
   teal: {
     id: 'teal',
     label: 'Teal',
     primary: '#0d9488',
-    soft: '#78d6d2',
+    soft: '#78d6d2'
   },
   apricot: {
     id: 'apricot',
     label: 'Apricot',
     primary: '#db7900',
-    soft: '#ffb77b',
+    soft: '#ffb77b'
   },
   orange: {
     id: 'orange',
     label: 'Orange',
     primary: '#ea580c',
-    soft: '#fb923c',
+    soft: '#fb923c'
   },
   emerald: {
     id: 'emerald',
     label: 'Emerald',
     primary: '#059669',
-    soft: '#34d399',
-  },
+    soft: '#34d399'
+  }
 } as const
 
 /**
@@ -50,26 +50,26 @@ export const accents = {
     id: 'apricot',
     label: 'Âmbar',
     primary: '#E0A84A',
-    soft: '#F0D9A8',
+    soft: '#F0D9A8'
   },
   orange: {
     id: 'orange',
     label: 'Laranja',
     primary: '#E0895A',
-    soft: '#F0C4A8',
+    soft: '#F0C4A8'
   },
   teal: {
     id: 'teal',
     label: 'Verde-água',
     primary: '#4DB6AC',
-    soft: '#B2DFDB',
+    soft: '#B2DFDB'
   },
   emerald: {
     id: 'emerald',
     label: 'Verde',
     primary: '#6BAA7A',
-    soft: '#B8D9C0',
-  },
+    soft: '#B8D9C0'
+  }
 } as const
 
 export type AccentKey = keyof typeof accents

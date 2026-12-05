@@ -11,8 +11,8 @@ export const utilitiesRoutes: RouteRecordRaw[] = [
     component: UtilitiesView,
     meta: {
       navKey: 'utilities',
-      desktopOnly: true,
-    },
+      desktopOnly: true
+    }
   },
   {
     path: 'utilities/temporizador',
@@ -20,8 +20,8 @@ export const utilitiesRoutes: RouteRecordRaw[] = [
     component: TemporizadorView,
     meta: {
       navKey: 'utilities',
-      desktopOnly: true,
-    },
+      desktopOnly: true
+    }
   },
   {
     path: 'utilities/clock',
@@ -29,7 +29,7 @@ export const utilitiesRoutes: RouteRecordRaw[] = [
     component: ClockView,
     meta: {
       navKey: 'utilities',
-      desktopOnly: true,
-    },
-  },
+      desktopOnly: true
+    }
+  }
 ]

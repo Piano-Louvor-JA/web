@@ -5,13 +5,13 @@ import {
   clearStageSettings,
   loadStageSettingsOptional,
   resolveStageSettings,
-  saveStageSettings,
+  saveStageSettings
 } from '../services/stage-settings-preferences'
 import { notifyStageSettingsChanged } from '../services/stage-settings-runtime'
 import {
   DEFAULT_STAGE_SETTINGS,
   STAGE_MODULE_SCOPES,
-  type StageSettings,
+  type StageSettings
 } from '../types/stage-settings'
 
 type StageScope = string
@@ -48,7 +48,7 @@ export const useStageSettingsStore = defineStore('settings-stage', () => {
   })
 
   const isInheritingGlobal = computed(
-    () => activeScope.value !== 'global' && !overrides.value[activeScope.value],
+    () => activeScope.value !== 'global' && !overrides.value[activeScope.value]
   )
 
   function setActiveScope(scope: StageScope) {
@@ -102,6 +102,6 @@ export const useStageSettingsStore = defineStore('settings-stage', () => {
     setBackgroundImage,
     resetScope,
     effective,
-    resolve: resolveStageSettings,
+    resolve: resolveStageSettings
   }
 })

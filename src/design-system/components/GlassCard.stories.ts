@@ -5,7 +5,7 @@ import GlassCard from '../components/glass/GlassCard.vue'
 const meta = {
   title: 'Design System/GlassCard',
   component: GlassCard,
-  tags: ['autodocs'],
+  tags: ['autodocs']
 } satisfies Meta<typeof GlassCard>
 
 export default meta
@@ -16,8 +16,8 @@ export const Padrao: Story = {
   render: (args) => ({
     components: { GlassCard },
     setup: () => ({ args }),
-    template: `<GlassCard v-bind="args"><p style="padding: 1rem">Conteúdo dentro do glass card.</p></GlassCard>`,
-  }),
+    template: `<GlassCard v-bind="args"><p style="padding: 1rem">Conteúdo dentro do glass card.</p></GlassCard>`
+  })
 }
 
 export const SemPadding: Story = {
@@ -25,8 +25,8 @@ export const SemPadding: Story = {
   render: (args) => ({
     components: { GlassCard },
     setup: () => ({ args }),
-    template: `<GlassCard v-bind="args"><p style="padding: 1rem">Card sem padding interno.</p></GlassCard>`,
-  }),
+    template: `<GlassCard v-bind="args"><p style="padding: 1rem">Card sem padding interno.</p></GlassCard>`
+  })
 }
 
 export const Elevado: Story = {
@@ -34,6 +34,6 @@ export const Elevado: Story = {
   render: (args) => ({
     components: { GlassCard },
     setup: () => ({ args }),
-    template: `<GlassCard v-bind="args"><p style="padding: 1rem">Card elevado (sombra).</p></GlassCard>`,
-  }),
+    template: `<GlassCard v-bind="args"><p style="padding: 1rem">Card elevado (sombra).</p></GlassCard>`
+  })
 }

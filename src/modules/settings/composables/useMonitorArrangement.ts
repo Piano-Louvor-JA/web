@@ -1,12 +1,4 @@
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  watch,
-  type Ref,
-} from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
 
 import type { WebScreen } from '@shared/services/display-service-web'
 
@@ -15,7 +7,7 @@ import {
   canvasDeltaToVirtual,
   type ArrangementSlot,
   type MonitorLayoutPlan,
-  type MonitorLayoutTile,
+  type MonitorLayoutTile
 } from '../services/monitor-layout'
 
 type DragState = {
@@ -49,7 +41,7 @@ function loadArrangement(): ArrangementSlot[] {
  */
 export function useMonitorArrangement(
   stageRef: Ref<HTMLElement | null>,
-  displays: Ref<WebScreen[]>,
+  displays: Ref<WebScreen[]>
 ) {
   const arrangement = ref<ArrangementSlot[]>(loadArrangement())
   const stageWidth = ref(640)
@@ -61,18 +53,17 @@ export function useMonitorArrangement(
   let resizeObserver: ResizeObserver | null = null
 
   function persist(): void {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arrangement.value)) } catch { /* private mode */ }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arrangement.value))
+    } catch {
+      /* private mode */
+    }
   }
 
   const hasCustomArrangement = computed(() => arrangement.value.length > 0)
 
   const baseLayout = computed<MonitorLayoutPlan>(() =>
-    buildMonitorLayout(
-      displays.value,
-      arrangement.value,
-      stageWidth.value,
-      stageHeight.value,
-    ),
+    buildMonitorLayout(displays.value, arrangement.value, stageWidth.value, stageHeight.value)
   )
 
   const tiles = computed<MonitorLayoutTile[]>(() => {
@@ -83,7 +74,7 @@ export function useMonitorArrangement(
       return {
         ...tile,
         left: tile.left + dragOffset.value.x,
-        top: tile.top + dragOffset.value.y,
+        top: tile.top + dragOffset.value.y
       }
     })
   })
@@ -116,7 +107,7 @@ export function useMonitorArrangement(
       originVirtualX: tile.virtual.x,
       originVirtualY: tile.virtual.y,
       offsetX: 0,
-      offsetY: 0,
+      offsetY: 0
     }
     draggingId.value = displayId
     dragOffset.value = { x: 0, y: 0 }
@@ -138,19 +129,15 @@ export function useMonitorArrangement(
       return
     }
 
-    const delta = canvasDeltaToVirtual(
-      drag.offsetX,
-      drag.offsetY,
-      baseLayout.value.scale,
-    )
+    const delta = canvasDeltaToVirtual(drag.offsetX, drag.offsetY, baseLayout.value.scale)
 
     arrangement.value = [
       ...arrangement.value.filter((slot) => slot.displayId !== drag!.displayId),
       {
         displayId: drag.displayId,
         x: Math.round(drag.originVirtualX + delta.x),
-        y: Math.round(drag.originVirtualY + delta.y),
-      },
+        y: Math.round(drag.originVirtualY + delta.y)
+      }
     ]
     persist()
 
@@ -202,6 +189,6 @@ export function useMonitorArrangement(
     onPointerMove,
     onPointerUp,
     onPointerCancel,
-    resetLayout,
+    resetLayout
   }
 }

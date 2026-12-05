@@ -7,13 +7,14 @@ import { beforeAll, beforeEach, describe, expect, it, vi, afterEach } from 'vite
 
 function mockFetchSequenced(responses: Array<() => Promise<Response>>) {
   const impl = vi.fn()
-  responses.forEach((r) => impl.mockImplementationOnce(r))
+  responses.forEach((r) => {
+    impl.mockImplementationOnce(r)
+  })
   vi.stubGlobal('fetch', impl)
   return impl
 }
 
-const ok = (data: unknown) =>
-  Promise.resolve(new Response(JSON.stringify(data), { status: 200 }))
+const ok = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data), { status: 200 }))
 
 beforeEach(() => {
   vi.unstubAllEnvs()
@@ -40,12 +41,15 @@ describe('apiCandidateBases', () => {
 
   it('primária + fallbacks (sem duplicar host, path por kind)', () => {
     vi.stubEnv('VITE_URL_DATABASE', 'https://primary.com/json_db')
-    vi.stubEnv('VITE_API_FALLBACK_URLS', 'https://primary.com/outro, https://backup.com/, https://third.com')
+    vi.stubEnv(
+      'VITE_API_FALLBACK_URLS',
+      'https://primary.com/outro, https://backup.com/, https://third.com'
+    )
     const bases = mod.apiCandidateBases('database')
     expect(bases).toEqual([
       'https://primary.com/json_db',
       'https://backup.com/json_db',
-      'https://third.com/json_db',
+      'https://third.com/json_db'
     ])
     // files usa /file
     vi.stubEnv('VITE_URL_FILES', 'https://primary.com/file')
@@ -69,9 +73,7 @@ describe('fetchWithApiFallback', () => {
     expect(res).toEqual({ data: { hi: 1 }, base: 'https://a.com/json_db' })
     expect(f).toHaveBeenCalledTimes(1)
     // path com barra já presente não duplica
-    expect(String(f.mock.calls[0][0]).split('?')[0]).toBe(
-      'https://a.com/json_db/pt_musics.json',
-    )
+    expect(String(f.mock.calls[0][0]).split('?')[0]).toBe('https://a.com/json_db/pt_musics.json')
   })
 
   it('primária 500 → migra pro fallback; data volta com base do fallback', async () => {
@@ -79,7 +81,7 @@ describe('fetchWithApiFallback', () => {
     vi.stubEnv('VITE_API_FALLBACK_URLS', 'https://b.com')
     const f = mockFetchSequenced([
       () => Promise.resolve(new Response('boom', { status: 500 })),
-      () => ok({ from: 'b' }),
+      () => ok({ from: 'b' })
     ])
     const res = await mod.fetchWithApiFallback('database', 'x.json', { retries: 0, delayMs: 1 })
     expect(res).toEqual({ data: { from: 'b' }, base: 'https://b.com/json_db' })
@@ -91,7 +93,7 @@ describe('fetchWithApiFallback', () => {
     vi.stubEnv('VITE_API_FALLBACK_URLS', 'https://b.com')
     mockFetchSequenced([
       () => Promise.reject(new TypeError('Failed to fetch')),
-      () => ok({ ok: true }),
+      () => ok({ ok: true })
     ])
     const res = await mod.fetchWithApiFallback('database', 'y.json', { retries: 0, delayMs: 1 })
     expect(res.data).toEqual({ ok: true })
@@ -102,10 +104,10 @@ describe('fetchWithApiFallback', () => {
     vi.stubEnv('VITE_API_FALLBACK_URLS', 'https://b.com')
     mockFetchSequenced([
       () => Promise.resolve(new Response('x', { status: 500 })),
-      () => Promise.reject(new Error('dead')),
+      () => Promise.reject(new Error('dead'))
     ])
     await expect(
-      mod.fetchWithApiFallback('database', 'z.json', { retries: 0, delayMs: 1 }),
+      mod.fetchWithApiFallback('database', 'z.json', { retries: 0, delayMs: 1 })
     ).rejects.toThrow('dead')
   })
 
@@ -116,7 +118,7 @@ describe('fetchWithApiFallback', () => {
     const f = mockFetchSequenced([() => ok({})])
     await mod.fetchWithApiFallback('database', 'w.json', { retries: 0 })
     expect(f.mock.calls[0][1]).toMatchObject({
-      headers: { 'Api-Token': 'segredo-do-token' },
+      headers: { 'Api-Token': 'segredo-do-token' }
     })
   })
 
@@ -129,92 +131,90 @@ describe('fetchWithApiFallback', () => {
     expect(f.mock.calls[0][1]).toEqual({ headers: undefined })
   })
 
-describe('fetchWithApiFallback — retries e backoff', () => {
-  it('429 respeita retry na MESMA base (rate limit é por host)', async () => {
-    vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
-    vi.stubEnv('VITE_API_FALLBACK_URLS', 'https://b.com')
-    const f = mockFetchSequenced([
-      () => Promise.resolve(new Response('', { status: 429 })),
-      () => ok({ finally: true }),
-    ])
-    const res = await mod.fetchWithApiFallback('database', 'r.json', { retries: 2, delayMs: 1 })
-    expect(res.data).toEqual({ finally: true })
-    expect(f).toHaveBeenCalledTimes(2)
-    // mesma URL nas duas tentativas
-    expect(f.mock.calls[0][0]).toBe(f.mock.calls[1][0])
+  describe('fetchWithApiFallback — retries e backoff', () => {
+    it('429 respeita retry na MESMA base (rate limit é por host)', async () => {
+      vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
+      vi.stubEnv('VITE_API_FALLBACK_URLS', 'https://b.com')
+      const f = mockFetchSequenced([
+        () => Promise.resolve(new Response('', { status: 429 })),
+        () => ok({ finally: true })
+      ])
+      const res = await mod.fetchWithApiFallback('database', 'r.json', { retries: 2, delayMs: 1 })
+      expect(res.data).toEqual({ finally: true })
+      expect(f).toHaveBeenCalledTimes(2)
+      // mesma URL nas duas tentativas
+      expect(f.mock.calls[0][0]).toBe(f.mock.calls[1][0])
+    })
+
+    it('429 acima do retry → lança e MIGRA de base', async () => {
+      vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
+      vi.stubEnv('VITE_API_FALLBACK_URLS', 'https://b.com')
+      const f = mockFetchSequenced([
+        () => Promise.resolve(new Response('', { status: 429 })),
+        () => ok({ from: 'b' })
+      ])
+      const res = await mod.fetchWithApiFallback('database', 'r2.json', { retries: 0, delayMs: 1 })
+      expect(res.data).toEqual({ from: 'b' })
+      expect(String(f.mock.calls[1][0]).startsWith('https://b.com')).toBe(true)
+    })
+
+    it('5xx com retries → tenta a mesma base de novo antes de migrar', async () => {
+      vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
+      vi.stubEnv('VITE_API_FALLBACK_URLS', '')
+      const f = mockFetchSequenced([
+        () => Promise.resolve(new Response('', { status: 502 })),
+        () => ok({ recovered: true })
+      ])
+      const res = await mod.fetchWithApiFallback('database', 'r3.json', { retries: 1, delayMs: 1 })
+      expect(res.data).toEqual({ recovered: true })
+      expect(f).toHaveBeenCalledTimes(2)
+    })
+
+    it('rede fora com retries → backoff na mesma base, depois lança', async () => {
+      vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
+      vi.stubEnv('VITE_API_FALLBACK_URLS', '')
+      const f = mockFetchSequenced([
+        () => Promise.reject(new TypeError('Failed to fetch')),
+        () => Promise.reject(new TypeError('Failed to fetch'))
+      ])
+      await expect(
+        mod.fetchWithApiFallback('database', 'r4.json', { retries: 1, delayMs: 1 })
+      ).rejects.toThrow('Failed to fetch')
+      expect(f).toHaveBeenCalledTimes(2)
+    })
+
+    it('NetworkError (webkit) também é tratado como rede', async () => {
+      vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
+      vi.stubEnv('VITE_API_FALLBACK_URLS', '')
+      const f = mockFetchSequenced([
+        () => Promise.reject(new Error('NetworkError: connection lost')),
+        () => ok({ webkit: true })
+      ])
+      const res = await mod.fetchWithApiFallback('database', 'r5.json', { retries: 1, delayMs: 1 })
+      expect(res.data).toEqual({ webkit: true })
+      expect(f).toHaveBeenCalledTimes(2)
+    })
+
+    it('path sem barra inicial recebe /; com barra fica intacto', async () => {
+      vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
+      vi.stubEnv('VITE_API_FALLBACK_URLS', '')
+      const f = mockFetchSequenced([() => ok({}), () => ok({})])
+      await mod.fetchWithApiFallback('database', 'sem-barra.json', { retries: 0 })
+      await mod.fetchWithApiFallback('database', '/com-barra.json', { retries: 0 })
+      expect(String(f.mock.calls[0][0])).toContain('/sem-barra.json')
+      expect(String(f.mock.calls[1][0])).toContain('/com-barra.json')
+      expect(String(f.mock.calls[1][0])).not.toContain('//com-barra')
+    })
   })
 
-  it('429 acima do retry → lança e MIGRA de base', async () => {
-    vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
-    vi.stubEnv('VITE_API_FALLBACK_URLS', 'https://b.com')
-    const f = mockFetchSequenced([
-      () => Promise.resolve(new Response('', { status: 429 })),
-      () => ok({ from: 'b' }),
-    ])
-    const res = await mod.fetchWithApiFallback('database', 'r2.json', { retries: 0, delayMs: 1 })
-    expect(res.data).toEqual({ from: 'b' })
-    expect(String(f.mock.calls[1][0]).startsWith('https://b.com')).toBe(true)
+  describe('fetchWithApiFallback — caudas', () => {
+    it('erro lançado como string → message via String(error)', async () => {
+      vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
+      vi.stubEnv('VITE_API_FALLBACK_URLS', '')
+      mockFetchSequenced([() => Promise.reject('texto-puro')])
+      await expect(mod.fetchWithApiFallback('database', 's.json', { retries: 0 })).rejects.toBe(
+        'texto-puro'
+      )
+    })
   })
-
-  it('5xx com retries → tenta a mesma base de novo antes de migrar', async () => {
-    vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
-    vi.stubEnv('VITE_API_FALLBACK_URLS', '')
-    const f = mockFetchSequenced([
-      () => Promise.resolve(new Response('', { status: 502 })),
-      () => ok({ recovered: true }),
-    ])
-    const res = await mod.fetchWithApiFallback('database', 'r3.json', { retries: 1, delayMs: 1 })
-    expect(res.data).toEqual({ recovered: true })
-    expect(f).toHaveBeenCalledTimes(2)
-  })
-
-  it('rede fora com retries → backoff na mesma base, depois lança', async () => {
-    vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
-    vi.stubEnv('VITE_API_FALLBACK_URLS', '')
-    const f = mockFetchSequenced([
-      () => Promise.reject(new TypeError('Failed to fetch')),
-      () => Promise.reject(new TypeError('Failed to fetch')),
-    ])
-    await expect(
-      mod.fetchWithApiFallback('database', 'r4.json', { retries: 1, delayMs: 1 }),
-    ).rejects.toThrow('Failed to fetch')
-    expect(f).toHaveBeenCalledTimes(2)
-  })
-
-  it('NetworkError (webkit) também é tratado como rede', async () => {
-    vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
-    vi.stubEnv('VITE_API_FALLBACK_URLS', '')
-    const f = mockFetchSequenced([
-      () => Promise.reject(new Error('NetworkError: connection lost')),
-      () => ok({ webkit: true }),
-    ])
-    const res = await mod.fetchWithApiFallback('database', 'r5.json', { retries: 1, delayMs: 1 })
-    expect(res.data).toEqual({ webkit: true })
-    expect(f).toHaveBeenCalledTimes(2)
-  })
-
-  it('path sem barra inicial recebe /; com barra fica intacto', async () => {
-    vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
-    vi.stubEnv('VITE_API_FALLBACK_URLS', '')
-    const f = mockFetchSequenced([() => ok({}), () => ok({})])
-    await mod.fetchWithApiFallback('database', 'sem-barra.json', { retries: 0 })
-    await mod.fetchWithApiFallback('database', '/com-barra.json', { retries: 0 })
-    expect(String(f.mock.calls[0][0])).toContain('/sem-barra.json')
-    expect(String(f.mock.calls[1][0])).toContain('/com-barra.json')
-    expect(String(f.mock.calls[1][0])).not.toContain('//com-barra')
-  })
-})
-
-describe('fetchWithApiFallback — caudas', () => {
-  it('erro lançado como string → message via String(error)', async () => {
-    vi.stubEnv('VITE_URL_DATABASE', 'https://a.com/json_db')
-    vi.stubEnv('VITE_API_FALLBACK_URLS', '')
-    mockFetchSequenced([
-      () => Promise.reject('texto-puro'),
-    ])
-    await expect(
-      mod.fetchWithApiFallback('database', 's.json', { retries: 0 }),
-    ).rejects.toBe('texto-puro')
-  })
-})
 })

@@ -63,12 +63,15 @@ export class WebRemoteBridge {
   private token: string | null = null
   private pending = new Map<
     string,
-    { resolve: (ack: { ok: boolean; data?: unknown }) => void; timer: ReturnType<typeof setTimeout> }
+    {
+      resolve: (ack: { ok: boolean; data?: unknown }) => void
+      timer: ReturnType<typeof setTimeout>
+    }
   >()
 
   constructor(
     private readonly url: string,
-    private readonly options: WebRemoteBridgeOptions,
+    private readonly options: WebRemoteBridgeOptions
   ) {
     try {
       const qIndex = url.indexOf('?')
@@ -122,7 +125,7 @@ export class WebRemoteBridge {
       id: `web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       action,
       ...(this.token ? { token: this.token } : {}),
-      ...payload,
+      ...payload
     })
   }
 
@@ -133,7 +136,7 @@ export class WebRemoteBridge {
   request(
     action: string,
     payload: Record<string, unknown> = {},
-    timeoutMs = 5000,
+    timeoutMs = 5000
   ): Promise<{ ok: boolean; data?: unknown }> {
     return new Promise((resolve) => {
       if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
@@ -152,7 +155,7 @@ export class WebRemoteBridge {
         id,
         action,
         ...(this.token ? { token: this.token } : {}),
-        ...payload,
+        ...payload
       })
     })
   }
@@ -176,7 +179,12 @@ export class WebRemoteBridge {
   private async handle(raw: string): Promise<void> {
     let message: WebRemoteCommand & { v?: number; type?: string; ok?: boolean; data?: unknown }
     try {
-      message = JSON.parse(raw) as WebRemoteCommand & { v?: number; type?: string; ok?: boolean; data?: unknown }
+      message = JSON.parse(raw) as WebRemoteCommand & {
+        v?: number
+        type?: string
+        ok?: boolean
+        data?: unknown
+      }
     } catch {
       return
     }

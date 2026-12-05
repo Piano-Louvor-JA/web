@@ -13,7 +13,7 @@ export const DEFAULT_CLOCK_CONFIG: ClockConfig = {
   showSeconds: true,
   format24h: true,
   bgColor: '#000000',
-  textColor: '#FFFFFF',
+  textColor: '#FFFFFF'
 }
 
 export const CLOCK_BG_PRESETS = [
@@ -24,7 +24,7 @@ export const CLOCK_BG_PRESETS = [
   '#388E3C',
   '#D32F2F',
   '#F57C00',
-  '#7B1FA2',
+  '#7B1FA2'
 ] as const
 
 export const CLOCK_TEXT_PRESETS = [
@@ -35,7 +35,7 @@ export const CLOCK_TEXT_PRESETS = [
   '#4ECDC4',
   '#96CEB4',
   '#FFEAA7',
-  '#0097d7',
+  '#0097d7'
 ] as const
 
 export interface UtilityHubItem {

@@ -38,7 +38,7 @@ const subtitle = computed(() => {
 })
 
 const coverIcon = computed(() =>
-  props.collection.id === 'hymnal_1996' ? 'ti-history' : 'ti-book-2',
+  props.collection.id === 'hymnal_1996' ? 'ti-history' : 'ti-book-2'
 )
 
 // Cover remoto (API) → fallback asset local empacotado → ícone.
@@ -46,14 +46,14 @@ const remoteCoverFailed = ref(false)
 const localCoverFailed = ref(false)
 
 const localCover = computed(() =>
-  props.collection.id === 'hymnal_1996' ? hymnal1996Cover : hymnalCover,
+  props.collection.id === 'hymnal_1996' ? hymnal1996Cover : hymnalCover
 )
 
-const showImage = computed(() =>
-  props.collection.coverUrl != null && (!remoteCoverFailed.value || !localCoverFailed.value),
+const showImage = computed(
+  () => props.collection.coverUrl != null && (!remoteCoverFailed.value || !localCoverFailed.value)
 )
 const shownCover = computed(() =>
-  remoteCoverFailed.value ? localCover.value : props.collection.coverUrl,
+  remoteCoverFailed.value ? localCover.value : props.collection.coverUrl
 )
 
 function onCoverError() {

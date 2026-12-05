@@ -16,14 +16,12 @@ describe('appConfirm', () => {
     const promise = appConfirm({
       title: 'Título',
       message: 'Mensagem',
-      confirmLabel: 'OK',
+      confirmLabel: 'OK'
     })
 
     // espera mount + tick
     await new Promise((r) => setTimeout(r, 10))
-    const btn = [...document.querySelectorAll('button')].find((b) =>
-      b.textContent?.includes('OK'),
-    )
+    const btn = [...document.querySelectorAll('button')].find((b) => b.textContent?.includes('OK'))
     expect(btn).toBeDefined()
     btn!.click()
     await new Promise((r) => setTimeout(r, 80))
@@ -35,12 +33,12 @@ describe('appConfirm', () => {
       title: 'Título',
       message: 'Mensagem',
       confirmLabel: 'OK',
-      cancelLabel: 'Não',
+      cancelLabel: 'Não'
     })
 
     await new Promise((r) => setTimeout(r, 10))
     const cancel = [...document.querySelectorAll('button')].find((b) =>
-      b.textContent?.includes('Não'),
+      b.textContent?.includes('Não')
     )
     expect(cancel).toBeDefined()
     cancel!.click()
@@ -52,11 +50,11 @@ describe('appConfirm', () => {
     const promise = appConfirm({
       title: 'T',
       message: 'M',
-      confirmLabel: 'Sim',
+      confirmLabel: 'Sim'
     })
     await new Promise((r) => setTimeout(r, 10))
     const cancel = [...document.querySelectorAll('button')].find((b) =>
-      b.textContent?.includes('Cancelar'),
+      b.textContent?.includes('Cancelar')
     )
     expect(cancel).toBeDefined()
     cancel!.click()
@@ -69,11 +67,11 @@ describe('appConfirm', () => {
       title: 'Excluir',
       message: 'Tem certeza?',
       confirmLabel: 'Excluir',
-      danger: true,
+      danger: true
     })
     await new Promise((r) => setTimeout(r, 10))
     const dangerBtn = [...document.querySelectorAll('button')].find((b) =>
-      b.className.includes('danger'),
+      b.className.includes('danger')
     )
     expect(dangerBtn).toBeDefined()
     dangerBtn!.click()

@@ -9,7 +9,7 @@ export default {
     cancel: 'Cancelar',
     apply: 'Aplicar',
     on: 'Ligado',
-    off: 'Desligado',
+    off: 'Desligado'
   },
   community: {
     edits: {
@@ -21,18 +21,18 @@ export default {
       published: 'Correção publicada — aguardando o concilio.',
       publishFailed: 'Não foi possível publicar: {error}',
       statusPublished: 'Publicada',
-      statusDraft: 'Rascunho',
-    },
+      statusDraft: 'Rascunho'
+    }
   },
   nav: {
-      home: 'Início',
-      albums: 'Central de Mídia',
-      liturgy: 'Liturgia',
-      bible: 'Bíblia',
-      community: 'Comunidade',
-      utilities: 'Utilitários',
-      settings: 'Configurações'
-    },
+    home: 'Início',
+    albums: 'Central de Mídia',
+    liturgy: 'Liturgia',
+    bible: 'Bíblia',
+    community: 'Comunidade',
+    utilities: 'Utilitários',
+    settings: 'Configurações'
+  },
   popupCount: {
     label: 'Telas',
     tooltip: 'Selecionar telas de projeção'
@@ -50,16 +50,19 @@ export default {
   },
   eula: {
     title: 'Licença de Uso do Software',
-    intro: 'Antes de continuar, leia e aceite os termos da licença de uso (EULA) do LouvorJA - PIANO.',
+    intro:
+      'Antes de continuar, leia e aceite os termos da licença de uso (EULA) do LouvorJA - PIANO.',
     accept: 'Aceito os termos',
     decline: 'Não aceito',
     scrollHint: 'Role para baixo para ler todo o termo',
     version: 'Versão',
     confirmTitle: 'Tem certeza?',
-    confirmMessage: 'Se você não aceitar os termos, não poderá utilizar o aplicativo. Deseja realmente recusar?',
+    confirmMessage:
+      'Se você não aceitar os termos, não poderá utilizar o aplicativo. Deseja realmente recusar?',
     confirmYes: 'Sim, recusar',
     confirmNo: 'Voltar',
-    exitMessage: 'Você não aceitou os termos do EULA. O aplicativo não pode ser utilizado. Você pode fechar esta página.'
+    exitMessage:
+      'Você não aceitou os termos do EULA. O aplicativo não pode ser utilizado. Você pode fechar esta página.'
   },
   mobile: {
     desktopOnly: {
@@ -67,7 +70,7 @@ export default {
       description: 'Esta funcionalidade está disponível somente na versão desktop do Louvor JA.',
       actionLabel: 'Voltar ao início',
       dismiss: 'Dispensar',
-      hint: 'Use o aplicativo desktop para acessar este recurso.',
+      hint: 'Use o aplicativo desktop para acessar este recurso.'
     },
     projection: {
       desktopOnly: {
@@ -75,14 +78,14 @@ export default {
         description: 'A projeção está disponível somente na versão desktop do Louvor JA.',
         actionLabel: 'Voltar ao início',
         dismiss: 'Dispensar',
-        hint: 'Use o aplicativo desktop para projetar.',
-      },
-    },
+        hint: 'Use o aplicativo desktop para projetar.'
+      }
+    }
   },
   uiZoom: {
     label: 'Zoom da interface',
     zoomIn: 'Aumentar zoom',
-    zoomOut: 'Diminuir zoom',
+    zoomOut: 'Diminuir zoom'
   },
   countdown: {
     title: 'Contador',
@@ -104,14 +107,14 @@ export default {
     sabbathSchedule: 'Agendamento Escola Sabatina',
     sabbathScheduleHint: 'Defina o horário de término (obrigatório) e opcionalmente o de início',
     scheduleEndOnly: 'Apenas término',
-    scheduleStartEnd: 'Início e término',
+    scheduleStartEnd: 'Início e término'
   },
   sync: {
     downloadQueue: {
       title: 'Downloads',
       clearFinished: 'Limpar concluídos',
       retry: 'Tentar de novo',
-      cancel: 'Cancelar',
-    },
-  },
+      cancel: 'Cancelar'
+    }
+  }
 }

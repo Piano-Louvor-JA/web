@@ -29,14 +29,10 @@ const { t } = useI18n()
 /** false = versículos; true = livros e capítulos.
  *  O rótulo indica o destino do próximo clique. */
 const browseLabel = computed(() =>
-  props.showNavPanel
-    ? t('bible.browseVerses')
-    : t('bible.browseBooksAndChapters'),
+  props.showNavPanel ? t('bible.browseVerses') : t('bible.browseBooksAndChapters')
 )
 
-const browseIcon = computed(() =>
-  props.showNavPanel ? 'ti-list-numbers' : 'ti-book-2',
-)
+const browseIcon = computed(() => (props.showNavPanel ? 'ti-list-numbers' : 'ti-book-2'))
 </script>
 
 <template>

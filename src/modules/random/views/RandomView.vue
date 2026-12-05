@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted } from 'vue'
-import { readEffectiveStageSettings, subscribeStageSettings } from '../../settings/services/stage-settings-runtime'
+import {
+  readEffectiveStageSettings,
+  subscribeStageSettings
+} from '../../settings/services/stage-settings-runtime'
 import type { StageSettings } from '../../settings/types/stage-settings'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -50,7 +53,7 @@ const {
   openConfig,
   closeConfig,
   toggleProjection,
-  clearProjection,
+  clearProjection
 } = useRandomFeature()
 
 function goBack() {
@@ -82,7 +85,11 @@ async function onImportFile(file: File) {
 
 const stage = ref<StageSettings>(readEffectiveStageSettings('random'))
 let unsubStage: (() => void) | null = null
-onMounted(() => { unsubStage = subscribeStageSettings(() => { stage.value = readEffectiveStageSettings('random') }) })
+onMounted(() => {
+  unsubStage = subscribeStageSettings(() => {
+    stage.value = readEffectiveStageSettings('random')
+  })
+})
 onUnmounted(() => unsubStage?.())
 
 // Características do módulo vindas do StageSettings (fonte única).

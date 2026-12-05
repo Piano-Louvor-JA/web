@@ -12,7 +12,7 @@ const lsStore = new Map<string, string>()
 vi.stubGlobal('localStorage', {
   getItem: (k: string) => lsStore.get(k) ?? null,
   setItem: (k: string, v: string) => void lsStore.set(k, v),
-  removeItem: (k: string) => void lsStore.delete(k),
+  removeItem: (k: string) => void lsStore.delete(k)
 })
 
 // crypto.subtle real do node (vitest node env tem)
@@ -25,13 +25,16 @@ const mocks = vi.hoisted(() => ({
   updateCustomMusic: vi.fn(),
   parseSlja: vi.fn(),
   getAuthSession: vi.fn(),
-  loadCustomMusicTrack: vi.fn(),
+  loadCustomMusicTrack: vi.fn()
 }))
 
-vi.mock('@modules/media/services/custom-catalog', () => ({ ...mocks, toCustomMusicId: (id: number) => id + 1_000_000 }))
+vi.mock('@modules/media/services/custom-catalog', () => ({
+  ...mocks,
+  toCustomMusicId: (id: number) => id + 1_000_000
+}))
 vi.mock('@shared/services/slja', () => ({ parseSlja: mocks.parseSlja }))
 vi.mock('@modules/auth/services/auth-client', () => ({
-  getAuthSession: mocks.getAuthSession,
+  getAuthSession: mocks.getAuthSession
 }))
 
 import { importSljaAsCustomMusic } from '../import-slja'
@@ -46,8 +49,8 @@ function archive() {
     title: 'Hino Teste',
     slides: [
       { lyric: 'primeira estrofe', order: 1, timeMs: 0 },
-      { lyric: 'segunda estrofe', order: 2, timeMs: 5000 },
-    ],
+      { lyric: 'segunda estrofe', order: 2, timeMs: 5000 }
+    ]
   }
 }
 
@@ -58,9 +61,7 @@ describe('dedup de import .slja (web#187)', () => {
     mocks.loadCustomMusicTrack.mockResolvedValue({ lyrics: [{}, {}], audioUrl: null })
     mocks.parseSlja.mockResolvedValue(archive())
     mocks.getAuthSession.mockReturnValue({ token: 'tok', idUser: 7 })
-    mocks.listCustomCollections.mockResolvedValue([
-      { id: 77, name: 'Importações .slja' },
-    ])
+    mocks.listCustomCollections.mockResolvedValue([{ id: 77, name: 'Importações .slja' }])
     mocks.createCustomLyric.mockResolvedValue({ id: 1 })
     mocks.uploadCustomFile.mockResolvedValue({ idFile: 9, url: 'u' })
   })
@@ -88,16 +89,18 @@ describe('dedup de import .slja (web#187)', () => {
   })
 
   it('existente incompleto não é declarado importado', async () => {
-    mocks.createCustomMusic.mockResolvedValue({id:555,existed:true})
-    mocks.loadCustomMusicTrack.mockResolvedValue({lyrics:[],audioUrl:null})
-    await expect(importSljaAsCustomMusic(sljaFile())).rejects.toThrow('SLJA_EXISTING_UPLOAD_INCOMPLETE')
+    mocks.createCustomMusic.mockResolvedValue({ id: 555, existed: true })
+    mocks.loadCustomMusicTrack.mockResolvedValue({ lyrics: [], audioUrl: null })
+    await expect(importSljaAsCustomMusic(sljaFile())).rejects.toThrow(
+      'SLJA_EXISTING_UPLOAD_INCOMPLETE'
+    )
   })
 
   it('recusa de upload preserva importação local mesmo logado', async () => {
-    const result = await importSljaAsCustomMusic(sljaFile(), {localOnly:true})
+    const result = await importSljaAsCustomMusic(sljaFile(), { localOnly: true })
     expect(result.local).toBe(true)
     expect(mocks.createCustomMusic).not.toHaveBeenCalled()
-    const {getLocalMusic} = await import('../local-slja-store')
+    const { getLocalMusic } = await import('../local-slja-store')
     expect((await getLocalMusic(result.musicId))?.name).toBe('Hino Teste')
   })
 

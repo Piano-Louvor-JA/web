@@ -1,31 +1,23 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
-import {
-  exitPopupModule,
-  isPopupModuleOpen,
-  openPopupModule,
-} from '@shared/services/popup-windows'
+import { exitPopupModule, isPopupModuleOpen, openPopupModule } from '@shared/services/popup-windows'
 import {
   getPopupRoute,
   isCloudDestinationRoute,
-  type PopupRoutableModule,
+  type PopupRoutableModule
 } from '@shared/services/popup-routing'
 
-import {
-  computeElapsedMs,
-  computeRemainingMs,
-  formatElapsedMs,
-} from '../services/countdown-format'
+import { computeElapsedMs, computeRemainingMs, formatElapsedMs } from '../services/countdown-format'
 import { publishToStageRelay } from '@shared/services/palco-cloud-bridge'
 import { getPresetDurationMs, type AlertPresetKey } from '../services/alert-tone'
 import {
   loadCountdownDisplayConfig,
-  saveCountdownDisplayConfig,
+  saveCountdownDisplayConfig
 } from '../services/countdown-preferences'
 import {
   publishCountdownRuntime,
-  readCountdownRuntimeFromStorage,
+  readCountdownRuntimeFromStorage
 } from '../services/countdown-runtime'
 import {
   DEFAULT_COUNTDOWN_DISPLAY_CONFIG,
@@ -35,7 +27,7 @@ import {
   type CountdownMode,
   type CountdownRuntimeState,
   type CountdownTimeFormat,
-  type SabbathModeConfig,
+  type SabbathModeConfig
 } from '../types/countdown'
 
 export const useCountdownStore = defineStore('countdown', () => {
@@ -43,7 +35,7 @@ export const useCountdownStore = defineStore('countdown', () => {
   const runtime = ref<CountdownRuntimeState>({
     ...DEFAULT_COUNTDOWN_RUNTIME,
     savedTimesMs: [],
-    durationMs: DEFAULT_COUNTDOWN_DURATION_MS,
+    durationMs: DEFAULT_COUNTDOWN_DURATION_MS
   })
   const isProjecting = ref(false)
   const configOpen = ref(false)
@@ -60,7 +52,7 @@ export const useCountdownStore = defineStore('countdown', () => {
       runtime.value.durationMs > 0 &&
       !runtime.value.finished &&
       // não deixa iniciar com menos tempo que a soma dos áudios habilitados (modo ES)
-      (config.value.mode !== 'sabbath' || runtime.value.durationMs >= minDurationMs()),
+      (config.value.mode !== 'sabbath' || runtime.value.durationMs >= minDurationMs())
   )
 
   function stopProjectionWatch() {
@@ -76,7 +68,9 @@ export const useCountdownStore = defineStore('countdown', () => {
         // WT-5/WT-6A: 'Só TV (nuvem)' e `palco:N` (receiver PWA) não têm popup — não é 'parado'
         try {
           if (isCloudDestinationRoute('countdown')) return
-        } catch { /* routing indisponível */ }
+        } catch {
+          /* routing indisponível */
+        }
         isProjecting.value = false
         stopProjectionWatch()
       }
@@ -90,38 +84,38 @@ export const useCountdownStore = defineStore('countdown', () => {
   }
 
   function checkFinished() {
-      if (runtime.value.status !== 'running' || runtime.value.finished) return
+    if (runtime.value.status !== 'running' || runtime.value.finished) return
 
-      const remaining = computeRemainingMs(
-        runtime.value.durationMs,
-        runtime.value.accumulatedMs,
-        runtime.value.segmentStartedAt,
-        'running',
-        Date.now(),
-      )
+    const remaining = computeRemainingMs(
+      runtime.value.durationMs,
+      runtime.value.accumulatedMs,
+      runtime.value.segmentStartedAt,
+      'running',
+      Date.now()
+    )
 
-      // Se allowNegative=true, não pausa no zero — continua rodando (tempo negativo)
-      if (config.value.allowNegative) return
+    // Se allowNegative=true, não pausa no zero — continua rodando (tempo negativo)
+    if (config.value.allowNegative) return
 
-      if (remaining > 0) return
+    if (remaining > 0) return
 
-      const elapsed = computeElapsedMs(
-        runtime.value.accumulatedMs,
-        runtime.value.segmentStartedAt,
-        'running',
-        Date.now(),
-      )
+    const elapsed = computeElapsedMs(
+      runtime.value.accumulatedMs,
+      runtime.value.segmentStartedAt,
+      'running',
+      Date.now()
+    )
 
-      runtime.value = {
-        ...runtime.value,
-        status: 'paused',
-        segmentStartedAt: null,
-        accumulatedMs: Math.min(elapsed, runtime.value.durationMs),
-        finished: true,
-      }
-      syncRuntime()
-      stopFinishWatch()
+    runtime.value = {
+      ...runtime.value,
+      status: 'paused',
+      segmentStartedAt: null,
+      accumulatedMs: Math.min(elapsed, runtime.value.durationMs),
+      finished: true
     }
+    syncRuntime()
+    stopFinishWatch()
+  }
 
   function startFinishWatch() {
     stopFinishWatch()
@@ -136,9 +130,11 @@ export const useCountdownStore = defineStore('countdown', () => {
       runtime.value.accumulatedMs,
       runtime.value.segmentStartedAt,
       runtime.value.status,
-      Date.now(),
+      Date.now()
     )
-    publishToStageRelay('countdown', { display: formatElapsedMs(remaining, config.value.timeFormat) })
+    publishToStageRelay('countdown', {
+      display: formatElapsedMs(remaining, config.value.timeFormat)
+    })
   }
 
   function hydrate() {
@@ -166,55 +162,55 @@ export const useCountdownStore = defineStore('countdown', () => {
   }
 
   function setTextColor(textColor: string) {
-      config.value = { ...config.value, textColor }
-      persistConfig()
-    }
+    config.value = { ...config.value, textColor }
+    persistConfig()
+  }
 
-    function setAllowNegative(allowNegative: boolean) {
-      config.value = { ...config.value, allowNegative }
-      persistConfig()
-    }
+  function setAllowNegative(allowNegative: boolean) {
+    config.value = { ...config.value, allowNegative }
+    persistConfig()
+  }
 
-    function setAlertTonePreset(
-      marker: keyof NonNullable<CountdownDisplayConfig['alertTonePresets']>,
-      preset: AlertPresetKey | 'none',
-    ) {
+  function setAlertTonePreset(
+    marker: keyof NonNullable<CountdownDisplayConfig['alertTonePresets']>,
+    preset: AlertPresetKey | 'none'
+  ) {
+    config.value = {
+      ...config.value,
+      alertTonePresets: { ...config.value.alertTonePresets, [marker]: preset }
+    }
+    persistConfig()
+  }
+
+  function setMode(mode: CountdownMode) {
+    if (mode === config.value.mode) return
+    if (mode === 'sabbath') {
       config.value = {
         ...config.value,
-        alertTonePresets: { ...config.value.alertTonePresets, [marker]: preset },
+        mode,
+        sabbathConfig: config.value.sabbathConfig ?? { scheduleMode: 'endOnly', endTime: '10:15' }
       }
-      persistConfig()
+    } else {
+      // volta ao padrão: comportamento como era antes do modo ES
+      config.value = { ...config.value, mode, sabbathConfig: undefined }
     }
+    persistConfig()
+  }
 
-    function setMode(mode: CountdownMode) {
-      if (mode === config.value.mode) return
-      if (mode === 'sabbath') {
-        config.value = {
-          ...config.value,
-          mode,
-          sabbathConfig: config.value.sabbathConfig ?? { scheduleMode: 'endOnly', endTime: '10:15' },
-        }
-      } else {
-        // volta ao padrão: comportamento como era antes do modo ES
-        config.value = { ...config.value, mode, sabbathConfig: undefined }
-      }
-      persistConfig()
-    }
+  function setSabbathConfig(sabbathConfig: SabbathModeConfig) {
+    config.value = { ...config.value, mode: 'sabbath', sabbathConfig }
+    persistConfig()
+  }
 
-    function setSabbathConfig(sabbathConfig: SabbathModeConfig) {
-      config.value = { ...config.value, mode: 'sabbath', sabbathConfig }
-      persistConfig()
-    }
+  /** Adiciona (delta > 0) ou remove (delta < 0) tempo da contagem, em qualquer status.
+   *  Remove nunca deixa abaixo de zero. Não reseta a contagem em curso. */
+  function adjustTime(deltaMs: number) {
+    const next = Math.max(0, runtime.value.durationMs + Math.floor(deltaMs))
+    runtime.value = { ...runtime.value, durationMs: next, finished: false }
+    syncRuntime()
+  }
 
-    /** Adiciona (delta > 0) ou remove (delta < 0) tempo da contagem, em qualquer status.
-     *  Remove nunca deixa abaixo de zero. Não reseta a contagem em curso. */
-    function adjustTime(deltaMs: number) {
-      const next = Math.max(0, runtime.value.durationMs + Math.floor(deltaMs))
-      runtime.value = { ...runtime.value, durationMs: next, finished: false }
-      syncRuntime()
-    }
-
-    function resetDisplayToDefault() {
+  function resetDisplayToDefault() {
     config.value = { ...DEFAULT_COUNTDOWN_DISPLAY_CONFIG }
     persistConfig()
   }
@@ -257,7 +253,7 @@ export const useCountdownStore = defineStore('countdown', () => {
       accumulatedMs: 0,
       segmentStartedAt: null,
       status: 'idle',
-      finished: false,
+      finished: false
     }
     syncRuntime()
   }
@@ -289,7 +285,7 @@ export const useCountdownStore = defineStore('countdown', () => {
         accumulatedMs: Math.min(accum, durationMs),
         segmentStartedAt: Date.now(),
         status: 'running',
-        finished: false,
+        finished: false
       }
       syncRuntime()
       startFinishWatch()
@@ -303,7 +299,7 @@ export const useCountdownStore = defineStore('countdown', () => {
       runtime.value.accumulatedMs,
       null,
       'paused',
-      Date.now(),
+      Date.now()
     )
     if (remaining <= 0) {
       runtime.value = { ...runtime.value, finished: true, status: 'idle' }
@@ -315,7 +311,7 @@ export const useCountdownStore = defineStore('countdown', () => {
       ...runtime.value,
       status: 'running',
       segmentStartedAt: Date.now(),
-      finished: false,
+      finished: false
     }
     syncRuntime()
     startFinishWatch()
@@ -330,14 +326,14 @@ export const useCountdownStore = defineStore('countdown', () => {
       runtime.value.accumulatedMs,
       runtime.value.segmentStartedAt,
       'running',
-      Date.now(),
+      Date.now()
     )
 
     runtime.value = {
       ...runtime.value,
       status: 'paused',
       segmentStartedAt: null,
-      accumulatedMs: Math.min(elapsed, runtime.value.durationMs),
+      accumulatedMs: Math.min(elapsed, runtime.value.durationMs)
     }
     syncRuntime()
     stopFinishWatch()
@@ -351,7 +347,7 @@ export const useCountdownStore = defineStore('countdown', () => {
       status: keepRunning ? 'running' : 'idle',
       segmentStartedAt: keepRunning ? Date.now() : null,
       accumulatedMs: 0,
-      finished: false,
+      finished: false
     }
     syncRuntime()
     if (keepRunning) startFinishWatch()
@@ -364,12 +360,12 @@ export const useCountdownStore = defineStore('countdown', () => {
       runtime.value.accumulatedMs,
       runtime.value.segmentStartedAt,
       runtime.value.status,
-      Date.now(),
+      Date.now()
     )
 
     runtime.value = {
       ...runtime.value,
-      savedTimesMs: [...runtime.value.savedTimesMs, remaining],
+      savedTimesMs: [...runtime.value.savedTimesMs, remaining]
     }
     syncRuntime()
   }
@@ -377,7 +373,7 @@ export const useCountdownStore = defineStore('countdown', () => {
   function removeSavedMark(index: number) {
     runtime.value = {
       ...runtime.value,
-      savedTimesMs: runtime.value.savedTimesMs.filter((_, i) => i !== index),
+      savedTimesMs: runtime.value.savedTimesMs.filter((_, i) => i !== index)
     }
     syncRuntime()
   }
@@ -385,7 +381,7 @@ export const useCountdownStore = defineStore('countdown', () => {
   function clearSavedMarks() {
     runtime.value = {
       ...runtime.value,
-      savedTimesMs: [],
+      savedTimesMs: []
     }
     syncRuntime()
   }
@@ -438,9 +434,9 @@ export const useCountdownStore = defineStore('countdown', () => {
     setTextColor,
     setAllowNegative,
     setAlertTonePreset,
-        setMode,
-        setSabbathConfig,
-        resetDisplayToDefault,
+    setMode,
+    setSabbathConfig,
+    resetDisplayToDefault,
     openConfig,
     closeConfig,
     displayConfigOpen,
@@ -457,6 +453,6 @@ export const useCountdownStore = defineStore('countdown', () => {
     toggleProjection,
     syncProjection,
     clearProjection,
-    refreshProjectionState,
+    refreshProjectionState
   }
 })

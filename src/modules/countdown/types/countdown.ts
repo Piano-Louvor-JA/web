@@ -1,8 +1,4 @@
-export type CountdownTimeFormat =
-  | 'hh:mm:ss.ms'
-  | 'hh:mm:ss'
-  | 'mm:ss.ms'
-  | 'mm:ss'
+export type CountdownTimeFormat = 'hh:mm:ss.ms' | 'hh:mm:ss' | 'mm:ss.ms' | 'mm:ss'
 
 import type { AlertPresetKey } from '../services/alert-tone'
 
@@ -57,7 +53,7 @@ export interface CountdownDurationParts {
 export const DEFAULT_COUNTDOWN_DURATION_PARTS: CountdownDurationParts = {
   hours: 0,
   minutes: 5,
-  seconds: 0,
+  seconds: 0
 }
 
 export const DEFAULT_COUNTDOWN_DURATION_MS =
@@ -68,7 +64,7 @@ export const DEFAULT_COUNTDOWN_DURATION_MS =
 export const DEFAULT_COUNTDOWN_DISPLAY_CONFIG: CountdownDisplayConfig = {
   timeFormat: 'hh:mm:ss',
   bgColor: '#000000',
-  textColor: '#FFFFFF',
+  textColor: '#FFFFFF'
 }
 
 export const DEFAULT_COUNTDOWN_RUNTIME: CountdownRuntimeState = {
@@ -77,14 +73,14 @@ export const DEFAULT_COUNTDOWN_RUNTIME: CountdownRuntimeState = {
   accumulatedMs: 0,
   durationMs: DEFAULT_COUNTDOWN_DURATION_MS,
   savedTimesMs: [],
-  finished: false,
+  finished: false
 }
 
 export const COUNTDOWN_TIME_FORMATS: CountdownTimeFormat[] = [
   'hh:mm:ss.ms',
   'hh:mm:ss',
   'mm:ss.ms',
-  'mm:ss',
+  'mm:ss'
 ]
 
 export const COUNTDOWN_BG_PRESETS = [
@@ -95,7 +91,7 @@ export const COUNTDOWN_BG_PRESETS = [
   '#388E3C',
   '#D32F2F',
   '#F57C00',
-  '#7B1FA2',
+  '#7B1FA2'
 ] as const
 
 export const COUNTDOWN_TEXT_PRESETS = [
@@ -106,5 +102,5 @@ export const COUNTDOWN_TEXT_PRESETS = [
   '#4ECDC4',
   '#96CEB4',
   '#FFEAA7',
-  '#0097d7',
+  '#0097d7'
 ] as const

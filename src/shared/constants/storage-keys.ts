@@ -5,7 +5,7 @@ export const BROWSER_STORAGE_KEYS = {
   popupModule: 'louvorja_popup_module',
   recentCollections: 'history_recent_collections',
   topSongs: 'history_top_songs',
-  catalogSessionPrefix: 'db:',
+  catalogSessionPrefix: 'db:'
 } as const
 
 /** Campos dentro de `user_data` (preferências do operador). */
@@ -48,5 +48,5 @@ export const USER_PREFERENCE_KEYS = {
   randomConfig: 'random.config',
   randomSession: 'random.session',
   liturgyState: 'liturgy.state',
-  scheduledState: 'scheduled.state',
+  scheduledState: 'scheduled.state'
 } as const

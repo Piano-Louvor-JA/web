@@ -6,11 +6,11 @@ import MediaSlideStage from '../components/MediaSlideStage.vue'
 import {
   addOfficialMusicToCollection,
   copyCustomMusic,
-  listAllCustomMusics,
+  listAllCustomMusics
 } from '../services/custom-catalog'
 import {
   filterAlbumMusicIndex,
-  loadAlbumMusicIndex,
+  loadAlbumMusicIndex
 } from '@modules/albums/services/album-music-search'
 import type { AlbumSearchHit } from '@modules/albums/types/albums'
 import {
@@ -26,7 +26,7 @@ import {
   updateCustomCollection,
   updateCustomLyric,
   updateCustomMusic,
-  uploadCustomFile,
+  uploadCustomFile
 } from '../services/custom-catalog'
 import type { CustomCollectionSummary, CustomMusicSummary } from '../services/custom-catalog'
 import { buildSlja, parseSlja } from '../../../shared/services/slja'
@@ -94,7 +94,7 @@ async function loadOfficialForSuggestion(musicId: number): Promise<void> {
       id: s.order,
       lyric: s.lyric,
       time: s.time ?? '00:00',
-      imageUrl: s.imageUrl ?? '',
+      imageUrl: s.imageUrl ?? ''
     }))
     notify('')
   } finally {
@@ -114,12 +114,12 @@ async function onSaveOfficialSuggestion(): Promise<void> {
     instrumentalTime: '',
     imageUrl: row.imageUrl || null,
     imagePosition: null,
-    frameDataUrl: null,
+    frameDataUrl: null
   }))
   saveLocalEdit(editOfficialId.value, {
     lyrics: JSON.stringify(slides),
     timing: null,
-    status: 'draft',
+    status: 'draft'
   })
   notify('Correção salva localmente — publique em Minhas Edições (Comunidade)')
 }
@@ -132,7 +132,7 @@ function notify(message: string): void {
 
 /** Status de erro ganha ícone/cor distintos no toast. */
 const isErrorStatus = computed(() =>
-  /falha|erro|indispon|não foi possível/i.test(statusMessage.value),
+  /falha|erro|indispon|não foi possível/i.test(statusMessage.value)
 )
 
 /** Progresso 0..1 da estrofe dentro do intervalo até a próxima (barra estilo /media). */
@@ -245,7 +245,11 @@ async function onAddOfficial(officialMusicId: number, name: string): Promise<voi
   if (selectedCollectionId.value == null) return
   saving.value = true
   try {
-    const result = await addOfficialMusicToCollection(selectedCollectionId.value, officialMusicId, name)
+    const result = await addOfficialMusicToCollection(
+      selectedCollectionId.value,
+      officialMusicId,
+      name
+    )
     if (result) {
       officialSearch.value = ''
       officialSearchResults.value = []
@@ -275,7 +279,9 @@ interface ReusableMusic {
 
 const reuseSearch = ref('')
 const reuseResults = ref<ReusableMusic[]>([])
-let allCustomMusicsCache: Array<CustomMusicSummary & { collectionName?: string; collectionId?: number }> | null = null
+let allCustomMusicsCache: Array<
+  CustomMusicSummary & { collectionName?: string; collectionId?: number }
+> | null = null
 
 function onReuseSearchInput(): void {
   const query = reuseSearch.value.trim().toLowerCase()
@@ -296,7 +302,7 @@ function onReuseSearchInput(): void {
         id: m.id,
         name: m.name,
         collectionName: m.collectionName,
-        isCurrent: m.collectionId === selectedCollectionId.value,
+        isCurrent: m.collectionId === selectedCollectionId.value
       }))
   })()
 }
@@ -327,7 +333,7 @@ async function onReuseMusic(music: ReusableMusic): Promise<void> {
 const coverInput = ref<HTMLInputElement | null>(null)
 
 const selectedCollection = computed(
-  () => collections.value.find((c) => c.id === selectedCollectionId.value) ?? null,
+  () => collections.value.find((c) => c.id === selectedCollectionId.value) ?? null
 )
 
 async function onCoverFile(event: Event): Promise<void> {
@@ -344,14 +350,14 @@ async function onCoverFile(event: Event): Promise<void> {
       return
     }
     const updated = await updateCustomCollection(selectedCollectionId.value, {
-      cover_url: uploaded.url,
+      cover_url: uploaded.url
     })
     if (!updated) {
       notify('Falha ao salvar capa')
       return
     }
     collections.value = collections.value.map((c) =>
-      c.id === selectedCollectionId.value ? updated : c,
+      c.id === selectedCollectionId.value ? updated : c
     )
     notify('Capa atualizada')
   } finally {
@@ -364,14 +370,14 @@ async function onRemoveCover(): Promise<void> {
   saving.value = true
   try {
     const updated = await updateCustomCollection(selectedCollectionId.value, {
-      cover_url: null,
+      cover_url: null
     })
     if (!updated) {
       notify('Falha ao remover capa')
       return
     }
     collections.value = collections.value.map((c) =>
-      c.id === selectedCollectionId.value ? updated : c,
+      c.id === selectedCollectionId.value ? updated : c
     )
     notify('Capa removida')
   } finally {
@@ -385,7 +391,7 @@ async function onAddStanza(): Promise<void> {
   try {
     const result = await createCustomLyric(selectedMusicId.value, {
       lyric: 'Nova estrofe',
-      time: '00:00',
+      time: '00:00'
     })
     if (result) {
       lyrics.value.push({ id: result.id, lyric: 'Nova estrofe', time: '00:00', imageUrl: '' })
@@ -405,7 +411,7 @@ async function onSaveStanza(index: number): Promise<void> {
   try {
     const ok = await updateCustomLyric(stanza.id, {
       lyric: stanza.lyric,
-      time: stanza.time,
+      time: stanza.time
     })
     notify(ok ? 'Estrofe salva' : 'Falha ao salvar estrofe')
   } finally {
@@ -440,7 +446,7 @@ async function onSelectMusic(id: number): Promise<void> {
         id: row.id_lyric,
         lyric: row.lyric,
         time: row.time ?? '00:00',
-        imageUrl: row.image_url ?? '',
+        imageUrl: row.image_url ?? ''
       }))
       loadAudioForMusic(data.audio_url ?? null)
     } else if (response.status === 404) {
@@ -493,9 +499,7 @@ async function onImportFile(event: Event): Promise<void> {
     // Nome da música: título do arquivo .slja, mas ignora fallbacks genéricos do
     // parser (v<versao> / "Sem título") — nesses casos usa o nome do arquivo.
     const genericTitle = /^v[\d.]+$/.test(archive.title?.trim() ?? '') || !archive.title?.trim()
-    const name = genericTitle
-      ? file.name.replace(/\.slja$/i, '')
-      : archive.title.trim()
+    const name = genericTitle ? file.name.replace(/\.slja$/i, '') : archive.title.trim()
 
     // Regra de produto (Rafael, web#187 / app#336 fase 3): pro banco o
     // arquivo sobe UM (dedup por client_uuid) e SÓ com consentimento.
@@ -505,14 +509,13 @@ async function onImportFile(event: Event): Promise<void> {
       title: t('media.slja.uploadTitle', { name: file.name }),
       message: t('media.slja.uploadMessage'),
       confirmLabel: t('media.slja.uploadConfirm'),
-      cancelLabel: t('media.slja.uploadCancel'),
+      cancelLabel: t('media.slja.uploadCancel')
     })
     if (!approved) {
       await importSljaAsCustomMusic(file, { localOnly: true })
       notify(t('media.slja.uploadDeclined', { name: file.name }))
       return
     }
-
 
     // Garante coletânea de importação: reaproveita a primeira "Importações .slja"
     // existente; só cria se ainda não houver nenhuma.
@@ -535,7 +538,7 @@ async function onImportFile(event: Event): Promise<void> {
 
     const createdMusic = await createCustomMusic(collectionId, {
       name,
-      client_uuid: clientUuid,
+      client_uuid: clientUuid
     })
     if (!createdMusic) {
       notify('Falha ao criar música a partir do .slja')
@@ -546,8 +549,12 @@ async function onImportFile(event: Event): Promise<void> {
     // pular uploads e selecionar a música existente (no-op na API).
     if (createdMusic.existed) {
       const existing = await loadCustomMusicTrack(createdMusic.id)
-      const expectedSlides = archive.slides.filter(slide => slide.lyric.trim()).length
-      if (!existing || existing.lyrics.length !== expectedSlides || (archive.audio && !existing.audioUrl)) {
+      const expectedSlides = archive.slides.filter((slide) => slide.lyric.trim()).length
+      if (
+        !existing ||
+        existing.lyrics.length !== expectedSlides ||
+        (archive.audio && !existing.audioUrl)
+      ) {
         throw new Error('SLJA_EXISTING_UPLOAD_INCOMPLETE')
       }
       selectedMusicId.value = createdMusic.id
@@ -563,11 +570,7 @@ async function onImportFile(event: Event): Promise<void> {
     // Falha de upload não aborta o import — segue só com texto.
     let uploadedAudio: { idFile: number; url: string } | null = null
     if (archive.audio?.bytes?.length) {
-      uploadedAudio = await uploadCustomFile(
-        archive.audio.bytes,
-        archive.audio.name,
-        'audio',
-      )
+      uploadedAudio = await uploadCustomFile(archive.audio.bytes, archive.audio.name, 'audio')
       if (uploadedAudio) {
         await updateCustomMusic(createdMusic.id, { id_file_audio: uploadedAudio.idFile })
         notify(`Importado: ${file.name} (com áudio)`)
@@ -599,10 +602,10 @@ async function onImportFile(event: Event): Promise<void> {
       const coverMatch = uploadedAssets.value.find(
         (a) =>
           coverImageName.includes(a.path.toLowerCase()) ||
-          a.path.toLowerCase().includes(coverImageName),
+          a.path.toLowerCase().includes(coverImageName)
       )
       if (coverMatch) {
-        if (!await updateCustomMusic(createdMusic.id, { id_file_image: coverMatch.idFile })) {
+        if (!(await updateCustomMusic(createdMusic.id, { id_file_image: coverMatch.idFile }))) {
           throw new Error('SLJA_COVER_LINK_FAILED')
         }
       }
@@ -616,23 +619,24 @@ async function onImportFile(event: Event): Promise<void> {
       // Background do slide: se o .slja referencia imagem, usa a URL upada
       let imageUrl = ''
       if (slide.image?.name && uploadedAssets.value.length) {
-        const match = uploadedAssets.value.find((a) =>
-          slide.image!.name.toLowerCase().includes(a.path.toLowerCase())
-          || a.path.toLowerCase().includes(slide.image!.name.toLowerCase()),
+        const match = uploadedAssets.value.find(
+          (a) =>
+            slide.image!.name.toLowerCase().includes(a.path.toLowerCase()) ||
+            a.path.toLowerCase().includes(slide.image!.name.toLowerCase())
         )
         if (match) imageUrl = match.url
       }
       const created = await createCustomLyric(createdMusic.id, {
         lyric: text,
         time: formatMsAsTime(slide.timeMs),
-        id_file_image: imageIdByUrl.get(imageUrl),
+        id_file_image: imageIdByUrl.get(imageUrl)
       })
       if (created) {
         lyrics.value.push({
           id: created.id,
           lyric: text,
           time: formatMsAsTime(slide.timeMs),
-          imageUrl,
+          imageUrl
         })
       }
     }
@@ -677,12 +681,12 @@ async function onExportSlja(): Promise<void> {
       auxiliaryLyric: '',
       type: (index === 0 ? 'CAPA' : 'LETRA') as 'CAPA' | 'LETRA',
       timeMs: timeToMs(stanza.time),
-      order: index + 1,
+      order: index + 1
     }))
     const archive = {
       title: musicName.value || 'Sem título',
       version: 'piano-web-editor',
-      slides,
+      slides
     }
     const buffer = await buildSlja(archive as never)
     const blob = new Blob([buffer], { type: 'application/zip' })
@@ -863,11 +867,7 @@ function onSeekToStanza(index: number): void {
 const activeStanza = computed(() => {
   const idx =
     activeStanzaIndexOverride.value ??
-    (activeStanzaIndex.value >= 0
-      ? activeStanzaIndex.value
-      : lyrics.value.length > 0
-        ? 0
-        : -1)
+    (activeStanzaIndex.value >= 0 ? activeStanzaIndex.value : lyrics.value.length > 0 ? 0 : -1)
   return lyrics.value[idx] ?? null
 })
 

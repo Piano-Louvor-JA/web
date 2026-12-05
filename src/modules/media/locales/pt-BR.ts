@@ -5,33 +5,36 @@ export default {
       previous: '← — Slide anterior',
       next: '→ — Próximo slide',
       toggle: 'Espaço — Reproduzir / pausar',
-      editing: 'Os atalhos ficam disponíveis fora dos campos de edição e controles.',
+      editing: 'Os atalhos ficam disponíveis fora dos campos de edição e controles.'
     },
     publishRules: {
       title: 'Regras da Comunidade',
       visibleToAll: 'Coletâneas públicas aparecem para toda a rede PIANO.',
       displayName: 'Seu nome de exibição aparece como autor — seu email nunca é exposto.',
       readOnlyCopy: 'Outros usuários podem salvar uma cópia; sua original não é alterada.',
-      moderation: 'Antes de ficar pública, sua coletânea passa pela curadoria. Conteúdo inadequado pode ser reportado e removido depois.',
+      moderation:
+        'Antes de ficar pública, sua coletânea passa pela curadoria. Conteúdo inadequado pode ser reportado e removido depois.',
       ranking: 'Os +10 pts só entram no ranking depois da aprovação da curadoria.',
       showRules: 'Ver regras da comunidade',
       gotIt: 'Entendi',
-      linkLabel: 'Regras da comunidade',
+      linkLabel: 'Regras da comunidade'
     },
     visibility: {
       label: 'Privacidade',
       private: 'Privada',
       public: 'Pública',
       privateHint: 'Somente você vê esta coletânea.',
-      publicHint: 'Enviada para curadoria; após aprovação, fica visível na rede.',
+      publicHint: 'Enviada para curadoria; após aprovação, fica visível na rede.'
     },
     slja: {
       uploadTitle: 'Subir "{name}" pra sua conta?',
-      uploadMessage: 'O arquivo sobe uma única vez pra sua conta (nunca duplica). Se preferir, fica salvo só neste dispositivo.',
+      uploadMessage:
+        'O arquivo sobe uma única vez pra sua conta (nunca duplica). Se preferir, fica salvo só neste dispositivo.',
       uploadConfirm: 'Subir pra conta',
       uploadCancel: 'Só neste dispositivo',
-      uploadDeclined: '"{name}" não foi enviado — salvo neste dispositivo; disponível pela liturgia.',
-      importedExisting: 'Importado: {name} (já existia na sua conta — sem duplicar)',
+      uploadDeclined:
+        '"{name}" não foi enviado — salvo neste dispositivo; disponível pela liturgia.',
+      importedExisting: 'Importado: {name} (já existia na sua conta — sem duplicar)'
     },
     title: 'Player',
     empty: 'Nenhuma música em reprodução. Abra uma faixa pelos álbuns ou pela liturgia.',
@@ -54,8 +57,7 @@ export default {
     slideOf: 'Slide {current} de {total}',
     coverSlide: 'Capa / título',
     playlist: 'Lista de slides',
-    projectionHotkeyHint:
-      'ESC encerra a projeção  ·  Ctrl+Alt+P alterna com a tela do operador',
+    projectionHotkeyHint: 'ESC encerra a projeção  ·  Ctrl+Alt+P alterna com a tela do operador',
     ondemandDownload: 'Download sob demanda',
     ondemandPreplay: 'Aguarde — baixando a música...',
     ondemandDownloadSuccess: 'Download sob demanda realizado com sucesso!',
@@ -78,12 +80,12 @@ export default {
       removeConfirmText:
         'Tem certeza que deseja remover a mídia de "{name}"? Isso irá apagar os arquivos do seu computador.',
       removeConfirmYes: 'Remover',
-      removeConfirmNo: 'Cancelar',
+      removeConfirmNo: 'Cancelar'
     },
     modes: {
       sung: 'Cantado',
       instrumental: 'Playback',
-      noAudio: 'Sem áudio',
+      noAudio: 'Sem áudio'
     },
     messages: {
       trackMissing: 'Não foi possível carregar esta música no catálogo local.',
@@ -92,9 +94,8 @@ export default {
         'Essa coletânea ainda não foi baixada. Baixe-a na Central de Mídia para usar offline.',
       slidesOnlyNotDownloaded:
         'Áudio indisponível (coletânea não baixada). Projetando apenas os slides.',
-      slidesOnlyNoAudio:
-        'Áudio indisponível para esta faixa. Projetando apenas os slides.',
-      playbackFailed: 'Não foi possível iniciar a reprodução do áudio.',
-    },
-  },
+      slidesOnlyNoAudio: 'Áudio indisponível para esta faixa. Projetando apenas os slides.',
+      playbackFailed: 'Não foi possível iniciar a reprodução do áudio.'
+    }
+  }
 }

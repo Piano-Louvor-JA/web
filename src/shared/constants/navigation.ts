@@ -5,5 +5,5 @@ export const mainNavRoutes = [
   { key: 'bible', labelKey: 'nav.bible', icon: 'ti-book-2', to: '/bible' },
   { key: 'community', labelKey: 'nav.community', icon: 'ti-users', to: '/community' },
   { key: 'utilities', labelKey: 'nav.utilities', icon: 'ti-tool', to: '/utilities' },
-  { key: 'settings', labelKey: 'nav.settings', icon: 'ti-settings', to: '/settings/appearance' },
+  { key: 'settings', labelKey: 'nav.settings', icon: 'ti-settings', to: '/settings/appearance' }
 ] as const

@@ -6,7 +6,7 @@ import type { LiturgyItem } from '../types/liturgy'
 const meta = {
   title: 'Liturgy/TimelineItem',
   component: LiturgyTimelineItem,
-  tags: ['autodocs'],
+  tags: ['autodocs']
 } satisfies Meta<typeof LiturgyTimelineItem>
 
 export default meta
@@ -22,24 +22,24 @@ const baseItem: LiturgyItem = {
   accentColor: '#7c4dff',
   categoryId: null,
   startTime: '19:00',
-  endTime: '19:05',
+  endTime: '19:05'
 }
 
 const labels = {
   startLabel: '19:00',
-  durationLabel: '04:00',
+  durationLabel: '04:00'
 }
 
 export const ItemMusica: Story = {
-  args: { item: { ...baseItem }, index: 0, selected: false, ...labels },
+  args: { item: { ...baseItem }, index: 0, selected: false, ...labels }
 }
 
 export const ItemSelecionado: Story = {
-  args: { item: { ...baseItem }, index: 0, selected: true, ...labels },
+  args: { item: { ...baseItem }, index: 0, selected: true, ...labels }
 }
 
 export const ItemConcluido: Story = {
-  args: { item: { ...baseItem, done: true }, index: 0, selected: false, ...labels },
+  args: { item: { ...baseItem, done: true }, index: 0, selected: false, ...labels }
 }
 
 export const ItemProjecaoAtiva: Story = {
@@ -48,8 +48,8 @@ export const ItemProjecaoAtiva: Story = {
     index: 0,
     selected: false,
     siteProjecting: true,
-    ...labels,
-  },
+    ...labels
+  }
 }
 
 export const CategoriaEmAndamento: Story = {
@@ -59,8 +59,8 @@ export const CategoriaEmAndamento: Story = {
     selected: false,
     sectionInProgress: true,
     collapsible: true,
-    ...labels,
-  },
+    ...labels
+  }
 }
 
 export const CategoriaAguardando: Story = {
@@ -70,8 +70,8 @@ export const CategoriaAguardando: Story = {
     selected: false,
     sectionWaiting: true,
     collapsible: true,
-    ...labels,
-  },
+    ...labels
+  }
 }
 
 export const EmReordenacao: Story = {
@@ -81,6 +81,6 @@ export const EmReordenacao: Story = {
     selected: true,
     reorderActive: true,
     isDragSource: true,
-    ...labels,
-  },
+    ...labels
+  }
 }

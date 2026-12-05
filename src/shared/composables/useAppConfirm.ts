@@ -42,9 +42,9 @@ export function appConfirm(options: ConfirmOptions): Promise<boolean> {
             cancelLabel: options.cancelLabel ?? 'Cancelar',
             danger: options.danger,
             onConfirm: () => close(true),
-            onCancel: () => close(false),
+            onCancel: () => close(false)
           })
-      },
+      }
     })
 
     const host = document.createElement('div')

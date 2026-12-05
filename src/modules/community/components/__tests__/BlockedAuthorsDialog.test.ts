@@ -4,19 +4,30 @@ import { flushPromises, mount } from '@vue/test-utils'
 
 const mocks = vi.hoisted(() => ({ list: vi.fn(), unblock: vi.fn() }))
 vi.mock('@/modules/auth/services/auth-client', () => ({ getAuthSession: () => ({ token: 'tok' }) }))
-vi.mock('../../services/blocks', () => ({ listBlockedAuthors: mocks.list, unblockAuthor: mocks.unblock }))
+vi.mock('../../services/blocks', () => ({
+  listBlockedAuthors: mocks.list,
+  unblockAuthor: mocks.unblock
+}))
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (k: string) => k }) }))
 
 import BlockedAuthorsDialog from '../BlockedAuthorsDialog.vue'
 
-function q(sel: string) { return document.body.querySelector<HTMLElement>(sel) }
+function q(sel: string) {
+  return document.body.querySelector<HTMLElement>(sel)
+}
 
 describe('BlockedAuthorsDialog', () => {
   beforeEach(() => {
-    mocks.list.mockResolvedValue([{ id: 12, name: 'Autor' }, { id: 3, name: '' }])
+    mocks.list.mockResolvedValue([
+      { id: 12, name: 'Autor' },
+      { id: 3, name: '' }
+    ])
     mocks.unblock.mockResolvedValue(true)
   })
-  afterEach(() => { vi.clearAllMocks(); document.body.innerHTML = '' })
+  afterEach(() => {
+    vi.clearAllMocks()
+    document.body.innerHTML = ''
+  })
 
   it('lista, desbloqueia e avisa mudança ao fechar', async () => {
     const w = mount(BlockedAuthorsDialog, { props: { open: true }, attachTo: document.body })

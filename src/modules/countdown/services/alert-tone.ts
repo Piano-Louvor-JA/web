@@ -12,7 +12,7 @@ export const ALERT_PRESETS = {
   // Oficiais LouvorJA (arquivos MP3) — caminhos relativos ao build Vite
   abertura_es: { url: '/assets/alerts/abertura_escsb.mp3' },
   '5min_es': { url: '/assets/alerts/5minutos_escsb.mp3' },
-  '1min_es': { url: '/assets/alerts/1minuto_escsb.mp3' },
+  '1min_es': { url: '/assets/alerts/1minuto_escsb.mp3' }
 } as const
 
 export type AlertPresetKey = keyof typeof ALERT_PRESETS
@@ -20,7 +20,10 @@ export type AlertPresetKey = keyof typeof ALERT_PRESETS
 /** Duração aproximada de cada preset de áudio, em ms.
  *  Sintéticos: duration (s). MP3 oficiais: metadados pré-medidos.
  *  Custom: estimativa conservadora (usuário pode carregar áudio longo). */
-export function getPresetDurationMs(preset: AlertPresetKey | 'none' | 'custom', customAudio?: HTMLAudioElement | null): number {
+export function getPresetDurationMs(
+  preset: AlertPresetKey | 'none' | 'custom',
+  customAudio?: HTMLAudioElement | null
+): number {
   if (preset === 'none') return 0
   if (preset === 'custom') return customAudio?.duration ? customAudio.duration * 1000 : 60_000
   const def = ALERT_PRESETS[preset]
@@ -44,7 +47,9 @@ async function preloadAudio(url: string): Promise<HTMLAudioElement> {
   audio.preload = 'auto'
   await new Promise<void>((resolve, reject) => {
     audio.addEventListener('canplaythrough', () => resolve(), { once: true })
-    audio.addEventListener('error', () => reject(new Error(`Failed to load ${url}`)), { once: true })
+    audio.addEventListener('error', () => reject(new Error(`Failed to load ${url}`)), {
+      once: true
+    })
   })
   audioCache.set(url, audio)
   return audio
@@ -54,7 +59,7 @@ export async function playAlertTone(
   preset: AlertPresetKey | 'custom',
   ctx?: AudioContext,
   customAudio?: HTMLAudioElement,
-  control?: { volume?: number },
+  control?: { volume?: number }
 ): Promise<void> {
   const volume = control?.volume ?? 1
   // Presets sintéticos usam WebAudio. 'custom' e os MP3 seguem no ramo de arquivo.
@@ -99,20 +104,21 @@ export async function playAlertTone(
     audio = await preloadAudio(presetDef.url)
   }
   if (!audio) return
-  const finished = typeof audio.addEventListener === 'function'
-    ? new Promise<void>((resolve) => {
-        const finish = () => {
-          audio!.removeEventListener('ended', finish)
-          audio!.removeEventListener('error', finish)
-          activeAudios.delete(audio!)
-          audioCompletions.delete(audio!)
-          resolve()
-        }
-        audio!.addEventListener('ended', finish)
-        audio!.addEventListener('error', finish)
-        audioCompletions.set(audio!, finish)
-      })
-    : Promise.resolve()
+  const finished =
+    typeof audio.addEventListener === 'function'
+      ? new Promise<void>((resolve) => {
+          const finish = () => {
+            audio!.removeEventListener('ended', finish)
+            audio!.removeEventListener('error', finish)
+            activeAudios.delete(audio!)
+            audioCompletions.delete(audio!)
+            resolve()
+          }
+          audio!.addEventListener('ended', finish)
+          audio!.addEventListener('error', finish)
+          audioCompletions.set(audio!, finish)
+        })
+      : Promise.resolve()
   try {
     audio.volume = volume
     audio.currentTime = 0
@@ -151,7 +157,11 @@ export function resumeAllAlerts(): void {
 export function stopAllAlerts(): void {
   for (const audio of [...activeAudios]) {
     audio.pause()
-    try { audio.currentTime = 0 } catch { /* some browsers */ }
+    try {
+      audio.currentTime = 0
+    } catch {
+      /* some browsers */
+    }
     audioCompletions.get(audio)?.()
     activeAudios.delete(audio)
   }
@@ -174,11 +184,14 @@ export function enqueueAlert(play: () => Promise<void>, opts: { maxPending?: num
   }
   pendingCount += 1
   const generation = queueGeneration
-  queueChain = queueChain.then(() => {
-    if (generation === queueGeneration) return play()
-  }).catch(() => {}).finally(() => {
-    if (generation === queueGeneration) pendingCount -= 1
-  })
+  queueChain = queueChain
+    .then(() => {
+      if (generation === queueGeneration) return play()
+    })
+    .catch(() => {})
+    .finally(() => {
+      if (generation === queueGeneration) pendingCount -= 1
+    })
 }
 
 export function pendingAlertCount(): number {
@@ -202,7 +215,7 @@ export function getAvailablePresets(): Array<{ key: string; label: string }> {
     { key: 'beep', label: 'Beep (sintético)' },
     { key: 'chime', label: 'Chime (sintético)' },
     { key: 'gong', label: 'Gong (sintético)' },
-    { key: 'custom', label: 'Áudio personalizado do dispositivo' },
+    { key: 'custom', label: 'Áudio personalizado do dispositivo' }
   ]
 }
 

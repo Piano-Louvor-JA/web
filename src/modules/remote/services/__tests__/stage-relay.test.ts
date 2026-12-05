@@ -1,9 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import {
-  publish,
-  useStageRelay,
-} from '../stage-relay'
+import { publish, useStageRelay } from '../stage-relay'
 
 class FakeWebSocket {
   static instances: FakeWebSocket[] = []
@@ -17,12 +14,24 @@ class FakeWebSocket {
   onmessage: ((ev: { data: string }) => void) | null = null
   onclose: ((ev: { code: number }) => void) | null = null
   onerror: (() => void) | null = null
-  constructor(public url: string) { FakeWebSocket.instances.push(this) }
-  send(data: string): void { this.sent.push(data) }
-  close(_code?: number): void { this.readyState = 3; this.onclose?.({ code: 1000 }) }
+  constructor(public url: string) {
+    FakeWebSocket.instances.push(this)
+  }
+  send(data: string): void {
+    this.sent.push(data)
+  }
+  close(_code?: number): void {
+    this.readyState = 3
+    this.onclose?.({ code: 1000 })
+  }
   // helpers de teste
-  serverOpen(): void { this.readyState = 1; this.onopen?.() }
-  serverMessage(data: unknown): void { this.onmessage?.({ data: JSON.stringify(data) }) }
+  serverOpen(): void {
+    this.readyState = 1
+    this.onopen?.()
+  }
+  serverMessage(data: unknown): void {
+    this.onmessage?.({ data: JSON.stringify(data) })
+  }
 }
 
 vi.stubGlobal('WebSocket', FakeWebSocket as unknown as typeof WebSocket)
@@ -59,14 +68,16 @@ describe('stage-relay (WT-5c)', () => {
   })
 
   it('createSession cria sessão na API e conecta como operator', async () => {
-    fetchMock.mockImplementationOnce(async () =>
-      ({ ok: true, json: async () => ({ code: 'XYZ789' }) }) as Response)
-    fetchMock.mockImplementationOnce(async () =>
-      ({ ok: true, json: async () => ({ token: 'tok-xyz' }) }) as Response)
+    fetchMock.mockImplementationOnce(
+      async () => ({ ok: true, json: async () => ({ code: 'XYZ789' }) }) as Response
+    )
+    fetchMock.mockImplementationOnce(
+      async () => ({ ok: true, json: async () => ({ token: 'tok-xyz' }) }) as Response
+    )
     expect(await relay.createSession()).toBe(true)
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/sessions'),
-      expect.objectContaining({ method: 'POST' }),
+      expect.objectContaining({ method: 'POST' })
     )
     FakeWebSocket.instances[0].serverOpen()
     expect(relay.connected.value).toBe(true)
@@ -74,7 +85,9 @@ describe('stage-relay (WT-5c)', () => {
   })
 
   it('createSession falha graciosamente se a API não cria a sessão', async () => {
-    fetchMock.mockImplementationOnce(async () => ({ ok: false, json: async () => ({}) }) as Response)
+    fetchMock.mockImplementationOnce(
+      async () => ({ ok: false, json: async () => ({}) }) as Response
+    )
     expect(await relay.createSession()).toBe(false)
     expect(FakeWebSocket.instances).toHaveLength(0)
   })
@@ -97,8 +110,8 @@ describe('stage-relay (WT-5c)', () => {
       receivers: 2,
       receiverList: [
         { id: 'tv-abc', label: 'TV 1' },
-        { id: 'tv-def', label: 'TV 2' },
-      ],
+        { id: 'tv-def', label: 'TV 2' }
+      ]
     })
     const slots = await relay.fetchSlots()
     expect(slots).toHaveLength(2)

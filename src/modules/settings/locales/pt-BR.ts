@@ -46,8 +46,10 @@ export default {
       preview: 'Pré-visualização',
       previewHint: 'Este é um exemplo de como sua interface será exibida em apresentações.',
       tipTitle: 'Dica de Performance',
-      tipDark: 'O Modo Escuro reduz o consumo de energia em monitores OLED e diminui a fadiga ocular em ambientes de culto.',
-      tipLight: 'O Modo Claro oferece melhor legibilidade em ambientes muito iluminados durante cultos diurnos.'
+      tipDark:
+        'O Modo Escuro reduz o consumo de energia em monitores OLED e diminui a fadiga ocular em ambientes de culto.',
+      tipLight:
+        'O Modo Claro oferece melhor legibilidade em ambientes muito iluminados durante cultos diurnos.'
     },
     projection: {
       monitors: {
@@ -57,10 +59,11 @@ export default {
         extended: 'Estendido',
         empty: 'Nenhum monitor detectado.',
         resetLayout: 'Restaurar disposição',
-        hint: 'Arraste os monitores para reorganizar a posição física.',
+        hint: 'Arraste os monitores para reorganizar a posição física.'
       },
       popupScreens: 'Telas de Projeção (popups deste navegador)',
-      popupScreensDesc: 'Quantidade de telas disponíveis para projeção (como monitores estendidos). Nos módulos, escolha quais delas recebem o conteúdo.',
+      popupScreensDesc:
+        'Quantidade de telas disponíveis para projeção (como monitores estendidos). Nos módulos, escolha quais delas recebem o conteúdo.',
       popupCountLabel: 'Número de telas',
       decreaseScreens: 'Diminuir número de telas',
       increaseScreens: 'Aumentar número de telas',
@@ -97,9 +100,9 @@ export default {
           description: 'A projeção está disponível somente na versão desktop do Louvor JA.',
           actionLabel: 'Voltar ao início',
           dismiss: 'Dispensar',
-          hint: 'Use o aplicativo desktop para projetar.',
-        },
-      },
+          hint: 'Use o aplicativo desktop para projetar.'
+        }
+      }
     },
     stage: {
       title: 'Personalizar Palco',
@@ -111,7 +114,7 @@ export default {
         timer: 'Cronômetro',
         random: 'Sorteio',
         clock: 'Relógio',
-        countdown: 'Contagem regressiva',
+        countdown: 'Contagem regressiva'
       },
       inheritingHint:
         'Este módulo está herdando o padrão global. Qualquer alteração aqui cria uma personalização própria.',
@@ -168,7 +171,7 @@ export default {
       transformNone: 'Normal',
       speedSlow: 'Lenta',
       speedNormal: 'Normal',
-      speedFast: 'Rápida',
+      speedFast: 'Rápida'
     },
     placeholder: {
       general: 'Preferências gerais do aplicativo em breve.',
@@ -191,12 +194,16 @@ export default {
       routeTv: 'Só Palco (TV/monitor)',
       route: 'Destino das telas',
       routeAria: 'Destino de projeção de {module}',
-      noPopups: 'Nenhuma tela aberta. Use o botão de projetar em um módulo (hinos, bíblia...) para abrir as telas.',
+      noPopups:
+        'Nenhuma tela aberta. Use o botão de projetar em um módulo (hinos, bíblia...) para abrir as telas.',
       localNote: 'As telas funcionam neste navegador, sem precisar de mais nada.',
       detectedTitle: 'Telas detectadas',
-      permissionHint: 'Permissão concedida, mas apenas esta tela foi detectada. Certifique-se de que todos os monitores estão conectados e visíveis.',
-      unsupportedHint: 'Seu navegador não suporta a detecção automática de monitores. Use o modo espelho ou conecte monitores adicionais manualmente.',
-      detectedHint: 'Telas detectadas via Window Management API. Use "Identificar" para ver números em cada monitor.',
+      permissionHint:
+        'Permissão concedida, mas apenas esta tela foi detectada. Certifique-se de que todos os monitores estão conectados e visíveis.',
+      unsupportedHint:
+        'Seu navegador não suporta a detecção automática de monitores. Use o modo espelho ou conecte monitores adicionais manualmente.',
+      detectedHint:
+        'Telas detectadas via Window Management API. Use "Identificar" para ver números em cada monitor.',
       monitorN: 'Monitor {n}',
       operatorMonitor: 'Monitor do operador',
       operatorNone: 'Nenhum — todos podem projetar',
@@ -205,7 +212,8 @@ export default {
       detecting: 'Detectando…',
       identify: 'Identificar telas',
       identifying: 'Identificando…',
-      unchanged: 'Inventário reavaliado — nenhuma mudança. Se um monitor não aparece, verifique a conexão ou as configurações de exibição do sistema.',
+      unchanged:
+        'Inventário reavaliado — nenhuma mudança. Se um monitor não aparece, verifique a conexão ou as configurações de exibição do sistema.',
       assignSlot: 'Atribuir Tela {n} a este monitor',
       assignSlotAria: 'Monitor da Tela {n}',
       monitorAuto: 'Automático (monitor atual)',
@@ -251,10 +259,12 @@ export default {
       start: 'Ligar',
       stop: 'Desligar',
       tvs: 'TVs (via Desktop)',
-      webHint: 'TVs de verdade (receiver na TV). Requer o app desktop aberto na mesma rede — é ele quem transmite.',
+      webHint:
+        'TVs de verdade (receiver na TV). Requer o app desktop aberto na mesma rede — é ele quem transmite.',
       desktopConnected: 'Desktop conectado',
       desktopOffline: 'Desktop desconectado',
-      connectFirst: 'Para ver as TVs: abra o app desktop na mesma rede e conecte este navegador a ele em Controle Remoto (QR). Esta aba comanda; o desktop transmite.',
+      connectFirst:
+        'Para ver as TVs: abra o app desktop na mesma rede e conecte este navegador a ele em Controle Remoto (QR). Esta aba comanda; o desktop transmite.',
       senderStatus: 'Palco',
       senderOn: 'ligado',
       senderOff: 'desligado',
@@ -273,15 +283,16 @@ export default {
       languageTitle: 'Idioma',
       languageHint: 'Escolha o idioma da interface do aplicativo.',
       syncTitle: 'Sincronização',
-      syncHint: 'Exporta ou importa um pacote .louvorja com sua liturgia. Use para transferir entre celular, desktop e web.',
+      syncHint:
+        'Exporta ou importa um pacote .louvorja com sua liturgia. Use para transferir entre celular, desktop e web.',
       syncExport: 'Exportar pacote',
       syncImport: 'Importar pacote',
       syncExported: 'Pacote exportado com sucesso.',
       syncImported: 'Pacote importado: {applied}.',
-      syncNothingToApply: 'Nada para importar — dados locais já estão atualizados (local: {localModified}; pacote: {packageModified}).',
+      syncNothingToApply:
+        'Nada para importar — dados locais já estão atualizados (local: {localModified}; pacote: {packageModified}).',
       syncInvalid: 'Arquivo .louvorja inválido ou de versão incompatível.',
       syncCancelled: 'Operação cancelada.'
     }
   }
 }
-

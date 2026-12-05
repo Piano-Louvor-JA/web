@@ -7,7 +7,7 @@ import {
   glassFillFromIntensity,
   intensityFromBlurToken,
   resolveGlassIntensity,
-  type BlurToken,
+  type BlurToken
 } from '@design-system/tokens'
 import {
   accents,
@@ -18,13 +18,10 @@ import {
   themes,
   type AccentKey,
   type InteractionKey,
-  type ThemeKey,
+  type ThemeKey
 } from '@design-system/themes'
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
 function isThemeKey(value: unknown): value is ThemeKey {
   return typeof value === 'string' && value in themes
@@ -44,9 +41,7 @@ function readStoredTheme(): ThemeKey {
 }
 
 function readStoredGlassIntensity(): number {
-  return resolveGlassIntensity(
-    getUserPreference<unknown>(USER_PREFERENCE_KEYS.blur),
-  )
+  return resolveGlassIntensity(getUserPreference<unknown>(USER_PREFERENCE_KEYS.blur))
 }
 
 function readStoredAccent(): AccentKey {
@@ -96,7 +91,7 @@ function applyCssVars(target: HTMLElement = document.documentElement) {
   target.style.setProperty('--ds-color-primary', accent.primary)
   target.style.setProperty(
     '--ds-color-primary-soft',
-    theme.mode === 'light' ? accent.primary : accent.soft,
+    theme.mode === 'light' ? accent.primary : accent.soft
   )
   target.style.setProperty('--ds-blur-active', blurPxFromIntensity(intensity))
   target.style.setProperty('--ds-glass-fill', glassFillFromIntensity(intensity))
@@ -159,9 +154,7 @@ export function useThemeManager() {
   const currentTheme = computed(() => themes[themeKey.value])
   const blurLevel = computed(() => blurTokenFromIntensity(glassIntensity.value))
   const currentBlur = computed(() => blurPxFromIntensity(glassIntensity.value))
-  const currentGlassFill = computed(() =>
-    glassFillFromIntensity(glassIntensity.value),
-  )
+  const currentGlassFill = computed(() => glassFillFromIntensity(glassIntensity.value))
   const currentAccent = computed(() => accents[accentKey.value])
   const currentInteraction = computed(() => interactions[interactionKey.value])
 
@@ -175,9 +168,7 @@ export function useThemeManager() {
   }
 
   function toggleTheme() {
-    setTheme(
-      themeKey.value === 'etherealLumens' ? 'luminousClarity' : 'etherealLumens',
-    )
+    setTheme(themeKey.value === 'etherealLumens' ? 'luminousClarity' : 'etherealLumens')
   }
 
   function setGlassIntensity(value: number) {
@@ -233,6 +224,6 @@ export function useThemeManager() {
     setAccent,
     setInteraction,
     setAutoBrightness,
-    applyCssVars,
+    applyCssVars
   }
 }

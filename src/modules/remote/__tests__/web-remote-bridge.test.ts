@@ -46,14 +46,12 @@ const snapshot = () => ({
     slideCount: 0,
     volume: 80,
     canPrevious: false,
-    canNext: true,
+    canNext: true
   },
   liturgy: {
     selectedIndex: 0,
-    items: [
-      { index: 0, type: 'hymn', title: 'Santo, Santo, Santo', done: false },
-    ],
-  },
+    items: [{ index: 0, type: 'hymn', title: 'Santo, Santo, Santo', done: false }]
+  }
 })
 
 describe('WebRemoteBridge', () => {
@@ -69,7 +67,7 @@ describe('WebRemoteBridge', () => {
   it('conecta, envia hello v1 e estado completo com liturgia', () => {
     bridge = new WebRemoteBridge('ws://192.168.1.15:9000?t=ABC', {
       snapshot,
-      execute: vi.fn().mockResolvedValue(true),
+      execute: vi.fn().mockResolvedValue(true)
     })
 
     bridge.start()
@@ -78,7 +76,7 @@ describe('WebRemoteBridge', () => {
 
     expect(ws.sent.map((frame) => JSON.parse(frame))).toEqual([
       { v: 1, type: 'hello', device: 'Piano LouvorJA Web' },
-      { v: 1, type: 'state', ...snapshot() },
+      { v: 1, type: 'state', ...snapshot() }
     ])
   })
 
@@ -94,17 +92,17 @@ describe('WebRemoteBridge', () => {
       type: 'command',
       id: 'select-1',
       action: 'liturgy.select',
-      value: 0,
+      value: 0
     })
 
     await vi.waitFor(() =>
       expect(execute).toHaveBeenCalledWith(
-        expect.objectContaining({ action: 'liturgy.select', value: 0 }),
-      ),
+        expect.objectContaining({ action: 'liturgy.select', value: 0 })
+      )
     )
     expect(ws.sent.map((frame) => JSON.parse(frame)).slice(-2)).toEqual([
       { v: 1, type: 'ack', id: 'select-1', ok: true },
-      { v: 1, type: 'state', ...snapshot() },
+      { v: 1, type: 'state', ...snapshot() }
     ])
   })
 
@@ -128,15 +126,13 @@ describe('WebRemoteBridge', () => {
     ws.open()
 
     ws.receive({ v: 1, type: 'ping' })
-    await vi.waitFor(() =>
-      expect(ws.sent.some((frame) => frame.includes('"pong"'))).toBe(true),
-    )
+    await vi.waitFor(() => expect(ws.sent.some((frame) => frame.includes('"pong"'))).toBe(true))
   })
 
   it('request inclui token da URL e resolve com ack estendido (palco.status)', async () => {
     bridge = new WebRemoteBridge('ws://192.168.1.15:9000?t=TOKEN1', {
       snapshot,
-      execute: vi.fn(),
+      execute: vi.fn()
     })
     bridge.start()
     const ws = FakeWebSocket.instances.at(-1)!
@@ -151,7 +147,7 @@ describe('WebRemoteBridge', () => {
     ws.receive({ v: 1, type: 'ack', id: sent.id, ok: true, data: { running: true, clients: 2 } })
     await expect(pending).resolves.toEqual({
       ok: true,
-      data: { running: true, clients: 2 },
+      data: { running: true, clients: 2 }
     })
   })
 

@@ -9,7 +9,11 @@ type KioskCommand = {
   comando: string
 }
 
-export function kioskCommandFor(userAgent: string, receiverUrl: string, scriptBase: string): KioskCommand {
+export function kioskCommandFor(
+  userAgent: string,
+  receiverUrl: string,
+  scriptBase: string
+): KioskCommand {
   const isWindows = /Windows NT/i.test(userAgent)
   const isMac = /Macintosh|Mac OS X/i.test(userAgent)
 
@@ -25,7 +29,7 @@ export function kioskCommandFor(userAgent: string, receiverUrl: string, scriptBa
     return {
       so: 'macos',
       viaPowerShell: false,
-      comando: `curl -fsSLO '${scriptUrl}' && chmod +x palco-kiosk.sh && ./palco-kiosk.sh --url '${receiverUrl}'`,
+      comando: `curl -fsSLO '${scriptUrl}' && chmod +x palco-kiosk.sh && ./palco-kiosk.sh --url '${receiverUrl}'`
     }
   }
 
@@ -34,6 +38,6 @@ export function kioskCommandFor(userAgent: string, receiverUrl: string, scriptBa
   return {
     so: 'linux',
     viaPowerShell: false,
-    comando: `curl -fsSLO '${scriptUrl}' && chmod +x palco-kiosk.sh && ./palco-kiosk.sh --url '${receiverUrl}' --all`,
+    comando: `curl -fsSLO '${scriptUrl}' && chmod +x palco-kiosk.sh && ./palco-kiosk.sh --url '${receiverUrl}' --all`
   }
 }

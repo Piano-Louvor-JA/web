@@ -22,6 +22,6 @@ export function useLyricCustomization() {
     setBackgroundOpacity: store.setBackgroundOpacity,
     setBackgroundImageFromFile: store.setBackgroundImageFromFile,
     clearBackgroundImage: store.clearBackgroundImage,
-    resetToDefaults: store.resetToDefaults,
+    resetToDefaults: store.resetToDefaults
   }
 }

@@ -10,8 +10,13 @@ function respond(body: unknown, ok = true) {
 }
 
 describe('weekly-tasks — contrato /v1/custom', () => {
-  beforeEach(() => { session.mockReturnValue({ token: 'tok' }); delete import.meta.env.VITE_PALCO_API_URL })
-  afterEach(() => { vi.unstubAllGlobals() })
+  beforeEach(() => {
+    session.mockReturnValue({ token: 'tok' })
+    delete import.meta.env.VITE_PALCO_API_URL
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
 
   it('GET /weekly-tasks com Bearer e lê data', async () => {
     const tasks = [{ id: 'use3', description: 'Use 3', bonus: 5, done: false }]
@@ -19,7 +24,10 @@ describe('weekly-tasks — contrato /v1/custom', () => {
     vi.stubGlobal('fetch', f)
     expect(await getWeeklyTasks()).toEqual(tasks)
     expect(f.mock.calls[0][0]).toBe('/v1/custom/weekly-tasks')
-    expect(f.mock.calls[0][1].headers).toMatchObject({ authorization: 'Bearer tok', 'x-tenant': 'piano' })
+    expect(f.mock.calls[0][1].headers).toMatchObject({
+      authorization: 'Bearer tok',
+      'x-tenant': 'piano'
+    })
   })
 
   it('sem sessão, erro, sem data ou rede → null', async () => {

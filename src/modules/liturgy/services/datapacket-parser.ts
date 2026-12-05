@@ -13,12 +13,10 @@ export function parseDataPacket(xml: string): DataPacketRow[] {
   const afterRowdata = xml.slice(rowdataMatch.index + rowdataMatch[0].length)
   const rowRe = /<ROW\s+([^>]*?)\/>/gi
   const attrRe = /([A-Za-z_][A-Za-z0-9_]*)="([^"]*)"/g
-  let m: RegExpExecArray | null
-  while ((m = rowRe.exec(afterRowdata))) {
+  for (const m of afterRowdata.matchAll(rowRe)) {
     const row: DataPacketRow = {}
-    let a: RegExpExecArray | null
     const attrs = m[1] ?? ''
-    while ((a = attrRe.exec(attrs))) {
+    for (const a of attrs.matchAll(attrRe)) {
       row[a[1]!.toUpperCase()] = unescapeXml(a[2]!)
     }
     rows.push(row)

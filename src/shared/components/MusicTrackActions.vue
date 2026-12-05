@@ -21,8 +21,8 @@ withDefaults(
     musicId: null,
     trackName: '',
     rowHovered: false,
-    showPlaylistAction: false,
-  },
+    showPlaylistAction: false
+  }
 )
 
 const emit = defineEmits<{

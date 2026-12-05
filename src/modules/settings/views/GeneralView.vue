@@ -1,129 +1,123 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { useI18n } from "vue-i18n";
+import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-import { GlassCard } from "@design-system/index";
-import { APP_VERSION } from "@shared/constants/app";
-import { USER_PREFERENCE_KEYS } from "@shared/constants/storage-keys";
-import {
-  getUserPreference,
-  setUserPreference,
-} from "@shared/services/user-preferences";
-import {
-  exportLouvorjaFile,
-  importLouvorjaFile,
-} from "@modules/sync/services/louvorja-file";
+import { GlassCard } from '@design-system/index'
+import { APP_VERSION } from '@shared/constants/app'
+import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
+import { exportLouvorjaFile, importLouvorjaFile } from '@modules/sync/services/louvorja-file'
 import {
   exportLouvorjaFromBrowser,
-  importLouvorjaIntoBrowser,
-} from "@modules/sync/services/louvorja-adapter";
+  importLouvorjaIntoBrowser
+} from '@modules/sync/services/louvorja-adapter'
 import {
   decodeLouvorjaPackage,
   encodeLouvorjaPackage,
-  isValidLouvorjaContent,
-} from "@modules/sync/services/louvorja-package";
+  isValidLouvorjaContent
+} from '@modules/sync/services/louvorja-package'
 
-const { t, locale } = useI18n();
+const { t, locale } = useI18n()
 
 // EN desabilitado por hora — sem assets/conteúdo em inglês.
 // ES habilitado (paridade de chaves 100%).
 const locales = [
-  { value: "pt-BR", label: "Português (Brasil)" },
-  { value: "es", label: "Español" },
-  { value: "it", label: "Italiano" },
-  { value: "nl", label: "Nederlands" },
-  { value: "pl", label: "Polski" },
+  { value: 'pt-BR', label: 'Português (Brasil)' },
+  { value: 'es', label: 'Español' },
+  { value: 'it', label: 'Italiano' },
+  { value: 'nl', label: 'Nederlands' },
+  { value: 'pl', label: 'Polski' }
   // { value: 'en', label: 'English' },
-] as const;
+] as const
 
 const currentLanguage = ref(
-  getUserPreference<string>(USER_PREFERENCE_KEYS.language, "pt-BR") ?? "pt-BR",
-);
+  getUserPreference<string>(USER_PREFERENCE_KEYS.language, 'pt-BR') ?? 'pt-BR'
+)
 
-function changeLanguage(value: (typeof locales)[number]["value"]) {
-  currentLanguage.value = value;
-  locale.value = value;
-  setUserPreference(USER_PREFERENCE_KEYS.language, value);
+function changeLanguage(value: (typeof locales)[number]['value']) {
+  currentLanguage.value = value
+  locale.value = value
+  setUserPreference(USER_PREFERENCE_KEYS.language, value)
 }
 
 type SyncStatus =
-  | { kind: "idle" }
-  | { kind: "success"; messageKey: string; params?: Record<string, unknown> }
-  | { kind: "error"; messageKey: string };
+  | { kind: 'idle' }
+  | { kind: 'success'; messageKey: string; params?: Record<string, unknown> }
+  | { kind: 'error'; messageKey: string }
 
-const syncStatus = ref<SyncStatus>({ kind: "idle" });
-const isSyncBusy = ref(false);
+const syncStatus = ref<SyncStatus>({ kind: 'idle' })
+const isSyncBusy = ref(false)
 
 async function handleSyncExport() {
-  if (isSyncBusy.value) return;
-  isSyncBusy.value = true;
-  syncStatus.value = { kind: "idle" };
+  if (isSyncBusy.value) return
+  isSyncBusy.value = true
+  syncStatus.value = { kind: 'idle' }
   try {
-    const pkg = exportLouvorjaFromBrowser(APP_VERSION, "web");
-    const ok = await exportLouvorjaFile(encodeLouvorjaPackage(pkg));
+    const pkg = exportLouvorjaFromBrowser(APP_VERSION, 'web')
+    const ok = await exportLouvorjaFile(encodeLouvorjaPackage(pkg))
     syncStatus.value = ok
-      ? { kind: "success", messageKey: "settings.general.syncExported" }
-      : { kind: "error", messageKey: "settings.general.syncCancelled" };
+      ? { kind: 'success', messageKey: 'settings.general.syncExported' }
+      : { kind: 'error', messageKey: 'settings.general.syncCancelled' }
   } catch (error) {
-    console.error("[settings] falha ao exportar pacote", error);
+    console.error('[settings] falha ao exportar pacote', error)
     syncStatus.value = {
-      kind: "error",
-      messageKey: "settings.general.syncInvalid",
-    };
+      kind: 'error',
+      messageKey: 'settings.general.syncInvalid'
+    }
   } finally {
-    isSyncBusy.value = false;
+    isSyncBusy.value = false
   }
 }
 
 async function handleSyncImport() {
-  if (isSyncBusy.value) return;
-  isSyncBusy.value = true;
-  syncStatus.value = { kind: "idle" };
+  if (isSyncBusy.value) return
+  isSyncBusy.value = true
+  syncStatus.value = { kind: 'idle' }
   try {
-    const raw = await importLouvorjaFile();
+    const raw = await importLouvorjaFile()
     if (raw == null) {
       syncStatus.value = {
-        kind: "error",
-        messageKey: "settings.general.syncCancelled",
-      };
-      return;
+        kind: 'error',
+        messageKey: 'settings.general.syncCancelled'
+      }
+      return
     }
     if (!isValidLouvorjaContent(raw)) {
       syncStatus.value = {
-        kind: "error",
-        messageKey: "settings.general.syncInvalid",
-      };
-      return;
+        kind: 'error',
+        messageKey: 'settings.general.syncInvalid'
+      }
+      return
     }
-    const result = importLouvorjaIntoBrowser(decodeLouvorjaPackage(raw));
-    if (result.applied.includes("liturgy")) {
+    const result = importLouvorjaIntoBrowser(decodeLouvorjaPackage(raw))
+    if (result.applied.includes('liturgy')) {
       // Hidrata o store de liturgia sem F5 (t_89f8d9e3).
-      window.dispatchEvent(new CustomEvent("liturgy:imported"));
+      window.dispatchEvent(new CustomEvent('liturgy:imported'))
     }
     if (result.applied.length > 0) {
       syncStatus.value = {
-        kind: "success",
-        messageKey: "settings.general.syncImported",
-        params: { applied: result.applied.join(", ") },
-      };
+        kind: 'success',
+        messageKey: 'settings.general.syncImported',
+        params: { applied: result.applied.join(', ') }
+      }
     } else {
       syncStatus.value = {
-        kind: "success",
-        messageKey: "settings.general.syncNothingToApply",
+        kind: 'success',
+        messageKey: 'settings.general.syncNothingToApply',
         params: {
-          localModified: result.localModified ?? "—",
-          packageModified: result.packageModified ?? "—",
-        },
-      };
+          localModified: result.localModified ?? '—',
+          packageModified: result.packageModified ?? '—'
+        }
+      }
     }
   } catch (error) {
-    console.error("[settings] falha ao importar pacote", error);
+    console.error('[settings] falha ao importar pacote', error)
     syncStatus.value = {
-      kind: "error",
-      messageKey: "settings.general.syncInvalid",
-    };
+      kind: 'error',
+      messageKey: 'settings.general.syncInvalid'
+    }
   } finally {
-    isSyncBusy.value = false;
+    isSyncBusy.value = false
   }
 }
 </script>

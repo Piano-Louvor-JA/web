@@ -7,13 +7,13 @@ import {
   reorderQueue,
   resolveNext,
   shuffleQueue,
-  type UpcomingState,
+  type UpcomingState
 } from '../services/media-queue'
 
 const item = (musicId: number, title = `m${musicId}`): QueueItem => ({
   musicId,
   albumId: 1,
-  title,
+  title
 })
 
 describe('media-queue — fila de reprodução (spec playlist RF-03)', () => {

@@ -4,11 +4,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { createI18n } from 'vue-i18n'
 
 import AlbumsView from '../views/AlbumsView.vue'
-import {
-  listPlaylists,
-  renamePlaylist,
-  savePlaylists,
-} from '../services/playlist-storage'
+import { listPlaylists, renamePlaylist, savePlaylists } from '../services/playlist-storage'
 
 // useAlbums: service pesado (catálogo/API) — mockar fronteira inteira.
 // REGRA: refs REAIS (não objetos planos) — Vue template só desembrulha ref().
@@ -30,19 +26,19 @@ vi.mock('../composables/useAlbums', () => {
       retry: vi.fn(),
       clearError: vi.fn(),
       clearActionMessage: vi.fn(),
-      clearSearch: vi.fn(),
-    }),
+      clearSearch: vi.fn()
+    })
   }
 })
 
 vi.mock('vue-router', () => ({
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => ({ push: vi.fn() })
 }))
 
 vi.mock('../../media/stores/useMediaStore', () => ({
   useMediaStore: () => ({
-    playQueue: vi.fn().mockResolvedValue(undefined),
-  }),
+    playQueue: vi.fn().mockResolvedValue(undefined)
+  })
 }))
 
 const i18n = createI18n({
@@ -62,26 +58,29 @@ const i18n = createI18n({
           newName: 'Novo nome da playlist',
           saveName: 'Salvar',
           emptyPlaylistFeedback: 'Playlist vazia — adicione faixas antes de tocar.',
-          emptyPlayback: 'Playlist vazia — adicione faixas antes de tocar.',
+          emptyPlayback: 'Playlist vazia — adicione faixas antes de tocar.'
         },
         trackCount: '{count} faixa(s)',
         dismiss: 'Descartar',
         title: 'Central',
         subtitle: 'Sub',
         messages: { catalogEmpty: 'vazio' },
-        retry: 'Retry',
-      },
-    },
-  },
+        retry: 'Retry'
+      }
+    }
+  }
 })
 
-function makePlaylist(name: string, items: { musicId: number; albumId: number | null; title: string }[]) {
+function makePlaylist(
+  name: string,
+  items: { musicId: number; albumId: number | null; title: string }[]
+) {
   return {
     id: `pl-${name}`,
     name,
     items,
     createdAt: '2026-01-01T00:00:00.000Z',
-    updatedAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z'
   }
 }
 
@@ -90,7 +89,7 @@ async function mountView() {
   // sem attach ao documento o wrapper não os enxerga.
   const wrapper = mount(AlbumsView, {
     attachTo: document.body,
-    global: { plugins: [i18n, createPinia()] },
+    global: { plugins: [i18n, createPinia()] }
   })
   await flushPromises()
   return wrapper
@@ -117,8 +116,8 @@ describe('AlbumsView — painel de playlists: renomear', () => {
     savePlaylists([
       makePlaylist('Culto', [
         { musicId: 1, albumId: null, title: 'A' },
-        { musicId: 2, albumId: null, title: 'B' },
-      ]),
+        { musicId: 2, albumId: null, title: 'B' }
+      ])
     ])
     await mountView()
     await openPlaylistsModal()

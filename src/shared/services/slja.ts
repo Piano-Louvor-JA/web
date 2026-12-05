@@ -177,7 +177,7 @@ export async function parseSlja(zipBuffer: ArrayBuffer): Promise<SljaArchive> {
     assets,
     rawIni: ini,
     version: geral.versao,
-    slides,
+    slides
   }
 }
 
@@ -307,7 +307,7 @@ function parseSlideSection(section: Record<string, string>, index: number): Slja
     lyric,
     type: type as 'CAPA' | 'LETRA',
     timeMs,
-    auxiliaryLyric,
+    auxiliaryLyric
   }
 
   // Cores

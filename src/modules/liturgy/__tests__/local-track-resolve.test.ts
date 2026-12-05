@@ -10,21 +10,21 @@ vi.mock('@modules/media/services/media-catalog', () => ({
   loadMediaTrack: vi.fn(async () => {
     throw new Error('NÃO DEVERIA consultar o catálogo oficial pra id local')
   }),
-  resolveMediaTrackDirect: vi.fn(),
+  resolveMediaTrackDirect: vi.fn()
 }))
 vi.mock('@modules/auth/services/auth-client', () => ({
-  getAuthSession: vi.fn(() => null),
+  getAuthSession: vi.fn(() => null)
 }))
 vi.mock('@shared/services/slja', () => ({
   parseSlja: vi.fn(async () => ({
     title: 'Missão Para Todos',
     slides: [
       { lyric: 'Missão', timeMs: 0, order: 1 },
-      { lyric: 'Para todos', timeMs: 20_000, order: 2 },
+      { lyric: 'Para todos', timeMs: 20_000, order: 2 }
     ],
     audio: { name: 'a.mp3', bytes: new Uint8Array([1, 2, 3]) },
-    assets: [],
-  })),
+    assets: []
+  }))
 }))
 
 describe('import local → resolveMediaTrack (900M+ ANTES de custom 1M+)', () => {

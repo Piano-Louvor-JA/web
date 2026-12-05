@@ -20,7 +20,8 @@ export interface PalcoSlotInfo {
 }
 
 /** Roku é receiver LAN: conecta ao sender do desktop/APK; o browser só controla o slot. */
-export const palcoRokuInstructions = 'Na Roku: Configuração → informe IP, porta WS e token do sender. O browser não abre conexão Roku direta.'
+export const palcoRokuInstructions =
+  'Na Roku: Configuração → informe IP, porta WS e token do sender. O browser não abre conexão Roku direta.'
 
 export interface PalcoStatusInfo {
   running: boolean
@@ -108,5 +109,19 @@ export function useDesktopPalcoSession() {
     return ack.ok
   }
 
-  return { bridge, connected, attach, detach, fetchStatus, fetchSlots, turnOn, turnOff, idle, createTv, removeTv, startTv, stopTv }
+  return {
+    bridge,
+    connected,
+    attach,
+    detach,
+    fetchStatus,
+    fetchSlots,
+    turnOn,
+    turnOff,
+    idle,
+    createTv,
+    removeTv,
+    startTv,
+    stopTv
+  }
 }

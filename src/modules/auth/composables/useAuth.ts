@@ -7,7 +7,7 @@ import {
   register,
   resetPassword,
   requestPasswordReset,
-  type AuthSession,
+  type AuthSession
 } from '../services/auth-client'
 import {
   currentAccountProvider,
@@ -17,7 +17,7 @@ import {
   firebaseLogout,
   firebaseReauthenticate,
   firebaseRegister,
-  type AccountProvider,
+  type AccountProvider
 } from '../services/firebase-client'
 
 /** Estado reativo da sessão de autenticação. */
@@ -68,7 +68,11 @@ export function useAuth(): UseAuthReturn {
     return false
   }
 
-  async function doRegister(email: string, password: string, displayName: string): Promise<boolean> {
+  async function doRegister(
+    email: string,
+    password: string,
+    displayName: string
+  ): Promise<boolean> {
     const result = await register(email.trim(), password, displayName.trim())
     if (result) {
       session.value = result
@@ -87,25 +91,22 @@ export function useAuth(): UseAuthReturn {
   }
 
   /** RF-002: login Google (popup — retorna sessão direto). */
-    async function doLoginGoogle(): Promise<boolean> {
-      const result = await firebaseLoginGoogle()
-      if (result) {
-        session.value = result
-        notify(`Bem-vindo, ${result.user.displayName}!`)
-        return true
-      }
-      notify('Não foi possível entrar com o Google', true)
-      return false
+  async function doLoginGoogle(): Promise<boolean> {
+    const result = await firebaseLoginGoogle()
+    if (result) {
+      session.value = result
+      notify(`Bem-vindo, ${result.user.displayName}!`)
+      return true
     }
+    notify('Não foi possível entrar com o Google', true)
+    return false
+  }
 
   /**
    * RF-003: login unificado — tenta Firebase primeiro (identidade única
    * web/APK); cai no auth legacy da API se Firebase não estiver configurado.
    */
-  async function doUnifiedLogin(
-    email: string,
-    password: string,
-  ): Promise<boolean> {
+  async function doUnifiedLogin(email: string, password: string): Promise<boolean> {
     const fb = await firebaseLogin(email.trim(), password)
     if (fb) {
       session.value = fb
@@ -119,13 +120,9 @@ export function useAuth(): UseAuthReturn {
   async function doUnifiedRegister(
     email: string,
     password: string,
-    displayName: string,
+    displayName: string
   ): Promise<boolean> {
-    const fb = await firebaseRegister(
-      email.trim(),
-      password,
-      displayName.trim(),
-    )
+    const fb = await firebaseRegister(email.trim(), password, displayName.trim())
     if (fb) {
       session.value = fb
       notify(`Bem-vindo, ${fb.user.displayName}!`)
@@ -165,7 +162,12 @@ export function useAuth(): UseAuthReturn {
     if (provider !== 'legacy') {
       const reauth = await firebaseReauthenticate(provider === 'password' ? password : undefined)
       if (reauth !== 'ok') {
-        notify(reauth === 'wrong-password' ? 'Senha incorreta' : 'Não foi possível confirmar sua identidade', true)
+        notify(
+          reauth === 'wrong-password'
+            ? 'Senha incorreta'
+            : 'Não foi possível confirmar sua identidade',
+          true
+        )
         return false
       }
       token = await firebaseIdToken()
@@ -180,7 +182,7 @@ export function useAuth(): UseAuthReturn {
     const messages: Record<string, string> = {
       'wrong-password': 'Senha incorreta',
       'password-required': 'Digite sua senha para confirmar',
-      unauthorized: 'Sessão expirada — entre de novo para excluir a conta',
+      unauthorized: 'Sessão expirada — entre de novo para excluir a conta'
     }
     notify(messages[result] ?? 'Não foi possível excluir a conta', true)
     return false
@@ -198,6 +200,6 @@ export function useAuth(): UseAuthReturn {
     forgotPassword: doForgotPassword,
     resetPassword: doResetPassword,
     accountProvider: () => currentAccountProvider(),
-    deleteAccount: doDeleteAccount,
+    deleteAccount: doDeleteAccount
   }
 }

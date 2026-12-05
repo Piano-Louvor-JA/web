@@ -1,14 +1,11 @@
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
 import {
   DEFAULT_TIMER_DISPLAY_CONFIG,
   TIMER_TIME_FORMATS,
   type TimerDisplayConfig,
-  type TimerTimeFormat,
+  type TimerTimeFormat
 } from '../types/timer'
 
 export const TIMER_CONFIG_CHANNEL = 'louvorja-timer-config'
@@ -33,7 +30,7 @@ export function normalizeTimerDisplayConfig(raw: unknown): TimerDisplayConfig {
   return {
     timeFormat: asTimeFormat(source.timeFormat),
     bgColor: asString(source.bgColor, DEFAULT_TIMER_DISPLAY_CONFIG.bgColor),
-    textColor: asString(source.textColor, DEFAULT_TIMER_DISPLAY_CONFIG.textColor),
+    textColor: asString(source.textColor, DEFAULT_TIMER_DISPLAY_CONFIG.textColor)
   }
 }
 

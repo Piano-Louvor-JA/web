@@ -6,13 +6,13 @@ test('abre Gênesis 1 e restaura a leitura escolhida após recarregar', async ({
   const catalog: Record<string, unknown> = {
     pt_bible_book: [
       { id_bible_book: 1, book_number: 1, name: 'Gênesis', abbreviation: 'Gn', chapters: 50 },
-      { id_bible_book: 2, book_number: 2, name: 'Êxodo', abbreviation: 'Ex', chapters: 40 },
+      { id_bible_book: 2, book_number: 2, name: 'Êxodo', abbreviation: 'Ex', chapters: 40 }
     ],
     pt_bible_version: [{ id_bible_version: 1, name: 'Almeida', abbreviation: 'ARA' }],
     bible_1_1_1: { '1': 'Versículo de teste de Gênesis.' },
-    bible_1_2_3: { '1': 'Versículo de teste de Êxodo.' },
+    bible_1_2_3: { '1': 'Versículo de teste de Êxodo.' }
   }
-  await context.route('**/*', route => {
+  await context.route('**/*', (route) => {
     const url = new URL(route.request().url())
     if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return route.continue()
     const file = url.pathname.split('/').pop() ?? ''

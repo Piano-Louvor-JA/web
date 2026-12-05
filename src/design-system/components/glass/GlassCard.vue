@@ -8,8 +8,8 @@ withDefaults(
   }>(),
   {
     padding: true,
-    elevated: false,
-  },
+    elevated: false
+  }
 )
 
 /** Garante ThemeManager aplicado (vars --ds-blur-active / --ds-glass-fill). */

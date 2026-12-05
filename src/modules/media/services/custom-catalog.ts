@@ -1,7 +1,4 @@
-import type {
-  MediaLyricSlide,
-  MediaTrackRecord,
-} from '../types/media'
+import type { MediaLyricSlide, MediaTrackRecord } from '../types/media'
 
 import { authHeaders, getAuthSession } from '../../auth/services/auth-client'
 import { enqueue, newClientUuid } from './outbox'
@@ -21,7 +18,7 @@ import {
   updateLocalCollection,
   updateLocalLyric,
   updateLocalMusic,
-  type LocalMusic,
+  type LocalMusic
 } from './local-custom-store'
 import { isLocalSljaMusicId } from '@modules/liturgy/services/local-slja-store'
 
@@ -100,7 +97,9 @@ export function toCustomCollectionId(collectionId: number): number {
 }
 
 export function fromCustomCollectionId(collectionId: number | string): number {
-  return isLocalId(collectionId) ? Number(collectionId) : Number(collectionId) - CUSTOM_COLLECTION_ID_OFFSET
+  return isLocalId(collectionId)
+    ? Number(collectionId)
+    : Number(collectionId) - CUSTOM_COLLECTION_ID_OFFSET
 }
 
 type CustomLyricRow = {
@@ -166,7 +165,7 @@ function mapCustomLyrics(raw: CustomLyricRow[]): MediaLyricSlide[] {
       instrumentalTime: normalizeTime(row.instrumental_time),
       imageUrl: asNullableString(row.image_url),
       imagePosition: row.image_position != null ? String(row.image_position) : null,
-      isCover: index === 0,
+      isCover: index === 0
     }))
     .sort((a, b) => a.order - b.order)
 }
@@ -174,8 +173,7 @@ function mapCustomLyrics(raw: CustomLyricRow[]): MediaLyricSlide[] {
 function customBaseUrl(): string {
   // Default da nossa API — sem env, '/v1/custom' relativo dá 404 no desktop
   // (coletâneas não baixam). .env é gitignored / CI não injeta (hotfix 14/09).
-  const base =
-    import.meta.env.VITE_PALCO_API_URL ?? 'https://api.pianolouvorja.com.br'
+  const base = import.meta.env.VITE_PALCO_API_URL ?? 'https://api.pianolouvorja.com.br'
   if (base) return `${base.replace(/\/$/, '')}/v1/custom`
   return '/v1/custom'
 }
@@ -211,9 +209,7 @@ function formatSeconds(total: number): string {
  * Carrega uma música customizada pela API e mapeia para MediaTrackRecord.
  * Retorna null se a API não responder ou a música não existir.
  */
-export async function loadCustomMusicTrack(
-  musicId: number,
-): Promise<MediaTrackRecord | null> {
+export async function loadCustomMusicTrack(musicId: number): Promise<MediaTrackRecord | null> {
   // Música LOCAL (sem auth): monta o record do localStorage. O áudio vai
   // como data: URL (base64) — o browser toca direto, sem servidor.
   if (isLocalId(musicId)) {
@@ -234,21 +230,19 @@ export async function loadCustomMusicTrack(
       instrumentalTime: l.instrumental_time ?? '00:00:00',
       imageUrl: l.image_url ?? null,
       imagePosition: l.image_position ?? null,
-      isCover: l.order === 1 && Boolean(l.image_url),
+      isCover: l.order === 1 && Boolean(l.image_url)
     }))
     return {
       id: musicId,
       name: local.name,
       durationLabel: '0:00',
-      audioUrl: local.audioBase64
-        ? audioDataUrlFromBase64(local.audioBase64)
-        : null,
+      audioUrl: local.audioBase64 ? audioDataUrlFromBase64(local.audioBase64) : null,
       instrumentalUrl: null,
       coverUrl: local.image_url ?? null,
       coverPosition: null,
       albums: [],
       categories: ['Minhas Coletâneas'],
-      lyrics,
+      lyrics
     } satisfies MediaTrackRecord
   }
   if (!Number.isFinite(musicId) || musicId <= 0) return null
@@ -274,9 +268,7 @@ export async function loadCustomMusicTrack(
     const lyrics = mapCustomLyrics(row.lyrics ?? [])
     // Capa: image_url da música; fallback = bg do primeiro slide que tiver imagem
     const coverUrl =
-      asNullableString(row.image_url) ??
-      lyrics.find((slide) => slide.imageUrl)?.imageUrl ??
-      null
+      asNullableString(row.image_url) ?? lyrics.find((slide) => slide.imageUrl)?.imageUrl ?? null
 
     return {
       id: row.id_music ?? musicId,
@@ -288,7 +280,7 @@ export async function loadCustomMusicTrack(
       coverPosition: row.image_position != null ? String(row.image_position) : null,
       albums: [],
       categories: ['Minhas Coletâneas'],
-      lyrics,
+      lyrics
     } satisfies MediaTrackRecord
   } catch {
     return null
@@ -320,12 +312,12 @@ export async function updateCustomCollection(
     description?: string | null
     cover_url?: string | null
     visibility?: CollectionVisibility
-  },
+  }
 ): Promise<CustomCollectionSummary | null> {
   if (isLocalId(collectionId)) {
     const ok = updateLocalCollection(collectionId, {
       name: patch.name,
-      description: patch.description,
+      description: patch.description
     })
     if (!ok) return null
     return {
@@ -334,14 +326,14 @@ export async function updateCustomCollection(
       description: patch.description ?? null,
       musicsCount: listLocalMusics(collectionId).length,
       ownerId: null,
-      authorName: null,
+      authorName: null
     }
   }
   try {
     const response = await fetch(`${customBaseUrl()}/collections/${collectionId}`, {
       method: 'PUT',
       headers: { 'content-type': 'application/json', ...authHeaders() },
-      body: JSON.stringify(patch),
+      body: JSON.stringify(patch)
     })
     if (!response.ok) return null
     const row = (await response.json()) as {
@@ -358,16 +350,14 @@ export async function updateCustomCollection(
       description: row.description ?? null,
       coverUrl: row.cover_url ?? null,
       visibility: row.visibility ?? patch.visibility,
-      musicsCount: row.musics_count ?? 0,
+      musicsCount: row.musics_count ?? 0
     }
   } catch {
     return null
   }
 }
 
-export async function listCustomCollections(): Promise<
-  CustomCollectionSummary[]
-> {
+export async function listCustomCollections(): Promise<CustomCollectionSummary[]> {
   // Locais (ids negativos, só desta máquina) entram primeiro na lista.
   const locals: CustomCollectionSummary[] = listLocalCollections().map((c) => ({
     id: c.id,
@@ -375,11 +365,11 @@ export async function listCustomCollections(): Promise<
     description: c.description ?? null,
     musicsCount: listLocalMusics(c.id).length,
     ownerId: null,
-    authorName: null,
+    authorName: null
   }))
   try {
     const response = await fetch(`${customBaseUrl()}/collections`, {
-      headers: authHeaders(),
+      headers: authHeaders()
     })
     if (!response.ok) return locals
     const json = (await response.json()) as {
@@ -402,7 +392,7 @@ export async function listCustomCollections(): Promise<
       ownerId: row.owner_id ?? null,
       authorName: row.author_name ?? null,
       visibility: row.visibility ?? 'public',
-      musicsCount: row.musics_count ?? 0,
+      musicsCount: row.musics_count ?? 0
     }))
     return [...locals, ...remote]
   } catch {
@@ -431,19 +421,19 @@ function localMusicToSummary(m: LocalMusic): CustomMusicSummary {
     hasAudio: Boolean(m.audioBase64) || Boolean(m.officialMusicId),
     hasImage: Boolean(m.image_url),
     audioUrl: m.audioBase64 ? audioDataUrlFromBase64(m.audioBase64) : null,
-    officialMusicId: m.officialMusicId ?? null,
+    officialMusicId: m.officialMusicId ?? null
   }
 }
 
 /** Copia uma música custom existente (outra coletânea) pra coletânea aberta. */
 export async function copyCustomMusic(
   collectionId: number,
-  musicId: number,
+  musicId: number
 ): Promise<{ id: number } | null> {
   try {
     const response = await fetch(
       `${customBaseUrl()}/collections/${collectionId}/musics/${musicId}/copy`,
-      { method: 'POST', headers: authHeaders() },
+      { method: 'POST', headers: authHeaders() }
     )
     if (!response.ok) return null
     const json = (await response.json()) as { id_music: number }
@@ -475,29 +465,25 @@ export async function listAllCustomMusics(): Promise<
     return (json.data ?? []).map((row) => ({
       id: row.id_music,
       name: row.name ?? '',
-      duration: typeof row.duration === 'string' ? null : row.duration ?? null,
+      duration: typeof row.duration === 'string' ? null : (row.duration ?? null),
       hasAudio: Boolean(row.audio_url),
       hasImage: Boolean(row.image_url),
       audioUrl: row.audio_url ?? null,
       officialMusicId: row.official_music_id ?? null,
       collectionId: row.id_collection,
-      collectionName: row.collection_name,
+      collectionName: row.collection_name
     }))
   } catch {
     return []
   }
 }
 
-export async function listCustomMusics(
-  collectionId: number,
-): Promise<CustomMusicSummary[]> {
+export async function listCustomMusics(collectionId: number): Promise<CustomMusicSummary[]> {
   if (isLocalId(collectionId)) {
     return listLocalMusics(collectionId).map(localMusicToSummary)
   }
   try {
-    const response = await fetch(
-      `${customBaseUrl()}/collections/${collectionId}/musics`,
-    )
+    const response = await fetch(`${customBaseUrl()}/collections/${collectionId}/musics`)
     if (!response.ok) return []
     const json = (await response.json()) as {
       data?: Array<{
@@ -519,7 +505,7 @@ export async function listCustomMusics(
       officialMusicId:
         typeof row.official_music_id === 'number' && row.official_music_id > 0
           ? row.official_music_id
-          : null,
+          : null
     }))
     // API não tem duração (null no banco): ler metadata do MP3 no cliente
     // (request range — só o header do arquivo). Não bloqueia a lista.
@@ -535,7 +521,7 @@ export async function listCustomMusics(
  * Retorna true quando terminou (para o caller re-renderizar).
  */
 export async function enrichDurations(
-  rows: Array<{ duration: number | null; hasAudio: boolean; audioUrl?: string | null }>,
+  rows: Array<{ duration: number | null; hasAudio: boolean; audioUrl?: string | null }>
 ): Promise<boolean> {
   const CONCURRENCY = 4
   const TIMEOUT_MS = 8000
@@ -546,23 +532,19 @@ export async function enrichDurations(
   async function worker(): Promise<void> {
     while (cursor < pending.length) {
       const row = pending[cursor++]
-      const seconds = await probeAudioDuration(row.audioUrl, TIMEOUT_MS).catch(
-        () => null,
-      )
+      const seconds = await probeAudioDuration(row.audioUrl, TIMEOUT_MS).catch(() => null)
       if (seconds != null) row.duration = seconds
     }
   }
 
-  await Promise.all(
-    Array.from({ length: Math.min(CONCURRENCY, pending.length) }, worker),
-  )
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, pending.length) }, worker))
   return true
 }
 
 /** Duração do arquivo de áudio via preload=metadata (request range). */
 export function probeAudioDuration(
   audioUrl: string | null | undefined,
-  timeoutMs: number,
+  timeoutMs: number
 ): Promise<number | null> {
   return new Promise((resolve) => {
     // URLs custom (/custom/...) vêm da própria API custom (customFileUrl:
@@ -588,13 +570,8 @@ export function probeAudioDuration(
     const timer = setTimeout(() => done(null), timeoutMs)
     audio.addEventListener(
       'loadedmetadata',
-      () =>
-        done(
-          Number.isFinite(audio.duration) && audio.duration > 0
-            ? audio.duration
-            : null,
-        ),
-      { once: true },
+      () => done(Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : null),
+      { once: true }
     )
     audio.addEventListener('error', () => done(null), { once: true })
     audio.src = src
@@ -606,7 +583,7 @@ export async function createCustomCollection(
   name: string,
   description?: string,
   authorName?: string,
-  visibility?: CollectionVisibility,
+  visibility?: CollectionVisibility
 ): Promise<{ id: number } | null> {
   // Sem auth: cria LOCAL (regra de produto 12/09 — sem identidade não sobe).
   const creationSession = getAuthSession()
@@ -617,15 +594,18 @@ export async function createCustomCollection(
   try {
     const response = await fetch(`${customBaseUrl()}/collections`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${creationSession.token}` },
+      headers: {
+        'content-type': 'application/json',
+        authorization: `Bearer ${creationSession.token}`
+      },
       // SEMPRE envia visibility explícita (default PRIVADO no app — decisão
       // t_35e4d3ea: usuário escolhe publicar; API-default 'public' é pegadinha).
       body: JSON.stringify({
         name,
         description,
         author_name: authorName,
-        visibility: visibility ?? 'private',
-      }),
+        visibility: visibility ?? 'private'
+      })
     })
     if (!response.ok) return null
     const json = (await response.json()) as { id_collection: number }
@@ -637,9 +617,14 @@ export async function createCustomCollection(
       entity: 'collection',
       client_uuid: newClientUuid(),
       action: 'upsert',
-      payload: { name, description: description ?? null, author_name: authorName ?? null, updated_at: Date.now() },
+      payload: {
+        name,
+        description: description ?? null,
+        author_name: authorName ?? null,
+        updated_at: Date.now()
+      },
       updated_at: Date.now(),
-      owner_email: creationSession.user.email,
+      owner_email: creationSession.user.email
     })
     return null
   }
@@ -652,21 +637,18 @@ export async function createCustomMusic(
     lyric?: string
     auxiliary_lyric?: string
     client_uuid?: string
-  },
+  }
 ): Promise<{ id: number; existed?: boolean } | null> {
   if (isLocalId(collectionId)) {
-    const local = createLocalMusic(collectionId, { name: input.name, lyric: input.lyric });
-    return { id: local.id };
+    const local = createLocalMusic(collectionId, { name: input.name, lyric: input.lyric })
+    return { id: local.id }
   }
   try {
-    const response = await fetch(
-      `${customBaseUrl()}/collections/${collectionId}/musics`,
-      {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', ...authHeaders() },
-        body: JSON.stringify(input),
-      },
-    )
+    const response = await fetch(`${customBaseUrl()}/collections/${collectionId}/musics`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...authHeaders() },
+      body: JSON.stringify(input)
+    })
     if (!response.ok) return null
     const json = (await response.json()) as { id_music: number }
     // Dedup (web#187): 200 = já existia (mesmo client_uuid, mesmo dono) e a
@@ -685,19 +667,16 @@ export async function createCustomMusic(
 export async function addOfficialMusicToCollection(
   collectionId: number,
   officialMusicId: number,
-  name?: string,
+  name?: string
 ): Promise<{ id: number } | null> {
   try {
-    const response = await fetch(
-      `${customBaseUrl()}/collections/${collectionId}/musics`,
-      {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', ...authHeaders() },
-        // name opcional: o catálogo oficial (json_db remoto) é a fonte do nome —
-        // o SQLite local pode não ter o hino.
-        body: JSON.stringify({ official_music_id: officialMusicId, name }),
-      },
-    )
+    const response = await fetch(`${customBaseUrl()}/collections/${collectionId}/musics`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...authHeaders() },
+      // name opcional: o catálogo oficial (json_db remoto) é a fonte do nome —
+      // o SQLite local pode não ter o hino.
+      body: JSON.stringify({ official_music_id: officialMusicId, name })
+    })
     if (!response.ok) return null
     const json = (await response.json()) as { id_music: number }
     return { id: json.id_music }
@@ -714,7 +693,7 @@ export async function updateCustomMusic(
     auxiliary_lyric?: string
     id_file_audio?: number | null
     id_file_image?: number | null
-  },
+  }
 ): Promise<boolean> {
   if (isLocalId(musicId)) {
     return updateLocalMusic(musicId, { name: input.name })
@@ -723,7 +702,7 @@ export async function updateCustomMusic(
     const response = await fetch(`${customBaseUrl()}/musics/${musicId}`, {
       method: 'PUT',
       headers: { 'content-type': 'application/json', ...authHeaders() },
-      body: JSON.stringify(input),
+      body: JSON.stringify(input)
     })
     return response.ok
   } catch {
@@ -749,7 +728,7 @@ export function customFileUrl(urlPath: string): string {
 export async function uploadCustomFile(
   bytes: Uint8Array,
   filename: string,
-  kind: 'audio' | 'imagens',
+  kind: 'audio' | 'imagens'
 ): Promise<{ idFile: number; url: string } | null> {
   try {
     const formData = new FormData()
@@ -758,7 +737,7 @@ export async function uploadCustomFile(
     const response = await fetch(`${customBaseUrl()}/files`, {
       method: 'POST',
       headers: authHeaders(),
-      body: formData,
+      body: formData
     })
     if (!response.ok) return null
     const data = (await response.json()) as { id_file: number; url: string }
@@ -773,7 +752,7 @@ export async function deleteCustomMusic(musicId: number): Promise<boolean> {
   try {
     const response = await fetch(`${customBaseUrl()}/musics/${musicId}`, {
       method: 'DELETE',
-      headers: authHeaders(),
+      headers: authHeaders()
     })
     return response.ok
   } catch {
@@ -786,7 +765,7 @@ export async function deleteCustomCollection(collectionId: number): Promise<bool
   try {
     const response = await fetch(`${customBaseUrl()}/collections/${collectionId}`, {
       method: 'DELETE',
-      headers: authHeaders(),
+      headers: authHeaders()
     })
     return response.ok
   } catch {
@@ -802,7 +781,7 @@ export async function createCustomLyric(
     time?: string
     order?: number
     id_file_image?: number
-  },
+  }
 ): Promise<{ id: number } | null> {
   if (isLocalId(musicId)) {
     const local = createLocalLyric(musicId, input)
@@ -812,7 +791,7 @@ export async function createCustomLyric(
     const response = await fetch(`${customBaseUrl()}/musics/${musicId}/lyrics`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...authHeaders() },
-      body: JSON.stringify(input),
+      body: JSON.stringify(input)
     })
     if (!response.ok) return null
     const json = (await response.json()) as { id_lyric: number }
@@ -829,14 +808,14 @@ export async function updateCustomLyric(
     aux_lyric?: string
     time?: string
     order?: number
-  },
+  }
 ): Promise<boolean> {
   if (isLocalId(lyricId)) return updateLocalLyric(lyricId, input)
   try {
     const response = await fetch(`${customBaseUrl()}/lyrics/${lyricId}`, {
       method: 'PUT',
       headers: { 'content-type': 'application/json', ...authHeaders() },
-      body: JSON.stringify(input),
+      body: JSON.stringify(input)
     })
     return response.ok
   } catch {
@@ -849,7 +828,7 @@ export async function deleteCustomLyric(lyricId: number): Promise<boolean> {
   try {
     const response = await fetch(`${customBaseUrl()}/lyrics/${lyricId}`, {
       method: 'DELETE',
-      headers: authHeaders(),
+      headers: authHeaders()
     })
     return response.ok
   } catch {
@@ -863,15 +842,11 @@ export async function deleteCustomLyric(lyricId: number): Promise<boolean> {
  * IDs >= 1.000.000 são custom; o restante vai ao catálogo JSON oficial.
  * Retorna null quando nenhuma fonte tem a faixa.
  */
-export async function resolveMediaTrack(
-  musicId: number,
-): Promise<MediaTrackRecord | null> {
+export async function resolveMediaTrack(musicId: number): Promise<MediaTrackRecord | null> {
   // web#174: ORDEM IMPORTA — local (900M+) checa ANTES de custom (1M+),
   // pois todo id >= 1M também satisfaz o guard de custom.
   if (isLocalSljaMusicId(musicId)) {
-    const { loadLocalSljaTrack } = await import(
-      '@modules/liturgy/services/local-slja-track'
-    )
+    const { loadLocalSljaTrack } = await import('@modules/liturgy/services/local-slja-track')
     return loadLocalSljaTrack(musicId)
   }
   if (isLocalId(musicId)) return loadCustomMusicTrack(musicId)
@@ -882,7 +857,7 @@ export async function resolveMediaTrack(
   if (!official) return null
   const [{ resolveEditOverride }, { fetchAppliedEdit }] = await Promise.all([
     import('@modules/community-edits/services/edit-resolver'),
-    import('@modules/community-edits/services/applied-edits'),
+    import('@modules/community-edits/services/applied-edits')
   ])
   return resolveEditOverride(musicId, official, fetchAppliedEdit)
 }

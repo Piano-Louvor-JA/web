@@ -9,15 +9,15 @@ export const mediaRoutes: RouteRecordRaw[] = [
     name: 'media',
     component: MediaView,
     meta: {
-      navKey: 'albums',
-    },
+      navKey: 'albums'
+    }
   },
   {
     path: 'media/editor',
     name: 'media-editor',
     component: MediaEditorView,
     meta: {
-      navKey: 'albums',
-    },
-  },
+      navKey: 'albums'
+    }
+  }
 ]

@@ -15,7 +15,7 @@ const { smAndDown } = useDisplay()
 const sections = computed(() =>
   smAndDown.value
     ? VISIBLE_SETTINGS_SECTIONS.filter((s) => s.id !== 'projection')
-    : VISIBLE_SETTINGS_SECTIONS,
+    : VISIBLE_SETTINGS_SECTIONS
 )
 
 function isActive(routeName: string) {

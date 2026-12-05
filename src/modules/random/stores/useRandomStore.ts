@@ -1,15 +1,11 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
-import {
-  exitPopupModule,
-  isPopupModuleOpen,
-  openPopupModule,
-} from '@shared/services/popup-windows'
+import { exitPopupModule, isPopupModuleOpen, openPopupModule } from '@shared/services/popup-windows'
 import {
   getPopupRoute,
   isCloudDestinationRoute,
-  type PopupRoutableModule,
+  type PopupRoutableModule
 } from '@shared/services/popup-routing'
 
 import {
@@ -17,17 +13,15 @@ import {
   mergeUniqueNames,
   parseNameListFromText,
   remainingCandidates,
-  runDrawAnimation,
+  runDrawAnimation
 } from '../services/random-draw'
 import {
   loadRandomDisplayConfig,
   loadRandomSession,
   saveRandomDisplayConfig,
-  saveRandomSession,
+  saveRandomSession
 } from '../services/random-preferences'
-import {
-  publishRandomRuntime,
-} from '../services/random-runtime'
+import { publishRandomRuntime } from '../services/random-runtime'
 import {
   DEFAULT_RANDOM_DISPLAY_CONFIG,
   DEFAULT_RANDOM_RUNTIME,
@@ -41,7 +35,7 @@ import {
   type RandomModePool,
   type RandomRuntimeState,
   type RandomSessionState,
-  type RandomTextTransform,
+  type RandomTextTransform
 } from '../types/random'
 
 function createDefaultSession(): RandomSessionState {
@@ -50,24 +44,24 @@ function createDefaultSession(): RandomSessionState {
     names: emptyModePool(),
     numbers: emptyModePool(),
     numberMin: 1,
-    numberMax: 100,
+    numberMax: 100
   }
 }
 
 function patchActivePool(
   session: RandomSessionState,
-  patch: Partial<RandomModePool>,
+  patch: Partial<RandomModePool>
 ): RandomSessionState {
   if (session.mode === 'names') {
     return {
       ...session,
-      names: { ...session.names, ...patch },
+      names: { ...session.names, ...patch }
     }
   }
 
   return {
     ...session,
-    numbers: { ...session.numbers, ...patch },
+    numbers: { ...session.numbers, ...patch }
   }
 }
 
@@ -89,13 +83,9 @@ export const useRandomStore = defineStore('random', () => {
   const available = computed(() => activePool.value.available)
   const drawn = computed(() => activePool.value.drawn)
 
-  const undrawn = computed(() =>
-    remainingCandidates(available.value, drawn.value),
-  )
+  const undrawn = computed(() => remainingCandidates(available.value, drawn.value))
 
-  const canDraw = computed(
-    () => undrawn.value.length > 0 && !runtime.value.isDrawing,
-  )
+  const canDraw = computed(() => undrawn.value.length > 0 && !runtime.value.isDrawing)
 
   const drawnReversed = computed(() => [...drawn.value].reverse())
 
@@ -105,7 +95,7 @@ export const useRandomStore = defineStore('random', () => {
     available: available.value,
     drawn: drawn.value,
     numberMin: session.value.numberMin,
-    numberMax: session.value.numberMax,
+    numberMax: session.value.numberMax
   }))
 
   function stopProjectionWatch() {
@@ -121,7 +111,9 @@ export const useRandomStore = defineStore('random', () => {
         // WT-5/WT-6A: 'Só TV (nuvem)' e `palco:N` (receiver PWA) não têm popup — não é 'parado'
         try {
           if (isCloudDestinationRoute('random')) return
-        } catch { /* routing indisponível */ }
+        } catch {
+          /* routing indisponível */
+        }
         isProjecting.value = false
         stopProjectionWatch()
       }
@@ -147,7 +139,7 @@ export const useRandomStore = defineStore('random', () => {
     const pool = activeModePool(session.value)
     runtime.value = {
       currentDisplay: pool.currentDisplay,
-      isDrawing: false,
+      isDrawing: false
     }
     syncRuntime()
     isProjecting.value = isPopupModuleOpen('random')
@@ -161,18 +153,18 @@ export const useRandomStore = defineStore('random', () => {
 
     // Guarda o display do modo atual antes de trocar
     session.value = patchActivePool(session.value, {
-      currentDisplay: runtime.value.currentDisplay,
+      currentDisplay: runtime.value.currentDisplay
     })
 
     session.value = {
       ...session.value,
-      mode,
+      mode
     }
 
     const nextPool = activeModePool(session.value)
     runtime.value = {
       currentDisplay: nextPool.currentDisplay,
-      isDrawing: false,
+      isDrawing: false
     }
     draftName.value = ''
     rangeError.value = null
@@ -201,7 +193,7 @@ export const useRandomStore = defineStore('random', () => {
     }
 
     session.value = patchActivePool(session.value, {
-      available: [...available.value, name],
+      available: [...available.value, name]
     })
     draftName.value = ''
     persistSession()
@@ -232,12 +224,12 @@ export const useRandomStore = defineStore('random', () => {
   function clearHistory() {
     session.value = patchActivePool(session.value, {
       drawn: [],
-      currentDisplay: '',
+      currentDisplay: ''
     })
     runtime.value = {
       ...runtime.value,
       currentDisplay: '',
-      isDrawing: false,
+      isDrawing: false
     }
     persistSession()
     syncRuntime()
@@ -249,7 +241,7 @@ export const useRandomStore = defineStore('random', () => {
     session.value = {
       ...session.value,
       names: emptyModePool(),
-      numbers: emptyModePool(),
+      numbers: emptyModePool()
     }
     runtime.value = { ...DEFAULT_RANDOM_RUNTIME }
     draftName.value = ''
@@ -280,7 +272,7 @@ export const useRandomStore = defineStore('random', () => {
     session.value = patchActivePool(session.value, {
       available: result.values,
       drawn: [],
-      currentDisplay: '',
+      currentDisplay: ''
     })
     runtime.value = { ...DEFAULT_RANDOM_RUNTIME }
     persistSession()
@@ -300,7 +292,7 @@ export const useRandomStore = defineStore('random', () => {
     cancelDrawAnimation()
     runtime.value = {
       ...runtime.value,
-      isDrawing: true,
+      isDrawing: true
     }
     syncRuntime()
 
@@ -308,7 +300,7 @@ export const useRandomStore = defineStore('random', () => {
       onTick: (candidate) => {
         runtime.value = {
           currentDisplay: candidate,
-          isDrawing: true,
+          isDrawing: true
         }
         syncRuntime()
       },
@@ -316,15 +308,15 @@ export const useRandomStore = defineStore('random', () => {
         cancelAnimation = null
         runtime.value = {
           currentDisplay: winner,
-          isDrawing: false,
+          isDrawing: false
         }
         session.value = patchActivePool(session.value, {
           drawn: [...drawn.value, winner],
-          currentDisplay: winner,
+          currentDisplay: winner
         })
         persistSession()
         syncRuntime()
-      },
+      }
     })
   }
 
@@ -341,7 +333,7 @@ export const useRandomStore = defineStore('random', () => {
   function setFontSizePc(fontSizePc: number) {
     const next = Math.min(
       RANDOM_FONT_SIZE_MAX,
-      Math.max(RANDOM_FONT_SIZE_MIN, Math.round(fontSizePc)),
+      Math.max(RANDOM_FONT_SIZE_MIN, Math.round(fontSizePc))
     )
     config.value = { ...config.value, fontSizePc: next }
     persistConfig()
@@ -443,6 +435,6 @@ export const useRandomStore = defineStore('random', () => {
     toggleProjection,
     syncProjection,
     clearProjection,
-    refreshProjectionState,
+    refreshProjectionState
   }
 })

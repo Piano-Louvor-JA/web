@@ -3,7 +3,10 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { ProjectionBackground } from '@design-system/index'
 
-import { readEffectiveStageSettings, subscribeStageSettings } from '../../settings/services/stage-settings-runtime'
+import {
+  readEffectiveStageSettings,
+  subscribeStageSettings
+} from '../../settings/services/stage-settings-runtime'
 import type { StageSettings } from '../../settings/types/stage-settings'
 import { resolveBackgroundImage } from '../../settings/types/stage-settings'
 
@@ -13,7 +16,7 @@ import {
   DEFAULT_BIBLE_RUNTIME,
   normalizeBibleRuntime,
   readBibleRuntimeFromStorage,
-  type BibleProjectionRuntime,
+  type BibleProjectionRuntime
 } from '../services/bible-runtime'
 
 const runtime = ref<BibleProjectionRuntime>({ ...DEFAULT_BIBLE_RUNTIME })
@@ -53,12 +56,10 @@ onUnmounted(() => {
 })
 
 const showContent = computed(
-  () => runtime.value.active && Boolean(runtime.value.text || runtime.value.reference),
+  () => runtime.value.active && Boolean(runtime.value.text || runtime.value.reference)
 )
 
-const contentKey = computed(
-  () => `${runtime.value.text}|${runtime.value.reference}`,
-)
+const contentKey = computed(() => `${runtime.value.text}|${runtime.value.reference}`)
 
 // Re-aplica o fit quando o bloco de conteúdo (re)aparece (a Transition
 // troca o elemento — o textEl troca de nó, o fit antigo não serve).
@@ -82,7 +83,7 @@ const stageStyle = computed(() => ({
   backgroundColor: stage.value.backgroundColor ?? 'transparent',
   backgroundImage: resolveBackgroundImage(stage.value.backgroundImage)
     ? `url(${resolveBackgroundImage(stage.value.backgroundImage)})`
-    : undefined,
+    : undefined
 }))
 
 const stageAlign = computed(() => ({
@@ -97,7 +98,7 @@ const stageAlign = computed(() => ({
       ? 'flex-start'
       : stage.value.textAlign === 'right'
         ? 'flex-end'
-        : 'center',
+        : 'center'
 }))
 
 const verseStyle = computed(() => ({
@@ -109,7 +110,7 @@ const verseStyle = computed(() => ({
     stage.value.bibleTextTransform === 'none' ? 'none' : stage.value.bibleTextTransform,
   textShadow: stage.value.textShadow
     ? `0 0 ${(stage.value.shadowBlur / 108) * 100}cqw rgba(0,0,0,${stage.value.shadowIntensity})`
-    : 'none',
+    : 'none'
 }))
 
 const verseBoxStyle = computed(() => {
@@ -118,13 +119,13 @@ const verseBoxStyle = computed(() => {
     backgroundColor: `rgba(0,0,0,${stage.value.boxOpacity})`,
     border: stage.value.boxBorder ? '1px solid rgba(255,255,255,0.25)' : 'none',
     // Padrão folha característico do design (como o media-projection)
-    borderRadius: 'clamp(14px, 2.4vmin, 32px) 0 clamp(14px, 2.4vmin, 32px) 0',
+    borderRadius: 'clamp(14px, 2.4vmin, 32px) 0 clamp(14px, 2.4vmin, 32px) 0'
   }
 })
 
 const referenceStyle = computed(() => ({
   color: stage.value.footerRefColor ?? undefined,
-  fontWeight: String(stage.value.footerRefWeight),
+  fontWeight: String(stage.value.footerRefWeight)
 }))
 
 // ===== Auto-fit (WT-5f): texto SEMPRE dentro da área útil =====
@@ -140,7 +141,7 @@ function applyFit() {
   // área útil: altura do palco menos rodapé/padding (~12%)
   const palco = el.closest('.bible-projection') as HTMLElement | null
   const maxH = (palco?.clientHeight ?? window.innerHeight) * 0.86
-  const base = stage.value.bibleFontSize / 1920 * 100 // cqw alvo
+  const base = (stage.value.bibleFontSize / 1920) * 100 // cqw alvo
   let scale = 1
   let guard = 0
   // medir: aplicar o scale candidato direto e checar overflow
@@ -158,7 +159,7 @@ function applyFit() {
 watch(
   () => [runtime.value.text, stage.value.bibleFontSize, stage.value.bibleTextTransform],
   () => void nextTick(applyFit),
-  { flush: 'post' },
+  { flush: 'post' }
 )
 onMounted(() => {
   applyFit()

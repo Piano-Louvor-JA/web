@@ -1,9 +1,5 @@
 import { BROWSER_STORAGE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getBrowserItem,
-  removeBrowserItem,
-  setBrowserItem,
-} from '@shared/services/browser-storage'
+import { getBrowserItem, removeBrowserItem, setBrowserItem } from '@shared/services/browser-storage'
 
 export interface PopupBounds {
   left: number
@@ -56,13 +52,13 @@ export function getDefaultBounds(index: number): PopupBounds {
     left: POPUP_BASE_LEFT + (index - 1) * POPUP_OFFSET_X,
     top: POPUP_BASE_TOP + (index - 1) * POPUP_OFFSET_Y,
     width: POPUP_WIDTH,
-    height: POPUP_HEIGHT,
+    height: POPUP_HEIGHT
   }
 }
 
 function normalizeBounds(
   bounds: Partial<PopupBounds> | null | undefined,
-  keepScreen = false,
+  keepScreen = false
 ): PopupBounds | null {
   if (!bounds) return null
 
@@ -77,7 +73,7 @@ function normalizeBounds(
     left: Math.round(left),
     top: Math.round(top),
     width: Math.round(width),
-    height: Math.round(height),
+    height: Math.round(height)
   }
 
   if (keepScreen) {
@@ -121,7 +117,7 @@ export function getDefaultControlBounds(): PopupBounds {
     left: Math.max(0, Math.round((availWidth - width) / 2)),
     top: Math.max(0, Math.round((availHeight - height) / 2)),
     width,
-    height,
+    height
   }
 }
 
@@ -133,7 +129,7 @@ function readScreenOrigin(scr: Screen): { left: number; top: number } {
   const extended = scr as Screen & { availLeft?: number; availTop?: number }
   return {
     left: Math.round(extended.availLeft ?? 0),
-    top: Math.round(extended.availTop ?? 0),
+    top: Math.round(extended.availTop ?? 0)
   }
 }
 
@@ -147,7 +143,7 @@ function enrichWithScreen(targetWindow: Window, bounds: PopupBounds): PopupBound
     screenLeft: origin.left,
     screenTop: origin.top,
     screenWidth: Math.round(scr.availWidth ?? scr.width ?? 0),
-    screenHeight: Math.round(scr.availHeight ?? scr.height ?? 0),
+    screenHeight: Math.round(scr.availHeight ?? scr.height ?? 0)
   }
 }
 
@@ -188,7 +184,7 @@ export function captureCurrentBounds(targetWindow: Window = window): PopupBounds
     left: targetWindow.screenX,
     top: targetWindow.screenY,
     width: targetWindow.outerWidth,
-    height: targetWindow.outerHeight,
+    height: targetWindow.outerHeight
   })
   if (!bounds) return null
   return enrichWithScreen(targetWindow, bounds)
@@ -215,7 +211,7 @@ async function findSavedScreen(entry: PopupBounds): Promise<ScreenDetailed | nul
       details.screens.find(
         (screen) =>
           Math.round(screen.availLeft) === entry.screenLeft &&
-          Math.round(screen.availTop) === entry.screenTop,
+          Math.round(screen.availTop) === entry.screenTop
       ) || null
     )
   } catch {
@@ -225,7 +221,7 @@ async function findSavedScreen(entry: PopupBounds): Promise<ScreenDetailed | nul
 
 export async function applyBounds(
   targetWindow: Window,
-  entry: Partial<PopupBounds> | null | undefined,
+  entry: Partial<PopupBounds> | null | undefined
 ): Promise<void> {
   const bounds = normalizeBounds(entry, true)
   if (!targetWindow || targetWindow.closed || !bounds) return
@@ -239,11 +235,11 @@ export async function applyBounds(
       if (screen) {
         const left = Math.max(
           screen.availLeft,
-          Math.min(bounds.left, screen.availLeft + screen.availWidth - bounds.width),
+          Math.min(bounds.left, screen.availLeft + screen.availWidth - bounds.width)
         )
         const top = Math.max(
           screen.availTop,
-          Math.min(bounds.top, screen.availTop + screen.availHeight - bounds.height),
+          Math.min(bounds.top, screen.availTop + screen.availHeight - bounds.height)
         )
         targetWindow.moveTo(left, top)
         targetWindow.resizeTo(bounds.width, bounds.height)
@@ -273,7 +269,7 @@ export function getProjectionFullscreenBounds(index: number): PopupBounds {
       left: saved.screenLeft,
       top: saved.screenTop,
       width: saved.screenWidth,
-      height: saved.screenHeight,
+      height: saved.screenHeight
     }
   }
   const screen = window.screen
@@ -282,7 +278,7 @@ export function getProjectionFullscreenBounds(index: number): PopupBounds {
     left: origin.left,
     top: origin.top,
     width: Math.round(screen.availWidth || screen.width),
-    height: Math.round(screen.availHeight || screen.height),
+    height: Math.round(screen.availHeight || screen.height)
   }
 }
 
@@ -299,7 +295,7 @@ export function getControlOpenFeatures(): string {
 
 export function scheduleRestoreOnWindow(
   targetWindow: Window,
-  entry: Partial<PopupBounds> | null | undefined,
+  entry: Partial<PopupBounds> | null | undefined
 ): void {
   if (!targetWindow || targetWindow.closed || !entry) return
 

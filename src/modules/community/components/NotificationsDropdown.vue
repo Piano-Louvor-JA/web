@@ -1,63 +1,63 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from "vue";
-import { useI18n } from "vue-i18n";
+import { onBeforeUnmount, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-import { markAllRead } from "../services/notifications";
+import { markAllRead } from '../services/notifications'
 
 const props = defineProps<{
   notifications: Array<{
-    id: number;
-    type: string;
-    title: string;
-    body: string;
-    created_at: string;
-  }>;
-}>();
+    id: number
+    type: string
+    title: string
+    body: string
+    created_at: string
+  }>
+}>()
 
 const emit = defineEmits<{
-  close: [];
-  "mark-read": [];
-}>();
+  close: []
+  'mark-read': []
+}>()
 
-const { t } = useI18n();
-const rootEl = ref<HTMLElement | null>(null);
+const { t } = useI18n()
+const rootEl = ref<HTMLElement | null>(null)
 
 const iconByType: Record<string, string> = {
-  music_promoted: "ti-trophy",
-  curation_approved: "ti-circle-check",
-  curation_rejected: "ti-circle-x",
-  collection_published: "ti-broadcast",
-  badge_granted: "ti-award",
-};
-
-function icon(type: string): string {
-  return iconByType[type] ?? "ti-bell";
+  music_promoted: 'ti-trophy',
+  curation_approved: 'ti-circle-check',
+  curation_rejected: 'ti-circle-x',
+  collection_published: 'ti-broadcast',
+  badge_granted: 'ti-award'
 }
 
-let armed = false;
+function icon(type: string): string {
+  return iconByType[type] ?? 'ti-bell'
+}
+
+let armed = false
 
 function onDocClick(e: MouseEvent) {
-  if (!armed) return;
+  if (!armed) return
   if (rootEl.value && !rootEl.value.contains(e.target as Node)) {
-    emit("close");
+    emit('close')
   }
 }
 
-document.addEventListener("click", onDocClick, true);
+document.addEventListener('click', onDocClick, true)
 setTimeout(() => {
-  armed = true;
-}, 0);
+  armed = true
+}, 0)
 
 onBeforeUnmount(() => {
-  document.removeEventListener("click", onDocClick, true);
-});
+  document.removeEventListener('click', onDocClick, true)
+})
 
 function markAndClose() {
   if (props.notifications.length > 0) {
-    markAllRead();
-    emit("mark-read");
+    markAllRead()
+    emit('mark-read')
   }
-  emit("close");
+  emit('close')
 }
 </script>
 

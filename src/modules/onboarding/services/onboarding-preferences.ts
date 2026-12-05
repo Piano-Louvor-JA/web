@@ -7,7 +7,7 @@ import {
   DEFAULT_ONBOARDING_STATE,
   REMINDER_SNOOZE_MS,
   type OnboardingMode,
-  type OnboardingState,
+  type OnboardingState
 } from '../types/onboarding'
 
 function asIsoOrNull(value: unknown): string | null {
@@ -22,14 +22,12 @@ export function normalizeOnboardingState(raw: unknown): OnboardingState {
     completedAt: asIsoOrNull(source.completedAt),
     freshInstall: source.freshInstall === true,
     reminderSnoozedUntil: asIsoOrNull(source.reminderSnoozedUntil),
-    reminderDismissed: source.reminderDismissed === true,
+    reminderDismissed: source.reminderDismissed === true
   }
 }
 
 export function loadOnboardingState(): OnboardingState {
-  return normalizeOnboardingState(
-    getUserPreference<unknown>(USER_PREFERENCE_KEYS.onboarding, null),
-  )
+  return normalizeOnboardingState(getUserPreference<unknown>(USER_PREFERENCE_KEYS.onboarding, null))
 }
 
 export function saveOnboardingState(state: OnboardingState): void {

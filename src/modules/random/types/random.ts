@@ -44,18 +44,18 @@ export const DEFAULT_RANDOM_DISPLAY_CONFIG: RandomDisplayConfig = {
   textColor: '#FFFFFF',
   fontSizePc: 15,
   textTransform: 'none',
-  animationSpeed: 'normal',
+  animationSpeed: 'normal'
 }
 
 export const DEFAULT_RANDOM_RUNTIME: RandomRuntimeState = {
   currentDisplay: '',
-  isDrawing: false,
+  isDrawing: false
 }
 
 export const DEFAULT_RANDOM_MODE_POOL: RandomModePool = {
   available: [],
   drawn: [],
-  currentDisplay: '',
+  currentDisplay: ''
 }
 
 export const DEFAULT_RANDOM_SESSION: RandomSessionState = {
@@ -63,43 +63,32 @@ export const DEFAULT_RANDOM_SESSION: RandomSessionState = {
   names: { available: [], drawn: [], currentDisplay: '' },
   numbers: { available: [], drawn: [], currentDisplay: '' },
   numberMin: 1,
-  numberMax: 100,
+  numberMax: 100
 }
 
-export const RANDOM_ANIMATION_SPEEDS: RandomAnimationSpeed[] = [
-  'fast',
-  'normal',
-  'slow',
-]
+export const RANDOM_ANIMATION_SPEEDS: RandomAnimationSpeed[] = ['fast', 'normal', 'slow']
 
-export const RANDOM_TEXT_TRANSFORMS: RandomTextTransform[] = [
-  'none',
-  'uppercase',
-  'lowercase',
-]
+export const RANDOM_TEXT_TRANSFORMS: RandomTextTransform[] = ['none', 'uppercase', 'lowercase']
 
-export const RANDOM_ANIMATION_PROFILES: Record<
-  RandomAnimationSpeed,
-  RandomAnimationProfile
-> = {
+export const RANDOM_ANIMATION_PROFILES: Record<RandomAnimationSpeed, RandomAnimationProfile> = {
   fast: {
     maxTicks: 15,
     intervalMs: 30,
     slowdownAfterRatio: 0.7,
-    slowdownStepMs: 20,
+    slowdownStepMs: 20
   },
   normal: {
     maxTicks: 30,
     intervalMs: 50,
     slowdownAfterRatio: 0.7,
-    slowdownStepMs: 20,
+    slowdownStepMs: 20
   },
   slow: {
     maxTicks: 50,
     intervalMs: 80,
     slowdownAfterRatio: 0.7,
-    slowdownStepMs: 20,
-  },
+    slowdownStepMs: 20
+  }
 }
 
 export const RANDOM_BG_PRESETS = [
@@ -110,7 +99,7 @@ export const RANDOM_BG_PRESETS = [
   '#388E3C',
   '#D32F2F',
   '#F57C00',
-  '#7B1FA2',
+  '#7B1FA2'
 ] as const
 
 export const RANDOM_TEXT_PRESETS = [
@@ -121,7 +110,7 @@ export const RANDOM_TEXT_PRESETS = [
   '#FF6B6B',
   '#4ECDC4',
   '#96CEB4',
-  '#FFEAA7',
+  '#FFEAA7'
 ] as const
 
 /** Limite de nomes gerados por intervalo numérico. */
@@ -134,7 +123,7 @@ export function emptyModePool(): RandomModePool {
   return {
     available: [],
     drawn: [],
-    currentDisplay: '',
+    currentDisplay: ''
   }
 }
 

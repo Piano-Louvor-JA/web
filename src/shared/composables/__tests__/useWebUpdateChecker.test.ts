@@ -49,11 +49,12 @@ describe('useWebUpdateChecker', () => {
     it('seta hasUpdate=true quando version.json tem versão maior', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({
-          version: '1.18.0',
-          changelog: '## Mudanças',
-          date: '2026-08-08',
-        }),
+        json: () =>
+          Promise.resolve({
+            version: '1.18.0',
+            changelog: '## Mudanças',
+            date: '2026-08-08'
+          })
       })
       const { hasUpdate, newVersion, releaseNotes, checkForUpdates } = useWebUpdateChecker()
       await checkForUpdates()
@@ -65,7 +66,7 @@ describe('useWebUpdateChecker', () => {
     it('mantém hasUpdate=false quando versão é igual', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ version: '1.17.0' }),
+        json: () => Promise.resolve({ version: '1.17.0' })
       })
       const { hasUpdate, checkForUpdates } = useWebUpdateChecker()
       await checkForUpdates()
@@ -75,7 +76,7 @@ describe('useWebUpdateChecker', () => {
     it('mantém hasUpdate=false quando versão é menor', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ version: '1.16.0' }),
+        json: () => Promise.resolve({ version: '1.16.0' })
       })
       const { hasUpdate, checkForUpdates } = useWebUpdateChecker()
       await checkForUpdates()
@@ -101,7 +102,7 @@ describe('useWebUpdateChecker', () => {
     it('init dispara checkForUpdates após 3s (timer)', () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ version: '1.17.0' }),
+        json: () => Promise.resolve({ version: '1.17.0' })
       })
       const { init } = useWebUpdateChecker()
       init()
@@ -113,7 +114,7 @@ describe('useWebUpdateChecker', () => {
     it('detecta versão maior com patch diferente (2.0.0 vs 1.17.0)', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ version: '2.0.0' }),
+        json: () => Promise.resolve({ version: '2.0.0' })
       })
       const { hasUpdate, checkForUpdates } = useWebUpdateChecker()
       await checkForUpdates()
@@ -123,7 +124,7 @@ describe('useWebUpdateChecker', () => {
     it('detecta versão maior com minor diferente (1.18.0 vs 1.17.0)', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ version: '1.18.0' }),
+        json: () => Promise.resolve({ version: '1.18.0' })
       })
       const { hasUpdate, checkForUpdates } = useWebUpdateChecker()
       await checkForUpdates()
@@ -133,7 +134,7 @@ describe('useWebUpdateChecker', () => {
     it('detecta versão maior com prefixo v (v2.0.0 vs 1.17.0)', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ version: 'v2.0.0' }),
+        json: () => Promise.resolve({ version: 'v2.0.0' })
       })
       const { hasUpdate, checkForUpdates } = useWebUpdateChecker()
       await checkForUpdates()
@@ -143,7 +144,7 @@ describe('useWebUpdateChecker', () => {
     it('detecta versão menor com segments diferentes (1.16.0 vs 1.17.0)', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ version: '1.16.0' }),
+        json: () => Promise.resolve({ version: '1.16.0' })
       })
       const { hasUpdate, checkForUpdates } = useWebUpdateChecker()
       await checkForUpdates()
@@ -153,7 +154,7 @@ describe('useWebUpdateChecker', () => {
     it('detecta igualdade com versão idêntica (1.17.0 vs 1.17.0)', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ version: '1.17.0' }),
+        json: () => Promise.resolve({ version: '1.17.0' })
       })
       const { hasUpdate, checkForUpdates } = useWebUpdateChecker()
       await checkForUpdates()
@@ -163,7 +164,7 @@ describe('useWebUpdateChecker', () => {
     it('lida com version.json sem campo changelog', async () => {
       mockFetch.mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ version: '2.0.0' }),
+        json: () => Promise.resolve({ version: '2.0.0' })
       })
       const { releaseNotes, checkForUpdates } = useWebUpdateChecker()
       await checkForUpdates()

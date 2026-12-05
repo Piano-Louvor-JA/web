@@ -3,8 +3,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 vi.mock('vuetify', () => ({ useDisplay: () => ({ smAndDown: { value: false } }) }))
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }))
 vi.mock('vue-router', () => ({ useRouter: () => ({ push: vi.fn() }) }))
-vi.mock('@shared/services/user-preferences', () => ({ getUserPreference: () => undefined, setUserPreference: vi.fn() }))
-afterEach(() => { vi.unstubAllGlobals(); vi.resetModules() })
+vi.mock('@shared/services/user-preferences', () => ({
+  getUserPreference: () => undefined,
+  setUserPreference: vi.fn()
+}))
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.resetModules()
+})
 describe('composables sem APIs do navegador', () => {
   it('detecção mobile retorna desktop sem window', async () => {
     const { useMobileDetection } = await import('./useMobileDetection')
@@ -23,7 +29,11 @@ describe('composables sem APIs do navegador', () => {
   })
 })
 it('zoom de popup não requer document', async () => {
-  vi.stubGlobal('window', { location: { href: 'http://localhost/popup', pathname: '/popup' }, matchMedia: () => null, addEventListener: vi.fn() })
+  vi.stubGlobal('window', {
+    location: { href: 'http://localhost/popup', pathname: '/popup' },
+    matchMedia: () => null,
+    addEventListener: vi.fn()
+  })
   const { initUiZoom, useUiZoom } = await import('./useUiZoom')
   initUiZoom()
   expect(useUiZoom().setZoom(1.4)).toBe(1)

@@ -19,31 +19,20 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
-const {
-  shouldShowWarning,
-  dismissWarning,
-  goToDesktop,
-} = useMobileRouteGuard(props, () => props.modelValue)
-
-const title = computed(() =>
-  props.customTitle || t('mobile.desktopOnly.title')
+const { shouldShowWarning, dismissWarning, goToDesktop } = useMobileRouteGuard(
+  props,
+  () => props.modelValue
 )
 
-const description = computed(() =>
-  props.customDescription || t('mobile.desktopOnly.description')
-)
+const title = computed(() => props.customTitle || t('mobile.desktopOnly.title'))
 
-const actionLabel = computed(() =>
-  t('mobile.desktopOnly.actionLabel')
-)
+const description = computed(() => props.customDescription || t('mobile.desktopOnly.description'))
 
-const dismissLabel = computed(() =>
-  t('mobile.desktopOnly.dismiss')
-)
+const actionLabel = computed(() => t('mobile.desktopOnly.actionLabel'))
 
-const hint = computed(() =>
-  t('mobile.desktopOnly.hint')
-)
+const dismissLabel = computed(() => t('mobile.desktopOnly.dismiss'))
+
+const hint = computed(() => t('mobile.desktopOnly.hint'))
 
 function onDismiss() {
   dismissWarning()

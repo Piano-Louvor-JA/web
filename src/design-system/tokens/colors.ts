@@ -24,7 +24,7 @@ export const colors = {
     onSurfaceVariant: '#bfc7d4',
     onPrimary: '#003258',
     outline: 'rgba(255, 255, 255, 0.05)',
-    outlineStrong: 'rgba(255, 255, 255, 0.10)',
+    outlineStrong: 'rgba(255, 255, 255, 0.10)'
   },
 
   light: {
@@ -39,8 +39,8 @@ export const colors = {
     onSurfaceVariant: '#43474e',
     onPrimary: '#ffffff',
     outline: 'rgba(0, 0, 0, 0.06)',
-    outlineStrong: 'rgba(0, 0, 0, 0.10)',
-  },
+    outlineStrong: 'rgba(0, 0, 0, 0.10)'
+  }
 } as const
 
 export type ColorPalette = typeof colors

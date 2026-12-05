@@ -28,7 +28,7 @@ type ApiKind = 'database' | 'files'
 
 const ENV_KEYS: Record<ApiKind, string> = {
   database: 'VITE_URL_DATABASE',
-  files: 'VITE_URL_FILES',
+  files: 'VITE_URL_FILES'
 }
 
 // Primária: EXCLUSIVAMENTE da env (VITE_URL_DATABASE/VITE_URL_FILES).
@@ -74,7 +74,7 @@ export function apiCandidateBases(kind: ApiKind): string[] {
 export async function fetchWithApiFallback<T = unknown>(
   kind: ApiKind,
   file: string,
-  options: { retries?: number; delayMs?: number } = {},
+  options: { retries?: number; delayMs?: number } = {}
 ): Promise<{ data: T; base: string }> {
   const { retries = 5, delayMs = 1000 } = options
   const bases = apiCandidateBases(kind)
@@ -102,7 +102,7 @@ async function fetchWithRetry<T>(
   date: string,
   headers: Record<string, string> | undefined,
   retries: number,
-  delayMs: number,
+  delayMs: number
 ): Promise<T> {
   const delay = (ms: number) => new Promise((r) => setTimeout(r, ms))
   for (let attempt = 0; ; attempt++) {
@@ -122,7 +122,10 @@ async function fetchWithRetry<T>(
       return (await response.json()) as T
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
-      if (attempt < retries && (message.includes('Failed to fetch') || message.includes('NetworkError'))) {
+      if (
+        attempt < retries &&
+        (message.includes('Failed to fetch') || message.includes('NetworkError'))
+      ) {
         await delay(delayMs * Math.pow(1.5, attempt))
         continue
       }

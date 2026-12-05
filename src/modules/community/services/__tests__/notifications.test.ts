@@ -10,8 +10,13 @@ function respond(body: unknown, ok = true) {
 }
 
 describe('notifications — contrato /v1/custom', () => {
-  beforeEach(() => { session.mockReturnValue({ token: 'tok' }); delete import.meta.env.VITE_PALCO_API_URL })
-  afterEach(() => { vi.unstubAllGlobals() })
+  beforeEach(() => {
+    session.mockReturnValue({ token: 'tok' })
+    delete import.meta.env.VITE_PALCO_API_URL
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
 
   it('GET /notifications com Bearer e lê data', async () => {
     const items = [{ id: 1, type: 'badge_granted', title: 't', body: 'b', created_at: 'x' }]

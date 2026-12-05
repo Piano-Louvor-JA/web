@@ -4,7 +4,6 @@ import { expect, test } from '@playwright/test'
 // Valida que o aceite/recusa persiste entre reloads no navegador.
 
 test.describe('EULA — Fluxo E2E', () => {
-
   test.beforeEach(async ({ page }) => {
     // Nao usar addInitScript — ele roda em TODAS as navegacoes incluindo
     // reloads, apagando o aceite que acabou de ser salvo.
@@ -42,7 +41,7 @@ test.describe('EULA — Fluxo E2E', () => {
 
     // Rolar a area de texto ate o fim para habilitar o botao
     const textArea = page.locator('.eula-dialog__text-area')
-    if (await textArea.count() > 0) {
+    if ((await textArea.count()) > 0) {
       await textArea.evaluate((el) => {
         el.scrollTop = el.scrollHeight
       })

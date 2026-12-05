@@ -7,7 +7,7 @@ import { BROWSER_STORAGE_KEYS } from '@shared/constants/storage-keys'
 import type { StageSettings } from '../../settings/types/stage-settings'
 import {
   readEffectiveStageSettings,
-  subscribeStageSettings,
+  subscribeStageSettings
 } from '../../settings/services/stage-settings-runtime'
 import { resolveBackgroundImage } from '../../settings/types/stage-settings'
 
@@ -15,29 +15,26 @@ import CountdownPreview from '../components/CountdownPreview.vue'
 import {
   COUNTDOWN_CONFIG_CHANNEL,
   loadCountdownDisplayConfig,
-  normalizeCountdownDisplayConfig,
+  normalizeCountdownDisplayConfig
 } from '../services/countdown-preferences'
 import {
   COUNTDOWN_RUNTIME_CHANNEL,
   COUNTDOWN_RUNTIME_STORAGE_KEY,
   normalizeCountdownRuntime,
-  readCountdownRuntimeFromStorage,
+  readCountdownRuntimeFromStorage
 } from '../services/countdown-runtime'
-import type {
-  CountdownDisplayConfig,
-  CountdownRuntimeState,
-} from '../types/countdown'
+import type { CountdownDisplayConfig, CountdownRuntimeState } from '../types/countdown'
 import {
   DEFAULT_COUNTDOWN_DISPLAY_CONFIG,
   DEFAULT_COUNTDOWN_DURATION_MS,
-  DEFAULT_COUNTDOWN_RUNTIME,
+  DEFAULT_COUNTDOWN_RUNTIME
 } from '../types/countdown'
 
 const config = ref<CountdownDisplayConfig>({ ...DEFAULT_COUNTDOWN_DISPLAY_CONFIG })
 const runtime = ref<CountdownRuntimeState>({
   ...DEFAULT_COUNTDOWN_RUNTIME,
   savedTimesMs: [],
-  durationMs: DEFAULT_COUNTDOWN_DURATION_MS,
+  durationMs: DEFAULT_COUNTDOWN_DURATION_MS
 })
 
 const stage = ref<StageSettings>(readEffectiveStageSettings('countdown'))
@@ -78,9 +75,9 @@ onMounted(() => {
   refreshRuntime()
   window.addEventListener('storage', onStorage)
 
-unsubStage = subscribeStageSettings(() => {
-  stage.value = readEffectiveStageSettings('countdown')
-})
+  unsubStage = subscribeStageSettings(() => {
+    stage.value = readEffectiveStageSettings('countdown')
+  })
 
   try {
     configChannel = new BroadcastChannel(COUNTDOWN_CONFIG_CHANNEL)
@@ -99,8 +96,8 @@ unsubStage = subscribeStageSettings(() => {
 
 onUnmounted(() => {
   window.removeEventListener('storage', onStorage)
-unsubStage?.()
-unsubStage = null
+  unsubStage?.()
+  unsubStage = null
   configChannel?.removeEventListener('message', onConfigMessage)
   configChannel?.close()
   configChannel = null
@@ -115,7 +112,7 @@ const stageStyle = computed(() => ({
     ? `url(${resolveBackgroundImage(stage.value.backgroundImage)})`
     : undefined,
   backgroundSize: 'cover',
-  backgroundPosition: 'center',
+  backgroundPosition: 'center'
 }))
 
 const stageAlign = computed(() => ({
@@ -130,7 +127,7 @@ const stageAlign = computed(() => ({
       ? 'flex-start'
       : stage.value.textAlign === 'right'
         ? 'flex-end'
-        : 'center',
+        : 'center'
 }))
 
 // Características do módulo vindas do StageSettings (fonte única).
