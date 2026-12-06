@@ -116,4 +116,19 @@ export default {
       cancel: 'Cancelar',
     },
   },
+  palcoCloud: {
+    idle: 'Aguardando conteúdo…',
+    onlineHint: 'Vídeo online: abra no popup do operador (TV não reproduz links de página).',
+    audioLocal: 'Áudio local',
+    videoLocal: 'Vídeo local',
+    openPopupSuffix: 'abra no popup do operador',
+    notProjectable: 'Conteúdo não projetável nesta tela',
+
+    audioUnavailable: 'indisponível para TV via browser (arquivo só no computador do operador).',
+  },
+  fallbacks: {
+    noTitle: 'Sem título',
+    confirmDeleteCollection: 'Excluir a coletânea "{name}" e TODAS as suas músicas?',
+    confirmDeleteMusic: 'Excluir a música "{name}"?',
+  },
 }

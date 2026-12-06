@@ -116,4 +116,19 @@ export default {
       cancel: 'Cancel',
     },
   },
+  palcoCloud: {
+    idle: 'Waiting for content…',
+    onlineHint: 'Online video: open in the operator popup (TV does not play page links).',
+    audioLocal: 'Local audio',
+    videoLocal: 'Local video',
+    openPopupSuffix: 'open in the operator popup',
+    notProjectable: 'Content not projectable on this screen',
+
+    audioUnavailable: 'unavailable for TV via browser (file only on the operator computer).',
+  },
+  fallbacks: {
+    noTitle: 'Untitled',
+    confirmDeleteCollection: 'Delete collection "{name}" and ALL of its songs?',
+    confirmDeleteMusic: 'Delete song "{name}"?',
+  },
 }

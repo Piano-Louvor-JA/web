@@ -1,3 +1,4 @@
+import i18n from '@/plugins/i18n'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 /**
@@ -50,6 +51,7 @@ vi.mock('@modules/settings/types/stage-settings', () => ({
 
 let mod: typeof import('./palco-cloud-bridge')
 
+beforeAll(() => { i18n.global.locale.value = 'pt-BR' })
 beforeAll(async () => {
   ;(window as unknown as { __palcoRelaySend?: unknown }).__palcoRelaySend = sendMock
   mod = await import('./palco-cloud-bridge')

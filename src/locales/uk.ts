@@ -116,5 +116,20 @@ export default {
       "retry": "Спробувати ще раз",
       "cancel": "Скасувати"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'Очікування вмісту…',
+    onlineHint: 'Онлайн-відео: відкрийте у вікні оператора (ТВ не відтворює посилання сторінок).',
+    audioLocal: 'Локальне аудіо',
+    videoLocal: 'Локальне відео',
+    openPopupSuffix: 'відкрийте у вікні оператора',
+    notProjectable: 'Вміст не виводиться на цей екран',
+
+    audioUnavailable: 'недоступно для ТВ через браузер (файл лише на комп\'ютері оператора).',
+  },
+  fallbacks: {
+    noTitle: 'Без назви',
+    confirmDeleteCollection: 'Видалити збірку « {name} » і ВСІ її пісні?',
+    confirmDeleteMusic: 'Видалити пісню « {name} »?',
+  },
 }

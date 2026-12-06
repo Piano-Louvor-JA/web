@@ -116,5 +116,20 @@ export default {
       "retry": "다시 시도",
       "cancel": "취소"
     }
-  }
+  },
+  palcoCloud: {
+    idle: '콘텐츠 대기 중…',
+    onlineHint: '온라인 동영상: 운영자 팝업에서 여세요 (TV는 페이지 링크를 재생하지 않습니다).',
+    audioLocal: '로컬 오디오',
+    videoLocal: '로컬 동영상',
+    openPopupSuffix: '운영자 팝업에서 여세요',
+    notProjectable: '이 화면에는 투영할 수 없는 콘텐츠입니다',
+
+    audioUnavailable: '브라우저를 통한 TV에는 사용 불가 (파일은 운영자 컴퓨터에만 있음).',
+  },
+  fallbacks: {
+    noTitle: '제목 없음',
+    confirmDeleteCollection: '컬렉션 "{name}"과 모든 곡을 삭제할까요?',
+    confirmDeleteMusic: '곡 "{name}"을(를) 삭제할까요?',
+  },
 }

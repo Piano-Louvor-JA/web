@@ -116,5 +116,20 @@ export default {
       "retry": "重试",
       "cancel": "取消"
     }
-  }
+  },
+  palcoCloud: {
+    idle: '等待内容…',
+    onlineHint: '在线视频:请在操作员弹窗中打开(电视无法播放网页链接)。',
+    audioLocal: '本地音频',
+    videoLocal: '本地视频',
+    openPopupSuffix: '请在操作员弹窗中打开',
+    notProjectable: '此屏幕无法投影该内容',
+
+    audioUnavailable: '无法通过浏览器在电视上使用 (文件仅在操作员电脑上)。',
+  },
+  fallbacks: {
+    noTitle: '无标题',
+    confirmDeleteCollection: '删除合集 "{name}" 及其所有歌曲?',
+    confirmDeleteMusic: '删除歌曲 "{name}"?',
+  },
 }

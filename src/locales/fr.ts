@@ -116,5 +116,20 @@ export default {
       "retry": "Réessayer",
       "cancel": "Annuler"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'En attente de contenu…',
+    onlineHint: 'Vidéo en ligne : ouvrez-la dans la fenêtre de l\'opérateur (la TV ne lit pas les liens de page).',
+    audioLocal: 'Audio local',
+    videoLocal: 'Vidéo locale',
+    openPopupSuffix: 'ouvrez-la dans la fenêtre de l\'opérateur',
+    notProjectable: 'Contenu non projetable sur cet écran',
+
+    audioUnavailable: 'indisponible pour la TV via navigateur (fichier uniquement sur l\'ordinateur de l\'opérateur).',
+  },
+  fallbacks: {
+    noTitle: 'Sans titre',
+    confirmDeleteCollection: 'Supprimer la collection « {name} » et TOUTES ses chansons ?',
+    confirmDeleteMusic: 'Supprimer la chanson « {name} » ?',
+  },
 }

@@ -116,5 +116,20 @@ export default {
       "retry": "إعادة المحاولة",
       "cancel": "إلغاء"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'في انتظار المحتوى…',
+    onlineHint: 'فيديو عبر الإنترنت: افتحه في نافذة المشغل (التلفاز لا يشغّل روابط الصفحات).',
+    audioLocal: 'صوت محلي',
+    videoLocal: 'فيديو محلي',
+    openPopupSuffix: 'افتحه في نافذة المشغل',
+    notProjectable: 'محتوى غير قابل للعرض على هذه الشاشة',
+
+    audioUnavailable: 'غير متوفر للتلفاز عبر المتصفح (الملف على حاسوب المشغل فقط).',
+  },
+  fallbacks: {
+    noTitle: 'بدون عنوان',
+    confirmDeleteCollection: 'حذف المجموعة "{name}" وجميع أغانيها؟',
+    confirmDeleteMusic: 'حذف الأغنية "{name}"؟',
+  },
 }

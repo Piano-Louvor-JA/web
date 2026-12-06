@@ -122,4 +122,19 @@ export default {
       cancel: "Annuleren",
     },
   },
+  palcoCloud: {
+    idle: 'Wachten op inhoud…',
+    onlineHint: 'Online video: open in het popupvenster van de operator (de TV speelt geen paginalinks af).',
+    audioLocal: 'Lokale audio',
+    videoLocal: 'Lokale video',
+    openPopupSuffix: 'open in het popupvenster van de operator',
+    notProjectable: 'Inhoud niet projecteerbaar op dit scherm',
+
+    audioUnavailable: 'niet beschikbaar voor TV via browser (bestand alleen op de computer van de operator).',
+  },
+  fallbacks: {
+    noTitle: 'Zonder titel',
+    confirmDeleteCollection: 'Collectie "{name}" en ALLE liedjes verwijderen?',
+    confirmDeleteMusic: 'Liedje "{name}" verwijderen?',
+  },
 };

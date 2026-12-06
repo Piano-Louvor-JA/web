@@ -122,4 +122,19 @@ export default {
       cancel: "Anuluj",
     },
   },
+  palcoCloud: {
+    idle: 'Oczekiwanie na treść…',
+    onlineHint: 'Film online: otwórz w oknie operatora (telewizor nie odtwarza linków do stron).',
+    audioLocal: 'Lokalne audio',
+    videoLocal: 'Lokalne wideo',
+    openPopupSuffix: 'otwórz w oknie operatora',
+    notProjectable: 'Treść nie do wyświetlenia na tym ekranie',
+
+    audioUnavailable: 'niedostępne dla TV przez przeglądarkę (plik tylko na komputerze operatora).',
+  },
+  fallbacks: {
+    noTitle: 'Bez tytułu',
+    confirmDeleteCollection: 'Usunąć kolekcję "{name}" i WSZYSTKIE jej pieśni?',
+    confirmDeleteMusic: 'Usunąć pieśń "{name}"?',
+  },
 };

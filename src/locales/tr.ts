@@ -116,5 +116,20 @@ export default {
       "retry": "Tekrar dene",
       "cancel": "İptal"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'İçerik bekleniyor…',
+    onlineHint: 'Çevrimiçi video: operatör penceresinde açın (TV sayfa bağlantılarını oynatmaz).',
+    audioLocal: 'Yerel ses',
+    videoLocal: 'Yerel video',
+    openPopupSuffix: 'operatör penceresinde açın',
+    notProjectable: 'Bu ekranda yansıtılabilir içerik yok',
+
+    audioUnavailable: 'TV için tarayıcı üzerinden kullanılamaz (dosya yalnızca operatör bilgisayarında).',
+  },
+  fallbacks: {
+    noTitle: 'Başlıksız',
+    confirmDeleteCollection: '"{name}" derlemesini ve TÜM şarkılarını silmek istiyor musunuz?',
+    confirmDeleteMusic: '"{name}" şarkısını silmek istiyor musunuz?',
+  },
 }

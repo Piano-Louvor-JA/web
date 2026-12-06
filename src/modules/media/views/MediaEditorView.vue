@@ -721,7 +721,7 @@ async function onDeleteCollection(): Promise<void> {
   const id = selectedCollectionId.value
   const current = collections.value.find((c) => c.id === id)
   if (id == null || !current) return
-  if (!window.confirm(`Excluir a coletânea "${current.name}" e TODAS as suas músicas?`)) return
+  if (!window.confirm(t('fallbacks.confirmDeleteCollection', { name: current.name }))) return
   saving.value = true
   try {
     if (await deleteCustomCollection(id)) {
@@ -742,7 +742,7 @@ async function onDeleteCollection(): Promise<void> {
 async function onDeleteMusic(): Promise<void> {
   const id = selectedMusicId.value
   if (id == null) return
-  if (!window.confirm(`Excluir a música "${musicName.value}"?`)) return
+  if (!window.confirm(t('fallbacks.confirmDeleteMusic', { name: musicName.value }))) return
   saving.value = true
   try {
     if (await deleteCustomMusic(id)) {
