@@ -127,6 +127,8 @@ export default {
     verseDeleteFailed: "छंद हटाने में विफल",
     verseDeleted: "छंद हटाया गया",
     untitled: "शीर्षकहीन",
+
+    "importCollection": 'SLJA इंपोर्ट',
   },
   }
 }

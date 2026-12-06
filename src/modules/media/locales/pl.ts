@@ -139,6 +139,8 @@ export default {
     verseDeleteFailed: "Nie udało się usunąć wersu",
     verseDeleted: "Wers usunięty",
     untitled: "Bez tytułu",
+
+    "importCollection": 'Importy .slja',
   },
   },
 };

@@ -127,6 +127,8 @@ export default {
     verseDeleteFailed: "가사 절 삭제 실패",
     verseDeleted: "가사 절 삭제됨",
     untitled: "제목 없음",
+
+    "importCollection": 'SLJA 가져오기',
   },
   }
 }

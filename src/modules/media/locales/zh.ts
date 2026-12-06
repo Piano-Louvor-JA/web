@@ -127,6 +127,8 @@ export default {
     verseDeleteFailed: "删除段落失败",
     verseDeleted: "已删除段落",
     untitled: "无标题",
+
+    "importCollection": 'SLJA 导入',
   },
   }
 }

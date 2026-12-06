@@ -127,6 +127,8 @@ export default {
     verseDeleteFailed: "Échec de suppression du couplet",
     verseDeleted: "Couplet supprimé",
     untitled: "Sans titre",
+
+    "importCollection": 'Imports .slja',
   },
   }
 }

@@ -142,6 +142,8 @@ export default {
     verseDeleteFailed: "Strofe verwijderen mislukt",
     verseDeleted: "Strofe verwijderd",
     untitled: "Naamloos",
+
+    "importCollection": 'SLJA-imports',
   },
   },
 };

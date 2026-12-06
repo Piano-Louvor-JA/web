@@ -127,6 +127,8 @@ export default {
     verseDeleteFailed: "Dize silinemedi",
     verseDeleted: "Dize silindi",
     untitled: "Başlıksız",
+
+    "importCollection": 'SLJA içe aktarımları',
   },
   }
 }

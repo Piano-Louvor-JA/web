@@ -130,6 +130,8 @@ export default {
     verseDeleteFailed: "Falha ao excluir estrofe",
     verseDeleted: "Estrofe excluída",
     untitled: "Sem título",
+
+    "importCollection": 'Importações .slja',
   },
   },
 }

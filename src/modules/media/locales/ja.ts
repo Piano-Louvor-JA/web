@@ -127,6 +127,8 @@ export default {
     verseDeleteFailed: "歌詞節の削除に失敗",
     verseDeleted: "歌詞節を削除しました",
     untitled: "無題",
+
+    "importCollection": 'SLJA インポート',
   },
   }
 }

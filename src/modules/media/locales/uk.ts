@@ -127,6 +127,8 @@ export default {
     verseDeleteFailed: "Не вдалося видалити куплет",
     verseDeleted: "Куплет видалено",
     untitled: "Без назви",
+
+    "importCollection": 'Імпорт .slja',
   },
   }
 }

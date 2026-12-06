@@ -125,6 +125,8 @@ export default {
     verseDeleteFailed: "Fallo al eliminar estrofa",
     verseDeleted: "Estrofa eliminada",
     untitled: "Sin título",
+
+    "importCollection": 'Importaciones .slja',
   },
   },
 }

@@ -127,6 +127,8 @@ export default {
     verseDeleteFailed: "فشل حذف المقطع",
     verseDeleted: "تم حذف المقطع",
     untitled: "بدون عنوان",
+
+    "importCollection": 'استيرادات .slja',
   },
   }
 }

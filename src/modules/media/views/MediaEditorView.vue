@@ -523,11 +523,11 @@ async function onImportFile(event: Event): Promise<void> {
     // existente; só cria se ainda não houver nenhuma.
     let collectionId = selectedCollectionId.value
     if (collectionId == null) {
-      const existing = collections.value.find((c) => c.name === 'Importações .slja')
+      const existing = collections.value.find((c) => c.name === em('importCollection'))
       if (existing) {
         collectionId = existing.id
       } else {
-        const created = await createCustomCollection('Importações .slja')
+        const created = await createCustomCollection(em('importCollection'))
         if (!created) {
           notify(em('collectionCreateFailed'))
           return

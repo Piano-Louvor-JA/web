@@ -125,6 +125,8 @@ export default {
     verseDeleteFailed: "Failed to delete verse",
     verseDeleted: "Verse deleted",
     untitled: "Untitled",
+
+    "importCollection": 'SLJA imports',
   },
   },
 }

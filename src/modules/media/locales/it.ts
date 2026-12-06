@@ -141,6 +141,8 @@ export default {
     verseDeleteFailed: "Errore nell eliminare la strofa",
     verseDeleted: "Strofa eliminata",
     untitled: "Senza titolo",
+
+    "importCollection": 'Importazioni .slja',
   },
   },
 };
