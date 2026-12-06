@@ -11,7 +11,9 @@ export default {
       "palcoOn": "스테이지 켜기",
       "palcoOff": "스테이지 끄기",
       "connected": "연결됨 — 휴대폰이 이 화면을 제어",
-      "scanQr": "휴대폰 QR 스캔"
+      "scanQr": "휴대폰 QR 스캔",
+      "qrUnsupported": "이 브라우저는 QR 리더를 지원하지 않습니다. 아래 URL을 붙여넣으세요.",
+      "cameraFailed": "카메라를 열 수 없습니다.",
     },
     "sectionTitle": {
       "appearance": "모양 설정",

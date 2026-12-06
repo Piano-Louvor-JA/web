@@ -11,7 +11,9 @@ export default {
       "palcoOn": "تشغيل المسرح",
       "palcoOff": "إيقاف المسرح",
       "connected": "متصل — الهاتف يتحكم في هذه الشاشة",
-      "scanQr": "امسح رمز QR من الهاتف"
+      "scanQr": "امسح رمز QR من الهاتف",
+      "qrUnsupported": "قارئ QR غير مدعوم في هذا المتصفح. الصق الرابط أدناه.",
+      "cameraFailed": "تعذّر فتح الكاميرا.",
     },
     "sectionTitle": {
       "appearance": "إعدادات المظهر",

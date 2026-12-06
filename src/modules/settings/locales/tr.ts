@@ -11,7 +11,9 @@ export default {
       "palcoOn": "Sahneyi Aç",
       "palcoOff": "Sahneyi Kapat",
       "connected": "Bağlandı — telefon bu ekranı yönetiyor",
-      "scanQr": "Telefonun QR'ını tara"
+      "scanQr": "Telefonun QR'ını tara",
+      "qrUnsupported": "Bu tarayıcıda QR okuyucu desteklenmiyor. URL'yi aşağıya yapıştırın.",
+      "cameraFailed": "Kamera açılamadı.",
     },
     "sectionTitle": {
       "appearance": "Görünüm Ayarları",

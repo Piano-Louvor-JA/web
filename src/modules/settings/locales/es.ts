@@ -11,6 +11,8 @@ export default {
       palcoOff: 'Apagar Escenario',
       connected: 'Conectado — el celular controla esta pantalla',
       scanQr: 'Escanear QR del celular',
+      "qrUnsupported": "Lector QR no soportado en este navegador. Pega la URL de abajo.",
+      "cameraFailed": "No se pudo abrir la cámara.",
     },
     sectionTitle: {
       appearance: 'Configuraciones de Apariencia',

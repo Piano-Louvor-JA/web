@@ -11,7 +11,9 @@ export default {
       "palcoOn": "Allumer la Scène",
       "palcoOff": "Éteindre la Scène",
       "connected": "Connecté — le téléphone contrôle cet écran",
-      "scanQr": "Scanner le QR du téléphone"
+      "scanQr": "Scanner le QR du téléphone",
+      "qrUnsupported": "Lecteur QR non pris en charge par ce navigateur. Collez l’URL ci-dessous.",
+      "cameraFailed": "Impossible d'ouvrir la caméra.",
     },
     "sectionTitle": {
       "appearance": "Paramètres d'apparence",

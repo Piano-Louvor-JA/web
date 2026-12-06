@@ -62,6 +62,11 @@ const route = useRoute()
 
 const collections = ref<CustomCollectionSummary[]>([])
 const { t } = useI18n()
+/** Chave media.editorMessages.* (toast/confirm do editor). */
+function em(key: string): string {
+  return t(`media.editorMessages.${key}`)
+}
+
 const selectedCollectionId = ref<number | null>(null)
 const musics = ref<CustomMusicSummary[]>([])
 const selectedMusicId = ref<number | null>(null)
@@ -85,7 +90,7 @@ async function loadOfficialForSuggestion(musicId: number): Promise<void> {
     const { resolveMediaTrack } = await import('@modules/media/services/custom-catalog')
     const track = await resolveMediaTrack(musicId)
     if (!track) {
-      notify('Música oficial não encontrada')
+      notify(em('officialNotFound'))
       editOfficialId.value = null
       return
     }
@@ -121,7 +126,7 @@ async function onSaveOfficialSuggestion(): Promise<void> {
     timing: null,
     status: 'draft',
   })
-  notify('Correção salva localmente — publique em Minhas Edições (Comunidade)')
+  notify(em('savedLocal'))
 }
 
 /** statusMessage + snackbar juntos (toast). */
@@ -194,9 +199,9 @@ async function onCreateCollection(): Promise<void> {
       await refreshCollections()
       selectedCollectionId.value = result.id
       await onCollectionChange()
-      notify('Coletânea criada')
+      notify(em('collectionCreated'))
     } else {
-      notify('Falha ao criar coletânea (API indisponível?)')
+      notify(em('collectionCreateFailed'))
     }
   } finally {
     saving.value = false
@@ -215,9 +220,9 @@ async function onCreateMusic(): Promise<void> {
       selectedMusicId.value = result.id
       musicName.value = name
       lyrics.value = []
-      notify('Música criada')
+      notify(em('musicCreated'))
     } else {
-      notify('Falha ao criar música')
+      notify(em('musicCreateFailed'))
     }
   } finally {
     saving.value = false
@@ -252,7 +257,7 @@ async function onAddOfficial(officialMusicId: number, name: string): Promise<voi
       await onCollectionChange()
       notify(`“${name}” adicionada à coletânea`)
     } else {
-      notify('Falha ao adicionar hino')
+      notify(em('hymnAddFailed'))
     }
   } finally {
     saving.value = false
@@ -315,7 +320,7 @@ async function onReuseMusic(music: ReusableMusic): Promise<void> {
       await onSelectMusic(result.id)
       notify(`“${music.name}” copiada com letra e áudio`)
     } else {
-      notify('Falha ao copiar música')
+      notify(em('musicCopyFailed'))
     }
   } finally {
     saving.value = false
@@ -340,20 +345,20 @@ async function onCoverFile(event: Event): Promise<void> {
     const bytes = new Uint8Array(await file.arrayBuffer())
     const uploaded = await uploadCustomFile(bytes, file.name, 'imagens')
     if (!uploaded) {
-      notify('Falha no upload da capa')
+      notify(em('coverUploadFailed'))
       return
     }
     const updated = await updateCustomCollection(selectedCollectionId.value, {
       cover_url: uploaded.url,
     })
     if (!updated) {
-      notify('Falha ao salvar capa')
+      notify(em('coverSaveFailed'))
       return
     }
     collections.value = collections.value.map((c) =>
       c.id === selectedCollectionId.value ? updated : c,
     )
-    notify('Capa atualizada')
+    notify(em('coverUpdated'))
   } finally {
     saving.value = false
   }
@@ -367,13 +372,13 @@ async function onRemoveCover(): Promise<void> {
       cover_url: null,
     })
     if (!updated) {
-      notify('Falha ao remover capa')
+      notify(em('coverRemoveFailed'))
       return
     }
     collections.value = collections.value.map((c) =>
       c.id === selectedCollectionId.value ? updated : c,
     )
-    notify('Capa removida')
+    notify(em('coverRemoved'))
   } finally {
     saving.value = false
   }
@@ -384,14 +389,14 @@ async function onAddStanza(): Promise<void> {
   saving.value = true
   try {
     const result = await createCustomLyric(selectedMusicId.value, {
-      lyric: 'Nova estrofe',
+      lyric: em('newVerse'),
       time: '00:00',
     })
     if (result) {
-      lyrics.value.push({ id: result.id, lyric: 'Nova estrofe', time: '00:00', imageUrl: '' })
-      notify('Estrofe adicionada')
+      lyrics.value.push({ id: result.id, lyric: em('newVerse'), time: '00:00', imageUrl: '' })
+      notify(em('verseAdded'))
     } else {
-      notify('Falha ao adicionar estrofe')
+      notify(em('verseAddFailed'))
     }
   } finally {
     saving.value = false
@@ -407,7 +412,7 @@ async function onSaveStanza(index: number): Promise<void> {
       lyric: stanza.lyric,
       time: stanza.time,
     })
-    notify(ok ? 'Estrofe salva' : 'Falha ao salvar estrofe')
+    notify(ok ? em('verseSaved') : em('verseSaveFailed'))
   } finally {
     saving.value = false
   }
@@ -433,7 +438,7 @@ async function onSelectMusic(id: number): Promise<void> {
       }
       // Link p/ hino oficial: editor mostra aviso (edição de letra fica no hinário oficial)
       if (typeof data.official_music_id === 'number' && data.official_music_id > 0) {
-        notify('Hino oficial vinculado — a letra/áudio são gerenciados no catálogo oficial')
+        notify(em('officialLinked'))
       }
       musicName.value = data.name
       lyrics.value = (data.lyrics ?? []).map((row) => ({
@@ -446,17 +451,17 @@ async function onSelectMusic(id: number): Promise<void> {
     } else if (response.status === 404) {
       // Música não existe mais (apagada em outra sessão/coletânea):
       // limpa a seleção em vez de deixar a tela em estado quebrado.
-      notify('Esta música não existe mais')
+      notify(em('musicMissing'))
       selectedMusicId.value = null
       musicName.value = ''
       lyrics.value = []
       loadAudioForMusic(null)
       await refreshCollections()
     } else {
-      notify('Falha ao carregar música')
+      notify(em('musicLoadFailed'))
     }
   } catch {
-    notify('API indisponível')
+    notify(em('apiUnavailable'))
   } finally {
     loading.value = false
   }
@@ -524,7 +529,7 @@ async function onImportFile(event: Event): Promise<void> {
       } else {
         const created = await createCustomCollection('Importações .slja')
         if (!created) {
-          notify('Falha ao criar coletânea de importação')
+          notify(em('collectionCreateFailed'))
           return
         }
         collectionId = created.id
@@ -538,7 +543,7 @@ async function onImportFile(event: Event): Promise<void> {
       client_uuid: clientUuid,
     })
     if (!createdMusic) {
-      notify('Falha ao criar música a partir do .slja')
+      notify(em('sljaCreateFailed'))
       return
     }
 
@@ -650,7 +655,7 @@ async function onImportFile(event: Event): Promise<void> {
     loadAudioForMusic(uploadedAudio?.url ?? null)
   } catch (error) {
     console.error('Falha ao importar .slja', error)
-    notify('Arquivo .slja inválido')
+    notify(em('invalidSlja'))
   } finally {
     loading.value = false
   }
@@ -680,7 +685,7 @@ async function onExportSlja(): Promise<void> {
       order: index + 1,
     }))
     const archive = {
-      title: musicName.value || 'Sem título',
+      title: musicName.value || em('untitled'),
       version: 'piano-web-editor',
       slides,
     }
@@ -692,10 +697,10 @@ async function onExportSlja(): Promise<void> {
     anchor.download = `${musicName.value || 'apresentacao'}.slja`
     anchor.click()
     URL.revokeObjectURL(url)
-    notify('Exportado com sucesso')
+    notify(em('exported'))
   } catch (error) {
     console.error('Falha ao exportar .slja', error)
-    notify('Falha ao exportar .slja')
+    notify(em('exportFailed'))
   } finally {
     saving.value = false
   }
@@ -727,7 +732,7 @@ async function onDeleteCollection(): Promise<void> {
       await refreshCollections()
       notify(`Coletânea "${current.name}" excluída`)
     } else {
-      notify('Falha ao excluir coletânea')
+      notify(em('collectionDeleteFailed'))
     }
   } finally {
     saving.value = false
@@ -747,9 +752,9 @@ async function onDeleteMusic(): Promise<void> {
       if (selectedCollectionId.value != null) {
         musics.value = await listCustomMusics(selectedCollectionId.value)
       }
-      notify('Música excluída')
+      notify(em('musicDeleted'))
     } else {
-      notify('Falha ao excluir música')
+      notify(em('musicDeleteFailed'))
     }
   } finally {
     saving.value = false
@@ -759,15 +764,15 @@ async function onDeleteMusic(): Promise<void> {
 async function onDeleteStanza(index: number): Promise<void> {
   const stanza = lyrics.value[index]
   if (!stanza) return
-  if (!window.confirm('Excluir esta estrofe?')) return
+  if (!window.confirm(em('deleteVerseConfirm'))) return
   saving.value = true
   try {
     if (stanza.id != null && !(await deleteCustomLyric(stanza.id))) {
-      notify('Falha ao excluir estrofe')
+      notify(em('verseDeleteFailed'))
       return
     }
     lyrics.value.splice(index, 1)
-    notify('Estrofe excluída')
+    notify(em('verseDeleted'))
   } finally {
     saving.value = false
   }

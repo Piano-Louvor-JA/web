@@ -10,7 +10,9 @@ export default {
       palcoOn: 'Ligar Palco',
       palcoOff: 'Desligar Palco',
       connected: 'Conectado — o celular controla esta tela',
-      scanQr: 'Escanear QR do celular'
+      scanQr: 'Escanear QR do celular',
+      "qrUnsupported": "Leitor QR não suportado neste navegador. Cole a URL abaixo.",
+      "cameraFailed": "Não foi possível abrir a câmera.",
     },
     sectionTitle: {
       appearance: 'Configurações de Aparência',

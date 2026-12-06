@@ -11,7 +11,9 @@ export default {
       "palcoOn": "开启舞台",
       "palcoOff": "关闭舞台",
       "connected": "已连接 — 手机控制此屏幕",
-      "scanQr": "扫描手机二维码"
+      "scanQr": "扫描手机二维码",
+      "qrUnsupported": "此浏览器不支持二维码读取。请在下方粘贴链接。",
+      "cameraFailed": "无法打开摄像头。",
     },
     "sectionTitle": {
       "appearance": "外观设置",

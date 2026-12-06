@@ -47,6 +47,14 @@ export default {
       "tracksFailed": "تعذّر تحميل المقاطع.",
       "searchEmpty": "لا توجد ترنيمة.",
       "lyricMissing": "الكلمات غير متاحة لهذا المقطع.",
+      "dragReorder": "اسحب لإعادة الترتيب",
+      "addToPlaylist": "إضافة إلى قائمة التشغيل",
+      "suggestCorrection": "اقترح تصحيحًا لـ {name}",
+      "addedTo": "تمت إضافة \"{item}\" إلى \"{target}\"",
+      "addFailed": "تعذّر الإضافة إلى \"{target}\"",
+      "alreadyIn": "\"{item}\" موجودة بالفعل في \"{target}\"",
+      "fallbackCollection": "مجموعة",
+      "fallbackPlaylist": "قائمة التشغيل",
       "projectionFailed": "تعذّر فتح العرض على الشاشات المضبوطة."
     },
     "playlists": {

@@ -87,8 +87,8 @@ const { t } = useI18n()
       <button
         type="button"
         class="album-track-row__suggest-edit-btn"
-        :aria-label="`Sugerir correção em ${track.name}`"
-        :title="`Sugerir correção em ${track.name}`"
+        :aria-label="t('albums.messages.suggestCorrection', { name: track.name })"
+        :title="t('albums.messages.suggestCorrection', { name: track.name })"
         @click.stop="emit('suggestEdit')"
       >
         <i class="ti ti-pencil" aria-hidden="true" />

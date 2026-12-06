@@ -867,7 +867,7 @@ async function runAction(
                     <span
                       class="albums-view__playlist-track-drag"
                       aria-hidden="true"
-                      title="Arraste para reorganizar"
+                      :title="t('albums.messages.dragReorder')"
                     >
                       <i class="ti ti-grip-vertical" />
                     </span>

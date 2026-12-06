@@ -11,6 +11,8 @@ export default {
       palcoOff: 'Turn Stage Off',
       connected: 'Connected — the phone controls this screen',
       scanQr: 'Scan phone QR',
+      "qrUnsupported": "QR reader not supported in this browser. Paste the URL below.",
+      "cameraFailed": "Could not open the camera.",
     },
     sectionTitle: {
       appearance: 'Appearance Settings',

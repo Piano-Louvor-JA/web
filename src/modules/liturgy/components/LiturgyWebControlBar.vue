@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import {
   getPopupCount,
@@ -48,12 +49,14 @@ const seekRatio = computed(() => {
   return Math.min(1, Math.max(0, props.currentTime / props.duration))
 })
 
+const { t } = useI18n()
+
 const timeLabel = computed(
   () => `${formatTime(props.currentTime)} / ${formatTime(props.duration)}`,
 )
 
 const projectTitle = computed(() =>
-  props.projecting ? 'Retirar projeção' : 'Projetar nas telas',
+  props.projecting ? t('liturgy.actions.stopProjection') : t('liturgy.actions.projectToScreens'),
 )
 
 function formatTime(seconds: number): string {
@@ -276,8 +279,8 @@ onUnmounted(() => {
           v-if="mirrorHint"
           type="button"
           class="liturgy-web-control-bar__btn liturgy-web-control-bar__btn--mirror"
-          title="Espelhar navegação e scroll nas telas"
-          aria-label="Espelhar navegação e scroll nas telas"
+          :title="t('liturgy.actions.mirrorNavigation')"
+          :aria-label="t('liturgy.actions.mirrorNavigation')"
           @click="emit('startMirror')"
         >
           <i

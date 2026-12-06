@@ -11,7 +11,9 @@ export default {
       "palcoOn": "स्टेज चालू करें",
       "palcoOff": "स्टेज बंद करें",
       "connected": "कनेक्टेड — मोबाइल इस स्क्रीन को नियंत्रित करता है",
-      "scanQr": "मोबाइल का QR स्कैन करें"
+      "scanQr": "मोबाइल का QR स्कैन करें",
+      "qrUnsupported": "इस ब्राउज़र में QR रीडर समर्थित नहीं है। नीचे URL पेस्ट करें।",
+      "cameraFailed": "कैमरा नहीं खोल सका।",
     },
     "sectionTitle": {
       "appearance": "रूप सेटिंग",

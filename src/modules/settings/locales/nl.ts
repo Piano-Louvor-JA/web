@@ -11,6 +11,8 @@ export default {
       palcoOff: "Podium uitschakelen",
       connected: "Verbonden — de telefoon bedient dit scherm",
       scanQr: "QR van telefoon scannen",
+      "qrUnsupported": "QR-lezer wordt niet ondersteund in deze browser. Plak de URL hieronder.",
+      "cameraFailed": "Kon de camera niet openen.",
     },
     sectionTitle: {
       appearance: "Uiterlijk-instellingen",

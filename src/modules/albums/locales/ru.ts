@@ -47,6 +47,14 @@ export default {
       "tracksFailed": "Не удалось загрузить дорожки.",
       "searchEmpty": "Произведения не найдены.",
       "lyricMissing": "Слова для этой дорожки недоступны.",
+      "dragReorder": "Перетащите для сортировки",
+      "addToPlaylist": "Добавить в плейлист",
+      "suggestCorrection": "Предложить правку для {name}",
+      "addedTo": "«{item}» добавлена в «{target}»",
+      "addFailed": "Не удалось добавить в «{target}»",
+      "alreadyIn": "«{item}» уже есть в «{target}»",
+      "fallbackCollection": "коллекция",
+      "fallbackPlaylist": "плейлист",
       "projectionFailed": "Не удалось открыть проекцию на настроенных экранах."
     },
     "playlists": {

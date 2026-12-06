@@ -47,6 +47,14 @@ export default {
       "tracksFailed": "Не вдалося завантажити доріжки.",
       "searchEmpty": "Пісень не знайдено.",
       "lyricMissing": "Слова для цієї доріжки недоступні.",
+      "dragReorder": "Перетягніть, щоб змінити порядок",
+      "addToPlaylist": "Додати до плейлиста",
+      "suggestCorrection": "Запропонувати виправлення для {name}",
+      "addedTo": "«{item}» додано до «{target}»",
+      "addFailed": "Не вдалося додати до «{target}»",
+      "alreadyIn": "«{item}» вже є в «{target}»",
+      "fallbackCollection": "колекція",
+      "fallbackPlaylist": "плейлист",
       "projectionFailed": "Не вдалося відкрити проєкцію на налаштованих екранах."
     },
     "playlists": {

@@ -47,6 +47,14 @@ export default {
       "tracksFailed": "곡을 불러올 수 없습니다.",
       "searchEmpty": "곡을 찾을 수 없습니다.",
       "lyricMissing": "이 곡의 가사를 사용할 수 없습니다.",
+      "dragReorder": "드래그하여 재정렬",
+      "addToPlaylist": "재생목록에 추가",
+      "suggestCorrection": "{name} 수정 제안",
+      "addedTo": "\"{item}\"을(를) \"{target}\"에 추가했습니다",
+      "addFailed": "\"{target}\"에 추가하지 못했습니다",
+      "alreadyIn": "\"{item}\"이(가) 이미 \"{target}\"에 있습니다",
+      "fallbackCollection": "컬렉션",
+      "fallbackPlaylist": "재생목록",
       "projectionFailed": "설정된 화면에서 투영을 열 수 없습니다."
     },
     "playlists": {

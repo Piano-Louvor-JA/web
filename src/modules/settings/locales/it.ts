@@ -11,6 +11,8 @@ export default {
       palcoOff: "Spegni Palco",
       connected: "Connesso — il telefono controlla questo schermo",
       scanQr: "Scansiona QR del telefono",
+      "qrUnsupported": "Lettore QR non supportato in questo browser. Incolla l'URL qui sotto.",
+      "cameraFailed": "Impossibile aprire la fotocamera.",
     },
     sectionTitle: {
       appearance: "Impostazioni aspetto",

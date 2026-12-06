@@ -11,6 +11,8 @@ export default {
       palcoOff: "Wyłącz scenę",
       connected: "Połączono — telefon steruje tym ekranem",
       scanQr: "Zeskanuj kod QR telefonu",
+      "qrUnsupported": "Czytnik QR nie jest obsługiwany w tej przeglądarce. Wklej URL poniżej.",
+      "cameraFailed": "Nie udało się otworzyć kamery.",
     },
     sectionTitle: {
       appearance: "Ustawienia wyglądu",

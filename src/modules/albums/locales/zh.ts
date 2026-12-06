@@ -47,6 +47,14 @@ export default {
       "tracksFailed": "无法加载歌曲。",
       "searchEmpty": "未找到歌曲。",
       "lyricMissing": "此歌曲没有可用歌词。",
+      "dragReorder": "拖拽排序",
+      "addToPlaylist": "添加到播放列表",
+      "suggestCorrection": "为 {name} 建议修正",
+      "addedTo": "已将\"{item}\"添加到\"{target}\"",
+      "addFailed": "无法添加到\"{target}\"",
+      "alreadyIn": "\"{item}\"已在\"{target}\"中",
+      "fallbackCollection": "合集",
+      "fallbackPlaylist": "播放列表",
       "projectionFailed": "无法在配置的屏幕上打开投影。"
     },
     "playlists": {

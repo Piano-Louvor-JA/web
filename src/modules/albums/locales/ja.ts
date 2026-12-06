@@ -47,6 +47,14 @@ export default {
       "tracksFailed": "曲を読み込めませんでした。",
       "searchEmpty": "曲が見つかりません。",
       "lyricMissing": "この曲の歌詞は利用できません。",
+      "dragReorder": "ドラッグで並べ替え",
+      "addToPlaylist": "プレイリストに追加",
+      "suggestCorrection": "{name} の修正を提案",
+      "addedTo": "「{item}」を「{target}」に追加しました",
+      "addFailed": "「{target}」に追加できませんでした",
+      "alreadyIn": "「{item}」はすでに「{target}」にあります",
+      "fallbackCollection": "コレクション",
+      "fallbackPlaylist": "プレイリスト",
       "projectionFailed": "設定された画面で投影を開けませんでした。"
     },
     "playlists": {

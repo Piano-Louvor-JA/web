@@ -47,6 +47,14 @@ export default {
       "tracksFailed": "ट्रैक लोड करना संभव नहीं।",
       "searchEmpty": "कोई भजन नहीं मिला।",
       "lyricMissing": "इस ट्रैक के लिए बोल उपलब्ध नहीं।",
+      "dragReorder": "पुनर्व्यवस्थित करने के लिए खींचें",
+      "addToPlaylist": "प्लेलिस्ट में जोड़ें",
+      "suggestCorrection": "{name} के लिए सुधार सुझाएँ",
+      "addedTo": "\"{item}\" को \"{target}\" में जोड़ा गया",
+      "addFailed": "\"{target}\" में जोड़ने में विफल",
+      "alreadyIn": "\"{item}\" पहले से \"{target}\" में है",
+      "fallbackCollection": "संग्रह",
+      "fallbackPlaylist": "प्लेलिस्ट",
       "projectionFailed": "कॉन्फ़िगर स्क्रीन पर प्रक्षेपण खोलना संभव नहीं।"
     },
     "playlists": {

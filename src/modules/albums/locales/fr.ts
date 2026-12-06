@@ -47,6 +47,14 @@ export default {
       "tracksFailed": "Impossible de charger les pistes.",
       "searchEmpty": "Aucun morceau trouvé.",
       "lyricMissing": "Paroles indisponibles pour cette piste.",
+      "dragReorder": "Glisser pour réorganiser",
+      "addToPlaylist": "Ajouter à la playlist",
+      "suggestCorrection": "Suggérer une correction pour {name}",
+      "addedTo": "« {item} » ajoutée à « {target} »",
+      "addFailed": "Impossible d'ajouter à « {target} »",
+      "alreadyIn": "« {item} » est déjà dans « {target} »",
+      "fallbackCollection": "collection",
+      "fallbackPlaylist": "playlist",
       "projectionFailed": "Impossible d'ouvrir la projection sur les écrans configurés."
     },
     "playlists": {

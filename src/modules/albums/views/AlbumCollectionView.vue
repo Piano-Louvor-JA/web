@@ -66,9 +66,9 @@ async function addToCustomCollection(collectionId: number) {
   playlistItem.value = null
   const target = customCollectionsForAdd.value.find((c) => c.id === collectionId)
   if (created) {
-    showPlaylistFeedback(`“${item.title}” adicionada a “${target?.name ?? 'coletânea'}”`)
+    showPlaylistFeedback(t('albums.messages.addedTo', { item: item.title, target: target?.name ?? t('albums.messages.fallbackCollection') }))
   } else {
-    showPlaylistFeedback(`Não foi possível adicionar a “${target?.name ?? 'coletânea'}”`)
+    showPlaylistFeedback(t('albums.messages.addFailed', { target: target?.name ?? t('albums.messages.fallbackCollection') }))
   }
 }
 
@@ -84,9 +84,9 @@ function addToPlaylist(id: string) {
   playlists.value = listPlaylists()
   playlistItem.value = null
   if (result?.added) {
-    showPlaylistFeedback(`“${item.title}” adicionada a “${target?.name ?? 'playlist'}”`)
+    showPlaylistFeedback(t('albums.messages.addedTo', { item: item.title, target: target?.name ?? t('albums.messages.fallbackPlaylist') }))
   } else {
-    showPlaylistFeedback(`“${item.title}” já está em “${target?.name ?? 'playlist'}”`)
+    showPlaylistFeedback(t('albums.messages.alreadyIn', { item: item.title, target: target?.name ?? t('albums.messages.fallbackPlaylist') }))
   }
 }
 const route = useRoute()
@@ -283,7 +283,7 @@ async function runAction(
         class="playlist-picker"
         role="dialog"
         aria-modal="true"
-        aria-label="Adicionar à playlist"
+        :aria-label="t('albums.messages.addToPlaylist')"
         @click.self="closePlaylistPicker"
         @keydown.esc="closePlaylistPicker"
       >
@@ -294,7 +294,7 @@ async function runAction(
                 <i class="ti ti-music" aria-hidden="true" />
               </span>
               <div class="playlist-picker__track-info">
-                <small>Adicionar à playlist</small>
+                <small>{{ t('albums.messages.addToPlaylist') }}</small>
                 <strong>{{ playlistItem.title }}</strong>
               </div>
             </div>

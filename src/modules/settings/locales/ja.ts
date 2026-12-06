@@ -11,7 +11,9 @@ export default {
       "palcoOn": "ステージをオン",
       "palcoOff": "ステージをオフ",
       "connected": "接続済み — スマホがこの画面を操作",
-      "scanQr": "スマホの QR をスキャン"
+      "scanQr": "スマホの QR をスキャン",
+      "qrUnsupported": "このブラウザはQRリーダーに対応していません。下のURLを貼り付けてください。",
+      "cameraFailed": "カメラを開けませんでした。",
     },
     "sectionTitle": {
       "appearance": "外観の設定",
