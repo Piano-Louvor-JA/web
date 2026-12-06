@@ -48,12 +48,15 @@ test('mantém título e controles juntos e só quebra a busca quando falta espa�
   await expect(header.getByRole('heading')).toHaveText('Cântico dos Cânticos 1')
   await page.evaluate(() => document.fonts.ready)
 
-  for (const width of [1600, 600, 320]) {
+  for (const width of [1600, 961, 600, 320]) {
     await page.setViewportSize({ width, height: 900 })
     await header.screenshot({ path: test.info().outputPath(`cabecalho-${width}.png`) })
     const layout = await header.evaluate(element => {
-      const title = element.querySelector('h2')!.getBoundingClientRect()
-      const search = element.querySelector('input')!.getBoundingClientRect()
+      const heading = element.querySelector('h2')
+      const input = element.querySelector('input')
+      if (!heading || !input) throw new Error('Título ou busca ausente no cabeçalho')
+      const title = heading.getBoundingClientRect()
+      const search = input.getBoundingClientRect()
       const buttons = Array.from(element.querySelectorAll('button'))
         .map(button => button.getBoundingClientRect())
         .filter(rect => rect.width > 0)
@@ -61,6 +64,7 @@ test('mantém título e controles juntos e só quebra a busca quando falta espa�
       return {
         aligned: buttons.every(rect => rect.top <= center && rect.bottom >= center && rect.left >= title.right),
         buttonCount: buttons.length,
+        titleClipped: heading.scrollWidth > heading.clientWidth,
         searchBelow: search.top >= title.bottom,
         overflow: element.scrollWidth > element.clientWidth,
       }
@@ -68,7 +72,8 @@ test('mantém título e controles juntos e só quebra a busca quando falta espa�
     expect.soft(layout, `cabeçalho a ${width}px`).toEqual({
       aligned: true,
       buttonCount: width > 768 ? 4 : 3,
-      searchBelow: width === 320,
+      titleClipped: false,
+      searchBelow: width === 320 || width === 961,
       overflow: false,
     })
   }
