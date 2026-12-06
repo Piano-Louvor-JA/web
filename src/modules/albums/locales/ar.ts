@@ -40,6 +40,10 @@ export default {
     },
     "messages": {
       "catalogEmpty": "لا توجد مجموعة في الفهرس المحلي.",
+    conviteTitulo: 'الكتالوج قيد الإنشاء',
+    conviteCatalogo: 'الكتالوج الموسيقي غير متوفر بلغتك بعد. انضم إلى المجتمع وساعد في بناء كتالوج LouvorJA بلغتك.',
+    conviteHint: 'المعاينة تعرض الكتالوج بالبرتغالية — قريباً بلغتك، بمساعدتك.',
+    conviteVerPt: 'عرض بالبرتغالية',
       "catalogFailed": "تعذّر تحميل فهرس الألبومات.",
       "catalogSearchEmpty": "لا توجد مجموعة لهذا البحث.",
       "collectionMissing": "المجموعة غير موجودة.",

@@ -39,6 +39,10 @@ export default {
     },
     messages: {
       catalogEmpty: "Nie znaleziono kolekcji w lokalnym katalogu.",
+    conviteTitulo: 'Katalog w przygotowaniu',
+    conviteCatalogo: 'Katalog muzyczny nie jest jeszcze dostępny w Twoim języku. Dołącz do społeczności i pomóż budować katalog LouvorJA w Twoim języku.',
+    conviteHint: 'Podgląd powyżej pokazuje katalog w języku portugalskim — wkrótce w Twoim języku, z Twoją pomocą.',
+    conviteVerPt: 'Zobacz po portugalsku',
       catalogFailed: "Nie można załadować katalogu albumów.",
       catalogSearchEmpty: "Nie znaleziono kolekcji dla tego wyszukiwania.",
       collectionMissing: "Nie znaleziono kolekcji.",

@@ -40,6 +40,10 @@ export default {
     },
     "messages": {
       "catalogEmpty": "Aucune collection trouvée dans le catalogue local.",
+    conviteTitulo: 'Catalogue en construction',
+    conviteCatalogo: 'Le catalogue musical n\'est pas encore disponible dans votre langue. Rejoignez la communauté et aidez à construire le catalogue LouvorJA dans votre langue.',
+    conviteHint: 'L\'aperçu montre le catalogue en portugais — bientôt dans votre langue, avec votre aide.',
+    conviteVerPt: 'Voir en portugais',
       "catalogFailed": "Impossible de charger le catalogue d'albums.",
       "catalogSearchEmpty": "Aucune collection trouvée pour cette recherche.",
       "collectionMissing": "Collection introuvable.",

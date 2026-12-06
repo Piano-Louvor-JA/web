@@ -39,6 +39,10 @@ export default {
     },
     messages: {
       catalogEmpty: 'No se encontró ninguna colección en el catálogo local.',
+    conviteTitulo: 'Catálogo en construcción',
+    conviteCatalogo: 'El catálogo musical aún no está disponible en tu idioma. Únete a la comunidad y ayuda a formar el catálogo de LouvorJA en tu propio idioma.',
+    conviteHint: 'La vista previa muestra el catálogo en portugués — pronto en tu idioma, con tu ayuda.',
+    conviteVerPt: 'Ver en portugués',
       catalogFailed: 'No se pudo cargar el catálogo de álbumes.',
       catalogSearchEmpty: 'No se encontró ninguna colección para esta búsqueda.',
       collectionMissing: 'Colección no encontrada.',

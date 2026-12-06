@@ -40,6 +40,10 @@ export default {
     },
     "messages": {
       "catalogEmpty": "Yerel katalogda derleme bulunamadı.",
+    conviteTitulo: 'Katalog yapım aşamasında',
+    conviteCatalogo: 'Müzik kataloğu dilinizde henüz mevcut değil. Topluluğa katılın ve LouvorJA kataloğunun kendi dilinizde oluşmasına yardımcı olun.',
+    conviteHint: 'Önizleme Portekizce kataloğu gösteriyor — yardımınızla yakında dilinizde.',
+    conviteVerPt: 'Portekizce görüntüle',
       "catalogFailed": "Albüm kataloğu yüklenemedi.",
       "catalogSearchEmpty": "Bu arama için derleme bulunamadı.",
       "collectionMissing": "Derleme bulunamadı.",

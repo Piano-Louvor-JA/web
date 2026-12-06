@@ -39,6 +39,10 @@ export default {
     },
     messages: {
       catalogEmpty: "Geen collectie gevonden in de lokale catalogus.",
+    conviteTitulo: 'Catalogus in opbouw',
+    conviteCatalogo: 'De muziekcatalogus is nog niet beschikbaar in jouw taal. Sluit je aan bij de community en help de LouvorJA-catalogus in jouw taal op te bouwen.',
+    conviteHint: 'De preview hierboven toont de catalogus in het Portugees — binnenkort in jouw taal, met jouw hulp.',
+    conviteVerPt: 'Bekijk in het Portugees',
       catalogFailed: "De albumcatalogus kon niet worden geladen.",
       catalogSearchEmpty: "Geen collectie gevonden voor deze zoekopdracht.",
       collectionMissing: "Collectie niet gevonden.",

@@ -40,6 +40,10 @@ export default {
     },
     "messages": {
       "catalogEmpty": "本地目录中未找到歌单。",
+    conviteTitulo: '目录建设中',
+    conviteCatalogo: '音乐目录尚不支持您的语言。欢迎加入社区，帮助构建您语言的 LouvorJA 目录。',
+    conviteHint: '上方预览为葡萄牙语目录 — 有了您的帮助，很快会支持您的语言。',
+    conviteVerPt: '以葡萄牙语查看',
       "catalogFailed": "无法加载专辑目录。",
       "catalogSearchEmpty": "未找到符合搜索的歌单。",
       "collectionMissing": "未找到歌单。",

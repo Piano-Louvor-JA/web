@@ -39,6 +39,10 @@ export default {
     },
     messages: {
       catalogEmpty: 'No collection found in the local catalog.',
+    conviteTitulo: 'Catalog under construction',
+    conviteCatalogo: 'The music catalog is not yet available in your language. Join the community and help build the LouvorJA catalog in your own language.',
+    conviteHint: 'The preview above shows the Portuguese catalog — soon in your language, with your help.',
+    conviteVerPt: 'View in Portuguese',
       catalogFailed: 'Could not load the album catalog.',
       catalogSearchEmpty: 'No collection found for this search.',
       collectionMissing: 'Collection not found.',

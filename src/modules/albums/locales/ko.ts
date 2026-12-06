@@ -40,6 +40,10 @@ export default {
     },
     "messages": {
       "catalogEmpty": "로컬 카탈로그에서 컬렉션을 찾을 수 없습니다.",
+    conviteTitulo: '카탈로그 준비 중',
+    conviteCatalogo: '음악 카탈로그가 아직 사용자의 언어로 제공되지 않습니다. 커뮤니티에 참여하여 이 언어로 LouvorJA 카탈로그를 만드는 데 도움을 주세요.',
+    conviteHint: '위 미리보기는 포르투갈어 카탈로그입니다. 도움으로 곧 당신의 언어로도.',
+    conviteVerPt: '포르투갈어로 보기',
       "catalogFailed": "앨범 카탈로그를 불러올 수 없습니다.",
       "catalogSearchEmpty": "이 검색에는 컬렉션이 없습니다.",
       "collectionMissing": "컬렉션을 찾을 수 없습니다.",
