@@ -55,6 +55,9 @@ export default {
       "alreadyIn": "\"{item}\" पहले से \"{target}\" में है",
       "fallbackCollection": "संग्रह",
       "fallbackPlaylist": "प्लेलिस्ट",
+      "noPlaylists": "आपके पास अभी कोई प्लेलिस्ट नहीं है।<br>मीडिया सेंटर के प्लेलिस्ट अनुभाग में एक बनाएँ।",
+      "myCollections": "मेरे संग्रह",
+      "addToPlaylistNamed": "{name} को प्लेलिस्ट में जोड़ें",
       "projectionFailed": "कॉन्फ़िगर स्क्रीन पर प्रक्षेपण खोलना संभव नहीं।"
     },
     "playlists": {

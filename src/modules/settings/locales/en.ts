@@ -106,6 +106,9 @@ export default {
     stage: {
       title: 'Customize Stage',
       scopeGlobal: 'Default (global)',
+      "sampleBible": "For God so loved the world",
+      "sampleHymn": "Our sun\nCame to shine",
+      "sampleFooter": "John 3:16 — KJV",
       scope: {
         hymns: 'Hymns',
         bible: 'Bible',

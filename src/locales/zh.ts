@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": '主导航',
     "home": "首页",
     "albums": "媒体中心",
     "liturgy": "崇拜程序",
@@ -56,7 +57,8 @@ export default {
     "decline": "我不接受",
     "scrollHint": "向下滚动阅读完整条款",
     "version": "版本",
-    "confirmTitle": "确定吗？",
+    fullTextA11y: '完整许可文本',
+          "confirmTitle": "确定吗？",
     "confirmMessage": "如果您不接受条款，将无法使用应用。确定要拒绝吗？",
     "confirmYes": "是的，拒绝",
     "confirmNo": "返回",

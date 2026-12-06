@@ -107,6 +107,9 @@ export default {
     "stage": {
       "title": "Sahneyi Özelleştir",
       "scopeGlobal": "Varsayılan (genel)",
+      "sampleBible": "Çünkü Tanrı dünyayı o kadar sevdi ki",
+      "sampleHymn": "Güneşimiz\nAydınlamaya geldi",
+      "sampleFooter": "Yuhanna 3:16 — KIT",
       "scope": {
         "hymns": "İlahiler",
         "bible": "İncil",

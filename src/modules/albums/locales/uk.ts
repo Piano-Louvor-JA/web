@@ -55,6 +55,9 @@ export default {
       "alreadyIn": "«{item}» вже є в «{target}»",
       "fallbackCollection": "колекція",
       "fallbackPlaylist": "плейлист",
+      "noPlaylists": "Ви ще не маєте плейлістів.<br>Створіть його в розділі «Плейлисти» Медіацентру.",
+      "myCollections": "Мої добірки",
+      "addToPlaylistNamed": "Додати {name} до плейліста",
       "projectionFailed": "Не вдалося відкрити проєкцію на налаштованих екранах."
     },
     "playlists": {

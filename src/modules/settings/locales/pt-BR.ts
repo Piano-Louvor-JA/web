@@ -106,6 +106,9 @@ export default {
     stage: {
       title: 'Personalizar Palco',
       scopeGlobal: 'Padrão (global)',
+      "sampleBible": "Porque Deus amou o mundo de tal maneira",
+      "sampleHymn": "O nosso sol\nVeio iluminar",
+      "sampleFooter": "João 3:16 — ARC",
       scope: {
         hymns: 'Hinos',
         bible: 'Bíblia',

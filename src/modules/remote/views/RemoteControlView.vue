@@ -187,7 +187,7 @@ async function startScanner() {
 		await new Promise<void>((resolve) =>
 			requestAnimationFrame(() => resolve()),
 		);
-		if (!scannerVideo.value) throw new Error("Câmera indisponível");
+		if (!scannerVideo.value) throw new Error(t("settings.remote.cameraFailed"));
 		scannerVideo.value.srcObject = scannerStream;
 		await scannerVideo.value.play();
 		const Detector = (

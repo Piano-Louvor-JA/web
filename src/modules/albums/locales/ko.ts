@@ -55,6 +55,9 @@ export default {
       "alreadyIn": "\"{item}\"이(가) 이미 \"{target}\"에 있습니다",
       "fallbackCollection": "컬렉션",
       "fallbackPlaylist": "재생목록",
+      "noPlaylists": "아직 재생목록이 없습니다.<br>미디어 센터의 재생목록 섹션에서 만드세요。",
+      "myCollections": "내 컬렉션",
+      "addToPlaylistNamed": "{name}을(를) 재생목록에 추가",
       "projectionFailed": "설정된 화면에서 투영을 열 수 없습니다."
     },
     "playlists": {

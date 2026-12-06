@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": '주 탐색',
     "home": "홈",
     "albums": "미디어 센터",
     "liturgy": "예배 순서",
@@ -56,7 +57,8 @@ export default {
     "decline": "동의하지 않습니다",
     "scrollHint": "아래로 스크롤하여 전문을 읽어주세요",
     "version": "버전",
-    "confirmTitle": "확실합니까?",
+    fullTextA11y: '전체 라이선스 텍스트',
+          "confirmTitle": "확실합니까?",
     "confirmMessage": "약관에 동의하지 않으면 앱을 사용할 수 없습니다. 정말 거절하시겠습니까?",
     "confirmYes": "예, 거절합니다",
     "confirmNo": "뒤로",

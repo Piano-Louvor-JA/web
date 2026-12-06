@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'Navigation principale',
     "home": "Accueil",
     "albums": "Centre multimédia",
     "liturgy": "Liturgie",
@@ -56,7 +57,8 @@ export default {
     "decline": "Je refuse",
     "scrollHint": "Faites défiler pour lire l'intégralité du contrat",
     "version": "Version",
-    "confirmTitle": "Êtes-vous sûr ?",
+    fullTextA11y: 'Texte complet de la licence',
+          "confirmTitle": "Êtes-vous sûr ?",
     "confirmMessage": "Si vous n'acceptez pas les termes, vous ne pourrez pas utiliser l'application. Voulez-vous vraiment refuser ?",
     "confirmYes": "Oui, refuser",
     "confirmNo": "Retour",

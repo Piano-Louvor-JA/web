@@ -54,6 +54,9 @@ export default {
       "alreadyIn": "“{item}” is already in “{target}”",
       "fallbackCollection": "collection",
       "fallbackPlaylist": "playlist",
+      "noPlaylists": "You have no playlists yet.<br>Create one in the Playlists section of the Media Hub.",
+      "myCollections": "My Collections",
+      "addToPlaylistNamed": "Add {name} to playlist",
       projectionFailed: 'Could not open projection on the configured screens.',
     },
     playlists: {

@@ -107,6 +107,9 @@ export default {
     "stage": {
       "title": "ステージをカスタマイズ",
       "scopeGlobal": "デフォルト（グローバル）",
+      "sampleBible": "神はそのひとり子をお与えになったほどに",
+      "sampleHymn": "私たちの太陽\n照らしに来た",
+      "sampleFooter": "ヨハネ 3:16",
       "scope": {
         "hymns": "賛美歌",
         "bible": "聖書",

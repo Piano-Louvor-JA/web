@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'メインナビゲーション',
     "home": "ホーム",
     "albums": "メディアセンター",
     "liturgy": "礼拝式",
@@ -56,7 +57,8 @@ export default {
     "decline": "同意しない",
     "scrollHint": "下にスクロールして全文を読んでください",
     "version": "バージョン",
-    "confirmTitle": "よろしいですか？",
+    fullTextA11y: 'ライセンス全文',
+          "confirmTitle": "よろしいですか？",
     "confirmMessage": "規約に同意しないとアプリを利用できません。本当に拒否しますか？",
     "confirmYes": "はい、拒否します",
     "confirmNo": "戻る",

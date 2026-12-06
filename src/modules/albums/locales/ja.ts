@@ -55,6 +55,9 @@ export default {
       "alreadyIn": "「{item}」はすでに「{target}」にあります",
       "fallbackCollection": "コレクション",
       "fallbackPlaylist": "プレイリスト",
+      "noPlaylists": "まだプレイリストがありません。<br>メディアセンターのプレイリスト セクションで作成してください。",
+      "myCollections": "マイコレクション",
+      "addToPlaylistNamed": "{name}をプレイリストに追加",
       "projectionFailed": "設定された画面で投影を開けませんでした。"
     },
     "playlists": {

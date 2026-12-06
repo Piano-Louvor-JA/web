@@ -107,6 +107,9 @@ export default {
     "stage": {
       "title": "Personnaliser la Scène",
       "scopeGlobal": "Par défaut (global)",
+      "sampleBible": "Car Dieu a tant aimé le monde",
+      "sampleHymn": "Notre soleil\nVenu éclairer",
+      "sampleFooter": "Jean 3:16 — LSG",
       "scope": {
         "hymns": "Cantiques",
         "bible": "Bible",

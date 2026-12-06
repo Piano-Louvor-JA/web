@@ -363,7 +363,7 @@ const effectiveConfig = computed(() => {
                               v-if="effectiveConfig.sabbathConfig.scheduleMode === 'start'"
                               class="countdown-view__sabbath-time-field"
                             >
-                              <span class="countdown-view__sabbath-time-label">Início</span>
+                              <span class="countdown-view__sabbath-time-label">{{ t('countdown.sabbathStart') }}</span>
                               <CountdownDurationInput
                                 :duration-ms="startTimeMs"
                                 :disabled="isRunning"
@@ -372,7 +372,7 @@ const effectiveConfig = computed(() => {
                                 @update:duration-ms="updateStartTimeMs"
                               />
                             </div><div class="countdown-view__sabbath-time-field">
-                              <span class="countdown-view__sabbath-time-label">Término</span>
+                              <span class="countdown-view__sabbath-time-label">{{ t('countdown.sabbathEnd') }}</span>
                               <CountdownDurationInput
                                 :duration-ms="endTimeMs"
                                 :disabled="isRunning"

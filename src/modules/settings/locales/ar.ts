@@ -107,6 +107,9 @@ export default {
     "stage": {
       "title": "تخصيص المسرح",
       "scopeGlobal": "الافتراضي (عام)",
+      "sampleBible": "لأن الله أحب العالم هكذا",
+      "sampleHymn": "شمسنا\nجاءت لتضيء",
+      "sampleFooter": "يوحنا 3:16",
       "scope": {
         "hymns": "الترانيم",
         "bible": "الكتاب المقدس",

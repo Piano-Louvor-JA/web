@@ -654,7 +654,7 @@ async function onImportFile(event: Event): Promise<void> {
     musics.value = await listCustomMusics(collectionId)
     loadAudioForMusic(uploadedAudio?.url ?? null)
   } catch (error) {
-    console.error('Falha ao importar .slja', error)
+    console.error(em('importFailed'), error)
     notify(em('invalidSlja'))
   } finally {
     loading.value = false
@@ -820,7 +820,7 @@ function scrollLyricPaneToActive(): void {
   }
 }
 
-/** Override manual: marcar estrofe no momento do play (botão "Marcar aqui") */
+/** Override manual: marcar estrofe no momento do play (botão em('markHere')) */
 const activeStanzaIndexOverride = ref<number | null>(null)
 
 function timeLabelOf(ms: number): string {
@@ -958,7 +958,7 @@ onMounted(async () => {
         type="button"
         class="editor__btn"
         :disabled="!hasSelection || lyrics.length === 0"
-        title="Exportar música atual como .slja"
+        :title="em('exportCurrent')"
         @click="onExportSlja"
       >
         <i
@@ -991,7 +991,7 @@ onMounted(async () => {
       <button
         type="button"
         class="editor__aside-toggle"
-        :title="asideCollapsed ? 'Mostrar coletâneas' : 'Ocultar coletâneas'"
+        ::title="asideCollapsed ? em('showCollections') : em('hideCollections')"
         @click="asideCollapsed = !asideCollapsed"
       >
         <i
@@ -1020,7 +1020,7 @@ onMounted(async () => {
             :style="selectedCollection.coverUrl
               ? { backgroundImage: `url(${customFileUrl(selectedCollection.coverUrl)})` }
               : undefined"
-            title="Alterar capa da coletânea"
+            :title="em('changeCollectionCover')"
             @click="coverInput?.click()"
           >
             <i
@@ -1033,7 +1033,7 @@ onMounted(async () => {
             v-if="selectedCollection.coverUrl"
             type="button"
             class="editor__btn editor__btn--danger editor__btn--icon"
-            title="Remover capa"
+            :title="em('removeCover')"
             @click="onRemoveCover"
           >
             <i
@@ -1046,7 +1046,7 @@ onMounted(async () => {
             type="file"
             accept="image/*"
             class="editor__file-input"
-            aria-label="Alterar capa da coletânea"
+            :aria-label="em('changeCollectionCover')"
             @change="onCoverFile"
           >
         </div>
@@ -1055,7 +1055,7 @@ onMounted(async () => {
             v-model="newCollectionName"
             type="text"
             class="editor__input"
-            placeholder="Nova coletânea…"
+            :placeholder="em('newCollectionPh')"
             @keyup.enter="onCreateCollection"
           >
           <button
@@ -1091,7 +1091,7 @@ onMounted(async () => {
           type="button"
           class="editor__btn editor__btn--danger"
           :disabled="saving"
-          title="Excluir coletânea selecionada"
+          :title="em('deleteSelectedCollection')"
           @click="onDeleteCollection"
         >
           <i
@@ -1116,7 +1116,7 @@ onMounted(async () => {
               v-model="newMusicName"
               type="text"
               class="editor__input"
-              placeholder="Nova música…"
+              :placeholder="em('newMusicPh')"
               @keyup.enter="onCreateMusic"
             >
             <button
@@ -1138,7 +1138,7 @@ onMounted(async () => {
               v-model="reuseSearch"
               type="text"
               class="editor__input"
-              placeholder="Reutilizar música existente…"
+              :placeholder="em('reuseMusicPh')"
               @input="onReuseSearchInput"
             >
             <ul
@@ -1153,9 +1153,7 @@ onMounted(async () => {
                   type="button"
                   class="editor__list-item editor__list-item--search"
                   :disabled="saving || music.isCurrent"
-                  :title="music.isCurrent
-                    ? 'Já está nesta coletânea'
-                    : `Copiar “${music.name}” (com letra e áudio) para esta coletânea`"
+                  :title="music.isCurrent ? em('alreadyInThisCollection') : t('media.editorMessages.copyToCollection', { name: music.name })"
                   @click="onReuseMusic(music)"
                 >
                   <i
@@ -1210,7 +1208,7 @@ onMounted(async () => {
                   type="button"
                   class="editor__list-item editor__list-item--search"
                   :disabled="saving"
-                  :title="`Adicionar “${result.name}” à coletânea`"
+                  ::title="t('media.editorMessages.addToCollection', { name: result.name })"
                   @click="onAddOfficial(result.musicId, result.displayTitle || result.name)"
                 >
                   <i
@@ -1238,7 +1236,7 @@ onMounted(async () => {
                 <i
                   v-if="music.officialMusicId"
                   class="ti ti-book editor__official-badge"
-                  title="Hino oficial (gerenciado no catálogo)"
+                  :title="em('officialManaged')"
                   aria-hidden="true"
                 />
                 {{ music.name }}
@@ -1250,7 +1248,7 @@ onMounted(async () => {
             type="button"
             class="editor__btn editor__btn--danger"
             :disabled="saving"
-            title="Excluir música selecionada"
+            :title="em('deleteSelectedMusic')"
             @click="onDeleteMusic"
           >
             <i
@@ -1307,7 +1305,7 @@ onMounted(async () => {
                   class="ti ti-movie"
                   aria-hidden="true"
                 />
-                <span>Adicione a 1ª estrofe para ver o slide aqui</span>
+                <span>{{ em('firstVerseSlide') }}</span>
               </div>
 
               <p
@@ -1326,13 +1324,13 @@ onMounted(async () => {
             data-testid="edit-official-panel"
           >
             <h2>Sugerir correção — {{ musicName }}</h2>
-            <p>Edite somente letra e timing. Áudio, fundo, capa e metadados continuam oficiais.</p>
+            <p>{{ em('officialEditHint') }}</p>
             <div
               v-for="(stanza, index) in lyrics"
               :key="`official-${stanza.id ?? index}`"
               class="editor__stanza"
             >
-              <label>Timing <input v-model="stanza.time" type="time" class="editor__input editor__input--time" step="1"></label>
+              <label>{{ em('timing') }} <input v-model="stanza.time" type="time" class="editor__input editor__input--time" step="1"></label>
               <textarea
                 v-model="stanza.lyric"
                 :data-testid="`edit-official-lyric-${index}`"
@@ -1345,7 +1343,7 @@ onMounted(async () => {
               class="editor__btn editor__btn--save"
               data-testid="edit-official-save"
               @click="onSaveOfficialSuggestion"
-            >Salvar sugestão local</button>
+            >{{ em('saveLocalSuggestion') }}</button>
           </section>
 
           <!-- Estrofes na MESMA visão: tocar, marcar, adicionar — tudo junto -->
@@ -1375,7 +1373,7 @@ onMounted(async () => {
                   type="button"
                   class="editor__btn editor__btn--mark"
                   :disabled="saving || !isPlaying"
-                  title="Marcar o instante atual do áudio como timing desta estrofe"
+                  :title="em('markTimingTitle')"
                   @click="onMarkStanzaTime(index)"
                 >
                   <i
@@ -1400,7 +1398,7 @@ onMounted(async () => {
                   type="button"
                   class="editor__btn editor__btn--danger editor__btn--icon"
                   :disabled="saving"
-                  title="Excluir estrofe"
+                  :title="em('deleteVerse')"
                   @click="onDeleteStanza(index)"
                 >
                   <i
@@ -1413,7 +1411,7 @@ onMounted(async () => {
                 v-model="stanza.lyric"
                 class="editor__textarea"
                 rows="4"
-                placeholder="Letra da estrofe…"
+                :placeholder="em('lyricPh')"
                 @dblclick="onSeekToStanza(index)"
               />
               <div class="editor__stanza-media">
@@ -1470,11 +1468,11 @@ onMounted(async () => {
         class="editor__lyric-pane"
       >
         <div class="editor__lyric-pane-head">
-          <h2 class="editor__lyric-pane-title">Letra</h2>
+          <h2 class="editor__lyric-pane-title">{{ em('lyric') }}</h2>
           <button
             type="button"
             class="editor__lyric-pane-toggle"
-            title="Ocultar letra"
+            :title="em('hideLyric')"
             @click="lyricPaneOpen = false"
           >
             <i
@@ -1505,7 +1503,7 @@ onMounted(async () => {
         v-else-if="hasSelection"
         type="button"
         class="editor__lyric-pane-toggle editor__lyric-pane-toggle--floating"
-        title="Mostrar letra"
+        :title="em('showLyric')"
         @click="lyricPaneOpen = true"
       >
         <i

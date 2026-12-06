@@ -107,6 +107,9 @@ export default {
     "stage": {
       "title": "Настройка Сцены",
       "scopeGlobal": "По умолчанию (глобально)",
+      "sampleBible": "Ибо так возлюбил Бог мир",
+      "sampleHymn": "Наше солнце\nПришло светить",
+      "sampleFooter": "Иоанна 3:16 — СИНОД",
       "scope": {
         "hymns": "Гимны",
         "bible": "Библия",

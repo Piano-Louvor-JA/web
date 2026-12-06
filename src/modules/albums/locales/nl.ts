@@ -54,6 +54,9 @@ export default {
       "alreadyIn": "‘{item}’ staat al in ‘{target}’",
       "fallbackCollection": "collectie",
       "fallbackPlaylist": "playlist",
+      "noPlaylists": "Je hebt nog geen playlists.<br>Maak er een aan in het gedeelte Playlists van de Media Hub.",
+      "myCollections": "Mijn collecties",
+      "addToPlaylistNamed": "{name} toevoegen aan playlist",
       projectionFailed:
         "Projectie kon niet op de geconfigureerde schermen worden geopend.",
     },

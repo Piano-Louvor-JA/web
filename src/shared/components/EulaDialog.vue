@@ -82,7 +82,7 @@ function onConfirmCancel() {
       <div
         class="eula-dialog__text-area"
         role="region"
-        aria-label="Texto completo da licença"
+        :aria-label="t('eula.fullTextA11y')"
         tabindex="0"
         @scroll="onScroll"
       >

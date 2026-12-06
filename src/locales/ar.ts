@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'التنقل الرئيسي',
     "home": "الرئيسية",
     "albums": "مركز الوسائط",
     "liturgy": "الطقوس",
@@ -56,7 +57,8 @@ export default {
     "decline": "لا أوافق",
     "scrollHint": "مرّر للأسفل لقراءة الاتفاقية كاملة",
     "version": "الإصدار",
-    "confirmTitle": "هل أنت متأكد؟",
+    fullTextA11y: 'النص الكامل للترخيص',
+          "confirmTitle": "هل أنت متأكد؟",
     "confirmMessage": "إن لم توافق على الشروط فلن تستطيع استخدام التطبيق. هل تريد الرفض فعلًا؟",
     "confirmYes": "نعم، أرفض",
     "confirmNo": "رجوع",

@@ -111,6 +111,9 @@ export default {
     stage: {
       title: "Podium aanpassen",
       scopeGlobal: "Standaard (globaal)",
+      "sampleBible": "Want God de wereld zo liefhad",
+      "sampleHymn": "Onze zon\nKwam verlichten",
+      "sampleFooter": "Johannes 3:16 — NBG",
       scope: {
         hymns: "Liederen",
         bible: "Bijbel",

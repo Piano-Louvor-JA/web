@@ -25,6 +25,7 @@ export default {
     },
   },
   nav: {
+    main: 'Main navigation',
       home: 'Home',
       albums: 'Media Center',
       liturgy: 'Liturgy',
@@ -55,7 +56,8 @@ export default {
     decline: 'I do not accept',
     scrollHint: 'Scroll down to read the entire terms',
     version: 'Version',
-    confirmTitle: 'Are you sure?',
+    fullTextA11y: 'Full license text',
+          confirmTitle: 'Are you sure?',
     confirmMessage: 'If you do not accept the terms, you will not be able to use the application.',
     confirmYes: 'Yes, decline',
     confirmNo: 'Back',

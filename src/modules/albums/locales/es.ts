@@ -54,6 +54,9 @@ export default {
       "alreadyIn": "“{item}” ya está en “{target}”",
       "fallbackCollection": "colección",
       "fallbackPlaylist": "playlist",
+      "noPlaylists": "Aún no tienes playlists.<br>Crea una en la sección Playlists de la Central de Mídia.",
+      "myCollections": "Mis Colecciones",
+      "addToPlaylistNamed": "Añadir {name} a la playlist",
       projectionFailed: 'No se pudo abrir la proyección en las pantallas configuradas.',
     },
     playlists: {

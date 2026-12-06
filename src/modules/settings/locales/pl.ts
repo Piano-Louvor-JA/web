@@ -110,6 +110,9 @@ export default {
     stage: {
       title: "Dostosuj scenę",
       scopeGlobal: "Domyślne (globalne)",
+      "sampleBible": "Albowiem Bóg tak umiłował świat",
+      "sampleHymn": "Nasze słońce\nPrzyszło świecić",
+      "sampleFooter": "Jana 3:16 — BW",
       scope: {
         hymns: "Hymny",
         bible: "Biblia",

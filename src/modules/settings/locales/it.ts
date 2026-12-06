@@ -111,6 +111,9 @@ export default {
     stage: {
       title: "Personalizza Palco",
       scopeGlobal: "Predefinito (globale)",
+      "sampleBible": "Perché Dio ha amato il mondo in questo modo",
+      "sampleHymn": "Il nostro sole\nÈ venuto a illuminare",
+      "sampleFooter": "Giovanni 3:16 — CEI",
       scope: {
         hymns: "Inni",
         bible: "Bibbia",

@@ -107,6 +107,9 @@ export default {
     "stage": {
       "title": "Налаштування Сцени",
       "scopeGlobal": "Типово (глобально)",
+      "sampleBible": "Бо так полюбив Бог світ",
+      "sampleHymn": "Наше сонце\nПрийшло сяяти",
+      "sampleFooter": "Івана 3:16 — УКР",
       "scope": {
         "hymns": "Гімни",
         "bible": "Біблія",

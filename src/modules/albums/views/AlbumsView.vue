@@ -1354,10 +1354,10 @@ async function runAction(
         class="albums-view__playlist-picker"
         role="dialog"
         aria-modal="true"
-        aria-label="Adicionar à playlist"
+        :aria-label="t('albums.messages.addToPlaylist')"
       >
         <header>
-          <h3>Adicionar à playlist</h3>
+          <h3>{{ t('albums.messages.addToPlaylist') }}</h3>
           <button
             type="button"
             :aria-label="t('albums.playlists.close')"

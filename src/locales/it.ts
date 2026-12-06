@@ -25,6 +25,7 @@ export default {
     },
   },
   nav: {
+    main: 'Navigazione principale',
     home: "Home",
     albums: "Centro multimediale",
     liturgy: "Liturgia",
@@ -56,7 +57,8 @@ export default {
     decline: "Non accetto",
     scrollHint: "Scorri verso il basso per leggere l'intero testo",
     version: "Versione",
-    confirmTitle: "Sei sicuro?",
+    fullTextA11y: 'Testo completo della licenza',
+          confirmTitle: "Sei sicuro?",
     confirmMessage:
       "Se non accetti i termini, non potrai utilizzare l'applicazione.",
     confirmYes: "Sì, rifiuta",

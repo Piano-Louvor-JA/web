@@ -107,6 +107,9 @@ export default {
     "stage": {
       "title": "自定义舞台",
       "scopeGlobal": "默认（全局）",
+      "sampleBible": "神爱世人",
+      "sampleHymn": "我们的太阳\n来照亮",
+      "sampleFooter": "约翰福音 3:16",
       "scope": {
         "hymns": "赞美诗",
         "bible": "圣经",

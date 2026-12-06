@@ -55,6 +55,9 @@ export default {
       "alreadyIn": "\"{item}\" موجودة بالفعل في \"{target}\"",
       "fallbackCollection": "مجموعة",
       "fallbackPlaylist": "قائمة التشغيل",
+      "noPlaylists": "لا توجد قوائم تشغيل بعد.<br>أنشئ واحدة في قسم قوائم التشغيل بمركز الوسائط.",
+      "myCollections": "مجموعاتي",
+      "addToPlaylistNamed": "إضافة {name} إلى قائمة التشغيل",
       "projectionFailed": "تعذّر فتح العرض على الشاشات المضبوطة."
     },
     "playlists": {

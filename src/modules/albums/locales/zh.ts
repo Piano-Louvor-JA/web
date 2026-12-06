@@ -55,6 +55,9 @@ export default {
       "alreadyIn": "\"{item}\"已在\"{target}\"中",
       "fallbackCollection": "合集",
       "fallbackPlaylist": "播放列表",
+      "noPlaylists": "还没有播放列表。<br>在媒体中心的播放列表部分创建一个。",
+      "myCollections": "我的收藏集",
+      "addToPlaylistNamed": "将 {name} 添加到播放列表",
       "projectionFailed": "无法在配置的屏幕上打开投影。"
     },
     "playlists": {

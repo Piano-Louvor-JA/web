@@ -25,6 +25,7 @@ export default {
     },
   },
   nav: {
+    main: 'Hoofdnavigatie',
     home: "Start",
     albums: "Mediacentrum",
     liturgy: "Liturgie",
@@ -56,7 +57,8 @@ export default {
     decline: "Ik accepteer niet",
     scrollHint: "Scroll naar beneden om alle voorwaarden te lezen",
     version: "Versie",
-    confirmTitle: "Weet u het zeker?",
+    fullTextA11y: 'Volledige licentietekst',
+          confirmTitle: "Weet u het zeker?",
     confirmMessage:
       "Als u de voorwaarden niet accepteert, kunt u de toepassing niet gebruiken.",
     confirmYes: "Ja, weigeren",

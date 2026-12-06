@@ -107,6 +107,9 @@ export default {
     "stage": {
       "title": "स्टेज निजीकृत करें",
       "scopeGlobal": "डिफ़ॉल्ट (वैश्विक)",
+      "sampleBible": "क्योंकि परमेश्वर ने जगत से ऐसा प्रेम रखा",
+      "sampleHymn": "हमारा सूरज\nप्रकाश लेने आया",
+      "sampleFooter": "यूहन्ना 3:16",
       "scope": {
         "hymns": "भजन",
         "bible": "बाइबल",

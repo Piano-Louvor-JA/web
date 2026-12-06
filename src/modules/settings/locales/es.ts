@@ -106,6 +106,9 @@ export default {
     stage: {
       title: 'Personalizar Escenario',
       scopeGlobal: 'Predeterminado (global)',
+      "sampleBible": "Porque de tal manera amó Dios al mundo",
+      "sampleHymn": "Nuestro sol\nVino a iluminar",
+      "sampleFooter": "Juan 3:16 — RVR",
       scope: {
         hymns: 'Himnos',
         bible: 'Biblia',

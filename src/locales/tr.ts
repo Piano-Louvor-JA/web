@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'Ana gezinme',
     "home": "Başlangıç",
     "albums": "Medya merkezi",
     "liturgy": "İbadet programı",
@@ -56,7 +57,8 @@ export default {
     "decline": "Kabul etmiyorum",
     "scrollHint": "Tüm sözleşmeyi okumak için aşağı kaydırın",
     "version": "Sürüm",
-    "confirmTitle": "Emin misiniz?",
+    fullTextA11y: 'Tüm lisans metni',
+          "confirmTitle": "Emin misiniz?",
     "confirmMessage": "Şartları kabul etmezseniz uygulamayı kullanamazsınız. Gerçekten reddetmek istiyor musunuz?",
     "confirmYes": "Evet, reddet",
     "confirmNo": "Geri",

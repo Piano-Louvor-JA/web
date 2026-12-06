@@ -55,6 +55,9 @@ export default {
       "alreadyIn": "“{item}” zaten “{target}” içinde",
       "fallbackCollection": "koleksiyon",
       "fallbackPlaylist": "çalma listesi",
+      "noPlaylists": "Henüz çalma listeniz yok.<br>Medya Merkezi’nin Çalma Listeleri bölümünde bir tane oluşturun.",
+      "myCollections": "Koleksiyonlarım",
+      "addToPlaylistNamed": "{name} şarkısını çalma listesine ekle",
       "projectionFailed": "Yapılandırılan ekranlarda projeksiyon açılamadı."
     },
     "playlists": {

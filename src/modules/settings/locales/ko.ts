@@ -107,6 +107,9 @@ export default {
     "stage": {
       "title": "스테이지 사용자 지정",
       "scopeGlobal": "기본값(전역)",
+      "sampleBible": "하나님이 세상을 이처럼 사랑하사",
+      "sampleHymn": "우리의 태양이\n비추러 왔다",
+      "sampleFooter": "요한복음 3:16",
       "scope": {
         "hymns": "찬송가",
         "bible": "성경",

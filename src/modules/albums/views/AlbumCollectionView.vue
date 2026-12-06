@@ -311,8 +311,7 @@ async function runAction(
           <div class="playlist-picker__body">
             <p v-if="playlists.length === 0" class="playlist-picker__empty">
               <i class="ti ti-music-plus" aria-hidden="true" />
-              Você ainda não tem playlists.<br>
-              Crie uma na seção Playlists da Central de Mídia.
+              <span v-html="t('albums.messages.noPlaylists')"></span>
             </p>
             <button
               v-for="playlist in playlists"
@@ -331,7 +330,7 @@ async function runAction(
               v-if="customCollectionsForAdd.length > 0"
               class="playlist-picker__section"
             >
-              <small class="playlist-picker__section-title">Minhas Coletâneas</small>
+              <small class="playlist-picker__section-title">{{ t('albums.messages.myCollections') }}</small>
               <button
                 v-for="collection in customCollectionsForAdd"
                 :key="`custom-${collection.id}`"
