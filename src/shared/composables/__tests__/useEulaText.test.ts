@@ -55,10 +55,22 @@ describe('useEulaText: composable reativo', () => {
   it('expõe availableLocales com os EULAs carregados', async () => {
     // Import dinâmico para garantir glob resolvido no ambiente de teste.
     const { createI18n } = await import('vue-i18n')
+    const { defineComponent, h } = await import('vue')
+    const { mount } = await import('@vue/test-utils')
     const i18n = createI18n({ legacy: false, locale: 'ru' })
-    // @ts-expect-error contexto sem provider — validamos só a API pura.
-    expect(() => useEulaText).not.toThrow()
-    void i18n
+    let available: string[] = []
+    const Probe = defineComponent({
+      setup() {
+        const { eulaText, availableLocales } = useEulaText()
+        available = availableLocales.value
+        return () => h('div', eulaText.value)
+      },
+    })
+    const w = mount(Probe, { global: { plugins: [i18n] } })
+    expect(w.text()).toContain('Лицензионное соглашение')
+    w.unmount()
+    expect(available).toContain('ru')
+    expect(available).toContain('en')
   })
 })
 

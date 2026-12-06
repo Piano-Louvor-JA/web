@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import { createI18n } from 'vue-i18n';
+import mediaPtBR from '@modules/media/locales/pt-BR';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import { createPinia } from 'pinia';
 
@@ -77,7 +78,7 @@ const i18n = createI18n({
   messages: {
     'pt-BR': {
       common: { save: 'Salvar', cancel: 'Cancelar' },
-      media: { editor: { officialHymn: 'H', suggestFix: 'S', markTiming: 'm', removeAudio: 'r', lyricPlaceholder: 'l', deleteStanza: 'd' } },
+      media: { ...mediaPtBR.media, editor: { officialHymn: 'H', suggestFix: 'S', markTiming: 'm', removeAudio: 'r', lyricPlaceholder: 'l', deleteStanza: 'd' } },
       community: { title: 'C' },
     },
   },
@@ -130,7 +131,10 @@ describe('MediaEditorView (web) — editar música oficial como sugestão (RF-01
     const slides = JSON.parse(edit!.lyrics ?? '[]') as Array<{ lyric?: string }>;
     expect(slides[0]?.lyric).toBe('Estrofe corrigida A');
     expect(slides[1]?.lyric).toBe('Estrofe original B');
-    expect(w.text()).toContain('salva localmente');
+    // i18n: texto vem da chave media.editorMessages.savedLocal (locale pt-BR do mount)
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const savedLocalMsg = (await import('../../media/locales/pt-BR')).default.media.editorMessages.savedLocal
+    expect(w.text()).toContain(savedLocalMsg);
   });
 
   it('B3 resolver prioriza edit local na reprodução (paridade desktop)', async () => {
