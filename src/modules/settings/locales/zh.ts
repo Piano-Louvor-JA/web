@@ -1,7 +1,14 @@
 // ZH locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "设置",
+
+  accentsLabels: {
+  apricot: '琥珀色',
+  orange: '橙色',
+  teal: '青色',
+  emerald: '绿色',
+  azure: '蔚蓝',
+  },    "title": "设置",
     "remote": {
       "title": "遥控",
       "hint": "连接手机应用（应用设置中的 Web Link），并在此输入二维码中显示的地址。",
@@ -286,5 +293,5 @@ export default {
       "syncInvalid": "无效或版本不兼容的 .louvorja 文件。",
       "syncCancelled": "操作已取消。"
     }
-  }
+  },
 }

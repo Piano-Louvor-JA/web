@@ -131,5 +131,12 @@ export default {
     noTitle: 'بدون عنوان',
     confirmDeleteCollection: 'حذف المجموعة "{name}" وجميع أغانيها؟',
     confirmDeleteMusic: 'حذف الأغنية "{name}"؟',
+
+    slidesLjaMissing: 'لم يتم العثور على \'slides.lja\' في ملف .slja',
+  },
+  operator: {
+    escapeTitle: 'إنهاء العرض؟',
+    escapeMessage: 'يوجد عرض نشط. هل تريد الإنهاء الآن؟',
+    escapeConfirm: 'إنهاء',
   },
 }

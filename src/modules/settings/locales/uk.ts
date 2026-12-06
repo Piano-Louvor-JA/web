@@ -1,7 +1,14 @@
 // UK locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "Налаштування",
+
+  accentsLabels: {
+  apricot: 'Бурштиновий',
+  orange: 'Помаранчевий',
+  teal: 'Бірюзовий',
+  emerald: 'Зелений',
+  azure: 'Лазуровий',
+  },    "title": "Налаштування",
     "remote": {
       "title": "Пульт керування",
       "hint": "Підключіть застосунок телефону (Web Link у Налаштуваннях застосунку) і введіть тут адресу з QR-коду.",
@@ -286,5 +293,5 @@ export default {
       "syncInvalid": "Неправильний файл .louvorja або несумісна версія.",
       "syncCancelled": "Операцію скасовано."
     }
-  }
+  },
 }

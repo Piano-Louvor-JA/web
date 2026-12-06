@@ -1,7 +1,14 @@
 // TR locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "Ayarlar",
+
+  accentsLabels: {
+  apricot: 'Amber',
+  orange: 'Turuncu',
+  teal: 'Turkuaz',
+  emerald: 'Yeşil',
+  azure: 'Gök mavisi',
+  },    "title": "Ayarlar",
     "remote": {
       "title": "Uzaktan Kumanda",
       "hint": "Telefon uygulamasını bağlayın (uygulamanın Ayarlar'ında Web Link) ve QR'da gösterilen adresi buraya girin.",
@@ -286,5 +293,5 @@ export default {
       "syncInvalid": "Geçersiz veya uyumsuz sürümlü .louvorja dosyası.",
       "syncCancelled": "İşlem iptal edildi."
     }
-  }
+  },
 }

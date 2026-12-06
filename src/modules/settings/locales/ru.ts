@@ -1,7 +1,14 @@
 // RU locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "Настройки",
+
+  accentsLabels: {
+  apricot: 'Янтарный',
+  orange: 'Оранжевый',
+  teal: 'Бирюзовый',
+  emerald: 'Зелёный',
+  azure: 'Лазурный',
+  },    "title": "Настройки",
     "remote": {
       "title": "Пульт управления",
       "hint": "Подключите приложение телефона (Web Link в Настройках приложения) и введите здесь адрес из QR-кода.",
@@ -286,5 +293,5 @@ export default {
       "syncInvalid": "Неверный файл .louvorja или несовместимая версия.",
       "syncCancelled": "Операция отменена."
     }
-  }
+  },
 }

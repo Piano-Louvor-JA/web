@@ -1,7 +1,14 @@
 // JA locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "設定",
+
+  accentsLabels: {
+  apricot: 'アンバー',
+  orange: 'オレンジ',
+  teal: 'ティール',
+  emerald: 'グリーン',
+  azure: 'アズール',
+  },    "title": "設定",
     "remote": {
       "title": "リモコン",
       "hint": "スマホアプリを接続し（アプリの設定の Web Link）、QR に表示されたアドレスをここに入力してください。",
@@ -286,5 +293,5 @@ export default {
       "syncInvalid": "無効または互換性のない .louvorja ファイルです。",
       "syncCancelled": "操作をキャンセルしました。"
     }
-  }
+  },
 }

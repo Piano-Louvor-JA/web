@@ -1,6 +1,13 @@
 export default {
   settings: {
-    title: "Impostazioni",
+
+  accentsLabels: {
+  apricot: 'Ambra',
+  orange: 'Arancione',
+  teal: 'Verde acqua',
+  emerald: 'Verde',
+  azure: 'Azzurro',
+  },    title: "Impostazioni",
     remote: {
       title: "Controllo remoto",
       hint: "Collega l'app del telefono (Collegamento web nelle Impostazioni dell'app) e inserisci qui l'indirizzo mostrato nel QR.",

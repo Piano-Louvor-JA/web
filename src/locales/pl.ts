@@ -136,5 +136,12 @@ export default {
     noTitle: 'Bez tytułu',
     confirmDeleteCollection: 'Usunąć kolekcję "{name}" i WSZYSTKIE jej pieśni?',
     confirmDeleteMusic: 'Usunąć pieśń "{name}"?',
+
+    slidesLjaMissing: 'Nie znaleziono \'slides.lja\' w pliku .slja',
+  },
+  operator: {
+    escapeTitle: 'Zakończyć projekcję?',
+    escapeMessage: 'Trwa projekcja. Zakończyć teraz?',
+    escapeConfirm: 'Zakończ',
   },
 };

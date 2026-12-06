@@ -131,5 +131,12 @@ export default {
     noTitle: 'शीर्षकहीन',
     confirmDeleteCollection: 'संग्रह "{name}" और उसके सभी गीत हटाएं?',
     confirmDeleteMusic: 'गीत "{name}" हटाएं?',
+
+    slidesLjaMissing: '.slja फ़ाइल में \'slides.lja\' नहीं मिला',
+  },
+  operator: {
+    escapeTitle: 'प्रोजेक्शन समाप्त करें?',
+    escapeMessage: 'एक प्रोजेक्शन सक्रिय है। अभी समाप्त करें?',
+    escapeConfirm: 'समाप्त करें',
   },
 }

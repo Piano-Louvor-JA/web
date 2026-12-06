@@ -1,7 +1,14 @@
 // KO locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "설정",
+
+  accentsLabels: {
+  apricot: '앰버',
+  orange: '오렌지',
+  teal: '틸',
+  emerald: '그린',
+  azure: '아주르',
+  },    "title": "설정",
     "remote": {
       "title": "리모컨",
       "hint": "휴대폰 앱을 연결하고(앱 설정의 Web Link) QR에 표시된 주소를 여기에 입력하세요.",
@@ -286,5 +293,5 @@ export default {
       "syncInvalid": "잘못되었거나 호환되지 않는 .louvorja 파일입니다.",
       "syncCancelled": "작업이 취소되었습니다."
     }
-  }
+  },
 }

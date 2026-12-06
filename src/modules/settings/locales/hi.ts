@@ -1,7 +1,14 @@
 // HI locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "सेटिंग्स",
+
+  accentsLabels: {
+  apricot: 'एम्बर',
+  orange: 'नारंगी',
+  teal: 'टील',
+  emerald: 'हरा',
+  azure: 'एज़्योर',
+  },    "title": "सेटिंग्स",
     "remote": {
       "title": "रिमोट नियंत्रण",
       "hint": "मोबाइल ऐप कनेक्ट करें (ऐप सेटिंग्स में Web Link) और QR पर दिखाया गया पता यहाँ दर्ज करें।",
@@ -286,5 +293,5 @@ export default {
       "syncInvalid": ".louvorja फ़ाइल अवैध या असंगत संस्करण की।",
       "syncCancelled": "ऑपरेशन रद्द हुआ।"
     }
-  }
+  },
 }

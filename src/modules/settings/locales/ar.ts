@@ -1,7 +1,14 @@
 // AR locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "الإعدادات",
+
+  accentsLabels: {
+  apricot: 'كهرماني',
+  orange: 'برتقالي',
+  teal: 'فيروزي',
+  emerald: 'أخضر',
+  azure: 'أزرق سماوي',
+  },    "title": "الإعدادات",
     "remote": {
       "title": "التحكم عن بعد",
       "hint": "وصّل تطبيق الهاتف (Web Link في إعدادات التطبيق) وأدخل هنا العنوان المعروض في رمز QR.",
@@ -286,5 +293,5 @@ export default {
       "syncInvalid": "ملف .louvorja غير صالح أو من إصدار غير متوافق.",
       "syncCancelled": "أُلغيت العملية."
     }
-  }
+  },
 }

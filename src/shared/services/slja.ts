@@ -123,7 +123,7 @@ export async function parseSlja(zipBuffer: ArrayBuffer): Promise<SljaArchive> {
   // 1. Ler slides.lja (INI do Delphi usa Windows-1252/Latin-1, não UTF-8)
   const iniBytes = zipResult['slides.lja']
   if (!iniBytes) {
-    throw new Error('slides.lja não encontrado no .slja')
+    throw new Error(i18n.global.t('fallbacks.slidesLjaMissing'))
   }
   const ini = new TextDecoder('windows-1252').decode(iniBytes)
 

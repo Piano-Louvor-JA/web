@@ -1,6 +1,13 @@
 export default {
   settings: {
-    title: "Ustawienia",
+
+  accentsLabels: {
+  apricot: 'Bursztynowy',
+  orange: 'Pomarańczowy',
+  teal: 'Morski',
+  emerald: 'Zielony',
+  azure: 'Lazur',
+  },    title: "Ustawienia",
     remote: {
       title: "Zdalne sterowanie",
       hint: "Połącz aplikację w telefonie (Łącze internetowe w Ustawieniach aplikacji) i wpisz tutaj adres widoczny w kodzie QR.",

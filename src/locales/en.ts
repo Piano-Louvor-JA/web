@@ -130,5 +130,12 @@ export default {
     noTitle: 'Untitled',
     confirmDeleteCollection: 'Delete collection "{name}" and ALL of its songs?',
     confirmDeleteMusic: 'Delete song "{name}"?',
+
+    slidesLjaMissing: '\'slides.lja\' not found inside the .slja file',
+  },
+  operator: {
+    escapeTitle: 'End projection?',
+    escapeMessage: 'There is an active projection. End it now?',
+    escapeConfirm: 'End',
   },
 }

@@ -131,5 +131,12 @@ export default {
     noTitle: 'Başlıksız',
     confirmDeleteCollection: '"{name}" derlemesini ve TÜM şarkılarını silmek istiyor musunuz?',
     confirmDeleteMusic: '"{name}" şarkısını silmek istiyor musunuz?',
+
+    slidesLjaMissing: '\'slides.lja\' .slja dosyasında bulunamadı',
+  },
+  operator: {
+    escapeTitle: 'Projeksiyon sonlandırılsın mı?',
+    escapeMessage: 'Aktif bir projeksiyon var. Şimdi sonlandırılsın mı?',
+    escapeConfirm: 'Sonlandır',
   },
 }

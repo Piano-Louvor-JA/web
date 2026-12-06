@@ -136,5 +136,12 @@ export default {
     noTitle: 'Zonder titel',
     confirmDeleteCollection: 'Collectie "{name}" en ALLE liedjes verwijderen?',
     confirmDeleteMusic: 'Liedje "{name}" verwijderen?',
+
+    slidesLjaMissing: '\'slides.lja\' niet gevonden in het .slja-bestand',
+  },
+  operator: {
+    escapeTitle: 'Projectie beëindigen?',
+    escapeMessage: 'Er is een actieve projectie. Nu beëindigen?',
+    escapeConfirm: 'Beëindigen',
   },
 };

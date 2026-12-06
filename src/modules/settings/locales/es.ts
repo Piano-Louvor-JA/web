@@ -1,6 +1,13 @@
 export default {
   settings: {
-    title: 'Configuraciones',
+
+  accentsLabels: {
+  apricot: 'Ámbar',
+  orange: 'Naranja',
+  teal: 'Verde azulado',
+  emerald: 'Verde',
+  azure: 'Azul',
+  },    title: 'Configuraciones',
     remote: {
       title: 'Control Remoto',
       hint: 'Conecta la app del celular (Enlace Web en Configuración de la app) e informa la dirección mostrada en el QR aquí.',

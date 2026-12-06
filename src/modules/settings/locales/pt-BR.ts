@@ -1,6 +1,13 @@
 export default {
   settings: {
-    title: 'Configurações',
+
+  accentsLabels: {
+  apricot: 'Âmbar',
+  orange: 'Laranja',
+  teal: 'Verde-água',
+  emerald: 'Verde',
+  azure: 'Azul',
+  },    title: 'Configurações',
     remote: {
       title: 'Controle Remoto',
       hint: 'Conecte o app do celular (Web Link nas Configurações do app) e informe o endereço exibido no QR aqui.',
@@ -287,6 +294,5 @@ export default {
       syncInvalid: 'Arquivo .louvorja inválido ou de versão incompatível.',
       syncCancelled: 'Operação cancelada.'
     }
-  }
+  },
 }
-

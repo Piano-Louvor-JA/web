@@ -131,5 +131,12 @@ export default {
     noTitle: 'Sans titre',
     confirmDeleteCollection: 'Supprimer la collection « {name} » et TOUTES ses chansons ?',
     confirmDeleteMusic: 'Supprimer la chanson « {name} » ?',
+
+    slidesLjaMissing: '\'slides.lja\' introuvable dans le fichier .slja',
+  },
+  operator: {
+    escapeTitle: 'Terminer la projection ?',
+    escapeMessage: 'Une projection est active. Terminer maintenant ?',
+    escapeConfirm: 'Terminer',
   },
 }

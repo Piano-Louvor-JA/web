@@ -1,6 +1,13 @@
 export default {
   settings: {
-    title: "Instellingen",
+
+  accentsLabels: {
+  apricot: 'Amber',
+  orange: 'Oranje',
+  teal: 'Blauwgroen',
+  emerald: 'Groen',
+  azure: 'Azure',
+  },    title: "Instellingen",
     remote: {
       title: "Afstandsbediening",
       hint: "Verbind de telefoonapp (Web Link in de appinstellingen) en voer hier het adres in dat in de QR wordt getoond.",

@@ -1,7 +1,14 @@
 // FR locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "Paramètres",
+
+  accentsLabels: {
+  apricot: 'Ambre',
+  orange: 'Orange',
+  teal: 'Sarcelle',
+  emerald: 'Vert',
+  azure: 'Azur',
+  },    "title": "Paramètres",
     "remote": {
       "title": "Télécommande",
       "hint": "Connectez l'application du téléphone (Web Link dans les Paramètres de l'application) et saisissez ici l'adresse affichée dans le QR.",
@@ -286,5 +293,5 @@ export default {
       "syncInvalid": "Fichier .louvorja invalide ou de version incompatible.",
       "syncCancelled": "Opération annulée."
     }
-  }
+  },
 }

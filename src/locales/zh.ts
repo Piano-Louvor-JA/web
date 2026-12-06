@@ -131,5 +131,12 @@ export default {
     noTitle: '无标题',
     confirmDeleteCollection: '删除合集 "{name}" 及其所有歌曲?',
     confirmDeleteMusic: '删除歌曲 "{name}"?',
+
+    slidesLjaMissing: '在 .slja 文件中找不到 \'slides.lja\'',
+  },
+  operator: {
+    escapeTitle: '结束投影?',
+    escapeMessage: '当前有正在进行的投影。现在结束?',
+    escapeConfirm: '结束',
   },
 }

@@ -131,5 +131,12 @@ export default {
     noTitle: '제목 없음',
     confirmDeleteCollection: '컬렉션 "{name}"과 모든 곡을 삭제할까요?',
     confirmDeleteMusic: '곡 "{name}"을(를) 삭제할까요?',
+
+    slidesLjaMissing: '.slja 파일에서 \'slides.lja\'를 찾을 수 없습니다',
+  },
+  operator: {
+    escapeTitle: '투영을 종료할까요?',
+    escapeMessage: '활성 투영이 있습니다. 지금 종료할까요?',
+    escapeConfirm: '종료',
   },
 }

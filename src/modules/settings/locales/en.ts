@@ -1,6 +1,13 @@
 export default {
   settings: {
-    title: 'Settings',
+
+  accentsLabels: {
+  apricot: 'Amber',
+  orange: 'Orange',
+  teal: 'Teal',
+  emerald: 'Green',
+  azure: 'Azure',
+  },    title: 'Settings',
     remote: {
       title: 'Remote Control',
       hint: 'Connect the phone app (Web Link in the app\'s Settings) and enter the address shown in the QR here.',
