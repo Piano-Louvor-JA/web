@@ -47,7 +47,8 @@ export async function resolveSlideImageUrl(
 ): Promise<string | null> {
   if (!catalogPath?.trim()) return null
   // web#174: capa local do .slja importado é blob: URL — usar na íntegra.
-  if (/^blob:/i.test(catalogPath)) return catalogPath
+  // web#284: background de estrofe local é data: URL (editor grava data URL) — idem.
+  if (/^(blob|data):/i.test(catalogPath)) return catalogPath
   return resolveRemoteFileUrl(catalogPath)
 }
 
