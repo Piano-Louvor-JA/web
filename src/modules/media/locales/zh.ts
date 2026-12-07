@@ -26,6 +26,14 @@ export default {
       "privateHint": "仅您自己可见此歌单。",
       "publicHint": "已提交审核；通过后将在网络中可见。"
     },
+    editor: {
+      "bgUpload": "上传背景图片",
+      "bgAllBtn": "在所有歌词句使用此图片",
+      "bgMultiBtn": "多张图片（每句一张）",
+      "bgSaved": "背景已保存",
+      "bgUploadFailed": "背景保存失败",
+      "bgMultiExcess": "已忽略 {n} 张图片 — 图片多于歌词句",
+    },
     "slja": {
       "uploadTitle": "将“{name}”上传到您的账户？",
       "uploadMessage": "文件只上传一次到您的账户（绝不重复）。如有需要，也可仅保存在此设备上。",

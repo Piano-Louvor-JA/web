@@ -234,7 +234,14 @@ export function createLocalLyric(
 
 export function updateLocalLyric(
 	lyricId: number,
-	patch: { lyric?: string; aux_lyric?: string; time?: string; order?: number },
+	patch: {
+		lyric?: string;
+		aux_lyric?: string;
+		time?: string;
+		order?: number;
+		/** Fundo remoto/data URL legado (null limpa). */
+		image_url?: string | null;
+	},
 ): boolean {
 	const db = loadDb();
 	for (const music of db.musics) {
@@ -244,6 +251,7 @@ export function updateLocalLyric(
 		if (patch.aux_lyric !== undefined) lyric.aux_lyric = patch.aux_lyric;
 		if (patch.time !== undefined) lyric.time = patch.time;
 		if (patch.order != null) lyric.order = patch.order;
+		if (patch.image_url !== undefined) lyric.image_url = patch.image_url;
 		music.lyrics.sort((a, b) => a.order - b.order);
 		saveDb(db);
 		return true;
