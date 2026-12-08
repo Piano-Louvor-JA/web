@@ -33,6 +33,8 @@ export default {
       "bgSaved": "배경 저장됨",
       "bgUploadFailed": "배경 저장 실패",
       "bgMultiExcess": "{n}개 이미지 무시됨 — 구절보다 이미지가 많음",
+      "bgLocal": "로컬 이미지",
+      "bgRemove": "배경 이미지 제거",
     },
     "slja": {
       "uploadTitle": "\"{name}\"을(를) 계정에 올리시겠습니까?",

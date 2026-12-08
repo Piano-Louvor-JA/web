@@ -38,6 +38,8 @@ export default {
       bgSaved: 'Sfondo salvato',
       bgUploadFailed: 'Errore nel salvare lo sfondo',
       bgMultiExcess: '{n} immagine(i) ignorata(e) — più immagini che frasi',
+      bgLocal: 'Immagine locale',
+      bgRemove: 'Rimuovi immagine di sfondo',
     },
     slja: {
       uploadTitle: 'Caricare "{name}" nel tuo account?',

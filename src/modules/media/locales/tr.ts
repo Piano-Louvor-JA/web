@@ -33,6 +33,8 @@ export default {
       "bgSaved": "Arka plan kaydedildi",
       "bgUploadFailed": "Arka plan kaydedilemedi",
       "bgMultiExcess": "{n} görsel yok sayıldı — cümleden fazla görsel",
+      "bgLocal": "Yerel görsel",
+      "bgRemove": "Arka plan görselini kaldır",
     },
     "slja": {
       "uploadTitle": "\"{name}\" hesabınıza yüklensin mi?",

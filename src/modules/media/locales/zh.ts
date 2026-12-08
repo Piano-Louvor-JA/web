@@ -33,6 +33,8 @@ export default {
       "bgSaved": "背景已保存",
       "bgUploadFailed": "背景保存失败",
       "bgMultiExcess": "已忽略 {n} 张图片 — 图片多于歌词句",
+      "bgLocal": "本地图片",
+      "bgRemove": "移除背景图片",
     },
     "slja": {
       "uploadTitle": "将“{name}”上传到您的账户？",

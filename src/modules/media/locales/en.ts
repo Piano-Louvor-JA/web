@@ -32,6 +32,8 @@ export default {
       bgSaved: 'Background saved',
       bgUploadFailed: 'Failed to save background',
       bgMultiExcess: '{n} image(s) ignored — more images than phrases',
+      bgLocal: 'Local image',
+      bgRemove: 'Remove background image',
     },
     slja: {
       uploadTitle: 'Upload "{name}" to your account?',

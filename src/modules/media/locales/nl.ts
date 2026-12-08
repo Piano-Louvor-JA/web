@@ -39,6 +39,8 @@ export default {
       bgSaved: 'Achtergrond opgeslagen',
       bgUploadFailed: 'Achtergrond opslaan mislukt',
       bgMultiExcess: '{n} afbeelding(en) genegeerd — meer afbeeldingen dan zinnen',
+      bgLocal: 'Lokale afbeelding',
+      bgRemove: 'Achtergrondafbeelding verwijderen',
     },
     slja: {
       uploadTitle: '"{name}" uploaden naar uw account?',
