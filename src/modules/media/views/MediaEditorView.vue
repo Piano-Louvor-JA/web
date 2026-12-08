@@ -426,6 +426,29 @@ function stanzaImageSrc(url: string): string {
   return customFileUrl(url)
 }
 
+/** BG interno (blob:/data:) — não é link útil pro usuário; o campo URL fica escondido. */
+function isLocalStanzaBg(url: string): boolean {
+  return /^(blob:|data:)/i.test(url)
+}
+
+/** Remove o background da estrofe (persiste: image_url local / id_file_image remoto). */
+async function onStanzaBgRemove(index: number): Promise<void> {
+  const stanza = lyrics.value[index]
+  if (!stanza || !stanza.imageUrl || saving.value) return
+  if (stanza.id == null) return
+  saving.value = true
+  try {
+    if (isLocalId(stanza.id)) {
+      updateLocalLyric(stanza.id, { image_url: null })
+    } else {
+      await updateCustomLyric(stanza.id, { id_file_image: null })
+    }
+    stanza.imageUrl = ''
+  } finally {
+    saving.value = false
+  }
+}
+
 /** Sobe/aplica 1 imagem às estrofes dadas. Retorna nº de estrofes OK. */
 async function applyStanzaBackground(stanzas: EditorLyric[], file: File): Promise<number> {
   const valid = stanzas.filter((s): s is EditorLyric & { id: number } => s.id != null)
@@ -1532,7 +1555,7 @@ onMounted(async () => {
                     class="ti ti-photo"
                   />
                 </div>
-                <label class="editor__bg-label">
+                <label v-if="!isLocalStanzaBg(stanza.imageUrl)" class="editor__bg-label">
                   Background (URL da imagem)
                   <input
                     v-model="stanza.imageUrl"
@@ -1541,6 +1564,26 @@ onMounted(async () => {
                     placeholder="https://…/imagem.jpg"
                   >
                 </label>
+                <span
+                  v-else
+                  class="editor__bg-local"
+                  data-testid="stanza-bg-local-badge"
+                >{{ t('media.editor.bgLocal') }}</span>
+                <button
+                  v-if="stanza.imageUrl"
+                  type="button"
+                  class="editor__btn editor__btn--icon"
+                  data-testid="stanza-bg-remove"
+                  :aria-label="t('media.editor.bgRemove')"
+                  :title="t('media.editor.bgRemove')"
+                  :disabled="saving"
+                  @click="onStanzaBgRemove(index)"
+                >
+                  <i
+                    class="ti ti-trash"
+                    aria-hidden="true"
+                  />
+                </button>
                 <button
                   type="button"
                   class="editor__btn editor__btn--icon"
@@ -2297,6 +2340,21 @@ onMounted(async () => {
   border-color: var(--ds-color-primary);
   box-shadow: 0 0 0 1px
     color-mix(in srgb, var(--ds-color-primary) 45%, transparent);
+}
+
+/* Badge no lugar do campo URL quando o bg é interno (blob:/data:) */
+.editor__bg-local {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px dashed var(--ds-color-outline, rgb(255 255 255 / 0.25));
+  border-radius: var(--ds-radius-sm, 8px 0 8px 0);
+  background: color-mix(in srgb, var(--ds-color-surface) 55%, transparent);
+  color: var(--ds-color-on-surface-variant, rgb(255 255 255 / 0.6));
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .editor__preview {

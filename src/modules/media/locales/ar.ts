@@ -33,6 +33,8 @@ export default {
       "bgSaved": "تم حفظ الخلفية",
       "bgUploadFailed": "فشل حفظ الخلفية",
       "bgMultiExcess": "تم تجاهل {n} صورة — صور أكثر من العبارات",
+      "bgLocal": "صورة محلية",
+      "bgRemove": "إزالة صورة الخلفية",
     },
     "slja": {
       "uploadTitle": "رفع \"{name}\" إلى حسابك؟",

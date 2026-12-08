@@ -90,6 +90,8 @@ const i18n = createI18n({
           bgSaved: 'Background salvo',
           bgUploadFailed: 'Falha ao salvar o background',
           bgMultiExcess: '{n} imagem(ns) ignorada(s) — mais imagens que frases',
+          bgLocal: 'Imagem local',
+          bgRemove: 'Remover imagem de fundo',
         },
         slja: {
           uploadDeclined: 'não subiu {name}',
@@ -126,6 +128,7 @@ type RawSetup = {
   onStanzaBgFile: (event: { target: { files: File[]; value: string } }) => Promise<void>
   onStanzaBgAllFile: (event: { target: { files: File[]; value: string } }) => Promise<void>
   onStanzaBgMultiFile: (event: { target: { files: File[]; value: string } }) => Promise<void>
+  onStanzaBgRemove: (index: number) => Promise<void>
 }
 
 function raw(w: Awaited<ReturnType<typeof mountEditor>>): RawSetup {
@@ -294,6 +297,47 @@ describe('RF-3 — cards compactos estáveis na rolagem', () => {
     const source = readFileSync('src/modules/media/views/MediaEditorView.vue', 'utf8')
     expect(source).toMatch(/\.editor__textarea[\s\S]*?resize:\s*none/)
     expect(source).toMatch(/\.editor__textarea[\s\S]*?max-height:/)
+    w.unmount()
+  })
+})
+
+describe('UX: link data:/blob: NÃO aparece pro usuário (badge + remover)', () => {
+  it('bg local (data:) esconde o campo URL e mostra badge', async () => {
+    const w = await mountEditor()
+    const s = raw(w)
+    s.selectedMusicId.value = -7
+    s.lyrics.value = [{ id: -3, lyric: 'V1', time: '00:01', imageUrl: 'data:image/webp;base64,QUJD' }]
+    await flushPromises()
+    expect(w.find('input[type="url"]').exists()).toBe(false)
+    const badge = w.find('[data-testid="stanza-bg-local-badge"]')
+    expect(badge.exists()).toBe(true)
+    expect(badge.text()).toContain('Imagem local')
+    w.unmount()
+  })
+
+  it('remover bg local: limpa image_url e a estrofe', async () => {
+    const w = await mountEditor()
+    const s = raw(w)
+    s.selectedMusicId.value = -7
+    s.lyrics.value = [{ id: -3, lyric: 'V1', time: '00:01', imageUrl: 'data:image/webp;base64,QUJD' }]
+    await flushPromises()
+    await s.onStanzaBgRemove(0)
+    await flushPromises()
+    expect(mocks.updateLocalLyric).toHaveBeenCalledWith(-3, { image_url: null })
+    expect(s.lyrics.value[0].imageUrl).toBe('')
+    w.unmount()
+  })
+
+  it('remover bg remoto: zera id_file_image e a estrofe', async () => {
+    const w = await mountEditor()
+    const s = raw(w)
+    s.selectedMusicId.value = 10
+    s.lyrics.value = [{ id: 5, lyric: 'V1', time: '00:01', imageUrl: '/files/bg.png' }]
+    await flushPromises()
+    await s.onStanzaBgRemove(0)
+    await flushPromises()
+    expect(mocks.updateCustomLyric).toHaveBeenCalledWith(5, { id_file_image: null })
+    expect(s.lyrics.value[0].imageUrl).toBe('')
     w.unmount()
   })
 })

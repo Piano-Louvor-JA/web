@@ -32,6 +32,8 @@ export default {
       bgSaved: 'Fondo guardado',
       bgUploadFailed: 'Error al guardar el fondo',
       bgMultiExcess: '{n} imagen(es) ignorada(s) — más imágenes que frases',
+      bgLocal: 'Imagen local',
+      bgRemove: 'Quitar imagen de fondo',
     },
     slja: {
       uploadTitle: '¿Subir "{name}" a tu cuenta?',

@@ -37,6 +37,8 @@ export default {
       bgSaved: 'Tło zapisane',
       bgUploadFailed: 'Nie udało się zapisać tła',
       bgMultiExcess: 'Zignorowano {n} obraz(ów) — więcej obrazów niż fraz',
+      bgLocal: 'Obraz lokalny',
+      bgRemove: 'Usuń obraz tła',
     },
     slja: {
       uploadTitle: 'Przesłać "{name}" na Twoje konto?',

@@ -33,6 +33,8 @@ export default {
       "bgSaved": "背景を保存しました",
       "bgUploadFailed": "背景の保存に失敗しました",
       "bgMultiExcess": "{n} 枚の画像を無視しました — フレーズより多い画像",
+      "bgLocal": "ローカル画像",
+      "bgRemove": "背景画像を削除",
     },
     "slja": {
       "uploadTitle": "「{name}」をアカウントに上げますか？",
