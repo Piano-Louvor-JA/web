@@ -26,6 +26,16 @@ export default {
       "privateHint": "이 컬렉션은 나만 볼 수 있습니다.",
       "publicHint": "심의에 제출되었습니다; 승인 후 네트워크에 표시됩니다."
     },
+    editor: {
+      "bgUpload": "배경 이미지 업로드",
+      "bgAllBtn": "이 이미지를 모든 구절에 사용",
+      "bgMultiBtn": "여러 이미지 (구절마다 하나)",
+      "bgSaved": "배경 저장됨",
+      "bgUploadFailed": "배경 저장 실패",
+      "bgMultiExcess": "{n}개 이미지 무시됨 — 구절보다 이미지가 많음",
+      "bgLocal": "로컬 이미지",
+      "bgRemove": "배경 이미지 제거",
+    },
     "slja": {
       "uploadTitle": "\"{name}\"을(를) 계정에 올리시겠습니까?",
       "uploadMessage": "파일은 계정에 한 번만 올라갑니다(중복 없음). 원하면 이 기기에만 저장됩니다.",
