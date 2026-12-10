@@ -276,6 +276,9 @@ export const useMediaStore = defineStore('media', () => {
       isCover: slide.isCover,
       slideIndex: slideIndex.value,
       slideCount: session.value.slides.length,
+      isRepeated: slide.isRepeated === true,
+      isPause: slide.isPause === true,
+      auxLyric: slide.auxLyric ?? '',
     }
   }
 
