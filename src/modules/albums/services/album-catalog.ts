@@ -42,8 +42,8 @@ const HYMNAL_COVER_PATHS: Record<string, string> = {
   hymnal_1996: 'covers/hinario_1996.jpeg'
 }
 
-async function readOrFetchCatalog<T>(filename: string): Promise<T | null> {
-  return readOrFetchCatalogJson<T>(filename)
+async function readOrFetchCatalog<T>(filename: string, strict404 = false): Promise<T | null> {
+  return readOrFetchCatalogJson<T>(filename, strict404)
 }
 
 async function resolveCoverUrl(urlImage: string | null | undefined): Promise<string | null> {
@@ -51,9 +51,9 @@ async function resolveCoverUrl(urlImage: string | null | undefined): Promise<str
   return resolveRemoteCoverUrl(urlImage)
 }
 
-async function buildHymnalCollections(): Promise<AlbumCollection[]> {
+async function buildHymnalCollections(langOverride?: string): Promise<AlbumCollection[]> {
   const collections: AlbumCollection[] = []
-  const lang = catalogMusicLang()
+  const lang = langOverride ?? catalogMusicLang()
 
   const hymnal = await readOrFetchCatalog<CatalogHymnalEntry[]>(`${lang}_hymnal`)
   if (Array.isArray(hymnal) && hymnal.length > 0) {
@@ -85,10 +85,12 @@ async function buildHymnalCollections(): Promise<AlbumCollection[]> {
 }
 
 /** Catálogo de hinários e coletâneas para navegação no módulo Álbuns. */
-export async function loadAlbumCategories(): Promise<AlbumCategory[]> {
+export async function loadAlbumCategories(opts?: {
+  previewLang?: string
+}): Promise<AlbumCategory[]> {
   const result: AlbumCategory[] = []
 
-  const hymnals = await buildHymnalCollections()
+  const hymnals = await buildHymnalCollections(opts?.previewLang)
   if (hymnals.length > 0) {
     result.push({
       id: 'hymnals',
@@ -97,7 +99,8 @@ export async function loadAlbumCategories(): Promise<AlbumCategory[]> {
     })
   }
 
-  const categories = await readOrFetchCatalog<CatalogCategory[]>(`${catalogMusicLang()}_categories`)
+  const lang = opts?.previewLang ?? catalogMusicLang()
+  const categories = await readOrFetchCatalog<CatalogCategory[]>(`${lang}_categories`, true)
   if (!Array.isArray(categories)) return result
 
   for (const category of categories) {

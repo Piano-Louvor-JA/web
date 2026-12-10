@@ -40,6 +40,11 @@ export default {
     },
     messages: {
       catalogEmpty: 'لا توجد مجموعة في الفهرس المحلي.',
+      conviteTitulo: 'الكتالوج قيد الإنشاء',
+      conviteCatalogo:
+        'الكتالوج الموسيقي غير متوفر بلغتك بعد. انضم إلى المجتمع وساعد في بناء كتالوج LouvorJA بلغتك.',
+      conviteHint: 'المعاينة تعرض الكتالوج بالبرتغالية — قريباً بلغتك، بمساعدتك.',
+      conviteVerPt: 'عرض بالبرتغالية',
       catalogFailed: 'تعذّر تحميل فهرس الألبومات.',
       catalogSearchEmpty: 'لا توجد مجموعة لهذا البحث.',
       collectionMissing: 'المجموعة غير موجودة.',
@@ -47,6 +52,17 @@ export default {
       tracksFailed: 'تعذّر تحميل المقاطع.',
       searchEmpty: 'لا توجد ترنيمة.',
       lyricMissing: 'الكلمات غير متاحة لهذا المقطع.',
+      dragReorder: 'اسحب لإعادة الترتيب',
+      addToPlaylist: 'إضافة إلى قائمة التشغيل',
+      suggestCorrection: 'اقترح تصحيحًا لـ {name}',
+      addedTo: 'تمت إضافة "{item}" إلى "{target}"',
+      addFailed: 'تعذّر الإضافة إلى "{target}"',
+      alreadyIn: '"{item}" موجودة بالفعل في "{target}"',
+      fallbackCollection: 'مجموعة',
+      fallbackPlaylist: 'قائمة التشغيل',
+      noPlaylists: 'لا توجد قوائم تشغيل بعد.<br>أنشئ واحدة في قسم قوائم التشغيل بمركز الوسائط.',
+      myCollections: 'مجموعاتي',
+      addToPlaylistNamed: 'إضافة {name} إلى قائمة التشغيل',
       projectionFailed: 'تعذّر فتح العرض على الشاشات المضبوطة.'
     },
     playlists: {

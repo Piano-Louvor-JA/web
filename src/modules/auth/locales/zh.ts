@@ -32,6 +32,23 @@ export default {
     deletePasswordHint: '输入您的密码以确认。',
     deleteGoogleHint: '您将通过 Google 账户确认。',
     deleteConfirm: '永久删除',
-    cancel: '取消'
+    cancel: '取消',
+    messages: {
+      welcome: '欢迎，{name}！',
+      loginFailed: '邮箱或密码不正确',
+      registerFailed: '无法创建账户（邮箱已存在？）',
+      sessionEnded: '会话已结束',
+      googleFailed: '无法通过 Google 登录',
+      tokenGenerated: '令牌已生成 — 请确认新密码',
+      resetTokenHint: '如果邮箱存在，客服持有重置令牌',
+      passwordChanged: '密码已修改！请使用新密码登录',
+      tokenInvalid: '令牌无效或已过期',
+      accountDeleted: '账户已删除',
+      wrongPassword: '密码错误',
+      passwordRequired: '输入密码以确认',
+      sessionExpired: '会话已过期 — 请重新登录以删除账户',
+      deleteFailed: '无法删除账户',
+      identityFailed: '无法验证您的身份'
+    }
   }
 }

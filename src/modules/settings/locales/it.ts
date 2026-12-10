@@ -1,5 +1,12 @@
 export default {
   settings: {
+    accentsLabels: {
+      apricot: 'Ambra',
+      orange: 'Arancione',
+      teal: 'Verde acqua',
+      emerald: 'Verde',
+      azure: 'Azzurro'
+    },
     title: 'Impostazioni',
     remote: {
       title: 'Controllo remoto',
@@ -10,7 +17,9 @@ export default {
       palcoOn: 'Accendi Palco',
       palcoOff: 'Spegni Palco',
       connected: 'Connesso — il telefono controlla questo schermo',
-      scanQr: 'Scansiona QR del telefono'
+      scanQr: 'Scansiona QR del telefono',
+      qrUnsupported: "Lettore QR non supportato in questo browser. Incolla l'URL qui sotto.",
+      cameraFailed: 'Impossibile aprire la fotocamera.'
     },
     sectionTitle: {
       appearance: 'Impostazioni aspetto',
@@ -106,6 +115,9 @@ export default {
     stage: {
       title: 'Personalizza Palco',
       scopeGlobal: 'Predefinito (globale)',
+      sampleBible: 'Perché Dio ha amato il mondo in questo modo',
+      sampleHymn: 'Il nostro sole\nÈ venuto a illuminare',
+      sampleFooter: 'Giovanni 3:16 — CEI',
       scope: {
         hymns: 'Inni',
         bible: 'Bibbia',
@@ -261,7 +273,7 @@ export default {
       webHint:
         "TV reali (ricevitore sul televisore). Richiede l'app desktop in esecuzione sulla stessa rete — essa effettua la trasmissione.",
       desktopConnected: 'Desktop connesso',
-      desktopOffline: 'Desktop offline',
+      desktopOffline: 'Desktop senza connessione',
       connectFirst:
         "Per vedere le TV: apri l'app desktop sulla stessa rete e collega questo browser in Controllo remoto (QR). Questa scheda comanda; il desktop trasmette.",
       senderStatus: 'Palco',

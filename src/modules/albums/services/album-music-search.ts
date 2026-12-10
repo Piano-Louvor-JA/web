@@ -143,21 +143,35 @@ function mergeHits(a: AlbumSearchHit, b: AlbumSearchHit): AlbumSearchHit {
   }
 }
 
-/** Idioma do catálogo de músicas conforme o locale do app (pt-BR→pt, es→es, en→pt fallback).
- * O locale é persistido em localStorage['user_data'].language (user-preferences). */
-export function catalogMusicLang(): 'pt' | 'es' {
+/** Idioma do catálogo de músicas conforme o locale do app (user_data.language).
+ * Idiomas sem catálogo (404 em {lang}_categories) viram convite — paridade APK #218.
+ * Override persistido (catalog_lang_override) vence: botão "ver em português". */
+const CATALOG_LANG_OVERRIDE_KEY = 'catalog_lang_override'
+
+export function catalogMusicLang(): string {
   try {
+    const override = localStorage.getItem(CATALOG_LANG_OVERRIDE_KEY)
+    if (override) return override
     const stored = localStorage.getItem('user_data')
     if (stored) {
       const prefs = JSON.parse(stored)
-      if (typeof prefs.language === 'string' && prefs.language.startsWith('es')) {
-        return 'es'
+      if (typeof prefs.language === 'string' && prefs.language.length >= 2) {
+        return prefs.language.slice(0, 2).toLowerCase()
       }
     }
   } catch {
     // localStorage indisponível — fallback pt
   }
   return 'pt'
+}
+
+/** Troca SÓ o idioma do catálogo (a UI permanece no locale escolhido). */
+export function setCatalogLanguage(lang: string): void {
+  try {
+    localStorage.setItem(CATALOG_LANG_OVERRIDE_KEY, lang)
+  } catch {
+    // localStorage indisponível — override não persiste nesta sessão
+  }
 }
 
 /** Carrega o índice global de músicas ({lang}_musics) no idioma selecionado. */

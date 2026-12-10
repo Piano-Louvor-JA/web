@@ -1,5 +1,12 @@
 export default {
   settings: {
+    accentsLabels: {
+      apricot: 'Amber',
+      orange: 'Orange',
+      teal: 'Teal',
+      emerald: 'Green',
+      azure: 'Azure'
+    },
     title: 'Settings',
     remote: {
       title: 'Remote Control',
@@ -10,7 +17,9 @@ export default {
       palcoOn: 'Turn Stage On',
       palcoOff: 'Turn Stage Off',
       connected: 'Connected — the phone controls this screen',
-      scanQr: 'Scan phone QR'
+      scanQr: 'Scan phone QR',
+      qrUnsupported: 'QR reader not supported in this browser. Paste the URL below.',
+      cameraFailed: 'Could not open the camera.'
     },
     sectionTitle: {
       appearance: 'Appearance Settings',
@@ -106,6 +115,9 @@ export default {
     stage: {
       title: 'Customize Stage',
       scopeGlobal: 'Default (global)',
+      sampleBible: 'For God so loved the world',
+      sampleHymn: 'Our sun\nCame to shine',
+      sampleFooter: 'John 3:16 — KJV',
       scope: {
         hymns: 'Hymns',
         bible: 'Bible',

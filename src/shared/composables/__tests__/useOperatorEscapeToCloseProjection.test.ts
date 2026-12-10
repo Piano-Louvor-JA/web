@@ -2,9 +2,11 @@
 import { mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick } from 'vue'
 
+import i18n from '@/plugins/i18n'
 import { appConfirm } from '../useAppConfirm'
 import { useOperatorEscapeToCloseProjection } from '../useOperatorEscapeToCloseProjection'
 
+i18n.global.locale.value = 'pt-BR'
 vi.mock('../useAppConfirm', () => ({ appConfirm: vi.fn() }))
 
 describe('useOperatorEscapeToCloseProjection', () => {

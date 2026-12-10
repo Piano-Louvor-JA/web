@@ -18,6 +18,9 @@ export default {
     sabbathScheduleHint: '종료 시간(필수)과 시작 시간(선택)을 설정하세요',
     endTime: '종료 시간',
     startTime: '시작 시간',
+
+    sabbathStart: '시작',
+    sabbathEnd: '종료',
     configSubtitle: '시간 형식, 소리 경고, 동작 모드',
     timeFormat: '시간 형식',
     timeFormatHint: '남은 시간 표시 방법 선택',

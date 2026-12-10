@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import {
   getPopupCount,
@@ -48,9 +49,13 @@ const seekRatio = computed(() => {
   return Math.min(1, Math.max(0, props.currentTime / props.duration))
 })
 
+const { t } = useI18n()
+
 const timeLabel = computed(() => `${formatTime(props.currentTime)} / ${formatTime(props.duration)}`)
 
-const projectTitle = computed(() => (props.projecting ? 'Retirar projeção' : 'Projetar nas telas'))
+const projectTitle = computed(() =>
+  props.projecting ? t('liturgy.actions.stopProjection') : t('liturgy.actions.projectToScreens')
+)
 
 function formatTime(seconds: number): string {
   const total = Math.max(0, Math.floor(seconds || 0))
@@ -124,11 +129,11 @@ onUnmounted(() => {
       v-if="panelOpen"
       class="liturgy-web-control-bar__panel"
       role="dialog"
-      aria-label="Selecionar telas"
+      :aria-label="t('liturgy.actions.selectScreens')"
       @click.stop
     >
       <p class="liturgy-web-control-bar__panel-title">
-        Selecionar telas
+        {{ t('liturgy.actions.selectScreens') }}
       </p>
       <p class="liturgy-web-control-bar__panel-hint">
         Marque os monitores onde o conteúdo deve ser projetado.
@@ -187,8 +192,8 @@ onUnmounted(() => {
           <button
             type="button"
             class="liturgy-web-control-bar__btn"
-            title="Avançar"
-            aria-label="Avançar"
+            :title="t('liturgy.actions.next')"
+            :aria-label="t('liturgy.actions.next')"
             :disabled="!canGoForward"
             @click="emit('siteForward')"
           >
@@ -229,8 +234,8 @@ onUnmounted(() => {
           <button
             type="button"
             class="liturgy-web-control-bar__btn"
-            :title="muted ? 'Ativar som' : 'Silenciar'"
-            :aria-label="muted ? 'Ativar som' : 'Silenciar'"
+            :title="muted ? t('liturgy.actions.enableSound') : t('liturgy.actions.mute')"
+            :aria-label="muted ? t('liturgy.actions.enableSound') : t('liturgy.actions.mute')"
             @click="emit('toggleMute')"
           >
             <i
@@ -261,7 +266,7 @@ onUnmounted(() => {
         max="1000"
         step="1"
         :value="Math.round(seekRatio * 1000)"
-        aria-label="Posição"
+        :aria-label="t('liturgy.actions.position')"
         @pointerdown="onSeekPointerDown"
         @pointerup="onSeekPointerUp"
         @input="onSeekInput"
@@ -272,8 +277,8 @@ onUnmounted(() => {
           v-if="mirrorHint"
           type="button"
           class="liturgy-web-control-bar__btn liturgy-web-control-bar__btn--mirror"
-          title="Espelhar navegação e scroll nas telas"
-          aria-label="Espelhar navegação e scroll nas telas"
+          :title="t('liturgy.actions.mirrorNavigation')"
+          :aria-label="t('liturgy.actions.mirrorNavigation')"
           @click="emit('startMirror')"
         >
           <i
@@ -302,8 +307,8 @@ onUnmounted(() => {
           <button
             type="button"
             class="liturgy-web-control-bar__btn"
-            title="Selecionar telas"
-            aria-label="Selecionar telas"
+            :title="t('liturgy.actions.selectScreens')"
+            :aria-label="t('liturgy.actions.selectScreens')"
             :aria-expanded="panelOpen ? 'true' : 'false'"
             @click.stop="togglePanel"
           >

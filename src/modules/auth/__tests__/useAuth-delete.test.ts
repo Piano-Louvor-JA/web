@@ -31,12 +31,16 @@ vi.mock('../services/firebase-client', () => ({
 }))
 
 import { authSession, setNotify, useAuth } from '../composables/useAuth'
+import i18n from '@plugins/i18n'
 
 const session = { token: 't', user: { id_user: 1, displayName: 'Ana', email: 'ana@example.org' } }
 const notify = vi.fn()
 
 beforeEach(() => {
   vi.resetAllMocks()
+  // idioma pt-BR explícito: os toasts agora passam por i18n (auth.messages.*)
+  localStorage.setItem('user_data', JSON.stringify({ language: 'pt-BR' }))
+  i18n.global.locale.value = 'pt-BR'
   // a revalidação do boot devolve a mesma sessão (não interfere no resultado)
   mocks.fbRevalidate.mockResolvedValue(session)
   authSession.value = session

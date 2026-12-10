@@ -5,7 +5,7 @@ export default {
     temporizador: 'Minutnik',
     temporizadorDescription: 'Zegar, stoper i odliczanie',
     temporizadorSubtitle: 'Narzędzia czasu do projekcji',
-    backToUtilities: 'Back to utilities',
+    backToUtilities: 'Powrót do narzędzi',
     clock: 'Zegar',
     clockDescription: 'Wyświetl godzinę na ekranie projekcji',
     random: 'Losowanie',

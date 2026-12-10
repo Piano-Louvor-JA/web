@@ -39,7 +39,7 @@ function selectAccent(key: AccentKey) {
         :style="{ '--swatch': accent.primary }"
         role="radio"
         :aria-checked="accentKey === key"
-        :aria-label="accent.label"
+        :aria-label="t('settings.appearance.accentsLabels.' + accent.id)"
         @click="selectAccent(key)"
       >
         <i

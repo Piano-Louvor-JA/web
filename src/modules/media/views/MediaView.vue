@@ -309,7 +309,7 @@ function onStageClick() {
         class="media-window__playlist"
       >
         <template v-if="queue.length > 1">
-          <h2 class="media-window__playlist-title">Fila de reprodução</h2>
+          <h2 class="media-window__playlist-title">{{ t('media.queue') }}</h2>
           <ul class="media-window__playlist-list">
             <li v-for="(item, index) in queue" :key="`${item.musicId}-${index}`">
               <button

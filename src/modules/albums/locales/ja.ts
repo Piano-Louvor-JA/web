@@ -40,6 +40,12 @@ export default {
     },
     messages: {
       catalogEmpty: 'ローカルカタログにコレクションが見つかりません。',
+      conviteTitulo: 'カタログ構築中',
+      conviteCatalogo:
+        '音楽カタログはまだあなたの言語では利用できません。コミュニティに参加して、あなたの言語のLouvorJAカタログ作りにご協力ください。',
+      conviteHint:
+        '上のプレビューはポルトガル語のカタログです。あなたの助けで、もうすぐあなたの言語でも。',
+      conviteVerPt: 'ポルトガル語で表示',
       catalogFailed: 'アルバムカタログを読み込めませんでした。',
       catalogSearchEmpty: 'この検索ではコレクションが見つかりませんでした。',
       collectionMissing: 'コレクションが見つかりません。',
@@ -47,6 +53,18 @@ export default {
       tracksFailed: '曲を読み込めませんでした。',
       searchEmpty: '曲が見つかりません。',
       lyricMissing: 'この曲の歌詞は利用できません。',
+      dragReorder: 'ドラッグで並べ替え',
+      addToPlaylist: 'プレイリストに追加',
+      suggestCorrection: '{name} の修正を提案',
+      addedTo: '「{item}」を「{target}」に追加しました',
+      addFailed: '「{target}」に追加できませんでした',
+      alreadyIn: '「{item}」はすでに「{target}」にあります',
+      fallbackCollection: 'コレクション',
+      fallbackPlaylist: 'プレイリスト',
+      noPlaylists:
+        'まだプレイリストがありません。<br>メディアセンターのプレイリスト セクションで作成してください。',
+      myCollections: 'マイコレクション',
+      addToPlaylistNamed: '{name}をプレイリストに追加',
       projectionFailed: '設定された画面で投影を開けませんでした。'
     },
     playlists: {

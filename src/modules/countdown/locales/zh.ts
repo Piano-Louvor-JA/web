@@ -18,6 +18,9 @@ export default {
     sabbathScheduleHint: '设置结束时间（必填）和可选的开始时间',
     endTime: '结束时间',
     startTime: '开始时间',
+
+    sabbathStart: '开始',
+    sabbathEnd: '结束',
     configSubtitle: '时间格式、声音提醒和运行模式',
     timeFormat: '时间格式',
     timeFormatHint: '选择剩余时间的显示方式',

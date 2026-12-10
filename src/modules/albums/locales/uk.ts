@@ -40,6 +40,12 @@ export default {
     },
     messages: {
       catalogEmpty: 'У локальному каталозі збірок не знайдено.',
+      conviteTitulo: 'Каталог у розробці',
+      conviteCatalogo:
+        'Музичний каталог ще недоступний вашою мовою. Приєднуйтесь до спільноти та допоможіть створити каталог LouvorJA вашою мовою.',
+      conviteHint:
+        'Попередній перегляд показує каталог португальською — скоро на вашій мові, за вашої допомоги.',
+      conviteVerPt: 'Переглянути португальською',
       catalogFailed: 'Не вдалося завантажити каталог альбомів.',
       catalogSearchEmpty: 'За запитом нічого не знайдено.',
       collectionMissing: 'Збірку не знайдено.',
@@ -47,6 +53,17 @@ export default {
       tracksFailed: 'Не вдалося завантажити доріжки.',
       searchEmpty: 'Пісень не знайдено.',
       lyricMissing: 'Слова для цієї доріжки недоступні.',
+      dragReorder: 'Перетягніть, щоб змінити порядок',
+      addToPlaylist: 'Додати до плейлиста',
+      suggestCorrection: 'Запропонувати виправлення для {name}',
+      addedTo: '«{item}» додано до «{target}»',
+      addFailed: 'Не вдалося додати до «{target}»',
+      alreadyIn: '«{item}» вже є в «{target}»',
+      fallbackCollection: 'колекція',
+      fallbackPlaylist: 'плейлист',
+      noPlaylists: 'Ви ще не маєте плейлістів.<br>Створіть його в розділі «Плейлисти» Медіацентру.',
+      myCollections: 'Мої добірки',
+      addToPlaylistNamed: 'Додати {name} до плейліста',
       projectionFailed: 'Не вдалося відкрити проєкцію на налаштованих екранах.'
     },
     playlists: {

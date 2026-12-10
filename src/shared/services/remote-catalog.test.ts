@@ -10,6 +10,7 @@ import { readCachedBundleJson } from './bundle-sync'
 const mockedFallback = vi.mocked(apiFallback.fetchWithApiFallback)
 
 import {
+  CatalogNotFoundError,
   fetchRemoteCatalogJson,
   readOrFetchCatalogJson,
   resolveDatabaseUrl
@@ -76,6 +77,14 @@ describe('remote-catalog', () => {
     mockedFetch.mockResolvedValue(reply(404))
     const data = await fetchRemoteCatalogJson('nada.json', 0)
     expect(data).toEqual({ from: 'fallback-default' })
+  })
+
+  it('404 em TODAS as bases → CatalogNotFoundError (convite #218)', async () => {
+    mockedFetch.mockResolvedValue(reply(404))
+    mockedFallback.mockRejectedValue(new Error('HTTP 404'))
+    await expect(fetchRemoteCatalogJson('ru_categories.json', 0)).rejects.toBeInstanceOf(
+      CatalogNotFoundError
+    )
   })
 
   it('rede fora (Failed to fetch) → retry e cai no fallback', async () => {

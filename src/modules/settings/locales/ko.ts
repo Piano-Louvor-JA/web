@@ -1,6 +1,13 @@
 // KO locale — traduções aplicadas (glossário BARRA).
 export default {
   settings: {
+    accentsLabels: {
+      apricot: '앰버',
+      orange: '오렌지',
+      teal: '틸',
+      emerald: '그린',
+      azure: '아주르'
+    },
     title: '설정',
     remote: {
       title: '리모컨',
@@ -11,7 +18,9 @@ export default {
       palcoOn: '스테이지 켜기',
       palcoOff: '스테이지 끄기',
       connected: '연결됨 — 휴대폰이 이 화면을 제어',
-      scanQr: '휴대폰 QR 스캔'
+      scanQr: '휴대폰 QR 스캔',
+      qrUnsupported: '이 브라우저는 QR 리더를 지원하지 않습니다. 아래 URL을 붙여넣으세요.',
+      cameraFailed: '카메라를 열 수 없습니다.'
     },
     sectionTitle: {
       appearance: '모양 설정',
@@ -106,6 +115,9 @@ export default {
     stage: {
       title: '스테이지 사용자 지정',
       scopeGlobal: '기본값(전역)',
+      sampleBible: '하나님이 세상을 이처럼 사랑하사',
+      sampleHymn: '우리의 태양이\n비추러 왔다',
+      sampleFooter: '요한복음 3:16',
       scope: {
         hymns: '찬송가',
         bible: '성경',

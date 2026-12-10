@@ -40,6 +40,11 @@ export default {
     },
     messages: {
       catalogEmpty: '로컬 카탈로그에서 컬렉션을 찾을 수 없습니다.',
+      conviteTitulo: '카탈로그 준비 중',
+      conviteCatalogo:
+        '음악 카탈로그가 아직 사용자의 언어로 제공되지 않습니다. 커뮤니티에 참여하여 이 언어로 LouvorJA 카탈로그를 만드는 데 도움을 주세요.',
+      conviteHint: '위 미리보기는 포르투갈어 카탈로그입니다. 도움으로 곧 당신의 언어로도.',
+      conviteVerPt: '포르투갈어로 보기',
       catalogFailed: '앨범 카탈로그를 불러올 수 없습니다.',
       catalogSearchEmpty: '이 검색에는 컬렉션이 없습니다.',
       collectionMissing: '컬렉션을 찾을 수 없습니다.',
@@ -47,6 +52,17 @@ export default {
       tracksFailed: '곡을 불러올 수 없습니다.',
       searchEmpty: '곡을 찾을 수 없습니다.',
       lyricMissing: '이 곡의 가사를 사용할 수 없습니다.',
+      dragReorder: '드래그하여 재정렬',
+      addToPlaylist: '재생목록에 추가',
+      suggestCorrection: '{name} 수정 제안',
+      addedTo: '"{item}"을(를) "{target}"에 추가했습니다',
+      addFailed: '"{target}"에 추가하지 못했습니다',
+      alreadyIn: '"{item}"이(가) 이미 "{target}"에 있습니다',
+      fallbackCollection: '컬렉션',
+      fallbackPlaylist: '재생목록',
+      noPlaylists: '아직 재생목록이 없습니다.<br>미디어 센터의 재생목록 섹션에서 만드세요。',
+      myCollections: '내 컬렉션',
+      addToPlaylistNamed: '{name}을(를) 재생목록에 추가',
       projectionFailed: '설정된 화면에서 투영을 열 수 없습니다.'
     },
     playlists: {

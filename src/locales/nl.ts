@@ -25,11 +25,12 @@ export default {
     }
   },
   nav: {
+    main: 'Hoofdnavigatie',
     home: 'Start',
     albums: 'Mediacentrum',
     liturgy: 'Liturgie',
     bible: 'Bijbel',
-    community: 'Community',
+    community: 'Gemeenschap',
     utilities: 'Hulpmiddelen',
     settings: 'Instellingen'
   },
@@ -55,6 +56,7 @@ export default {
     decline: 'Ik accepteer niet',
     scrollHint: 'Scroll naar beneden om alle voorwaarden te lezen',
     version: 'Versie',
+    fullTextA11y: 'Volledige licentietekst',
     confirmTitle: 'Weet u het zeker?',
     confirmMessage: 'Als u de voorwaarden niet accepteert, kunt u de toepassing niet gebruiken.',
     confirmYes: 'Ja, weigeren',
@@ -113,5 +115,29 @@ export default {
       retry: 'Opnieuw proberen',
       cancel: 'Annuleren'
     }
+  },
+  palcoCloud: {
+    idle: 'Wachten op inhoud…',
+    onlineHint:
+      'Online video: open in het popupvenster van de operator (de TV speelt geen paginalinks af).',
+    audioLocal: 'Lokale audio',
+    videoLocal: 'Lokale video',
+    openPopupSuffix: 'open in het popupvenster van de operator',
+    notProjectable: 'Inhoud niet projecteerbaar op dit scherm',
+
+    audioUnavailable:
+      'niet beschikbaar voor TV via browser (bestand alleen op de computer van de operator).'
+  },
+  fallbacks: {
+    noTitle: 'Zonder titel',
+    confirmDeleteCollection: 'Collectie "{name}" en ALLE liedjes verwijderen?',
+    confirmDeleteMusic: 'Liedje "{name}" verwijderen?',
+
+    slidesLjaMissing: "'slides.lja' niet gevonden in het .slja-bestand"
+  },
+  operator: {
+    escapeTitle: 'Projectie beëindigen?',
+    escapeMessage: 'Er is een actieve projectie. Nu beëindigen?',
+    escapeConfirm: 'Beëindigen'
   }
 }

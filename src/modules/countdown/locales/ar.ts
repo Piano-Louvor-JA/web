@@ -18,6 +18,9 @@ export default {
     sabbathScheduleHint: 'حدّد وقت الانتهاء (إلزامي) ووقت البدء اختياريًا',
     endTime: 'وقت الانتهاء',
     startTime: 'وقت البدء',
+
+    sabbathStart: 'البداية',
+    sabbathEnd: 'النهاية',
     configSubtitle: 'تنسيق الوقت والتنبيهات الصوتية ووضع التشغيل',
     timeFormat: 'تنسيق الوقت',
     timeFormatHint: 'اختر طريقة عرض الوقت المتبقي',

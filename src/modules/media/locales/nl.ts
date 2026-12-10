@@ -35,7 +35,7 @@ export default {
       bgUploadFailed: 'Achtergrond opslaan mislukt',
       bgMultiExcess: '{n} afbeelding(en) genegeerd — meer afbeeldingen dan zinnen',
       bgLocal: 'Lokale afbeelding',
-      bgRemove: 'Achtergrondafbeelding verwijderen',
+      bgRemove: 'Achtergrondafbeelding verwijderen'
     },
     slja: {
       uploadTitle: '"{name}" uploaden naar uw account?',
@@ -67,6 +67,7 @@ export default {
     returnNext: 'Volgende',
     slideOf: 'Dia {current} van {total}',
     coverSlide: 'Omslag / titel',
+    queue: 'Afspeelwachtrij',
     playlist: 'Dialijst',
     projectionHotkeyHint: 'ESC beëindigt projectie  ·  Ctrl+Alt+P schakelt naar het bedienerscherm',
     ondemandDownload: 'Download op aanvraag',
@@ -78,7 +79,7 @@ export default {
     closeConfirmNo: 'Nee',
     actions: {
       sung: 'Gezongen',
-      instrumental: 'Playback',
+      instrumental: 'Afspelen',
       slides: 'Geen audio',
       lyric: 'Songtekst',
       downloadOffline: 'Media downloaden',
@@ -95,7 +96,7 @@ export default {
     },
     modes: {
       sung: 'Gezongen',
-      instrumental: 'Playback',
+      instrumental: 'Afspelen',
       noAudio: 'Geen audio'
     },
     messages: {
@@ -108,6 +109,71 @@ export default {
       slidesOnlyNoAudio:
         'Audio niet beschikbaar voor dit nummer. Alleen dia’s worden geprojecteerd.',
       playbackFailed: 'Afspelen van audio kon niet worden gestart.'
+    },
+    editorMessages: {
+      officialNotFound: 'Officiële song niet gevonden',
+      savedLocal: 'Correctie lokaal opgeslagen — publiceer in Mijn Edities (Community)',
+      collectionCreated: 'Collectie aangemaakt',
+      collectionCreateFailed: 'Collectie aanmaken mislukt (API onbeschikbaar?)',
+      musicCreated: 'Song aangemaakt',
+      musicCreateFailed: 'Song aanmaken mislukt',
+      hymnAddFailed: 'Hymne toevoegen mislukt',
+      musicCopyFailed: 'Song kopiëren mislukt',
+      coverUploadFailed: 'Cover uploaden mislukt',
+      coverSaveFailed: 'Cover opslaan mislukt',
+      coverUpdated: 'Cover bijgewerkt',
+      coverRemoveFailed: 'Cover verwijderen mislukt',
+      coverRemoved: 'Cover verwijderd',
+      newVerse: 'Nieuwe strofe',
+      verseAdded: 'Strofe toegevoegd',
+      verseAddFailed: 'Strofe toevoegen mislukt',
+      verseSaved: 'Strofe opgeslagen',
+      verseSaveFailed: 'Strofe opslaan mislukt',
+      officialLinked:
+        'Officiële hymne gekoppeld — tekst/audio worden beheerd in de officiële catalogus',
+      musicMissing: 'Deze song bestaat niet meer',
+      musicLoadFailed: 'Song laden mislukt',
+      apiUnavailable: 'API onbeschikbaar',
+      sljaCreateFailed: 'Song maken van .slja mislukt',
+      invalidSlja: 'Ongeldig .slja-bestand',
+      exported: 'Succesvol geëxporteerd',
+      exportFailed: '.slja exporteren mislukt',
+      collectionDeleteFailed: 'Collectie verwijderen mislukt',
+      musicDeleted: 'Song verwijderd',
+      musicDeleteFailed: 'Song verwijderen mislukt',
+      deleteVerseConfirm: 'Deze strofe verwijderen?',
+      verseDeleteFailed: 'Strofe verwijderen mislukt',
+      verseDeleted: 'Strofe verwijderd',
+      untitled: 'Naamloos',
+
+      importCollection: 'SLJA-imports',
+      exportCurrent: 'Huidige song exporteren als .slja',
+      showCollections: 'Collecties tonen',
+      hideCollections: 'Collecties verbergen',
+      changeCollectionCover: 'Collectiehoes wijzigen',
+      removeCover: 'Hoes verwijderen',
+      newCollectionPh: 'Nieuwe collectie…',
+      deleteSelectedCollection: 'Geselecteerde collectie verwijderen',
+      newMusicPh: 'Nieuw nummer…',
+      reuseMusicPh: 'Bestaand nummer hergebruiken…',
+      alreadyInThisCollection: 'Al in deze collectie',
+      copyToCollection: '“{name}” (met tekst en audio) naar deze collectie kopiëren',
+      addToCollection: '“{name}” aan collectie toevoegen',
+      officialManaged: 'Officiële hymne (beheerd in de catalogus)',
+      deleteSelectedMusic: 'Geselecteerd nummer verwijderen',
+      markTimingTitle: 'Huidig audiomoment markeren als timing van dit couplet',
+      firstVerseSlide: 'Voeg het 1e couplet toe om hier de slide te zien',
+      officialEditHint:
+        'Bewerk alleen tekst en timing. Audio, achtergrond, hoes en metadata blijven officieel.',
+      timing: 'Timing',
+      saveLocalSuggestion: 'Lokale suggestie opslaan',
+      lyric: 'Tekst',
+      markHere: 'Hier markeren',
+      deleteVerse: 'Couplet verwijderen',
+      lyricPh: 'Couplettekst…',
+      hideLyric: 'Tekst verbergen',
+      showLyric: 'Tekst tonen',
+      importFailed: '.slja-import mislukt'
     }
   }
 }

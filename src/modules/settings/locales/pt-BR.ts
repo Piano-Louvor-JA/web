@@ -1,5 +1,12 @@
 export default {
   settings: {
+    accentsLabels: {
+      apricot: 'Âmbar',
+      orange: 'Laranja',
+      teal: 'Verde-água',
+      emerald: 'Verde',
+      azure: 'Azul'
+    },
     title: 'Configurações',
     remote: {
       title: 'Controle Remoto',
@@ -10,7 +17,9 @@ export default {
       palcoOn: 'Ligar Palco',
       palcoOff: 'Desligar Palco',
       connected: 'Conectado — o celular controla esta tela',
-      scanQr: 'Escanear QR do celular'
+      scanQr: 'Escanear QR do celular',
+      qrUnsupported: 'Leitor QR não suportado neste navegador. Cole a URL abaixo.',
+      cameraFailed: 'Não foi possível abrir a câmera.'
     },
     sectionTitle: {
       appearance: 'Configurações de Aparência',
@@ -107,6 +116,9 @@ export default {
     stage: {
       title: 'Personalizar Palco',
       scopeGlobal: 'Padrão (global)',
+      sampleBible: 'Porque Deus amou o mundo de tal maneira',
+      sampleHymn: 'O nosso sol\nVeio iluminar',
+      sampleFooter: 'João 3:16 — ARC',
       scope: {
         hymns: 'Hinos',
         bible: 'Bíblia',

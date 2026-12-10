@@ -17,6 +17,9 @@ export default {
     sabbathScheduleHint: "Imposta l'ora di fine (obbligatoria) e facoltativamente l'ora di inizio",
     endTime: 'Ora di fine',
     startTime: 'Ora di inizio',
+
+    sabbathStart: 'Inizio',
+    sabbathEnd: 'Fine',
     configSubtitle: 'Formato ora, avvisi sonori e modalità operativa',
     timeFormat: 'Formato ora',
     timeFormatHint: 'Scegli come visualizzare il tempo rimanente',

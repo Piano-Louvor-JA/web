@@ -18,6 +18,9 @@ export default {
     sabbathScheduleHint: 'Bitiş saatini (zorunlu) ve isteğe bağlı başlangıç saatini ayarlayın',
     endTime: 'Bitiş saati',
     startTime: 'Başlangıç saati',
+
+    sabbathStart: 'Başlangıç',
+    sabbathEnd: 'Bitiş',
     configSubtitle: 'Zaman biçimi, sesli uyarılar ve çalışma modu',
     timeFormat: 'Zaman Biçimi',
     timeFormatHint: 'Kalan sürenin nasıl gösterileceğini seçin',

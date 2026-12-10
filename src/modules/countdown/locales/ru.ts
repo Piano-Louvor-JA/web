@@ -18,6 +18,9 @@ export default {
     sabbathScheduleHint: 'Задайте время окончания (обязательно) и при необходимости время начала',
     endTime: 'Время окончания',
     startTime: 'Время начала',
+
+    sabbathStart: 'Начало',
+    sabbathEnd: 'Конец',
     configSubtitle: 'Формат времени, звуковые оповещения и режим работы',
     timeFormat: 'Формат времени',
     timeFormatHint: 'Выберите, как отображать оставшееся время',

@@ -33,6 +33,23 @@ export default {
     deletePasswordHint: 'Escribe tu contraseña para confirmar.',
     deleteGoogleHint: 'Confirmarás con tu cuenta de Google.',
     deleteConfirm: 'Eliminar definitivamente',
-    cancel: 'Cancelar'
+    cancel: 'Cancelar',
+    messages: {
+      welcome: '¡Bienvenido, {name}!',
+      loginFailed: 'E-mail o contraseña incorrectos',
+      registerFailed: 'No se pudo crear la cuenta (¿e-mail ya existe?)',
+      sessionEnded: 'Sesión finalizada',
+      googleFailed: 'No se pudo entrar con Google',
+      tokenGenerated: 'Token generado — confirma la contraseña nueva',
+      resetTokenHint: 'Si el e-mail existe, soporte tiene el token de reset',
+      passwordChanged: '¡Contraseña cambiada! Entra con la contraseña nueva',
+      tokenInvalid: 'Token inválido o expirado',
+      accountDeleted: 'Cuenta eliminada',
+      wrongPassword: 'Contraseña incorrecta',
+      passwordRequired: 'Escribe tu contraseña para confirmar',
+      sessionExpired: 'Sesión expirada — entra de nuevo para eliminar la cuenta',
+      deleteFailed: 'No se pudo eliminar la cuenta',
+      identityFailed: 'No se pudo confirmar tu identidad'
+    }
   }
 }

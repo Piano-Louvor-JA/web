@@ -1,6 +1,13 @@
 // AR locale — traduções aplicadas (glossário BARRA).
 export default {
   settings: {
+    accentsLabels: {
+      apricot: 'كهرماني',
+      orange: 'برتقالي',
+      teal: 'فيروزي',
+      emerald: 'أخضر',
+      azure: 'أزرق سماوي'
+    },
     title: 'الإعدادات',
     remote: {
       title: 'التحكم عن بعد',
@@ -11,7 +18,9 @@ export default {
       palcoOn: 'تشغيل المسرح',
       palcoOff: 'إيقاف المسرح',
       connected: 'متصل — الهاتف يتحكم في هذه الشاشة',
-      scanQr: 'امسح رمز QR من الهاتف'
+      scanQr: 'امسح رمز QR من الهاتف',
+      qrUnsupported: 'قارئ QR غير مدعوم في هذا المتصفح. الصق الرابط أدناه.',
+      cameraFailed: 'تعذّر فتح الكاميرا.'
     },
     sectionTitle: {
       appearance: 'إعدادات المظهر',
@@ -106,6 +115,9 @@ export default {
     stage: {
       title: 'تخصيص المسرح',
       scopeGlobal: 'الافتراضي (عام)',
+      sampleBible: 'لأن الله أحب العالم هكذا',
+      sampleHymn: 'شمسنا\nجاءت لتضيء',
+      sampleFooter: 'يوحنا 3:16',
       scope: {
         hymns: 'الترانيم',
         bible: 'الكتاب المقدس',

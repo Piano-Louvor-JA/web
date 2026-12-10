@@ -1,6 +1,13 @@
 // HI locale — traduções aplicadas (glossário BARRA).
 export default {
   settings: {
+    accentsLabels: {
+      apricot: 'एम्बर',
+      orange: 'नारंगी',
+      teal: 'टील',
+      emerald: 'हरा',
+      azure: 'एज़्योर'
+    },
     title: 'सेटिंग्स',
     remote: {
       title: 'रिमोट नियंत्रण',
@@ -11,7 +18,9 @@ export default {
       palcoOn: 'स्टेज चालू करें',
       palcoOff: 'स्टेज बंद करें',
       connected: 'कनेक्टेड — मोबाइल इस स्क्रीन को नियंत्रित करता है',
-      scanQr: 'मोबाइल का QR स्कैन करें'
+      scanQr: 'मोबाइल का QR स्कैन करें',
+      qrUnsupported: 'इस ब्राउज़र में QR रीडर समर्थित नहीं है। नीचे URL पेस्ट करें।',
+      cameraFailed: 'कैमरा नहीं खोल सका।'
     },
     sectionTitle: {
       appearance: 'रूप सेटिंग',
@@ -106,6 +115,9 @@ export default {
     stage: {
       title: 'स्टेज निजीकृत करें',
       scopeGlobal: 'डिफ़ॉल्ट (वैश्विक)',
+      sampleBible: 'क्योंकि परमेश्वर ने जगत से ऐसा प्रेम रखा',
+      sampleHymn: 'हमारा सूरज\nप्रकाश लेने आया',
+      sampleFooter: 'यूहन्ना 3:16',
       scope: {
         hymns: 'भजन',
         bible: 'बाइबल',

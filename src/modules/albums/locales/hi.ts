@@ -40,6 +40,11 @@ export default {
     },
     messages: {
       catalogEmpty: 'स्थानीय संग्रह में कोई संग्रह नहीं मिला।',
+      conviteTitulo: 'कैटलॉग निर्माणाधीन',
+      conviteCatalogo:
+        'संगीत कैटलॉग अभी आपकी भाषा में उपलब्ध नहीं है। समुदाय से जुड़ें और अपनी भाषा में LouvorJA कैटलॉग बनाने में मदद करें।',
+      conviteHint: 'ऊपर पूर्वावलोकन पुर्तगाली कैटलॉग दिखाता है — आपकी मदद से जल्द ही आपकी भाषा में।',
+      conviteVerPt: 'पुर्तगाली में देखें',
       catalogFailed: 'एल्बम संग्रह लोड करना संभव नहीं।',
       catalogSearchEmpty: 'इस खोज के लिए कोई संग्रह नहीं मिला।',
       collectionMissing: 'संग्रह नहीं मिला।',
@@ -47,6 +52,17 @@ export default {
       tracksFailed: 'ट्रैक लोड करना संभव नहीं।',
       searchEmpty: 'कोई भजन नहीं मिला।',
       lyricMissing: 'इस ट्रैक के लिए बोल उपलब्ध नहीं।',
+      dragReorder: 'पुनर्व्यवस्थित करने के लिए खींचें',
+      addToPlaylist: 'प्लेलिस्ट में जोड़ें',
+      suggestCorrection: '{name} के लिए सुधार सुझाएँ',
+      addedTo: '"{item}" को "{target}" में जोड़ा गया',
+      addFailed: '"{target}" में जोड़ने में विफल',
+      alreadyIn: '"{item}" पहले से "{target}" में है',
+      fallbackCollection: 'संग्रह',
+      fallbackPlaylist: 'प्लेलिस्ट',
+      noPlaylists: 'आपके पास अभी कोई प्लेलिस्ट नहीं है।<br>मीडिया सेंटर के प्लेलिस्ट अनुभाग में एक बनाएँ।',
+      myCollections: 'मेरे संग्रह',
+      addToPlaylistNamed: '{name} को प्लेलिस्ट में जोड़ें',
       projectionFailed: 'कॉन्फ़िगर स्क्रीन पर प्रक्षेपण खोलना संभव नहीं।'
     },
     playlists: {

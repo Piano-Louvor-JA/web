@@ -32,6 +32,23 @@ export default {
     deletePasswordHint: 'Wpisz hasło, aby potwierdzić.',
     deleteGoogleHint: 'Potwierdzisz za pomocą konta Google.',
     deleteConfirm: 'Usuń trwale',
-    cancel: 'Anuluj'
+    cancel: 'Anuluj',
+    messages: {
+      welcome: 'Witaj, {name}!',
+      loginFailed: 'Nieprawidłowy e-mail lub hasło',
+      registerFailed: 'Nie udało się utworzyć konta (e-mail już istnieje?)',
+      sessionEnded: 'Sesja zakończona',
+      googleFailed: 'Nie udało się zalogować przez Google',
+      tokenGenerated: 'Token wygenerowany — potwierdź nowe hasło',
+      resetTokenHint: 'Jeśli e-mail istnieje, pomoc techniczna ma token resetu',
+      passwordChanged: 'Hasło zmienione! Zaloguj się nowym hasłem',
+      tokenInvalid: 'Token nieprawidłowy lub wygasł',
+      accountDeleted: 'Konto usunięte',
+      wrongPassword: 'Nieprawidłowe hasło',
+      passwordRequired: 'Wpisz hasło, aby potwierdzić',
+      sessionExpired: 'Sesja wygasła — zaloguj się ponownie, aby usunąć konto',
+      deleteFailed: 'Nie udało się usunąć konta',
+      identityFailed: 'Nie udało się potwierdzić tożsamości'
+    }
   }
 }

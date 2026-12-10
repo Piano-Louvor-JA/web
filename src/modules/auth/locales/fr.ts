@@ -34,6 +34,23 @@ export default {
     deletePasswordHint: 'Saisissez votre mot de passe pour confirmer.',
     deleteGoogleHint: 'Vous allez confirmer avec votre compte Google.',
     deleteConfirm: 'Supprimer définitivement',
-    cancel: 'Annuler'
+    cancel: 'Annuler',
+    messages: {
+      welcome: 'Bienvenue, {name} !',
+      loginFailed: 'E-mail ou mot de passe incorrect',
+      registerFailed: 'Impossible de créer le compte (e-mail déjà utilisé ?)',
+      sessionEnded: 'Session terminée',
+      googleFailed: 'Connexion Google impossible',
+      tokenGenerated: 'Jeton généré — confirmez le nouveau mot de passe',
+      resetTokenHint: "Si l'e-mail existe, le support a le jeton de réinitialisation",
+      passwordChanged: 'Mot de passe modifié ! Connectez-vous avec le nouveau',
+      tokenInvalid: 'Jeton invalide ou expiré',
+      accountDeleted: 'Compte supprimé',
+      wrongPassword: 'Mot de passe incorrect',
+      passwordRequired: 'Saisissez votre mot de passe pour confirmer',
+      sessionExpired: 'Session expirée — reconnectez-vous pour supprimer le compte',
+      deleteFailed: 'Impossible de supprimer le compte',
+      identityFailed: 'Impossible de vérifier votre identité'
+    }
   }
 }

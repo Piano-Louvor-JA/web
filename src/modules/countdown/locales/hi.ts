@@ -18,6 +18,9 @@ export default {
     sabbathScheduleHint: 'समाप्ति समय (आवश्यक) और वैकल्पिक रूप से प्रारंभ समय सेट करें',
     endTime: 'समाप्ति समय',
     startTime: 'प्रारंभ समय',
+
+    sabbathStart: 'प्रारंभ',
+    sabbathEnd: 'अंत',
     configSubtitle: 'समय प्रारूप, ध्वनि अलर्ट और संचालन मोड',
     timeFormat: 'समय प्रारूप',
     timeFormatHint: 'शेष समय कैसे दिखाया जाए, चुनें',

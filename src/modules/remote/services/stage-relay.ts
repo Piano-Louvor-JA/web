@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import i18n from '@/plugins/i18n'
 
 /**
  * WT-5c: sessão do Palco via relay cloud (piano-api), SEM desktop.
@@ -361,7 +362,7 @@ export function useStageRelay(): StageRelayState {
     return connected.value
   }
   async function idle(): Promise<boolean> {
-    publish({ type: 'idle', msg: 'Aguardando conteúdo…' })
+    publish({ type: 'idle', msg: i18n.global.t('palcoCloud.idle') })
     return connected.value
   }
 

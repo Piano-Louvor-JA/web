@@ -1,6 +1,13 @@
 // RU locale — traduções aplicadas (glossário BARRA).
 export default {
   settings: {
+    accentsLabels: {
+      apricot: 'Янтарный',
+      orange: 'Оранжевый',
+      teal: 'Бирюзовый',
+      emerald: 'Зелёный',
+      azure: 'Лазурный'
+    },
     title: 'Настройки',
     remote: {
       title: 'Пульт управления',
@@ -11,7 +18,9 @@ export default {
       palcoOn: 'Включить Сцену',
       palcoOff: 'Выключить Сцену',
       connected: 'Подключено — телефон управляет этим экраном',
-      scanQr: 'Сканировать QR телефона'
+      scanQr: 'Сканировать QR телефона',
+      qrUnsupported: 'QR-ридер не поддерживается этим браузером. Вставьте URL ниже.',
+      cameraFailed: 'Не удалось открыть камеру.'
     },
     sectionTitle: {
       appearance: 'Настройки внешнего вида',
@@ -108,6 +117,9 @@ export default {
     stage: {
       title: 'Настройка Сцены',
       scopeGlobal: 'По умолчанию (глобально)',
+      sampleBible: 'Ибо так возлюбил Бог мир',
+      sampleHymn: 'Наше солнце\nПришло светить',
+      sampleFooter: 'Иоанна 3:16 — СИНОД',
       scope: {
         hymns: 'Гимны',
         bible: 'Библия',

@@ -32,6 +32,23 @@ export default {
     deletePasswordHint: 'Voer uw wachtwoord in ter bevestiging.',
     deleteGoogleHint: 'U bevestigt met uw Google-account.',
     deleteConfirm: 'Definitief verwijderen',
-    cancel: 'Annuleren'
+    cancel: 'Annuleren',
+    messages: {
+      welcome: 'Welkom, {name}!',
+      loginFailed: 'E-mail of wachtwoord onjuist',
+      registerFailed: 'Account aanmaken mislukt (e-mail bestaat al?)',
+      sessionEnded: 'Sessie beëindigd',
+      googleFailed: 'Inloggen met Google mislukt',
+      tokenGenerated: 'Token gegenereerd — bevestig je nieuwe wachtwoord',
+      resetTokenHint: 'Bestaat het e-mail, dan heeft support de reset-token',
+      passwordChanged: 'Wachtwoord gewijzigd! Log in met je nieuwe wachtwoord',
+      tokenInvalid: 'Token ongeldig of verlopen',
+      accountDeleted: 'Account verwijderd',
+      wrongPassword: 'Onjuist wachtwoord',
+      passwordRequired: 'Typ je wachtwoord om te bevestigen',
+      sessionExpired: 'Sessie verlopen — log opnieuw in om het account te verwijderen',
+      deleteFailed: 'Account verwijderen mislukt',
+      identityFailed: 'Identiteit bevestigen mislukt'
+    }
   }
 }

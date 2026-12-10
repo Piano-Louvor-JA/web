@@ -33,6 +33,23 @@ export default {
     deletePasswordHint: 'Onaylamak için şifrenizi girin.',
     deleteGoogleHint: 'Google hesabınızla onaylayacaksınız.',
     deleteConfirm: 'Kalıcı olarak sil',
-    cancel: 'İptal'
+    cancel: 'İptal',
+    messages: {
+      welcome: 'Hoş geldin, {name}!',
+      loginFailed: 'E-posta veya şifre hatalı',
+      registerFailed: 'Hesap oluşturulamadı (e-posta zaten var mı?)',
+      sessionEnded: 'Oturum kapatıldı',
+      googleFailed: 'Google ile giriş yapılamadı',
+      tokenGenerated: 'Token oluşturuldu — yeni şifrenizi onaylayın',
+      resetTokenHint: 'E-posta varsa, destek sıfırlama tokenine sahiptir',
+      passwordChanged: 'Şifre değiştirildi! Yeni şifrenizle giriş yapın',
+      tokenInvalid: 'Geçersiz veya süresi dolmuş token',
+      accountDeleted: 'Hesap silindi',
+      wrongPassword: 'Hatalı şifre',
+      passwordRequired: 'Onaylamak için şifrenizi yazın',
+      sessionExpired: 'Oturum süresi doldu — hesabı silmek için tekrar giriş yapın',
+      deleteFailed: 'Hesap silinemedi',
+      identityFailed: 'Kimliğiniz doğrulanamadı'
+    }
   }
 }

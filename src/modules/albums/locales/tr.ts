@@ -40,6 +40,11 @@ export default {
     },
     messages: {
       catalogEmpty: 'Yerel katalogda derleme bulunamadı.',
+      conviteTitulo: 'Katalog yapım aşamasında',
+      conviteCatalogo:
+        'Müzik kataloğu dilinizde henüz mevcut değil. Topluluğa katılın ve LouvorJA kataloğunun kendi dilinizde oluşmasına yardımcı olun.',
+      conviteHint: 'Önizleme Portekizce kataloğu gösteriyor — yardımınızla yakında dilinizde.',
+      conviteVerPt: 'Portekizce görüntüle',
       catalogFailed: 'Albüm kataloğu yüklenemedi.',
       catalogSearchEmpty: 'Bu arama için derleme bulunamadı.',
       collectionMissing: 'Derleme bulunamadı.',
@@ -47,6 +52,18 @@ export default {
       tracksFailed: 'Parçalar yüklenemedi.',
       searchEmpty: 'İlahi bulunamadı.',
       lyricMissing: 'Bu parça için söz mevcut değil.',
+      dragReorder: 'Yeniden sıralamak için sürükle',
+      addToPlaylist: 'Çalma listesine ekle',
+      suggestCorrection: '{name} için düzeltme öner',
+      addedTo: '“{item}”, “{target}” içine eklendi',
+      addFailed: '“{target}” içine eklenemedi',
+      alreadyIn: '“{item}” zaten “{target}” içinde',
+      fallbackCollection: 'koleksiyon',
+      fallbackPlaylist: 'çalma listesi',
+      noPlaylists:
+        'Henüz çalma listeniz yok.<br>Medya Merkezi’nin Çalma Listeleri bölümünde bir tane oluşturun.',
+      myCollections: 'Koleksiyonlarım',
+      addToPlaylistNamed: '{name} şarkısını çalma listesine ekle',
       projectionFailed: 'Yapılandırılan ekranlarda projeksiyon açılamadı.'
     },
     playlists: {

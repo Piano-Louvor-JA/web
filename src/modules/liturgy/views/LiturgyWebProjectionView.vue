@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 import { syncPopupWindows } from '@shared/services/popup-windows'
 
@@ -943,7 +946,7 @@ onUnmounted(() => {
         ref="videoEl"
         class="liturgy-web-projection__media"
         :src="runtime.url"
-        :title="runtime.title || 'Projeção'"
+        :title="runtime.title || t('liturgy.actions.projection')"
         :muted="!isControl || muted"
         autoplay
         playsinline
@@ -990,7 +993,7 @@ onUnmounted(() => {
         :key="currentImage"
         class="liturgy-web-projection__media"
         :src="currentImage"
-        :alt="runtime.title || 'Projeção'"
+        :alt="runtime.title || t('liturgy.actions.projection')"
       >
       <iframe
         v-else-if="showContent && runtime.kind === 'site' && siteFrameSrc"
@@ -999,7 +1002,7 @@ onUnmounted(() => {
         class="liturgy-web-projection__frame"
         :class="{ 'is-screen': !isControl }"
         :src="siteFrameSrc"
-        :title="runtime.title || 'Projeção'"
+        :title="runtime.title || t('liturgy.actions.projection')"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         referrerpolicy="strict-origin-when-cross-origin"
         loading="eager"
@@ -1010,7 +1013,7 @@ onUnmounted(() => {
         class="liturgy-web-projection__frame"
         :class="{ 'is-screen': !isControl }"
         :src="frameSrc"
-        :title="runtime.title || 'Projeção'"
+        :title="runtime.title || t('liturgy.actions.projection')"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin"

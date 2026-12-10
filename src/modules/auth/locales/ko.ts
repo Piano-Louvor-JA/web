@@ -33,6 +33,23 @@ export default {
     deletePasswordHint: '확인을 위해 비밀번호를 입력하세요.',
     deleteGoogleHint: 'Google 계정으로 확인합니다.',
     deleteConfirm: '완전히 삭제',
-    cancel: '취소'
+    cancel: '취소',
+    messages: {
+      welcome: '환영합니다, {name}님!',
+      loginFailed: '이메일 또는 비밀번호가 올바르지 않습니다',
+      registerFailed: '계정을 생성하지 못했습니다 (이메일이 이미 존재?)',
+      sessionEnded: '세션이 종료되었습니다',
+      googleFailed: 'Google로 로그인하지 못했습니다',
+      tokenGenerated: '토큰 생성됨 — 새 비밀번호를 확인하세요',
+      resetTokenHint: '이메일이 존재하면 고객지원이 재설정 토큰을 가지고 있습니다',
+      passwordChanged: '비밀번호가 변경되었습니다! 새 비밀번호로 로그인하세요',
+      tokenInvalid: '유효하지 않거나 만료된 토큰입니다',
+      accountDeleted: '계정이 삭제되었습니다',
+      wrongPassword: '비밀번호가 올바르지 않습니다',
+      passwordRequired: '확인을 위해 비밀번호를 입력하세요',
+      sessionExpired: '세션이 만료되었습니다 — 계정 삭제를 위해 다시 로그인하세요',
+      deleteFailed: '계정을 삭제하지 못했습니다',
+      identityFailed: '신원을 확인하지 못했습니다'
+    }
   }
 }

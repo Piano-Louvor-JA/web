@@ -32,6 +32,23 @@ export default {
     deletePasswordHint: 'Enter your password to confirm.',
     deleteGoogleHint: 'You will confirm with your Google account.',
     deleteConfirm: 'Delete permanently',
-    cancel: 'Cancel'
+    cancel: 'Cancel',
+    messages: {
+      welcome: 'Welcome, {name}!',
+      loginFailed: 'Incorrect email or password',
+      registerFailed: 'Could not create the account (email already exists?)',
+      sessionEnded: 'Session ended',
+      googleFailed: 'Could not sign in with Google',
+      tokenGenerated: 'Token generated — confirm your new password',
+      resetTokenHint: 'If the email exists, support has the reset token',
+      passwordChanged: 'Password changed! Sign in with your new password',
+      tokenInvalid: 'Invalid or expired token',
+      accountDeleted: 'Account deleted',
+      wrongPassword: 'Wrong password',
+      passwordRequired: 'Type your password to confirm',
+      sessionExpired: 'Session expired — sign in again to delete the account',
+      deleteFailed: 'Could not delete the account',
+      identityFailed: 'Could not verify your identity'
+    }
   }
 }

@@ -1,6 +1,13 @@
 // JA locale — traduções aplicadas (glossário BARRA).
 export default {
   settings: {
+    accentsLabels: {
+      apricot: 'アンバー',
+      orange: 'オレンジ',
+      teal: 'ティール',
+      emerald: 'グリーン',
+      azure: 'アズール'
+    },
     title: '設定',
     remote: {
       title: 'リモコン',
@@ -11,7 +18,9 @@ export default {
       palcoOn: 'ステージをオン',
       palcoOff: 'ステージをオフ',
       connected: '接続済み — スマホがこの画面を操作',
-      scanQr: 'スマホの QR をスキャン'
+      scanQr: 'スマホの QR をスキャン',
+      qrUnsupported: 'このブラウザはQRリーダーに対応していません。下のURLを貼り付けてください。',
+      cameraFailed: 'カメラを開けませんでした。'
     },
     sectionTitle: {
       appearance: '外観の設定',
@@ -106,6 +115,9 @@ export default {
     stage: {
       title: 'ステージをカスタマイズ',
       scopeGlobal: 'デフォルト（グローバル）',
+      sampleBible: '神はそのひとり子をお与えになったほどに',
+      sampleHymn: '私たちの太陽\n照らしに来た',
+      sampleFooter: 'ヨハネ 3:16',
       scope: {
         hymns: '賛美歌',
         bible: '聖書',

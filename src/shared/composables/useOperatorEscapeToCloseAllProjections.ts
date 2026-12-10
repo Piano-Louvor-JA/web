@@ -1,4 +1,5 @@
 import { onMounted, onUnmounted } from 'vue'
+import i18n from '@/plugins/i18n'
 import { useRoute } from 'vue-router'
 
 import { useBibleStore } from '@modules/bible/stores/useBibleStore'
@@ -82,9 +83,9 @@ export function useOperatorEscapeToCloseAllProjections(): void {
     handling = true
     try {
       const ok = await appConfirm({
-        title: 'Encerrar projeção?',
-        message: 'Há uma projeção ativa. Encerrar agora?',
-        confirmLabel: 'Encerrar',
+        title: i18n.global.t('operator.escapeTitle'),
+        message: i18n.global.t('operator.escapeMessage'),
+        confirmLabel: i18n.global.t('operator.escapeConfirm'),
         danger: true
       })
       if (ok) {

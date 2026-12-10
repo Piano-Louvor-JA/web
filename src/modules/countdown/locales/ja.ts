@@ -18,6 +18,9 @@ export default {
     sabbathScheduleHint: '終了時刻（必須）と開始時刻（任意）を設定',
     endTime: '終了時刻',
     startTime: '開始時刻',
+
+    sabbathStart: '開始',
+    sabbathEnd: '終了',
     configSubtitle: '時間書式・音アラート・動作モード',
     timeFormat: '時間の書式',
     timeFormatHint: '残り時間の表示方法を選択',

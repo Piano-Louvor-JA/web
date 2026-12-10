@@ -17,6 +17,13 @@ async function delay(ms: number): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+export class CatalogNotFoundError extends Error {
+  constructor(readonly file: string) {
+    super(`Catálogo não encontrado: ${file}`)
+    this.name = 'CatalogNotFoundError'
+  }
+}
+
 export async function fetchRemoteCatalogJson<T = unknown>(
   file: string,
   retries = 5,
@@ -36,6 +43,19 @@ export async function fetchRemoteCatalogJson<T = unknown>(
       return fetchRemoteCatalogJson(file, retries - 1, delayMs * 1.5)
     }
 
+    if (response.status === 404) {
+      // 404 na base primária: tenta cascade de domínios (404 = migração de host,
+      // ver api-cascade-default). Se TODAS as bases 404 → autoritativo:
+      // catálogo não existe no idioma → CatalogNotFoundError (convite #218).
+      try {
+        const { data } = await fetchWithApiFallback<T>('database', file, { retries, delayMs })
+        setBrowserItem(sessionCacheKey(file), data, 'session')
+        return data
+      } catch {
+        throw new CatalogNotFoundError(file)
+      }
+    }
+
     if (!response.ok) {
       if (retries > 0 && response.status >= 500) {
         await delay(delayMs)
@@ -48,6 +68,7 @@ export async function fetchRemoteCatalogJson<T = unknown>(
     setBrowserItem(sessionCacheKey(file), data, 'session')
     return data
   } catch (error) {
+    if (error instanceof CatalogNotFoundError) throw error
     const message = error instanceof Error ? error.message : String(error)
     if (retries > 0 && (message.includes('Failed to fetch') || message.includes('NetworkError'))) {
       await delay(delayMs)
@@ -61,7 +82,10 @@ export async function fetchRemoteCatalogJson<T = unknown>(
 }
 
 /** Lê cache bundle persistente, sessão, então legado lazy individual. */
-export async function readOrFetchCatalogJson<T = unknown>(filename: string): Promise<T | null> {
+export async function readOrFetchCatalogJson<T = unknown>(
+  filename: string,
+  strict404 = false
+): Promise<T | null> {
   const bundleKind = filename.startsWith('bible_') ? 'bible' : 'catalog'
   const bundled = await readCachedBundleJson<T>(bundleKind, filename)
   if (bundled != null) return bundled
@@ -72,6 +96,7 @@ export async function readOrFetchCatalogJson<T = unknown>(filename: string): Pro
   try {
     return await fetchRemoteCatalogJson<T>(filename)
   } catch (error) {
+    if (strict404 && error instanceof CatalogNotFoundError) throw error
     console.warn(`[catalog] falha ao obter ${filename}`, error)
     return null
   }
