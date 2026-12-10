@@ -26,6 +26,16 @@ export default {
       "privateHint": "Bu derlemeyi yalnızca siz görürsünüz.",
       "publicHint": "İncelemeye gönderildi; onaydan sonra ağda görünür olur."
     },
+    editor: {
+      "bgUpload": "Arka plan görseli yükle",
+      "bgAllBtn": "Bu görseli tüm cümlelerde kullan",
+      "bgMultiBtn": "Birden çok görsel (her cümle için bir)",
+      "bgSaved": "Arka plan kaydedildi",
+      "bgUploadFailed": "Arka plan kaydedilemedi",
+      "bgMultiExcess": "{n} görsel yok sayıldı — cümleden fazla görsel",
+      "bgLocal": "Yerel görsel",
+      "bgRemove": "Arka plan görselini kaldır",
+    },
     "slja": {
       "uploadTitle": "\"{name}\" hesabınıza yüklensin mi?",
       "uploadMessage": "Dosya hesabınıza yalnızca bir kez yüklenir (asla çoğaltılmaz). Dilerseniz yalnızca bu cihaza kaydedilir.",
