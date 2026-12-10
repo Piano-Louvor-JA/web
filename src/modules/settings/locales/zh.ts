@@ -1,7 +1,14 @@
 // ZH locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "设置",
+
+  accentsLabels: {
+  apricot: '琥珀色',
+  orange: '橙色',
+  teal: '青色',
+  emerald: '绿色',
+  azure: '蔚蓝',
+  },    "title": "设置",
     "remote": {
       "title": "遥控",
       "hint": "连接手机应用（应用设置中的 Web Link），并在此输入二维码中显示的地址。",
@@ -11,7 +18,9 @@ export default {
       "palcoOn": "开启舞台",
       "palcoOff": "关闭舞台",
       "connected": "已连接 — 手机控制此屏幕",
-      "scanQr": "扫描手机二维码"
+      "scanQr": "扫描手机二维码",
+      "qrUnsupported": "此浏览器不支持二维码读取。请在下方粘贴链接。",
+      "cameraFailed": "无法打开摄像头。",
     },
     "sectionTitle": {
       "appearance": "外观设置",
@@ -105,6 +114,9 @@ export default {
     "stage": {
       "title": "自定义舞台",
       "scopeGlobal": "默认（全局）",
+      "sampleBible": "神爱世人",
+      "sampleHymn": "我们的太阳\n来照亮",
+      "sampleFooter": "约翰福音 3:16",
       "scope": {
         "hymns": "赞美诗",
         "bible": "圣经",
@@ -281,5 +293,5 @@ export default {
       "syncInvalid": "无效或版本不兼容的 .louvorja 文件。",
       "syncCancelled": "操作已取消。"
     }
-  }
+  },
 }

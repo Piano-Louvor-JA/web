@@ -40,6 +40,10 @@ export default {
     },
     "messages": {
       "catalogEmpty": "В локальном каталоге подборок не найдено.",
+    conviteTitulo: 'Каталог в разработке',
+    conviteCatalogo: 'Музыкальный каталог ещё недоступен на вашем языке. Присоединяйтесь к сообществу и помогите создать каталог LouvorJA на вашем языке.',
+    conviteHint: 'Предпросмотр показывает каталог на португальском — скоро на вашем языке, с вашей помощью.',
+    conviteVerPt: 'Смотреть на португальском',
       "catalogFailed": "Не удалось загрузить каталог альбомов.",
       "catalogSearchEmpty": "По запросу ничего не найдено.",
       "collectionMissing": "Подборка не найдена.",
@@ -47,6 +51,17 @@ export default {
       "tracksFailed": "Не удалось загрузить дорожки.",
       "searchEmpty": "Произведения не найдены.",
       "lyricMissing": "Слова для этой дорожки недоступны.",
+      "dragReorder": "Перетащите для сортировки",
+      "addToPlaylist": "Добавить в плейлист",
+      "suggestCorrection": "Предложить правку для {name}",
+      "addedTo": "«{item}» добавлена в «{target}»",
+      "addFailed": "Не удалось добавить в «{target}»",
+      "alreadyIn": "«{item}» уже есть в «{target}»",
+      "fallbackCollection": "коллекция",
+      "fallbackPlaylist": "плейлист",
+      "noPlaylists": "У вас ещё нет плейлистов.<br>Создайте один в разделе «Плейлисты» Медиацентра.",
+      "myCollections": "Мои подборки",
+      "addToPlaylistNamed": "Добавить {name} в плейлист",
       "projectionFailed": "Не удалось открыть проекцию на настроенных экранах."
     },
     "playlists": {

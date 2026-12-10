@@ -2,7 +2,7 @@
 export default {
   "albums": {
     "title": "Centre multimédia",
-    "subtitle": "Albums & Collections",
+    "subtitle": "Albums et collections",
     "collectionFallback": "Collection",
     "playAll": "Tout lire",
     "back": "Retour aux albums",
@@ -40,6 +40,10 @@ export default {
     },
     "messages": {
       "catalogEmpty": "Aucune collection trouvée dans le catalogue local.",
+    conviteTitulo: 'Catalogue en construction',
+    conviteCatalogo: 'Le catalogue musical n\'est pas encore disponible dans votre langue. Rejoignez la communauté et aidez à construire le catalogue LouvorJA dans votre langue.',
+    conviteHint: 'L\'aperçu montre le catalogue en portugais — bientôt dans votre langue, avec votre aide.',
+    conviteVerPt: 'Voir en portugais',
       "catalogFailed": "Impossible de charger le catalogue d'albums.",
       "catalogSearchEmpty": "Aucune collection trouvée pour cette recherche.",
       "collectionMissing": "Collection introuvable.",
@@ -47,6 +51,17 @@ export default {
       "tracksFailed": "Impossible de charger les pistes.",
       "searchEmpty": "Aucun morceau trouvé.",
       "lyricMissing": "Paroles indisponibles pour cette piste.",
+      "dragReorder": "Glisser pour réorganiser",
+      "addToPlaylist": "Ajouter à la playlist",
+      "suggestCorrection": "Suggérer une correction pour {name}",
+      "addedTo": "« {item} » ajoutée à « {target} »",
+      "addFailed": "Impossible d'ajouter à « {target} »",
+      "alreadyIn": "« {item} » est déjà dans « {target} »",
+      "fallbackCollection": "collection",
+      "fallbackPlaylist": "playlist",
+      "noPlaylists": "Vous n’avez pas encore de playlists.<br>Créez-en une dans la section Playlists du Hub Média.",
+      "myCollections": "Mes recueils",
+      "addToPlaylistNamed": "Ajouter {name} à la playlist",
       "projectionFailed": "Impossible d'ouvrir la projection sur les écrans configurés."
     },
     "playlists": {
@@ -73,7 +88,7 @@ export default {
       "deleteConfirmMessage": "La playlist sera supprimée. Les morceaux et les fichiers téléchargés seront conservés.",
       "deleteConfirmButton": "Supprimer la playlist",
       "removeTrack": "Retirer {name} de la playlist",
-      "title": "Playlists",
+      "title": "Listes de lecture",
       "newPlaceholder": "Nom de la nouvelle playlist...",
       "create": "Créer",
       "empty": "Aucune playlist créée pour le moment.",

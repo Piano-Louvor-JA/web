@@ -1,6 +1,13 @@
 export default {
   settings: {
-    title: "Instellingen",
+
+  accentsLabels: {
+  apricot: 'Amber',
+  orange: 'Oranje',
+  teal: 'Blauwgroen',
+  emerald: 'Groen',
+  azure: 'Azure',
+  },    title: "Instellingen",
     remote: {
       title: "Afstandsbediening",
       hint: "Verbind de telefoonapp (Web Link in de appinstellingen) en voer hier het adres in dat in de QR wordt getoond.",
@@ -11,6 +18,8 @@ export default {
       palcoOff: "Podium uitschakelen",
       connected: "Verbonden — de telefoon bedient dit scherm",
       scanQr: "QR van telefoon scannen",
+      "qrUnsupported": "QR-lezer wordt niet ondersteund in deze browser. Plak de URL hieronder.",
+      "cameraFailed": "Kon de camera niet openen.",
     },
     sectionTitle: {
       appearance: "Uiterlijk-instellingen",
@@ -109,6 +118,9 @@ export default {
     stage: {
       title: "Podium aanpassen",
       scopeGlobal: "Standaard (globaal)",
+      "sampleBible": "Want God de wereld zo liefhad",
+      "sampleHymn": "Onze zon\nKwam verlichten",
+      "sampleFooter": "Johannes 3:16 — NBG",
       scope: {
         hymns: "Liederen",
         bible: "Bijbel",
@@ -272,7 +284,7 @@ export default {
       webHint:
         "Echte tv’s (ontvanger op de tv). Vereist de desktopapp op hetzelfde netwerk — die verzorgt de uitzending.",
       desktopConnected: "Desktop verbonden",
-      desktopOffline: "Desktop offline",
+      desktopOffline: "Desktop zonder internet",
       connectFirst:
         "Open de desktopapp op hetzelfde netwerk en verbind deze browser ermee via Afstandsbediening (QR) om tv’s te zien. Dit tabblad bestuurt; de desktop zendt uit.",
       senderStatus: "Podium",

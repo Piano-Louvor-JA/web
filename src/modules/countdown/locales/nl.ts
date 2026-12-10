@@ -18,7 +18,9 @@ export default {
       "Stel de eindtijd in (verplicht) en optioneel de begintijd",
     endTime: "Eindtijd",
     startTime: "Begintijd",
-    configSubtitle: "Tijdnotatie, geluidswaarschuwingen en werkingsmodus",
+
+      "sabbathStart": 'Start',
+      "sabbathEnd": 'Einde',    configSubtitle: "Tijdnotatie, geluidswaarschuwingen en werkingsmodus",
     timeFormat: "Tijdnotatie",
     timeFormatHint: "Kies hoe de resterende tijd wordt weergegeven",
     allowNegative: "Doorgaan na nul",

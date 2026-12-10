@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'Ana gezinme',
     "home": "Başlangıç",
     "albums": "Medya merkezi",
     "liturgy": "İbadet programı",
@@ -56,7 +57,8 @@ export default {
     "decline": "Kabul etmiyorum",
     "scrollHint": "Tüm sözleşmeyi okumak için aşağı kaydırın",
     "version": "Sürüm",
-    "confirmTitle": "Emin misiniz?",
+    fullTextA11y: 'Tüm lisans metni',
+          "confirmTitle": "Emin misiniz?",
     "confirmMessage": "Şartları kabul etmezseniz uygulamayı kullanamazsınız. Gerçekten reddetmek istiyor musunuz?",
     "confirmYes": "Evet, reddet",
     "confirmNo": "Geri",
@@ -114,5 +116,27 @@ export default {
       "retry": "Tekrar dene",
       "cancel": "İptal"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'İçerik bekleniyor…',
+    onlineHint: 'Çevrimiçi video: operatör penceresinde açın (TV sayfa bağlantılarını oynatmaz).',
+    audioLocal: 'Yerel ses',
+    videoLocal: 'Yerel video',
+    openPopupSuffix: 'operatör penceresinde açın',
+    notProjectable: 'Bu ekranda yansıtılabilir içerik yok',
+
+    audioUnavailable: 'TV için tarayıcı üzerinden kullanılamaz (dosya yalnızca operatör bilgisayarında).',
+  },
+  fallbacks: {
+    noTitle: 'Başlıksız',
+    confirmDeleteCollection: '"{name}" derlemesini ve TÜM şarkılarını silmek istiyor musunuz?',
+    confirmDeleteMusic: '"{name}" şarkısını silmek istiyor musunuz?',
+
+    slidesLjaMissing: '\'slides.lja\' .slja dosyasında bulunamadı',
+  },
+  operator: {
+    escapeTitle: 'Projeksiyon sonlandırılsın mı?',
+    escapeMessage: 'Aktif bir projeksiyon var. Şimdi sonlandırılsın mı?',
+    escapeConfirm: 'Sonlandır',
+  },
 }

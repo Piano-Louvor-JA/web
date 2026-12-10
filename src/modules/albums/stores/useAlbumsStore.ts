@@ -26,6 +26,8 @@ import {
   filterAlbumMusicIndex,
   loadAlbumMusicIndex,
 } from '../services/album-music-search'
+import { setCatalogLanguage } from '../services/album-music-search'
+import { CatalogNotFoundError } from '@shared/services/remote-catalog'
 import {
   filterAlbumTracks,
   loadAlbumLyric,
@@ -51,6 +53,10 @@ export const useAlbumsStore = defineStore('albums', () => {
   const isLoadingMusicIndex = ref(false)
   const lastErrorKey = ref<string | null>(null)
   const lastActionMessageKey = ref<string | null>(null)
+  /** Convite de catálogo: 404 em {lang}_categories — catálogo em construção (paridade APK #218). */
+  const catalogInvite = ref(false)
+  /** Preview pt-BR real para o backdrop desfocado do convite. */
+  const previewCategories = ref<AlbumCategory[]>([])
 
   const lyricOpen = ref(false)
   const lyricDoc = ref<AlbumLyricDocument | null>(null)
@@ -96,12 +102,38 @@ export const useAlbumsStore = defineStore('albums', () => {
       }
       void hydrateMusicIndex()
     } catch (error) {
+      if (error instanceof CatalogNotFoundError) {
+        // 404 = catálogo ainda não existe no idioma → convite, NÃO erro de rede
+        catalogInvite.value = true
+        categories.value = []
+        void loadCatalogPreview()
+        return
+      }
       console.error('[albums] falha ao carregar catálogo', error)
       lastErrorKey.value = 'albums.messages.catalogFailed'
       categories.value = []
     } finally {
       isLoadingCatalog.value = false
     }
+  }
+
+  /** Carrega o preview pt-BR (backdrop do convite) sem alterar o idioma ativo. */
+  async function loadCatalogPreview() {
+    if (previewCategories.value.length > 0) return
+    try {
+      previewCategories.value = await loadAlbumCategories({ previewLang: 'pt' })
+    } catch {
+      previewCategories.value = []
+    }
+  }
+
+  /** Botão "ver em português": troca SÓ o catálogo, a UI segue no idioma escolhido. */
+  async function verEmPortugues() {
+    setCatalogLanguage('pt')
+    catalogInvite.value = false
+    categories.value = []
+    await hydrateCatalog()
+    void hydrateMusicIndex()
   }
 
   async function openCollection(collectionId: string) {
@@ -303,6 +335,10 @@ export const useAlbumsStore = defineStore('albums', () => {
     isLoadingMusicIndex,
     lastErrorKey,
     lastActionMessageKey,
+    catalogInvite,
+    previewCategories,
+    loadCatalogPreview,
+    verEmPortugues,
     lyricOpen,
     lyricDoc,
     isLoadingLyric,

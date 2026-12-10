@@ -63,6 +63,11 @@ const route = useRoute()
 
 const collections = ref<CustomCollectionSummary[]>([])
 const { t } = useI18n()
+/** Chave media.editorMessages.* (toast/confirm do editor). */
+function em(key: string): string {
+  return t(`media.editorMessages.${key}`)
+}
+
 const selectedCollectionId = ref<number | null>(null)
 const musics = ref<CustomMusicSummary[]>([])
 const selectedMusicId = ref<number | null>(null)
@@ -86,7 +91,7 @@ async function loadOfficialForSuggestion(musicId: number): Promise<void> {
     const { resolveMediaTrack } = await import('@modules/media/services/custom-catalog')
     const track = await resolveMediaTrack(musicId)
     if (!track) {
-      notify('Música oficial não encontrada')
+      notify(em('officialNotFound'))
       editOfficialId.value = null
       return
     }
@@ -122,7 +127,7 @@ async function onSaveOfficialSuggestion(): Promise<void> {
     timing: null,
     status: 'draft',
   })
-  notify('Correção salva localmente — publique em Minhas Edições (Comunidade)')
+  notify(em('savedLocal'))
 }
 
 /** statusMessage + snackbar juntos (toast). */
@@ -195,9 +200,9 @@ async function onCreateCollection(): Promise<void> {
       await refreshCollections()
       selectedCollectionId.value = result.id
       await onCollectionChange()
-      notify('Coletânea criada')
+      notify(em('collectionCreated'))
     } else {
-      notify('Falha ao criar coletânea (API indisponível?)')
+      notify(em('collectionCreateFailed'))
     }
   } finally {
     saving.value = false
@@ -216,9 +221,9 @@ async function onCreateMusic(): Promise<void> {
       selectedMusicId.value = result.id
       musicName.value = name
       lyrics.value = []
-      notify('Música criada')
+      notify(em('musicCreated'))
     } else {
-      notify('Falha ao criar música')
+      notify(em('musicCreateFailed'))
     }
   } finally {
     saving.value = false
@@ -253,7 +258,7 @@ async function onAddOfficial(officialMusicId: number, name: string): Promise<voi
       await onCollectionChange()
       notify(`“${name}” adicionada à coletânea`)
     } else {
-      notify('Falha ao adicionar hino')
+      notify(em('hymnAddFailed'))
     }
   } finally {
     saving.value = false
@@ -316,7 +321,7 @@ async function onReuseMusic(music: ReusableMusic): Promise<void> {
       await onSelectMusic(result.id)
       notify(`“${music.name}” copiada com letra e áudio`)
     } else {
-      notify('Falha ao copiar música')
+      notify(em('musicCopyFailed'))
     }
   } finally {
     saving.value = false
@@ -341,20 +346,20 @@ async function onCoverFile(event: Event): Promise<void> {
     const bytes = new Uint8Array(await file.arrayBuffer())
     const uploaded = await uploadCustomFile(bytes, file.name, 'imagens')
     if (!uploaded) {
-      notify('Falha no upload da capa')
+      notify(em('coverUploadFailed'))
       return
     }
     const updated = await updateCustomCollection(selectedCollectionId.value, {
       cover_url: uploaded.url,
     })
     if (!updated) {
-      notify('Falha ao salvar capa')
+      notify(em('coverSaveFailed'))
       return
     }
     collections.value = collections.value.map((c) =>
       c.id === selectedCollectionId.value ? updated : c,
     )
-    notify('Capa atualizada')
+    notify(em('coverUpdated'))
   } finally {
     saving.value = false
   }
@@ -368,13 +373,13 @@ async function onRemoveCover(): Promise<void> {
       cover_url: null,
     })
     if (!updated) {
-      notify('Falha ao remover capa')
+      notify(em('coverRemoveFailed'))
       return
     }
     collections.value = collections.value.map((c) =>
       c.id === selectedCollectionId.value ? updated : c,
     )
-    notify('Capa removida')
+    notify(em('coverRemoved'))
   } finally {
     saving.value = false
   }
@@ -385,14 +390,14 @@ async function onAddStanza(): Promise<void> {
   saving.value = true
   try {
     const result = await createCustomLyric(selectedMusicId.value, {
-      lyric: 'Nova estrofe',
+      lyric: em('newVerse'),
       time: '00:00',
     })
     if (result) {
-      lyrics.value.push({ id: result.id, lyric: 'Nova estrofe', time: '00:00', imageUrl: '' })
-      notify('Estrofe adicionada')
+      lyrics.value.push({ id: result.id, lyric: em('newVerse'), time: '00:00', imageUrl: '' })
+      notify(em('verseAdded'))
     } else {
-      notify('Falha ao adicionar estrofe')
+      notify(em('verseAddFailed'))
     }
   } finally {
     saving.value = false
@@ -536,7 +541,7 @@ async function onSaveStanza(index: number): Promise<void> {
       lyric: stanza.lyric,
       time: stanza.time,
     })
-    notify(ok ? 'Estrofe salva' : 'Falha ao salvar estrofe')
+    notify(ok ? em('verseSaved') : em('verseSaveFailed'))
   } finally {
     saving.value = false
   }
@@ -562,7 +567,7 @@ async function onSelectMusic(id: number): Promise<void> {
       }
       // Link p/ hino oficial: editor mostra aviso (edição de letra fica no hinário oficial)
       if (typeof data.official_music_id === 'number' && data.official_music_id > 0) {
-        notify('Hino oficial vinculado — a letra/áudio são gerenciados no catálogo oficial')
+        notify(em('officialLinked'))
       }
       musicName.value = data.name
       lyrics.value = (data.lyrics ?? []).map((row) => ({
@@ -575,17 +580,17 @@ async function onSelectMusic(id: number): Promise<void> {
     } else if (response.status === 404) {
       // Música não existe mais (apagada em outra sessão/coletânea):
       // limpa a seleção em vez de deixar a tela em estado quebrado.
-      notify('Esta música não existe mais')
+      notify(em('musicMissing'))
       selectedMusicId.value = null
       musicName.value = ''
       lyrics.value = []
       loadAudioForMusic(null)
       await refreshCollections()
     } else {
-      notify('Falha ao carregar música')
+      notify(em('musicLoadFailed'))
     }
   } catch {
-    notify('API indisponível')
+    notify(em('apiUnavailable'))
   } finally {
     loading.value = false
   }
@@ -647,13 +652,13 @@ async function onImportFile(event: Event): Promise<void> {
     // existente; só cria se ainda não houver nenhuma.
     let collectionId = selectedCollectionId.value
     if (collectionId == null) {
-      const existing = collections.value.find((c) => c.name === 'Importações .slja')
+      const existing = collections.value.find((c) => c.name === em('importCollection'))
       if (existing) {
         collectionId = existing.id
       } else {
-        const created = await createCustomCollection('Importações .slja')
+        const created = await createCustomCollection(em('importCollection'))
         if (!created) {
-          notify('Falha ao criar coletânea de importação')
+          notify(em('collectionCreateFailed'))
           return
         }
         collectionId = created.id
@@ -667,7 +672,7 @@ async function onImportFile(event: Event): Promise<void> {
       client_uuid: clientUuid,
     })
     if (!createdMusic) {
-      notify('Falha ao criar música a partir do .slja')
+      notify(em('sljaCreateFailed'))
       return
     }
 
@@ -778,8 +783,8 @@ async function onImportFile(event: Event): Promise<void> {
     musics.value = await listCustomMusics(collectionId)
     loadAudioForMusic(uploadedAudio?.url ?? null)
   } catch (error) {
-    console.error('Falha ao importar .slja', error)
-    notify('Arquivo .slja inválido')
+    console.error(em('importFailed'), error)
+    notify(em('invalidSlja'))
   } finally {
     loading.value = false
   }
@@ -809,7 +814,7 @@ async function onExportSlja(): Promise<void> {
       order: index + 1,
     }))
     const archive = {
-      title: musicName.value || 'Sem título',
+      title: musicName.value || em('untitled'),
       version: 'piano-web-editor',
       slides,
     }
@@ -821,10 +826,10 @@ async function onExportSlja(): Promise<void> {
     anchor.download = `${musicName.value || 'apresentacao'}.slja`
     anchor.click()
     URL.revokeObjectURL(url)
-    notify('Exportado com sucesso')
+    notify(em('exported'))
   } catch (error) {
     console.error('Falha ao exportar .slja', error)
-    notify('Falha ao exportar .slja')
+    notify(em('exportFailed'))
   } finally {
     saving.value = false
   }
@@ -845,7 +850,7 @@ async function onDeleteCollection(): Promise<void> {
   const id = selectedCollectionId.value
   const current = collections.value.find((c) => c.id === id)
   if (id == null || !current) return
-  if (!window.confirm(`Excluir a coletânea "${current.name}" e TODAS as suas músicas?`)) return
+  if (!window.confirm(t('fallbacks.confirmDeleteCollection', { name: current.name }))) return
   saving.value = true
   try {
     if (await deleteCustomCollection(id)) {
@@ -856,7 +861,7 @@ async function onDeleteCollection(): Promise<void> {
       await refreshCollections()
       notify(`Coletânea "${current.name}" excluída`)
     } else {
-      notify('Falha ao excluir coletânea')
+      notify(em('collectionDeleteFailed'))
     }
   } finally {
     saving.value = false
@@ -866,7 +871,7 @@ async function onDeleteCollection(): Promise<void> {
 async function onDeleteMusic(): Promise<void> {
   const id = selectedMusicId.value
   if (id == null) return
-  if (!window.confirm(`Excluir a música "${musicName.value}"?`)) return
+  if (!window.confirm(t('fallbacks.confirmDeleteMusic', { name: musicName.value }))) return
   saving.value = true
   try {
     if (await deleteCustomMusic(id)) {
@@ -876,9 +881,9 @@ async function onDeleteMusic(): Promise<void> {
       if (selectedCollectionId.value != null) {
         musics.value = await listCustomMusics(selectedCollectionId.value)
       }
-      notify('Música excluída')
+      notify(em('musicDeleted'))
     } else {
-      notify('Falha ao excluir música')
+      notify(em('musicDeleteFailed'))
     }
   } finally {
     saving.value = false
@@ -888,15 +893,15 @@ async function onDeleteMusic(): Promise<void> {
 async function onDeleteStanza(index: number): Promise<void> {
   const stanza = lyrics.value[index]
   if (!stanza) return
-  if (!window.confirm('Excluir esta estrofe?')) return
+  if (!window.confirm(em('deleteVerseConfirm'))) return
   saving.value = true
   try {
     if (stanza.id != null && !(await deleteCustomLyric(stanza.id))) {
-      notify('Falha ao excluir estrofe')
+      notify(em('verseDeleteFailed'))
       return
     }
     lyrics.value.splice(index, 1)
-    notify('Estrofe excluída')
+    notify(em('verseDeleted'))
   } finally {
     saving.value = false
   }
@@ -944,7 +949,7 @@ function scrollLyricPaneToActive(): void {
   }
 }
 
-/** Override manual: marcar estrofe no momento do play (botão "Marcar aqui") */
+/** Override manual: marcar estrofe no momento do play (botão em('markHere')) */
 const activeStanzaIndexOverride = ref<number | null>(null)
 
 function timeLabelOf(ms: number): string {
@@ -1082,7 +1087,7 @@ onMounted(async () => {
         type="button"
         class="editor__btn"
         :disabled="!hasSelection || lyrics.length === 0"
-        title="Exportar música atual como .slja"
+        :title="em('exportCurrent')"
         @click="onExportSlja"
       >
         <i
@@ -1115,7 +1120,7 @@ onMounted(async () => {
       <button
         type="button"
         class="editor__aside-toggle"
-        :title="asideCollapsed ? 'Mostrar coletâneas' : 'Ocultar coletâneas'"
+        ::title="asideCollapsed ? em('showCollections') : em('hideCollections')"
         @click="asideCollapsed = !asideCollapsed"
       >
         <i
@@ -1144,7 +1149,7 @@ onMounted(async () => {
             :style="selectedCollection.coverUrl
               ? { backgroundImage: `url(${customFileUrl(selectedCollection.coverUrl)})` }
               : undefined"
-            title="Alterar capa da coletânea"
+            :title="em('changeCollectionCover')"
             @click="coverInput?.click()"
           >
             <i
@@ -1157,7 +1162,7 @@ onMounted(async () => {
             v-if="selectedCollection.coverUrl"
             type="button"
             class="editor__btn editor__btn--danger editor__btn--icon"
-            title="Remover capa"
+            :title="em('removeCover')"
             @click="onRemoveCover"
           >
             <i
@@ -1170,7 +1175,7 @@ onMounted(async () => {
             type="file"
             accept="image/*"
             class="editor__file-input"
-            aria-label="Alterar capa da coletânea"
+            :aria-label="em('changeCollectionCover')"
             @change="onCoverFile"
           >
         </div>
@@ -1179,7 +1184,7 @@ onMounted(async () => {
             v-model="newCollectionName"
             type="text"
             class="editor__input"
-            placeholder="Nova coletânea…"
+            :placeholder="em('newCollectionPh')"
             @keyup.enter="onCreateCollection"
           >
           <button
@@ -1215,7 +1220,7 @@ onMounted(async () => {
           type="button"
           class="editor__btn editor__btn--danger"
           :disabled="saving"
-          title="Excluir coletânea selecionada"
+          :title="em('deleteSelectedCollection')"
           @click="onDeleteCollection"
         >
           <i
@@ -1240,7 +1245,7 @@ onMounted(async () => {
               v-model="newMusicName"
               type="text"
               class="editor__input"
-              placeholder="Nova música…"
+              :placeholder="em('newMusicPh')"
               @keyup.enter="onCreateMusic"
             >
             <button
@@ -1262,7 +1267,7 @@ onMounted(async () => {
               v-model="reuseSearch"
               type="text"
               class="editor__input"
-              placeholder="Reutilizar música existente…"
+              :placeholder="em('reuseMusicPh')"
               @input="onReuseSearchInput"
             >
             <ul
@@ -1277,9 +1282,7 @@ onMounted(async () => {
                   type="button"
                   class="editor__list-item editor__list-item--search"
                   :disabled="saving || music.isCurrent"
-                  :title="music.isCurrent
-                    ? 'Já está nesta coletânea'
-                    : `Copiar “${music.name}” (com letra e áudio) para esta coletânea`"
+                  :title="music.isCurrent ? em('alreadyInThisCollection') : t('media.editorMessages.copyToCollection', { name: music.name })"
                   @click="onReuseMusic(music)"
                 >
                   <i
@@ -1334,7 +1337,7 @@ onMounted(async () => {
                   type="button"
                   class="editor__list-item editor__list-item--search"
                   :disabled="saving"
-                  :title="`Adicionar “${result.name}” à coletânea`"
+                  ::title="t('media.editorMessages.addToCollection', { name: result.name })"
                   @click="onAddOfficial(result.musicId, result.displayTitle || result.name)"
                 >
                   <i
@@ -1362,7 +1365,7 @@ onMounted(async () => {
                 <i
                   v-if="music.officialMusicId"
                   class="ti ti-book editor__official-badge"
-                  title="Hino oficial (gerenciado no catálogo)"
+                  :title="em('officialManaged')"
                   aria-hidden="true"
                 />
                 {{ music.name }}
@@ -1374,7 +1377,7 @@ onMounted(async () => {
             type="button"
             class="editor__btn editor__btn--danger"
             :disabled="saving"
-            title="Excluir música selecionada"
+            :title="em('deleteSelectedMusic')"
             @click="onDeleteMusic"
           >
             <i
@@ -1431,7 +1434,7 @@ onMounted(async () => {
                   class="ti ti-movie"
                   aria-hidden="true"
                 />
-                <span>Adicione a 1ª estrofe para ver o slide aqui</span>
+                <span>{{ em('firstVerseSlide') }}</span>
               </div>
 
               <p
@@ -1450,13 +1453,13 @@ onMounted(async () => {
             data-testid="edit-official-panel"
           >
             <h2>Sugerir correção — {{ musicName }}</h2>
-            <p>Edite somente letra e timing. Áudio, fundo, capa e metadados continuam oficiais.</p>
+            <p>{{ em('officialEditHint') }}</p>
             <div
               v-for="(stanza, index) in lyrics"
               :key="`official-${stanza.id ?? index}`"
               class="editor__stanza"
             >
-              <label>Timing <input v-model="stanza.time" type="time" class="editor__input editor__input--time" step="1"></label>
+              <label>{{ em('timing') }} <input v-model="stanza.time" type="time" class="editor__input editor__input--time" step="1"></label>
               <textarea
                 v-model="stanza.lyric"
                 :data-testid="`edit-official-lyric-${index}`"
@@ -1469,7 +1472,7 @@ onMounted(async () => {
               class="editor__btn editor__btn--save"
               data-testid="edit-official-save"
               @click="onSaveOfficialSuggestion"
-            >Salvar sugestão local</button>
+            >{{ em('saveLocalSuggestion') }}</button>
           </section>
 
           <!-- Estrofes na MESMA visão: tocar, marcar, adicionar — tudo junto -->
@@ -1499,7 +1502,7 @@ onMounted(async () => {
                   type="button"
                   class="editor__btn editor__btn--mark"
                   :disabled="saving || !isPlaying"
-                  title="Marcar o instante atual do áudio como timing desta estrofe"
+                  :title="em('markTimingTitle')"
                   @click="onMarkStanzaTime(index)"
                 >
                   <i
@@ -1524,7 +1527,7 @@ onMounted(async () => {
                   type="button"
                   class="editor__btn editor__btn--danger editor__btn--icon"
                   :disabled="saving"
-                  title="Excluir estrofe"
+                  :title="em('deleteVerse')"
                   @click="onDeleteStanza(index)"
                 >
                   <i
@@ -1537,7 +1540,7 @@ onMounted(async () => {
                 v-model="stanza.lyric"
                 class="editor__textarea"
                 rows="4"
-                placeholder="Letra da estrofe…"
+                :placeholder="em('lyricPh')"
                 @dblclick="onSeekToStanza(index)"
               />
               <div class="editor__stanza-media">
@@ -1684,11 +1687,11 @@ onMounted(async () => {
         class="editor__lyric-pane"
       >
         <div class="editor__lyric-pane-head">
-          <h2 class="editor__lyric-pane-title">Letra</h2>
+          <h2 class="editor__lyric-pane-title">{{ em('lyric') }}</h2>
           <button
             type="button"
             class="editor__lyric-pane-toggle"
-            title="Ocultar letra"
+            :title="em('hideLyric')"
             @click="lyricPaneOpen = false"
           >
             <i
@@ -1719,7 +1722,7 @@ onMounted(async () => {
         v-else-if="hasSelection"
         type="button"
         class="editor__lyric-pane-toggle editor__lyric-pane-toggle--floating"
-        title="Mostrar letra"
+        :title="em('showLyric')"
         @click="lyricPaneOpen = true"
       >
         <i

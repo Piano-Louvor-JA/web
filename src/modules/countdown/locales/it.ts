@@ -18,7 +18,9 @@ export default {
       "Imposta l'ora di fine (obbligatoria) e facoltativamente l'ora di inizio",
     endTime: "Ora di fine",
     startTime: "Ora di inizio",
-    configSubtitle: "Formato ora, avvisi sonori e modalità operativa",
+
+      "sabbathStart": 'Inizio',
+      "sabbathEnd": 'Fine',    configSubtitle: "Formato ora, avvisi sonori e modalità operativa",
     timeFormat: "Formato ora",
     timeFormatHint: "Scegli come visualizzare il tempo rimanente",
     allowNegative: "Continua dopo lo zero",

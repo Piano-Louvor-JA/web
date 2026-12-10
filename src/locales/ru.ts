@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'Основная навигация',
     "home": "Главная",
     "albums": "Медиацентр",
     "liturgy": "Порядок богослужения",
@@ -56,7 +57,8 @@ export default {
     "decline": "Не принимаю",
     "scrollHint": "Прокрутите вниз, чтобы прочитать весь текст",
     "version": "Версия",
-    "confirmTitle": "Вы уверены?",
+    fullTextA11y: 'Полный текст лицензии',
+          "confirmTitle": "Вы уверены?",
     "confirmMessage": "Если вы не примете условия, вы не сможете использовать приложение. Действительно отказаться?",
     "confirmYes": "Да, отказаться",
     "confirmNo": "Назад",
@@ -114,5 +116,27 @@ export default {
       "retry": "Повторить попытку",
       "cancel": "Отмена"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'Ожидание контента…',
+    onlineHint: 'Онлайн-видео: откройте во всплывающем окне оператора (ТВ не воспроизводит ссылки страниц).',
+    audioLocal: 'Локальное аудио',
+    videoLocal: 'Локальное видео',
+    openPopupSuffix: 'откройте во всплывающем окне оператора',
+    notProjectable: 'Контент не выводится на этот экран',
+
+    audioUnavailable: 'недоступно для ТВ через браузер (файл только на компьютере оператора).',
+  },
+  fallbacks: {
+    noTitle: 'Без названия',
+    confirmDeleteCollection: 'Удалить сборник « {name} » и ВСЕ его песни?',
+    confirmDeleteMusic: 'Удалить песню « {name} »?',
+
+    slidesLjaMissing: '\'slides.lja\' не найден в файле .slja',
+  },
+  operator: {
+    escapeTitle: 'Завершить проекцию?',
+    escapeMessage: 'Проекция активна. Завершить сейчас?',
+    escapeConfirm: 'Завершить',
+  },
 }

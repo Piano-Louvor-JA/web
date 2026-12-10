@@ -1,5 +1,6 @@
 import { storeToRefs } from 'pinia'
-import { computed, onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useBibleStore } from '../stores/useBibleStore'
 
@@ -66,6 +67,14 @@ export function useBibleReader() {
   onMounted(() => {
     void store.bootstrap()
     window.addEventListener('keydown', onKeydown)
+  })
+
+  // Troca de idioma da interface → recarrega catálogo da Bíblia no novo
+  // idioma (bible-catalog resolve o arquivo pelo user_data.language).
+  // Paridade com o desktop (app PR #625).
+  const { locale } = useI18n()
+  watch(locale, () => {
+    void store.bootstrap()
   })
 
   onUnmounted(() => {

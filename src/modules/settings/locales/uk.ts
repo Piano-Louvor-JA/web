@@ -1,7 +1,14 @@
 // UK locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "Налаштування",
+
+  accentsLabels: {
+  apricot: 'Бурштиновий',
+  orange: 'Помаранчевий',
+  teal: 'Бірюзовий',
+  emerald: 'Зелений',
+  azure: 'Лазуровий',
+  },    "title": "Налаштування",
     "remote": {
       "title": "Пульт керування",
       "hint": "Підключіть застосунок телефону (Web Link у Налаштуваннях застосунку) і введіть тут адресу з QR-коду.",
@@ -11,7 +18,9 @@ export default {
       "palcoOn": "Увімкнути Сцену",
       "palcoOff": "Вимкнути Сцену",
       "connected": "Підключено — телефон керує цим екраном",
-      "scanQr": "Сканувати QR телефону"
+      "scanQr": "Сканувати QR телефону",
+      "qrUnsupported": "QR-читач не підтримується цим браузером. Вставте URL нижче.",
+      "cameraFailed": "Не вдалося відкрити камеру.",
     },
     "sectionTitle": {
       "appearance": "Налаштування вигляду",
@@ -105,6 +114,9 @@ export default {
     "stage": {
       "title": "Налаштування Сцени",
       "scopeGlobal": "Типово (глобально)",
+      "sampleBible": "Бо так полюбив Бог світ",
+      "sampleHymn": "Наше сонце\nПрийшло сяяти",
+      "sampleFooter": "Івана 3:16 — УКР",
       "scope": {
         "hymns": "Гімни",
         "bible": "Біблія",
@@ -281,5 +293,5 @@ export default {
       "syncInvalid": "Неправильний файл .louvorja або несумісна версія.",
       "syncCancelled": "Операцію скасовано."
     }
-  }
+  },
 }

@@ -1,7 +1,14 @@
 // FR locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "Paramètres",
+
+  accentsLabels: {
+  apricot: 'Ambre',
+  orange: 'Orange',
+  teal: 'Sarcelle',
+  emerald: 'Vert',
+  azure: 'Azur',
+  },    "title": "Paramètres",
     "remote": {
       "title": "Télécommande",
       "hint": "Connectez l'application du téléphone (Web Link dans les Paramètres de l'application) et saisissez ici l'adresse affichée dans le QR.",
@@ -11,7 +18,9 @@ export default {
       "palcoOn": "Allumer la Scène",
       "palcoOff": "Éteindre la Scène",
       "connected": "Connecté — le téléphone contrôle cet écran",
-      "scanQr": "Scanner le QR du téléphone"
+      "scanQr": "Scanner le QR du téléphone",
+      "qrUnsupported": "Lecteur QR non pris en charge par ce navigateur. Collez l’URL ci-dessous.",
+      "cameraFailed": "Impossible d'ouvrir la caméra.",
     },
     "sectionTitle": {
       "appearance": "Paramètres d'apparence",
@@ -80,7 +89,7 @@ export default {
         "fontColor": "Couleur du texte",
         "fontWeight": "Épaisseur de la police",
         "weight400": "Normal",
-        "weight600": "Semi",
+        "weight600": "Demi-finale",
         "weight700": "Gras",
         "weight900": "Extra",
         "backgroundColor": "Couleur de fond",
@@ -105,6 +114,9 @@ export default {
     "stage": {
       "title": "Personnaliser la Scène",
       "scopeGlobal": "Par défaut (global)",
+      "sampleBible": "Car Dieu a tant aimé le monde",
+      "sampleHymn": "Notre soleil\nVenu éclairer",
+      "sampleFooter": "Jean 3:16 — LSG",
       "scope": {
         "hymns": "Cantiques",
         "bible": "Bible",
@@ -281,5 +293,5 @@ export default {
       "syncInvalid": "Fichier .louvorja invalide ou de version incompatible.",
       "syncCancelled": "Opération annulée."
     }
-  }
+  },
 }

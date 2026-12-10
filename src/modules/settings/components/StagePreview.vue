@@ -6,6 +6,9 @@
  * rodapé de referência.
  */
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 import { resolveBackgroundImage, type StageSettings } from '../types/stage-settings'
 
@@ -16,12 +19,12 @@ const props = defineProps<{
 
 const sample = computed(() =>
   props.module === 'bible'
-    ? 'Porque Deus amou o mundo de tal maneira'
-    : 'O nosso sol\nVeio iluminar',
+    ? t('settings.stage.sampleBible')
+    : t('settings.stage.sampleHymn'),
 )
 
 const footer = computed(() =>
-  props.module === 'bible' ? 'João 3:16 — ARC' : null,
+  props.module === 'bible' ? t('settings.stage.sampleFooter') : null,
 )
 
 const containerStyle = computed(() => {

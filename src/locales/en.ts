@@ -25,6 +25,7 @@ export default {
     },
   },
   nav: {
+    main: 'Main navigation',
       home: 'Home',
       albums: 'Media Center',
       liturgy: 'Liturgy',
@@ -55,7 +56,8 @@ export default {
     decline: 'I do not accept',
     scrollHint: 'Scroll down to read the entire terms',
     version: 'Version',
-    confirmTitle: 'Are you sure?',
+    fullTextA11y: 'Full license text',
+          confirmTitle: 'Are you sure?',
     confirmMessage: 'If you do not accept the terms, you will not be able to use the application.',
     confirmYes: 'Yes, decline',
     confirmNo: 'Back',
@@ -113,5 +115,27 @@ export default {
       retry: 'Retry',
       cancel: 'Cancel',
     },
+  },
+  palcoCloud: {
+    idle: 'Waiting for content…',
+    onlineHint: 'Online video: open in the operator popup (TV does not play page links).',
+    audioLocal: 'Local audio',
+    videoLocal: 'Local video',
+    openPopupSuffix: 'open in the operator popup',
+    notProjectable: 'Content not projectable on this screen',
+
+    audioUnavailable: 'unavailable for TV via browser (file only on the operator computer).',
+  },
+  fallbacks: {
+    noTitle: 'Untitled',
+    confirmDeleteCollection: 'Delete collection "{name}" and ALL of its songs?',
+    confirmDeleteMusic: 'Delete song "{name}"?',
+
+    slidesLjaMissing: '\'slides.lja\' not found inside the .slja file',
+  },
+  operator: {
+    escapeTitle: 'End projection?',
+    escapeMessage: 'There is an active projection. End it now?',
+    escapeConfirm: 'End',
   },
 }

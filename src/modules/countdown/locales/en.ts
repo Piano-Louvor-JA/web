@@ -17,7 +17,9 @@ export default {
     sabbathScheduleHint: 'Set end time (required) and optionally start time',
     endTime: 'End time',
     startTime: 'Start time',
-    configSubtitle: 'Time format, sound alerts and operating mode',
+
+      "sabbathStart": 'Start',
+      "sabbathEnd": 'End',    configSubtitle: 'Time format, sound alerts and operating mode',
     timeFormat: 'Time Format',
     timeFormatHint: 'Choose how the remaining time will be displayed',
     allowNegative: 'Continue after zero',
