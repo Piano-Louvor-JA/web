@@ -63,66 +63,71 @@ function isSelected(verseNumber: number): boolean {
     elevated
   >
     <header class="bible-reader__header">
-      <h2 class="bible-reader__title">
-        {{ chapterTitle || t('bible.title') }}
-      </h2>
+      <div class="bible-reader__heading">
+        <h2
+          class="bible-reader__title"
+          :title="chapterTitle || t('bible.title')"
+        >
+          {{ chapterTitle || t('bible.title') }}
+        </h2>
 
-      <div class="bible-reader__nav">
-        <div class="bible-reader__nav-group">
-          <button
-            type="button"
-            class="bible-reader__circle-btn"
-            :disabled="!canNavigate"
-            :aria-label="t('bible.previousChapter')"
-            :title="t('bible.previousChapter')"
-            @click="emit('previousVerse')"
-          >
-            <i
-              class="ti ti-chevron-left"
-              aria-hidden="true"
-            />
-          </button>
-          <button
-            type="button"
-            class="bible-reader__circle-btn"
-            :disabled="!canNavigate"
-            :aria-label="t('bible.nextChapter')"
-            :title="t('bible.nextChapter')"
-            @click="emit('nextVerse')"
-          >
-            <i
-              class="ti ti-chevron-right"
-              aria-hidden="true"
-            />
-          </button>
-        </div>
+        <div class="bible-reader__nav">
+          <div class="bible-reader__nav-group">
+            <button
+              type="button"
+              class="bible-reader__circle-btn"
+              :disabled="!canNavigate"
+              :aria-label="t('bible.previousChapter')"
+              :title="t('bible.previousChapter')"
+              @click="emit('previousVerse')"
+            >
+              <i
+                class="ti ti-chevron-left"
+                aria-hidden="true"
+              />
+            </button>
+            <button
+              type="button"
+              class="bible-reader__circle-btn"
+              :disabled="!canNavigate"
+              :aria-label="t('bible.nextChapter')"
+              :title="t('bible.nextChapter')"
+              @click="emit('nextVerse')"
+            >
+              <i
+                class="ti ti-chevron-right"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
 
-        <div class="bible-reader__nav-group">
-          <button
-            type="button"
-            class="bible-reader__circle-btn bible-reader__circle-btn--clear bible-reader__circle-btn--projection"
-            :disabled="!hasProjection"
-            :aria-label="t('bible.clearProjection')"
-            :title="t('bible.clearProjection')"
-            @click="emit('clearProjection')"
-          >
-            <i
-              class="ti ti-eraser"
-              aria-hidden="true"
-            />
-          </button>
-          <button
-            type="button"
-            class="bible-reader__circle-btn"
-            :aria-label="t('bible.copy')"
-            :title="t('bible.copy')"
-            @click="handleCopy"
-          >
-            <i
-              class="ti ti-copy"
-              aria-hidden="true"
-            />
-          </button>
+          <div class="bible-reader__nav-group">
+            <button
+              type="button"
+              class="bible-reader__circle-btn bible-reader__circle-btn--clear bible-reader__circle-btn--projection"
+              :disabled="!hasProjection"
+              :aria-label="t('bible.clearProjection')"
+              :title="t('bible.clearProjection')"
+              @click="emit('clearProjection')"
+            >
+              <i
+                class="ti ti-eraser"
+                aria-hidden="true"
+              />
+            </button>
+            <button
+              type="button"
+              class="bible-reader__circle-btn"
+              :aria-label="t('bible.copy')"
+              :title="t('bible.copy')"
+              @click="handleCopy"
+            >
+              <i
+                class="ti ti-copy"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -221,9 +226,20 @@ function isSelected(verseNumber: number): boolean {
   }
 }
 
+.bible-reader__heading {
+  display: flex;
+  align-items: center;
+  column-gap: inherit;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .bible-reader__title {
   margin: 0;
-  flex-shrink: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -234,25 +250,15 @@ function isSelected(verseNumber: number): boolean {
   }
 
   @media (max-width: 600px) {
-    flex: 1 1 auto;
-    min-width: 0;
-    font-size: 1.15rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: clamp(0.9375rem, 4.7vw, 1.15rem);
   }
 }
 
 .bible-reader__nav {
   display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
+  column-gap: inherit;
   flex-shrink: 0;
-
-  @media (max-width: 600px) {
-    margin-left: auto;
-    gap: 0.5rem;
-  }
 }
 
 .bible-reader__nav-group {
@@ -325,18 +331,8 @@ function isSelected(verseNumber: number): boolean {
 
 .bible-reader__search {
   position: relative;
-  flex: 0 1 auto;
-  min-width: 8rem;
-  width: calc((100% - 1.25rem) / 2);
-  max-width: calc((100% - 1.25rem) / 2);
-  margin-left: auto;
-
-  @media (max-width: 600px) {
-    flex: 1 1 100%;
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-  }
+  flex: 1 1 11rem;
+  min-width: 0;
 }
 
 .bible-reader__search-icon {
