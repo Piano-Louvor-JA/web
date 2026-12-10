@@ -92,8 +92,6 @@ describe('slja (compatibilidade LouvorJA Delphi)', () => {
 describe('slja casos de borda (cobertura extra)', () => {
   beforeAll(() => {
     i18n.global.locale.value = 'pt-BR'
-  })
-  beforeAll(async () => {
     // garante módulo carregado (imports estáticos já resolvem)
   })
 

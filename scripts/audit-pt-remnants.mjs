@@ -38,4 +38,6 @@ for (const d of domains) {
   }
 }
 console.log('DOMINIOS:', domains.length, ' REMANESCENCIAS_PT:', hits.length)
-hits.forEach((h) => console.log(h))
+hits.forEach((h) => {
+  console.log(h)
+})

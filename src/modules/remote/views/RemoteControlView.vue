@@ -159,7 +159,9 @@ function stopScanner() {
     window.clearInterval(scannerTimer)
     scannerTimer = null
   }
-  scannerStream?.getTracks().forEach((track) => track.stop())
+  scannerStream?.getTracks().forEach((track) => {
+    track.stop()
+  })
   scannerStream = null
   scannerOpen.value = false
 }
