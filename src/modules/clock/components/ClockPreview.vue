@@ -11,30 +11,27 @@ const props = withDefaults(
     preview?: boolean
   }>(),
   {
-    preview: false,
-  },
+    preview: false
+  }
 )
 
 const containerRef = useTemplateRef<HTMLElement>('container')
 const sizeWidth = ref(0)
 const sizeHeight = ref(0)
 
-const {
-  config,
-  hourAngle,
-  minuteAngle,
-  secondAngle,
-  formattedTime,
-  formattedSeconds,
-  ampm,
-} = useClockDisplay(() => props.config)
+const { config, hourAngle, minuteAngle, secondAngle, formattedTime, formattedSeconds, ampm } =
+  useClockDisplay(() => props.config)
 
 // WT-5: espelha a hora no relay cloud em AMBOS os contextos — o preview do
 // operador (ClockView) é quem garante a TV receber MESMO sem popup aberto
 // (TV é destino independente, paridade app). best-effort, no-op sem sessão.
-watch(formattedTime, (time) => {
-  publishToStageRelay('clock', { time })
-}, { immediate: true })
+watch(
+  formattedTime,
+  (time) => {
+    publishToStageRelay('clock', { time })
+  },
+  { immediate: true }
+)
 
 const digitalFontSize = computed(() => {
   const v = Math.min(sizeWidth.value, sizeHeight.value)
@@ -49,7 +46,7 @@ const analogSize = computed(() => {
 
 const surfaceStyle = computed(() => ({
   background: 'transparent',
-  color: props.preview ? 'var(--ds-color-on-surface)' : config.value.textColor,
+  color: props.preview ? 'var(--ds-color-on-surface)' : config.value.textColor
 }))
 
 function measure() {

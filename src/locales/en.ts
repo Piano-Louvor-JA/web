@@ -21,18 +21,19 @@ export default {
       published: 'Correction published — awaiting the council.',
       publishFailed: 'Could not publish: {error}',
       statusPublished: 'Published',
-      statusDraft: 'Draft',
-    },
+      statusDraft: 'Draft'
+    }
   },
   nav: {
-      home: 'Home',
-      albums: 'Media Center',
-      liturgy: 'Liturgy',
-      bible: 'Bible',
-      community: 'Community',
-      utilities: 'Utilities',
-      settings: 'Settings'
-    },
+    main: 'Main navigation',
+    home: 'Home',
+    albums: 'Media Center',
+    liturgy: 'Liturgy',
+    bible: 'Bible',
+    community: 'Community',
+    utilities: 'Utilities',
+    settings: 'Settings'
+  },
   popupCount: {
     label: 'Screens',
     tooltip: 'Select projection screens'
@@ -55,6 +56,7 @@ export default {
     decline: 'I do not accept',
     scrollHint: 'Scroll down to read the entire terms',
     version: 'Version',
+    fullTextA11y: 'Full license text',
     confirmTitle: 'Are you sure?',
     confirmMessage: 'If you do not accept the terms, you will not be able to use the application.',
     confirmYes: 'Yes, decline',
@@ -67,7 +69,7 @@ export default {
       description: 'This feature is only available in the desktop version of the app.',
       actionLabel: 'Back to home',
       dismiss: 'Close',
-      hint: 'Some projection features require the desktop app.',
+      hint: 'Some projection features require the desktop app.'
     },
     projection: {
       desktopOnly: {
@@ -75,14 +77,14 @@ export default {
         description: 'Projection is only available in the desktop version of Louvor JA.',
         actionLabel: 'Back to home',
         dismiss: 'Dismiss',
-        hint: 'Use the desktop app to project.',
-      },
-    },
+        hint: 'Use the desktop app to project.'
+      }
+    }
   },
   uiZoom: {
     label: 'Page zoom',
     zoomIn: 'Zoom in',
-    zoomOut: 'Zoom out',
+    zoomOut: 'Zoom out'
   },
   countdown: {
     title: 'Countdown',
@@ -104,14 +106,36 @@ export default {
     sabbathSchedule: 'Sabbath School schedule',
     sabbathScheduleHint: 'Set the end time (required) and optionally the start time',
     scheduleEndOnly: 'End only',
-    scheduleStartEnd: 'Start and end',
+    scheduleStartEnd: 'Start and end'
   },
   sync: {
     downloadQueue: {
       title: 'Downloads',
       clearFinished: 'Clear finished',
       retry: 'Retry',
-      cancel: 'Cancel',
-    },
+      cancel: 'Cancel'
+    }
   },
+  palcoCloud: {
+    idle: 'Waiting for content…',
+    onlineHint: 'Online video: open in the operator popup (TV does not play page links).',
+    audioLocal: 'Local audio',
+    videoLocal: 'Local video',
+    openPopupSuffix: 'open in the operator popup',
+    notProjectable: 'Content not projectable on this screen',
+
+    audioUnavailable: 'unavailable for TV via browser (file only on the operator computer).'
+  },
+  fallbacks: {
+    noTitle: 'Untitled',
+    confirmDeleteCollection: 'Delete collection "{name}" and ALL of its songs?',
+    confirmDeleteMusic: 'Delete song "{name}"?',
+
+    slidesLjaMissing: "'slides.lja' not found inside the .slja file"
+  },
+  operator: {
+    escapeTitle: 'End projection?',
+    escapeMessage: 'There is an active projection. End it now?',
+    escapeConfirm: 'End'
+  }
 }

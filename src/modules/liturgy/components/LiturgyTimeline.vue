@@ -56,7 +56,8 @@ type TimelineSegment =
   | { kind: 'item'; entry: TimelineEntry; linked: boolean; childCount: number }
   | { kind: 'branch'; categoryId: string; children: TimelineEntry[] }
 
-const segments = computed((): TimelineSegment[] => { // NOSONAR
+const segments = computed((): TimelineSegment[] => {
+  // NOSONAR
   const result: TimelineSegment[] = []
   let index = 0
 
@@ -81,14 +82,14 @@ const segments = computed((): TimelineSegment[] => { // NOSONAR
         kind: 'item',
         entry: { item, index: categoryIndex },
         linked: false,
-        childCount: children.length,
+        childCount: children.length
       })
 
       if (children.length > 0) {
         result.push({
           kind: 'branch',
           categoryId: item.id,
-          children,
+          children
         })
       }
       continue
@@ -98,7 +99,7 @@ const segments = computed((): TimelineSegment[] => { // NOSONAR
       kind: 'item',
       entry: { item, index },
       linked: Boolean(item.categoryId),
-      childCount: 0,
+      childCount: 0
     })
     index += 1
   }
@@ -140,7 +141,7 @@ const dragBlockRange = computed(() => {
   }
   return {
     start: dragFrom.value,
-    end: getCategoryBlockEnd(props.items, dragFrom.value),
+    end: getCategoryBlockEnd(props.items, dragFrom.value)
   }
 })
 
@@ -152,7 +153,7 @@ function isDragBlockIndex(index: number): boolean {
 
 function isCategoryIndeterminate(categoryId: string): boolean {
   const children = props.items.filter(
-    (item) => item.type !== 'category' && item.categoryId === categoryId,
+    (item) => item.type !== 'category' && item.categoryId === categoryId
   )
   if (children.length === 0) return false
   const doneCount = children.filter((item) => item.done).length
@@ -183,7 +184,7 @@ function isCategorySectionInProgress(categoryId: string): boolean {
   if (!arePreviousCategoriesDone(categoryId)) return false
 
   const children = props.items.filter(
-    (item) => item.type !== 'category' && item.categoryId === categoryId,
+    (item) => item.type !== 'category' && item.categoryId === categoryId
   )
   if (children.length === 0) return true
   return children.some((item) => !item.done)

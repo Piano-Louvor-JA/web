@@ -1,4 +1,5 @@
 import { onMounted, onUnmounted } from 'vue'
+import i18n from '@/plugins/i18n'
 import { useRoute } from 'vue-router'
 
 import { useBibleStore } from '@modules/bible/stores/useBibleStore'
@@ -35,10 +36,7 @@ export function useOperatorEscapeToCloseAllProjections(): void {
     if (bible.isProjecting) closers.push(() => bible.clearProjectionWindow())
 
     const liturgy = useLiturgyStore()
-    if (
-      liturgy.siteProjectionItemId != null ||
-      liturgy.videoProjectionItemId != null
-    ) {
+    if (liturgy.siteProjectionItemId != null || liturgy.videoProjectionItemId != null) {
       closers.push(() => liturgy.clearWebProjection())
     }
 
@@ -65,9 +63,7 @@ export function useOperatorEscapeToCloseAllProjections(): void {
     const target = event.target as HTMLElement | null
     if (
       target &&
-      (target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' ||
-        target.isContentEditable)
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
     ) {
       return
     }
@@ -87,10 +83,10 @@ export function useOperatorEscapeToCloseAllProjections(): void {
     handling = true
     try {
       const ok = await appConfirm({
-        title: 'Encerrar projeção?',
-        message: 'Há uma projeção ativa. Encerrar agora?',
-        confirmLabel: 'Encerrar',
-        danger: true,
+        title: i18n.global.t('operator.escapeTitle'),
+        message: i18n.global.t('operator.escapeMessage'),
+        confirmLabel: i18n.global.t('operator.escapeConfirm'),
+        danger: true
       })
       if (ok) {
         for (const close of closers) {

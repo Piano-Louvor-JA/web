@@ -5,24 +5,17 @@ import {
   closeAllPopups,
   exitPopupModule,
   isPopupModuleOpen,
-  openPopupModule,
+  openPopupModule
 } from '@shared/services/popup-windows'
 import {
   getPopupRoute,
   isCloudDestinationRoute,
-  type PopupRoutableModule,
+  type PopupRoutableModule
 } from '@shared/services/popup-routing'
 import { publishToStageRelay } from '@shared/services/palco-cloud-bridge'
 
-import {
-  loadClockConfig,
-  saveClockConfig,
-} from '../services/clock-preferences'
-import {
-  DEFAULT_CLOCK_CONFIG,
-  type ClockConfig,
-  type ClockStyle,
-} from '../types/clock'
+import { loadClockConfig, saveClockConfig } from '../services/clock-preferences'
+import { DEFAULT_CLOCK_CONFIG, type ClockConfig, type ClockStyle } from '../types/clock'
 
 export const useClockStore = defineStore('clock', () => {
   const config = ref<ClockConfig>({ ...DEFAULT_CLOCK_CONFIG })
@@ -47,7 +40,9 @@ export const useClockStore = defineStore('clock', () => {
         // WT-5/WT-6A: 'Só TV (nuvem)' e `palco:N` (receiver PWA) não têm popup — não é 'parado'
         try {
           if (isCloudDestinationRoute('clock')) return
-        } catch { /* routing indisponível */ }
+        } catch {
+          /* routing indisponível */
+        }
         isProjecting.value = false
         stopProjectionWatch()
       }
@@ -160,6 +155,6 @@ export const useClockStore = defineStore('clock', () => {
     syncProjection,
     clearProjection,
     stopProjectionWindows,
-    refreshProjectionState,
+    refreshProjectionState
   }
 })

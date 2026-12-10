@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { DockNavItem } from '@design-system/types/navigation'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = withDefaults(
   defineProps<{
@@ -7,8 +10,8 @@ const props = withDefaults(
     activeKey?: string
   }>(),
   {
-    activeKey: undefined,
-  },
+    activeKey: undefined
+  }
 )
 
 const emit = defineEmits<{
@@ -25,7 +28,7 @@ function onSelect(key: string) {
 </script>
 
 <template>
-  <nav class="ds-dock" aria-label="Navegação principal">
+  <nav class="ds-dock" :aria-label="t('nav.main')">
     <button
       v-for="item in items"
       :key="item.key"

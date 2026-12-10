@@ -1,17 +1,23 @@
 import { describe, expect, it } from 'vitest'
+import i18n from '@/plugins/i18n'
 import { toReceiverMessage } from '../palco-cloud-bridge'
+
+i18n.global.locale.value = 'pt-BR'
 
 // WT-5 paridade visual: toda projection carrega os stage fields do módulo
 // (fontSize/shadow/caixinha/cores/background) — os asserts usam
 // expect.objectContaining nos campos de conteúdo.
 describe('toReceiverMessage', () => {
   it('serializa bíblia no envelope de projeção v2 com stage fields', async () => {
-    const msg = await toReceiverMessage('bible', { reference: 'João 3:16', text: 'Porque Deus amou...' })
+    const msg = await toReceiverMessage('bible', {
+      reference: 'João 3:16',
+      text: 'Porque Deus amou...'
+    })
     expect(msg).toMatchObject({
       v: 2,
       type: 'projection',
       footerRef: 'João 3:16',
-      text: 'Porque Deus amou...',
+      text: 'Porque Deus amou...'
     })
     // stage fields presentes (paridade visual com o popup)
     expect(msg).toHaveProperty('fontSize')
@@ -21,31 +27,54 @@ describe('toReceiverMessage', () => {
   })
 
   it('serializa hino ativo: letra no text, título no footer (paridade receiver TV)', async () => {
-    const msg = await toReceiverMessage('media', { active: true, title: 'Santo, Santo, Santo', lyric: 'Senhor Deus dos exércitos', subtitle: '', isCover: false })
+    const msg = await toReceiverMessage('media', {
+      active: true,
+      title: 'Santo, Santo, Santo',
+      lyric: 'Senhor Deus dos exércitos',
+      subtitle: '',
+      isCover: false
+    })
     expect(msg).toMatchObject({
       v: 2,
       type: 'projection',
       text: 'Senhor Deus dos exércitos',
-      footer: 'Santo, Santo, Santo',
+      footer: 'Santo, Santo, Santo'
     })
     expect(msg).toHaveProperty('fontSize')
     // isCover: título vira o CONTEÚDO (grande), sem letra — paridade popup
-    const cover = await toReceiverMessage('media', { active: true, title: 'Santo, Santo, Santo', lyric: 'x', isCover: true })
+    const cover = await toReceiverMessage('media', {
+      active: true,
+      title: 'Santo, Santo, Santo',
+      lyric: 'x',
+      isCover: true
+    })
     expect(cover).toMatchObject({ v: 2, type: 'projection', text: 'Santo, Santo, Santo' })
     expect(cover).not.toHaveProperty('footer')
   })
 
   it('mídia inativa/sem letra → idle no receiver', async () => {
-    expect((await toReceiverMessage('media', { active: false, title: 'X', lyric: 'Y' }))?.type).toBe('idle')
-    expect((await toReceiverMessage('media', { active: true, title: 'X', lyric: '  ' }))?.type).toBe('idle')
+    expect(
+      (await toReceiverMessage('media', { active: false, title: 'X', lyric: 'Y' }))?.type
+    ).toBe('idle')
+    expect(
+      (await toReceiverMessage('media', { active: true, title: 'X', lyric: '  ' }))?.type
+    ).toBe('idle')
   })
 
   it('serializa relógio como timer', async () => {
-    expect(await toReceiverMessage('clock', { time: '10:30' })).toMatchObject({ v: 2, type: 'timer', text: '10:30' })
+    expect(await toReceiverMessage('clock', { time: '10:30' })).toMatchObject({
+      v: 2,
+      type: 'timer',
+      text: '10:30'
+    })
   })
 
   it.each(['timer', 'countdown'])('serializa %s como timer', async (moduleId) => {
-    expect(await toReceiverMessage(moduleId, { display: '05:00' })).toMatchObject({ v: 2, type: 'timer', text: '05:00' })
+    expect(await toReceiverMessage(moduleId, { display: '05:00' })).toMatchObject({
+      v: 2,
+      type: 'timer',
+      text: '05:00'
+    })
   })
 
   it('retorna null para módulo desconhecido', async () => {
@@ -56,18 +85,40 @@ describe('toReceiverMessage', () => {
 // ===== WT-6: áudio da liturgia via relay =====
 describe('toReceiverMessage — liturgia-web audio', () => {
   it('áudio local com URL acessível → type video (receiver <video> toca MP3) com action play', async () => {
-    const msg = await toReceiverMessage('liturgy-web', { active: true, kind: 'audio', url: 'https://cdn.exemplo.com/hino.mp3', title: 'Especial' })
-    expect(msg).toMatchObject({ v: 2, type: 'video', url: 'https://cdn.exemplo.com/hino.mp3', action: 'play', title: 'Especial' })
+    const msg = await toReceiverMessage('liturgy-web', {
+      active: true,
+      kind: 'audio',
+      url: 'https://cdn.exemplo.com/hino.mp3',
+      title: 'Especial'
+    })
+    expect(msg).toMatchObject({
+      v: 2,
+      type: 'video',
+      url: 'https://cdn.exemplo.com/hino.mp3',
+      action: 'play',
+      title: 'Especial'
+    })
   })
 
   it('áudio blob: → idle com aviso honesto (arquivo só no computador do operador)', async () => {
-    const msg = await toReceiverMessage('liturgy-web', { active: true, kind: 'audio', url: 'blob:xyz', title: 'Especial' })
+    const msg = await toReceiverMessage('liturgy-web', {
+      active: true,
+      kind: 'audio',
+      url: 'blob:xyz',
+      title: 'Especial'
+    })
     expect(msg).toMatchObject({ type: 'idle' })
     expect((msg as { msg?: string }).msg).toContain('Áudio local')
   })
 
   it('áudio inativo → idle limpo', async () => {
-    expect(await toReceiverMessage('liturgy-web', { active: false, kind: 'audio', url: 'https://x/y.mp3' })).toMatchObject({ type: 'idle' })
+    expect(
+      await toReceiverMessage('liturgy-web', {
+        active: false,
+        kind: 'audio',
+        url: 'https://x/y.mp3'
+      })
+    ).toMatchObject({ type: 'idle' })
   })
 })
 
@@ -77,38 +128,86 @@ describe('toReceiverMessage — liturgia-web audio', () => {
 // nada extra é aplicado (defaults = o que o popup mostra).
 describe('toReceiverMessage — bíblia: aceite de personalização do palco', () => {
   it('C2: bibleFontSize/bibleFontWeight/bibleTextColor do escopo bible chegam na TV (não os do hino)', async () => {
-    localStorage.setItem('user_data', JSON.stringify({
-      'stage.settings.bible': { bg: '#112233', size: 96, bSize: 110, bWeight: 700, bFg: '#FFE9A8' },
-    }))
-    const msg = await toReceiverMessage('bible', { reference: 'Sl 23:1', text: 'O Senhor é o meu pastor' })
+    localStorage.setItem(
+      'user_data',
+      JSON.stringify({
+        'stage.settings.bible': {
+          bg: '#112233',
+          size: 96,
+          bSize: 110,
+          bWeight: 700,
+          bFg: '#FFE9A8'
+        }
+      })
+    )
+    const msg = await toReceiverMessage('bible', {
+      reference: 'Sl 23:1',
+      text: 'O Senhor é o meu pastor'
+    })
     expect(msg).toMatchObject({ fontSize: 110, fontWeight: 700, textColor: '#FFE9A8' })
   })
 
   it('C1: bg oficial configurado no escopo bible chega na TV como URL ABSOLUTA carregável', async () => {
-    localStorage.setItem('user_data', JSON.stringify({
-      'stage.settings.bible': { bg: '#0A0E1A', bgImg: 'official:bg-01' },
-    }))
+    localStorage.setItem(
+      'user_data',
+      JSON.stringify({
+        'stage.settings.bible': { bg: '#0A0E1A', bgImg: 'official:bg-01' }
+      })
+    )
     // hostname LAN (TV não resolve localhost)
-    Object.defineProperty(window, 'location', { value: { ...window.location, hostname: '192.168.1.10', host: '192.168.1.10:5173', protocol: 'http:' }, writable: true })
-    const msg = await toReceiverMessage('bible', { reference: 'Sl 23:1', text: 'O Senhor é o meu pastor' })
+    Object.defineProperty(window, 'location', {
+      value: {
+        ...window.location,
+        hostname: '192.168.1.10',
+        host: '192.168.1.10:5173',
+        protocol: 'http:'
+      },
+      writable: true
+    })
+    const msg = await toReceiverMessage('bible', {
+      reference: 'Sl 23:1',
+      text: 'O Senhor é o meu pastor'
+    })
     expect((msg as Record<string, unknown>)?.background).toMatch(/^https?:\/\/192\.168\.1\.10/)
   })
 
   it('C1: operador em localhost → bg é omitido (TV não alcança localhost)', async () => {
-    localStorage.setItem('user_data', JSON.stringify({
-      'stage.settings.bible': { bg: '#0A0E1A', bgImg: 'official:bg-01' },
-    }))
-    Object.defineProperty(window, 'location', { value: { ...window.location, hostname: 'localhost', host: 'localhost:5173', protocol: 'http:' }, writable: true })
+    localStorage.setItem(
+      'user_data',
+      JSON.stringify({
+        'stage.settings.bible': { bg: '#0A0E1A', bgImg: 'official:bg-01' }
+      })
+    )
+    Object.defineProperty(window, 'location', {
+      value: {
+        ...window.location,
+        hostname: 'localhost',
+        host: 'localhost:5173',
+        protocol: 'http:'
+      },
+      writable: true
+    })
     const msg = await toReceiverMessage('bible', { reference: 'Sl 23:1', text: 'x' })
     expect(msg).not.toHaveProperty('background')
   })
 
   it('C1: data URL (upload do usuário) do escopo bible passa direto', async () => {
-    Object.defineProperty(window, 'location', { value: { ...window.location, hostname: '192.168.1.10', host: '192.168.1.10:5173', protocol: 'http:' }, writable: true })
+    Object.defineProperty(window, 'location', {
+      value: {
+        ...window.location,
+        hostname: '192.168.1.10',
+        host: '192.168.1.10:5173',
+        protocol: 'http:'
+      },
+      writable: true
+    })
     const dataUrl = 'data:image/png;base64,iVBORw0KGgo='
-    localStorage.setItem('user_data', JSON.stringify({
-      'stage.settings.bible': { bgImg: dataUrl },
-    }))
+    localStorage.setItem(
+      'user_data',
+      JSON.stringify({
+        'stage.settings.bible': { bgImg: dataUrl }
+      })
+    )
     const msg = await toReceiverMessage('bible', { reference: 'Sl 23:1', text: 'x' })
     expect((msg as Record<string, unknown>)?.background).toBe(dataUrl)
   })
@@ -121,17 +220,33 @@ describe('toReceiverMessage — bíblia: aceite de personalização do palco', (
   })
 
   it('C3: alinhamentos + footerRef (cor/peso) do escopo bible chegam na TV', async () => {
-    localStorage.setItem('user_data', JSON.stringify({
-      'stage.settings.bible': { tAlign: 'right', tVAlign: 'bottom', refColor: '#00C1E6', refWeight: 400 },
-    }))
+    localStorage.setItem(
+      'user_data',
+      JSON.stringify({
+        'stage.settings.bible': {
+          tAlign: 'right',
+          tVAlign: 'bottom',
+          refColor: '#00C1E6',
+          refWeight: 400
+        }
+      })
+    )
     const msg = await toReceiverMessage('bible', { reference: 'Jo 3:16', text: 'x' })
-    expect(msg).toMatchObject({ textAlign: 'right', textVerticalAlign: 'bottom', footerRefColor: '#00C1E6', footerWeight: 400 })
+    expect(msg).toMatchObject({
+      textAlign: 'right',
+      textVerticalAlign: 'bottom',
+      footerRefColor: '#00C1E6',
+      footerWeight: 400
+    })
   })
 
   it('C3: showBibleVersion=false → footerRef sai da TV (popup também esconde)', async () => {
-    localStorage.setItem('user_data', JSON.stringify({
-      'stage.settings.bible': { showVer: false },
-    }))
+    localStorage.setItem(
+      'user_data',
+      JSON.stringify({
+        'stage.settings.bible': { showVer: false }
+      })
+    )
     const msg = await toReceiverMessage('bible', { reference: 'Jo 3:16', text: 'x' })
     expect(msg).not.toHaveProperty('footerRef')
   })
@@ -145,7 +260,7 @@ describe('toReceiverMessage — bíblia: aceite de personalização do palco', (
       textShadow: true,
       textBox: true,
       textAlign: 'center',
-      textVerticalAlign: 'middle',
+      textVerticalAlign: 'middle'
     })
     expect(msg).not.toHaveProperty('textColor')
     expect(msg).not.toHaveProperty('backgroundColor')

@@ -5,20 +5,17 @@ import { useI18n } from 'vue-i18n'
 import {
   getPopupCount,
   getTargetPopupSlots,
-  toggleTargetPopupSlot,
+  toggleTargetPopupSlot
 } from '@shared/services/projection-preferences'
-import {
-  hasLivePopups,
-  syncPopupWindows,
-} from '@shared/services/popup-windows'
+import { hasLivePopups, syncPopupWindows } from '@shared/services/popup-windows'
 
 withDefaults(
   defineProps<{
     compact?: boolean
   }>(),
   {
-    compact: false,
-  },
+    compact: false
+  }
 )
 
 const emit = defineEmits<{
@@ -43,9 +40,9 @@ const optionsList = computed(() =>
     return {
       id,
       label: t('monitors.screenLabel', { index: id }),
-      isSelected: selectedSlots.value.includes(id),
+      isSelected: selectedSlots.value.includes(id)
     }
-  }),
+  })
 )
 
 const selectedCount = computed(() => selectedSlots.value.length)
@@ -68,10 +65,7 @@ function updateMenuPosition() {
 
   const rect = trigger.getBoundingClientRect()
   const menuWidth = Math.min(296, Math.max(220, window.innerWidth - 16))
-  const left = Math.min(
-    Math.max(8, rect.right - menuWidth),
-    window.innerWidth - menuWidth - 8,
-  )
+  const left = Math.min(Math.max(8, rect.right - menuWidth), window.innerWidth - menuWidth - 8)
   const spaceBelow = window.innerHeight - rect.bottom
   const openUp = spaceBelow < 280 && rect.top > spaceBelow
 
@@ -82,7 +76,7 @@ function updateMenuPosition() {
     zIndex: '80',
     ...(openUp
       ? { bottom: `${window.innerHeight - rect.top + 8}px`, top: 'auto' }
-      : { top: `${rect.bottom + 8}px`, bottom: 'auto' }),
+      : { top: `${rect.bottom + 8}px`, bottom: 'auto' })
   }
 }
 

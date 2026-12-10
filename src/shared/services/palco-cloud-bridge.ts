@@ -1,3 +1,4 @@
+import i18n from '@/plugins/i18n'
 import * as popupRouting from '@shared/services/popup-routing'
 import { readEffectiveStageSettings } from '@modules/settings/services/stage-settings-runtime'
 import { resolveBackgroundImage } from '@modules/settings/types/stage-settings'
@@ -54,13 +55,17 @@ export function publishToStageRelay(moduleId: string, payload: unknown): void {
       const route = getPopupRoute(moduleId as never)
       const m = /^palco:(\d+)$/.exec(String(route ?? ''))
       if (m) to = `slot-${m[1]}`
-    } catch { /* routing indisponível — broadcast */ }
+    } catch {
+      /* routing indisponível — broadcast */
+    }
     if (moduleId === 'clock' && lastRelayModule !== 'clock') {
       try {
         const { getPopupRoute } = popupRouting
         const route = getPopupRoute('clock')
         if (route !== 'tv' && !/^palco:\d+$/.test(String(route ?? ''))) return
-      } catch { /* routing indisponível — segue o fluxo */ }
+      } catch {
+        /* routing indisponível — segue o fluxo */
+      }
     }
     if (lastRelayModule && lastRelayModule !== moduleId) {
       send({ v: 2, type: 'idle', msg: '' })
@@ -116,7 +121,11 @@ async function resolveTvBackground(raw: string | null | undefined): Promise<stri
     // o web de outra máquina, hostname já é o IP da LAN — nunca localhost,
     // que a TV não resolve).
     if (resolved.startsWith('/')) {
-      if (typeof location !== 'undefined' && location.hostname && !/^(localhost|127\.)/.test(location.hostname)) {
+      if (
+        typeof location !== 'undefined' &&
+        location.hostname &&
+        !/^(localhost|127\.)/.test(location.hostname)
+      ) {
         return `${location.protocol}//${location.host}${resolved}`
       }
       return undefined
@@ -132,7 +141,10 @@ function stageStyle(moduleId: string): StageSettings {
   return readEffectiveStageSettings(scope)
 }
 
-function stageFields(moduleId: string, s: StageSettings): Partial<ReceiverMessage & Record<string, unknown>> {
+function stageFields(
+  moduleId: string,
+  s: StageSettings
+): Partial<ReceiverMessage & Record<string, unknown>> {
   const out: Record<string, unknown> = {
     // Paridade de escala com os popups (px@1920 → cqw): o receiver converte
     // px→vw com divisor 19.2 (não 10.8 — deixava a fonte ~78% maior).
@@ -143,7 +155,7 @@ function stageFields(moduleId: string, s: StageSettings): Partial<ReceiverMessag
     shadowBlur: s.shadowBlur,
     textBox: s.textBox,
     boxOpacity: s.boxOpacity,
-    boxBorder: s.boxBorder,
+    boxBorder: s.boxBorder
   }
   if (s.textColor) out.textColor = s.textColor
   if (s.backgroundColor) out.backgroundColor = s.backgroundColor
@@ -151,7 +163,10 @@ function stageFields(moduleId: string, s: StageSettings): Partial<ReceiverMessag
 }
 
 /** Serializa estados de projeção web para o protocolo do receiver cloud. */
-export async function toReceiverMessage(moduleId: string, payload: unknown): Promise<ReceiverMessage | null> {
+export async function toReceiverMessage(
+  moduleId: string,
+  payload: unknown
+): Promise<ReceiverMessage | null> {
   if (moduleId === 'bible') {
     const reference = field(payload, 'reference')
     const text = field(payload, 'text')
@@ -170,7 +185,9 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
       fontSize: st.bibleFontSize,
       fontWeight: st.bibleFontWeight,
       ...(st.bibleTextColor ? { textColor: st.bibleTextColor } : {}),
-      ...(st.footerRefColor ? { footerRefColor: st.footerRefColor, footerColor: st.footerRefColor } : {}),
+      ...(st.footerRefColor
+        ? { footerRefColor: st.footerRefColor, footerColor: st.footerRefColor }
+        : {}),
       footerWeight: st.footerRefWeight,
       // Paridade popup: alinhamentos do palco (o receiver aplica no layout).
       textAlign: st.textAlign,
@@ -178,7 +195,7 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
       padding: st.margin,
       // Capitalização do versículo (receiver aplica CSS text-transform).
       ...(st.bibleTextTransform !== 'none' ? { textTransform: st.bibleTextTransform } : {}),
-      ...(customBg ? { background: customBg } : {}),
+      ...(customBg ? { background: customBg } : {})
     }
   }
 
@@ -186,7 +203,7 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
     const active = (payload as Record<string, unknown> | null)?.active === true
     const lyric = field(payload, 'lyric')
     if (!active || lyric === null || !lyric.trim()) {
-      return { v: 2, type: 'idle', msg: 'Aguardando conteúdo…' }
+      return { v: 2, type: 'idle', msg: i18n.global.t('palcoCloud.idle') }
     }
     const st = stageStyle(moduleId)
     // Paridade popup: bg do usuário (backgroundImage) > capa do hino.
@@ -204,7 +221,7 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
         type: 'projection',
         text: title,
         ...(background ? { background } : {}),
-        ...stageFields(moduleId, st),
+        ...stageFields(moduleId, st)
       }
     }
     return {
@@ -214,28 +231,28 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
       footer: title,
       ...(field(payload, 'subtitle') ? { footerRef: field(payload, 'subtitle') as string } : {}),
       ...(background ? { background } : {}),
-      ...stageFields(moduleId, st),
+      ...stageFields(moduleId, st)
     }
   }
 
   if (moduleId === 'clock') {
     const time = field(payload, 'time')
     if (time === null) return null
-    if (!time.trim()) return { v: 2, type: 'idle', msg: 'Aguardando conteúdo…' }
+    if (!time.trim()) return { v: 2, type: 'idle', msg: i18n.global.t('palcoCloud.idle') }
     return { v: 2, type: 'timer', text: time, ...stageFields(moduleId, stageStyle(moduleId)) }
   }
 
   if (moduleId === 'random') {
     const display = field(payload, 'currentDisplay')
     if (display === null) return null
-    if (!display.trim()) return { v: 2, type: 'idle', msg: 'Aguardando conteúdo…' }
+    if (!display.trim()) return { v: 2, type: 'idle', msg: i18n.global.t('palcoCloud.idle') }
     const st = stageStyle(moduleId)
     return {
       v: 2,
       type: 'projection',
       text: display,
       fontSize: st.random?.fontSizePc,
-      ...stageFields(moduleId, st),
+      ...stageFields(moduleId, st)
     }
   }
 
@@ -261,25 +278,34 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
       if (!url) return { v: 2, type: 'idle', msg: '' }
       // YouTube/Vimeo = página, não arquivo — receiver <video> não toca.
       if (kind !== 'video' && kind !== 'audio') {
-        return { v: 2, type: 'idle', msg: 'Vídeo online: abra no popup do operador (TV não reproduz links de página).' }
+        return { v: 2, type: 'idle', msg: i18n.global.t('palcoCloud.onlineHint') }
       }
       if (url.startsWith('blob:')) {
-        const what = kind === 'audio' ? 'Áudio local' : 'Vídeo local'
-        return { v: 2, type: 'idle', msg: `${what}: indisponível para TV via browser (arquivo só no computador do operador).` }
+        const what =
+          kind === 'audio'
+            ? i18n.global.t('palcoCloud.audioLocal')
+            : i18n.global.t('palcoCloud.videoLocal')
+        return {
+          v: 2,
+          type: 'idle',
+          msg: `${what}: ${i18n.global.t('palcoCloud.audioUnavailable')}`
+        }
       }
       return {
         v: 2,
         type: 'video',
         url,
         title: typeof p.title === 'string' ? p.title : '',
-        action: 'play',
+        action: 'play'
       }
     }
     const title = typeof p.title === 'string' ? p.title : ''
     return {
       v: 2,
       type: 'idle',
-      msg: title ? `${title} — abra no popup do operador` : 'Conteúdo não projetável nesta tela',
+      msg: title
+        ? `${title} — ${i18n.global.t('palcoCloud.openPopupSuffix')}`
+        : i18n.global.t('palcoCloud.notProjectable')
     }
   }
 

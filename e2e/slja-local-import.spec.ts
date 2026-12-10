@@ -8,7 +8,9 @@ import { zipSync, strToU8 } from 'fflate'
 // título do item recebe o nome da música → toca no player (blob: URL).
 
 const fixtureDirs: string[] = []
-test.afterEach(() => { for (const dir of fixtureDirs.splice(0)) rmSync(dir, { recursive: true, force: true }) })
+test.afterEach(() => {
+  for (const dir of fixtureDirs.splice(0)) rmSync(dir, { recursive: true, force: true })
+})
 
 function makeSlja(): string {
   const ini = [
@@ -24,20 +26,20 @@ function makeSlja(): string {
     '[Slide:2]',
     'tipo=LETRA',
     'letra=Segunda estrofe do probe',
-    'tempo_hms=00:00:02',
+    'tempo_hms=00:00:02'
   ].join('\r\n')
   const audio = readFileSync(new URL('../public/assets/alerts/5minutos_escsb.mp3', import.meta.url))
   const png = Buffer.from(
     '89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63fcffff3f030005fe02fea72d4c5b0000000049454e44ae426082',
-    'hex',
+    'hex'
   )
   const zipped = zipSync(
     {
       'audio/probe.mp3': audio,
       'imagens/fundo.png': png,
-      'slides.lja': strToU8(ini),
+      'slides.lja': strToU8(ini)
     },
-    { level: 0 },
+    { level: 0 }
   )
   const dir = mkdtempSync(join(tmpdir(), 'slja-e2e-'))
   fixtureDirs.push(dir)
@@ -77,7 +79,9 @@ test('importa .slja sem login, preenche título e toca no player', async ({ page
 
   // importa o .slja
   await page.locator('input[data-testid="slja-file-input"]').setInputFiles(makeSlja())
-  await expect(page.locator('.moment-dialog__slja-message')).toContainText(/importada/i, { timeout: 30_000 })
+  await expect(page.locator('.moment-dialog__slja-message')).toContainText(/importada/i, {
+    timeout: 30_000
+  })
 
   // título do item = nome da música importada
   const nameInput = page.locator('.moment-dialog input[id="moment-name"]')
@@ -95,8 +99,10 @@ test('importa .slja sem login, preenche título e toca no player', async ({ page
   await row.getByRole('button', { name: 'Cantado' }).click()
 
   // player tocando (sem "Não foi possível iniciar")
-  await expect(page.locator('.media-player-pill__play')).toHaveAttribute('aria-label', /pausar/i, { timeout: 10_000 })
-  const body = await page.locator('body').innerText()
+  await expect(page.locator('.media-player-pill__play')).toHaveAttribute('aria-label', /pausar/i, {
+    timeout: 10_000
+  })
+  const body = await page.locator('body').textContent()
   expect(body).not.toContain('Não foi possível iniciar')
   await expect(page.locator('body')).toContainText(/Hino Probe E2E/i)
 })

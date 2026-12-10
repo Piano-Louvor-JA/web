@@ -14,18 +14,18 @@ export default defineConfig({
     baseURL: 'http://localhost:5174',
     headless: true,
     screenshot: 'only-on-failure',
-    trace: 'on-first-retry',
+    trace: 'on-first-retry'
   },
   webServer: {
     command: 'npm run dev -- --host 127.0.0.1 --port 5174 --strictPort',
     port: 5174,
     reuseExistingServer: false,
-    timeout: 30_000,
+    timeout: 30_000
   },
   projects: [
     {
       name: 'chromium',
-      use: { browserName: 'chromium' },
-    },
-  ],
+      use: { browserName: 'chromium' }
+    }
+  ]
 })

@@ -15,13 +15,13 @@ const mql = {
   removeEventListener: (_: string, fn: (e: { matches: boolean }) => void) => {
     const i = listeners.indexOf(fn)
     if (i >= 0) listeners.splice(i, 1)
-  },
+  }
 }
 if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
     configurable: true,
-    value: () => mql,
+    value: () => mql
   })
 }
 

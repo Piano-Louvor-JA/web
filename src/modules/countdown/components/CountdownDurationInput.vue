@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import {
   clampDurationPart,
   durationMsFromParts,
-  durationPartsFromMs,
+  durationPartsFromMs
 } from '../services/countdown-format'
 
 const props = defineProps<{
@@ -29,7 +29,7 @@ function commit(next: { hours?: number; minutes?: number; seconds?: number }) {
   const ms = durationMsFromParts({
     hours: next.hours ?? parts.value.hours,
     minutes: next.minutes ?? parts.value.minutes,
-    seconds: next.seconds ?? parts.value.seconds,
+    seconds: next.seconds ?? parts.value.seconds
   })
   emit('update:durationMs', ms)
 }

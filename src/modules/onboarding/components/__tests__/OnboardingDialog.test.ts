@@ -9,13 +9,13 @@ import { loadHomeLocation } from '@modules/home/services/home-preferences'
 
 const { setAccentColorMock, setInteractionModeMock } = vi.hoisted(() => ({
   setAccentColorMock: vi.fn(),
-  setInteractionModeMock: vi.fn(),
+  setInteractionModeMock: vi.fn()
 }))
 vi.mock('@modules/settings/composables/useAppearanceSettings', () => ({
   useAppearanceSettings: () => ({
     setAccentColor: setAccentColorMock,
-    setInteractionMode: setInteractionModeMock,
-  }),
+    setInteractionMode: setInteractionModeMock
+  })
 }))
 
 import { resetOnboardingForTests, useOnboarding } from '../../composables/useOnboarding'
@@ -29,7 +29,7 @@ const i18n = createI18n({
   locale: 'pt-BR',
   missingWarn: false,
   fallbackWarn: false,
-  messages: { 'pt-BR': { ...homeLocale, ...onboardingLocale } },
+  messages: { 'pt-BR': { ...homeLocale, ...onboardingLocale } }
 })
 
 // Os cards de Configurações têm testes próprios; aqui só importa o fluxo.
@@ -80,7 +80,9 @@ describe('OnboardingDialog', () => {
     useOnboarding().start({ isFirstBoot: true })
     wrapper = mountDialog()
     await nextTick()
-    expect(q('onboarding-wizard-title')?.textContent).toContain('Assistente de primeira inicialização')
+    expect(q('onboarding-wizard-title')?.textContent).toContain(
+      'Assistente de primeira inicialização'
+    )
     expect(q('onboarding-wizard-title')?.textContent).toContain('Passo 1 de 3')
     expect(q('onboarding-step-accent')).not.toBeNull()
     expect(q('onboarding-back')).toBeNull()

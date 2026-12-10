@@ -7,8 +7,12 @@ function respond(body: unknown, ok = true) {
 }
 
 describe('ranking — contrato /v1/custom', () => {
-  beforeEach(() => { delete import.meta.env.VITE_PALCO_API_URL })
-  afterEach(() => { vi.unstubAllGlobals() })
+  beforeEach(() => {
+    delete import.meta.env.VITE_PALCO_API_URL
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
 
   it('getRanking: GET /ranking?window= e lê data', async () => {
     const entries = [{ position: 1, user_id: 3, display_name: 'Ana', total: 40 }]
@@ -68,7 +72,11 @@ describe('ranking — contrato /v1/custom', () => {
     expect(url).toBe('/v1/custom/collections/7/report')
     expect(init.method).toBe('POST')
     expect(JSON.parse(init.body)).toEqual({ reason: 'Spam' })
-    expect(init.headers).toMatchObject({ authorization: 'Bearer tok', 'content-type': 'application/json', 'x-tenant': 'piano' })
+    expect(init.headers).toMatchObject({
+      authorization: 'Bearer tok',
+      'content-type': 'application/json',
+      'x-tenant': 'piano'
+    })
   })
 
   it('reportCollection: sem token, HTTP de erro ou rede → false', async () => {

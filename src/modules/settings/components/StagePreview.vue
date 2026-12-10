@@ -6,6 +6,9 @@
  * rodapé de referência.
  */
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 import { resolveBackgroundImage, type StageSettings } from '../types/stage-settings'
 
@@ -15,14 +18,10 @@ const props = defineProps<{
 }>()
 
 const sample = computed(() =>
-  props.module === 'bible'
-    ? 'Porque Deus amou o mundo de tal maneira'
-    : 'O nosso sol\nVeio iluminar',
+  props.module === 'bible' ? t('settings.stage.sampleBible') : t('settings.stage.sampleHymn')
 )
 
-const footer = computed(() =>
-  props.module === 'bible' ? 'João 3:16 — ARC' : null,
-)
+const footer = computed(() => (props.module === 'bible' ? t('settings.stage.sampleFooter') : null))
 
 const containerStyle = computed(() => {
   const s = props.settings
@@ -40,15 +39,11 @@ const containerStyle = computed(() => {
           ? 'flex-end'
           : 'center',
     justifyContent:
-      s.textAlign === 'left'
-        ? 'flex-start'
-        : s.textAlign === 'right'
-          ? 'flex-end'
-          : 'center',
+      s.textAlign === 'left' ? 'flex-start' : s.textAlign === 'right' ? 'flex-end' : 'center',
     // Rodapé de referência (bíblia) é absoluto em bottom:2.2cqw — o texto
     // NUNCA pode descer até ele (vAlign=bottom colidia, caso real 02/09).
     paddingBottom: props.module === 'bible' && s.showBibleVersion ? '7cqw' : undefined,
-    boxSizing: 'border-box',
+    boxSizing: 'border-box'
   } as Record<string, string>
 })
 
@@ -62,11 +57,10 @@ const textStyle = computed(() => {
     fontWeight: String(isBible ? s.bibleFontWeight : s.fontWeight),
     textAlign: s.textAlign,
     // WT-5f: capitalização configurável do versículo (bíblia)
-    textTransform:
-      isBible && s.bibleTextTransform !== 'none' ? s.bibleTextTransform : 'none',
+    textTransform: isBible && s.bibleTextTransform !== 'none' ? s.bibleTextTransform : 'none',
     textShadow: s.textShadow
       ? `0 0 ${(s.shadowBlur / 108) * 100}cqw rgba(0,0,0,${s.shadowIntensity})`
-      : 'none',
+      : 'none'
   } as Record<string, string>
 })
 
@@ -77,13 +71,13 @@ const boxStyle = computed(() => {
     backgroundColor: `rgba(0,0,0,${s.boxOpacity})`,
     border: s.boxBorder ? '1px solid rgba(255,255,255,0.25)' : 'none',
     // Padrão folha característico do design (como o media-projection)
-    borderRadius: '1.4cqw 0 1.4cqw 0',
+    borderRadius: '1.4cqw 0 1.4cqw 0'
   }
 })
 
 const footerStyle = computed(() => ({
   color: props.settings.footerRefColor ?? undefined,
-  fontWeight: String(props.settings.footerRefWeight),
+  fontWeight: String(props.settings.footerRefWeight)
 }))
 </script>
 

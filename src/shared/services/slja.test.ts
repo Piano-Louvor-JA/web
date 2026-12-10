@@ -1,9 +1,10 @@
+import i18n from '@/plugins/i18n'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 // fflate com overrides controláveis p/ callbacks de erro
 const fflateControl = vi.hoisted(() => ({
   zipError: null as Error | null,
-  unzipError: null as Error | null,
+  unzipError: null as Error | null
 }))
 
 vi.mock('fflate', async (importOriginal) => {
@@ -23,7 +24,7 @@ vi.mock('fflate', async (importOriginal) => {
         return
       }
       actual.unzip(data, cb)
-    },
+    }
   }
 })
 
@@ -48,9 +49,9 @@ describe('slja (compatibilidade LouvorJA Delphi)', () => {
           type: 'LETRA',
           timeMs: 83000,
           textColor: '#efb400',
-          image: { name: 'bg.jpg', bytes: new Uint8Array([4, 5]) },
-        },
-      ],
+          image: { name: 'bg.jpg', bytes: new Uint8Array([4, 5]) }
+        }
+      ]
     })
 
     const parsed = await parseSlja(archive)
@@ -62,7 +63,7 @@ describe('slja (compatibilidade LouvorJA Delphi)', () => {
       auxiliaryLyric: 'Auxiliar',
       type: 'LETRA',
       timeMs: 83000,
-      textColor: '#efb400',
+      textColor: '#efb400'
     })
     expect(parsed.slides[1]?.image?.name).toBe('bg.jpg')
   })
@@ -74,7 +75,7 @@ describe('slja (compatibilidade LouvorJA Delphi)', () => {
       rawIni: ini,
       audio: { name: 'hino.mp3', bytes: new Uint8Array([1]) },
       assets: [{ path: 'imagens/fundo.jpg', bytes: new Uint8Array([2]) }],
-      slides: [],
+      slides: []
     })
     const parsed = await parseSlja(archive)
 
@@ -82,14 +83,15 @@ describe('slja (compatibilidade LouvorJA Delphi)', () => {
       lyric: 'Uma\nDuas',
       auxiliaryLyric: 'One\nTwo',
       timeMs: 83000,
-      textColor: '#FFFFFF',
+      textColor: '#FFFFFF'
     })
     expect(parsed.audio?.name).toBe('hino.mp3')
   })
 })
 
 describe('slja casos de borda (cobertura extra)', () => {
-  beforeAll(async () => {
+  beforeAll(() => {
+    i18n.global.locale.value = 'pt-BR'
     // garante módulo carregado (imports estáticos já resolvem)
   })
 
@@ -102,7 +104,7 @@ describe('slja casos de borda (cobertura extra)', () => {
       'tipo=LETRA',
       'letra=texto',
       'cor_fundo=#123456',
-      'fundo_letra=0',
+      'fundo_letra=0'
     ].join('\r\n')
     const buffer = await buildSlja({ title: 'raw', rawIni: ini, slides: [] })
     const parsed = await parseSlja(buffer)
@@ -123,7 +125,7 @@ describe('slja casos de borda (cobertura extra)', () => {
       'imagem=imagens/x.png',
       'imagem_posicao=5',
       'tamanho_letra=42',
-      'tamanho_letra_aux=20',
+      'tamanho_letra_aux=20'
     ].join('\r\n')
     const buffer = await buildSlja({ title: 'box', rawIni: ini, slides: [] })
     const parsed = await parseSlja(buffer)
@@ -139,9 +141,7 @@ describe('slja casos de borda (cobertura extra)', () => {
   it('parse: sem slides.lja → throw claro', async () => {
     const { zip } = await import('fflate')
     const buffer = await new Promise<ArrayBuffer>((resolve, reject) => {
-      zip({ 'outro.txt': enc('x') }, (err, data) =>
-        err ? reject(err) : resolve(data.buffer),
-      )
+      zip({ 'outro.txt': enc('x') }, (err, data) => (err ? reject(err) : resolve(data.buffer)))
     })
     await expect(parseSlja(buffer)).rejects.toThrow(/slides\.lja/)
   })
@@ -163,7 +163,7 @@ describe('slja casos de borda (cobertura extra)', () => {
       '[Slide:1]',
       'tipo=LETRA',
       'letra=a',
-      'tempo=176400', // 1 segundo
+      'tempo=176400' // 1 segundo
     ].join('\r\n')
     const buffer = await buildSlja({ title: 'bytes', rawIni: ini, slides: [] })
     const parsed = await parseSlja(buffer)
@@ -181,7 +181,7 @@ describe('slja casos de borda (cobertura extra)', () => {
       '[Slide:2]',
       'tipo=LETRA',
       'letra=b',
-      'tempo_hms=invalido',
+      'tempo_hms=invalido'
     ].join('\r\n')
     const buffer = await buildSlja({ title: 'hms', rawIni: ini, slides: [] })
     const parsed = await parseSlja(buffer)
@@ -199,7 +199,7 @@ describe('slja casos de borda (cobertura extra)', () => {
       'slides=1',
       '[Slide:1]',
       'tipo=CAPA',
-      'letra=ok',
+      'letra=ok'
     ].join('\r\n')
     const buffer = await buildSlja({ title: 'c', rawIni: ini, slides: [] })
     const parsed = await parseSlja(buffer)
@@ -215,9 +215,9 @@ describe('slja casos de borda (cobertura extra)', () => {
       title: 'Mínimo',
       assets: [
         { path: 'a.png', bytes: img },
-        { path: 'a.png', bytes: enc('segunda-ignorada') },
+        { path: 'a.png', bytes: enc('segunda-ignorada') }
       ],
-      slides: [{ lyric: 'x', type: 'LETRA', timeMs: 3661000 }],
+      slides: [{ lyric: 'x', type: 'LETRA', timeMs: 3661000 }]
     })
     const parsed = await parseSlja(buffer)
     expect(parsed.version).toBe('2.0')
@@ -227,140 +227,137 @@ describe('slja casos de borda (cobertura extra)', () => {
     expect(parsed.slides[0].timeMs).toBe(3661000)
   })
 
-describe('slja build — todos os campos do slide no INI', () => {
-  it('build escreve cor_letra_aux, cor_fundo (box), imagem_posicao, fundo_letra e tamanhos', async () => {
-    const buffer = await buildSlja({
-      title: 'Completo',
-      slides: [
-        {
-          lyric: 'a',
-          auxiliaryLyric: 'b',
-          type: 'LETRA',
-          timeMs: 1000,
-          textColor: '#111111',
-          auxiliaryTextColor: '#222222',
-          boxColor: '#333333',
-          backgroundColor: '#444444',
-          image: { name: 'f.png', bytes: new Uint8Array([9]) },
-          imagePosition: 7,
-          textBox: false,
-          fontSize: 33,
-          auxiliaryFontSize: 21,
-        },
-      ],
+  describe('slja build — todos os campos do slide no INI', () => {
+    it('build escreve cor_letra_aux, cor_fundo (box), imagem_posicao, fundo_letra e tamanhos', async () => {
+      const buffer = await buildSlja({
+        title: 'Completo',
+        slides: [
+          {
+            lyric: 'a',
+            auxiliaryLyric: 'b',
+            type: 'LETRA',
+            timeMs: 1000,
+            textColor: '#111111',
+            auxiliaryTextColor: '#222222',
+            boxColor: '#333333',
+            backgroundColor: '#444444',
+            image: { name: 'f.png', bytes: new Uint8Array([9]) },
+            imagePosition: 7,
+            textBox: false,
+            fontSize: 33,
+            auxiliaryFontSize: 21
+          }
+        ]
+      })
+      const parsed = await parseSlja(buffer)
+      const s = parsed.slides[0]
+      expect(s.auxiliaryTextColor).toBe('#222222')
+      // boxColor E backgroundColor: build escreve cor_fundo 2x (box vence parse por último: backgroundColor)
+      //.textBox=false → fundo_letra=0 → backgroundColor no parse
+      expect(s.backgroundColor).toBe('#444444')
+      expect(s.image?.name).toBe('f.png')
+      expect(s.imagePosition).toBe(7)
+      expect(s.textBox).toBe(false)
+      expect(s.fontSize).toBe(33)
+      expect(s.auxiliaryFontSize).toBe(21)
     })
-    const parsed = await parseSlja(buffer)
-    const s = parsed.slides[0]
-    expect(s.auxiliaryTextColor).toBe('#222222')
-    // boxColor E backgroundColor: build escreve cor_fundo 2x (box vence parse por último: backgroundColor)
-    //.textBox=false → fundo_letra=0 → backgroundColor no parse
-    expect(s.backgroundColor).toBe('#444444')
-    expect(s.image?.name).toBe('f.png')
-    expect(s.imagePosition).toBe(7)
-    expect(s.textBox).toBe(false)
-    expect(s.fontSize).toBe(33)
-    expect(s.auxiliaryFontSize).toBe(21)
-  })
 
-  it('parse: áudio declarado mas arquivo ausente no ZIP → audio undefined', async () => {
-    const ini = [
-      '[Geral]',
-      'slides=1',
-      'audio=1',
-      'url_musica=audio\falta.mp3',
-      '[Slide:1]',
-      'tipo=LETRA',
-      'letra=x',
-    ].join('\r\n')
-    const buffer = await buildSlja({ title: 'sem audio', rawIni: ini, slides: [] })
-    const parsed = await parseSlja(buffer)
-    expect(parsed.audio).toBeUndefined()
-  })
-
-  it('parse: slide sem seção (gap) é pulado; cor_letra_aux vira auxiliaryTextColor', async () => {
-    const ini = [
-      '[Geral]',
-      'slides=2',
-      '[Slide:1]',
-      'tipo=LETRA',
-      'letra=a',
-      'cor_letra_aux=#ABCDEF',
-      '[Slide:2]',
-      'tipo=LETRA',
-      'letra=b',
-    ].join('\r\n')
-    const buffer = await buildSlja({ title: 'aux', rawIni: ini, slides: [] })
-    const parsed = await parseSlja(buffer)
-    expect(parsed.slides[0].auxiliaryTextColor).toBe('#ABCDEF')
-    expect(parsed.slides).toHaveLength(2)
-  })
-})
-
-describe('slja — caminhos de erro do zip (fflate err callback)', () => {
-  it('buildSlja rejeita quando o zip falha (err callback)', async () => {
-    fflateControl.zipError = new Error('zip explodiu')
-    try {
-      await expect(
-        buildSlja({ title: 'x', slides: [{ lyric: 'a', type: 'LETRA', timeMs: 0 }] }),
-      ).rejects.toThrow('zip explodiu')
-    } finally {
-      fflateControl.zipError = null
-    }
-  })
-
-  it('parseSlja rejeita quando o unzip falha (err callback)', async () => {
-    fflateControl.unzipError = new Error('zip corrompido')
-    try {
-      await expect(parseSlja(new ArrayBuffer(8))).rejects.toThrow('zip corrompido')
-    } finally {
-      fflateControl.unzipError = null
-    }
-  })
-
-  it('parse: INI sem [Geral] e sem [Slide:1] → título Sem título, 0 slides; tempo bytes não-numérico → 0', async () => {
-    const ini = ['[Outra]', 'chave=1'].join('\r\n')
-    const buffer = await buildSlja({ title: 'vazio', rawIni: ini, slides: [] })
-    const parsed = await parseSlja(buffer)
-    expect(parsed.title).toBe('Sem título')
-    expect(parsed.slides).toHaveLength(0)
-  })
-
-  it('build: slide sem lyric não escreve linha letra; textBox=true escreve fundo_letra=1', async () => {
-    const buffer = await buildSlja({
-      title: 'sem letra',
-      slides: [{ lyric: '', type: 'LETRA', timeMs: 0, textBox: true }],
+    it('parse: áudio declarado mas arquivo ausente no ZIP → audio undefined', async () => {
+      const ini = [
+        '[Geral]',
+        'slides=1',
+        'audio=1',
+        'url_musica=audio\falta.mp3',
+        '[Slide:1]',
+        'tipo=LETRA',
+        'letra=x'
+      ].join('\r\n')
+      const buffer = await buildSlja({ title: 'sem audio', rawIni: ini, slides: [] })
+      const parsed = await parseSlja(buffer)
+      expect(parsed.audio).toBeUndefined()
     })
-    const parsed = await parseSlja(buffer)
-    const s = parsed.slides[0]
-    expect(s.lyric).toBe('')
-    expect(s.textBox).toBe(true)
-    // fundo_letra=1 presente; sem linha 'letra=' de conteúdo (lyric vazia)
-    expect(parsed.rawIni).toContain('fundo_letra=1')
-    expect(parsed.rawIni).not.toContain('\r\nletra=')
-    expect(parsed.rawIni).not.toContain('\nletra=')
+
+    it('parse: slide sem seção (gap) é pulado; cor_letra_aux vira auxiliaryTextColor', async () => {
+      const ini = [
+        '[Geral]',
+        'slides=2',
+        '[Slide:1]',
+        'tipo=LETRA',
+        'letra=a',
+        'cor_letra_aux=#ABCDEF',
+        '[Slide:2]',
+        'tipo=LETRA',
+        'letra=b'
+      ].join('\r\n')
+      const buffer = await buildSlja({ title: 'aux', rawIni: ini, slides: [] })
+      const parsed = await parseSlja(buffer)
+      expect(parsed.slides[0].auxiliaryTextColor).toBe('#ABCDEF')
+      expect(parsed.slides).toHaveLength(2)
+    })
   })
 
-  it('parse: slide sem tipo herdado por índice (Slide:2 → LETRA)', async () => {
-    const ini = ['[Geral]', 'slides=2', '[Slide:1]', 'letra=a', '[Slide:2]', 'letra=b'].join('\r\n')
-    const buffer = await buildSlja({ title: 'tipos', rawIni: ini, slides: [] })
-    const parsed = await parseSlja(buffer)
-    expect(parsed.slides[0].type).toBe('CAPA')
-    expect(parsed.slides[1].type).toBe('LETRA')
-  })
+  describe('slja — caminhos de erro do zip (fflate err callback)', () => {
+    it('buildSlja rejeita quando o zip falha (err callback)', async () => {
+      fflateControl.zipError = new Error('zip explodiu')
+      try {
+        await expect(
+          buildSlja({ title: 'x', slides: [{ lyric: 'a', type: 'LETRA', timeMs: 0 }] })
+        ).rejects.toThrow('zip explodiu')
+      } finally {
+        fflateControl.zipError = null
+      }
+    })
 
-  it('parse: tempo bytes inválido (NaN) → 0; slide vazio → lyric vazia', async () => {
-    const ini = [
-      '[Geral]',
-      'slides=2',
-      '[Slide:1]',
-      'letra=a',
-      'tempo=abc',
-      '[Slide:2]',
-    ].join('\r\n')
-    const buffer = await buildSlja({ title: 'nan', rawIni: ini, slides: [] })
-    const parsed = await parseSlja(buffer)
-    expect(parsed.slides[0].timeMs).toBe(0)
-    expect(parsed.slides[1].lyric).toBe('')
+    it('parseSlja rejeita quando o unzip falha (err callback)', async () => {
+      fflateControl.unzipError = new Error('zip corrompido')
+      try {
+        await expect(parseSlja(new ArrayBuffer(8))).rejects.toThrow('zip corrompido')
+      } finally {
+        fflateControl.unzipError = null
+      }
+    })
+
+    it('parse: INI sem [Geral] e sem [Slide:1] → título Sem título, 0 slides; tempo bytes não-numérico → 0', async () => {
+      const ini = ['[Outra]', 'chave=1'].join('\r\n')
+      const buffer = await buildSlja({ title: 'vazio', rawIni: ini, slides: [] })
+      const parsed = await parseSlja(buffer)
+      expect(parsed.title).toBe('Sem título')
+      expect(parsed.slides).toHaveLength(0)
+    })
+
+    it('build: slide sem lyric não escreve linha letra; textBox=true escreve fundo_letra=1', async () => {
+      const buffer = await buildSlja({
+        title: 'sem letra',
+        slides: [{ lyric: '', type: 'LETRA', timeMs: 0, textBox: true }]
+      })
+      const parsed = await parseSlja(buffer)
+      const s = parsed.slides[0]
+      expect(s.lyric).toBe('')
+      expect(s.textBox).toBe(true)
+      // fundo_letra=1 presente; sem linha 'letra=' de conteúdo (lyric vazia)
+      expect(parsed.rawIni).toContain('fundo_letra=1')
+      expect(parsed.rawIni).not.toContain('\r\nletra=')
+      expect(parsed.rawIni).not.toContain('\nletra=')
+    })
+
+    it('parse: slide sem tipo herdado por índice (Slide:2 → LETRA)', async () => {
+      const ini = ['[Geral]', 'slides=2', '[Slide:1]', 'letra=a', '[Slide:2]', 'letra=b'].join(
+        '\r\n'
+      )
+      const buffer = await buildSlja({ title: 'tipos', rawIni: ini, slides: [] })
+      const parsed = await parseSlja(buffer)
+      expect(parsed.slides[0].type).toBe('CAPA')
+      expect(parsed.slides[1].type).toBe('LETRA')
+    })
+
+    it('parse: tempo bytes inválido (NaN) → 0; slide vazio → lyric vazia', async () => {
+      const ini = ['[Geral]', 'slides=2', '[Slide:1]', 'letra=a', 'tempo=abc', '[Slide:2]'].join(
+        '\r\n'
+      )
+      const buffer = await buildSlja({ title: 'nan', rawIni: ini, slides: [] })
+      const parsed = await parseSlja(buffer)
+      expect(parsed.slides[0].timeMs).toBe(0)
+      expect(parsed.slides[1].lyric).toBe('')
+    })
   })
-})
 })

@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
   auth: vi.fn(),
   reauthCredential: vi.fn(),
   reauthPopup: vi.fn(),
-  credential: vi.fn(() => 'cred'),
+  credential: vi.fn(() => 'cred')
 }))
 
 vi.mock('firebase/app', () => ({ initializeApp: mocks.initialize }))
@@ -22,12 +22,16 @@ vi.mock('firebase/auth', () => ({
   signInWithPopup: vi.fn(),
   signInWithRedirect: vi.fn(),
   signOut: vi.fn(),
-  updateProfile: vi.fn(),
+  updateProfile: vi.fn()
 }))
 vi.mock('../services/auth-client', () => ({ saveSession: vi.fn(), getAuthSession: vi.fn() }))
 
 function user(providers: string[], email: string | null = 'ana@example.org') {
-  return { email, providerData: providers.map(providerId => ({ providerId })), getIdToken: vi.fn().mockResolvedValue('id-token') }
+  return {
+    email,
+    providerData: providers.map((providerId) => ({ providerId })),
+    getIdToken: vi.fn().mockResolvedValue('id-token')
+  }
 }
 
 beforeEach(() => {
@@ -37,13 +41,15 @@ beforeEach(() => {
   vi.stubEnv('VITE_FIREBASE_API_KEY', 'test-key')
   vi.stubEnv('VITE_FIREBASE_PROJECT_ID', 'test-project')
 })
-afterEach(() => { vi.unstubAllEnvs() })
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
 
 describe('firebase-client — provedor e reautenticação', () => {
   it.each([
     [['password'], 'password'],
     [['google.com', 'password'], 'password'],
-    [['google.com'], 'google'],
+    [['google.com'], 'google']
   ])('providers %j → %s', async (providers, expected) => {
     mocks.auth.mockReturnValue({ currentUser: user(providers) })
     const client = await import('../services/firebase-client')
@@ -80,22 +86,28 @@ describe('firebase-client — provedor e reautenticação', () => {
 
   it.each(['auth/wrong-password', 'auth/invalid-credential', 'auth/invalid-login-credentials'])(
     '%s → wrong-password',
-    async code => {
+    async (code) => {
       mocks.auth.mockReturnValue({ currentUser: user(['password']) })
       mocks.reauthCredential.mockRejectedValue({ code })
-      expect(await (await import('../services/firebase-client')).firebaseReauthenticate('x')).toBe('wrong-password')
-    },
+      expect(await (await import('../services/firebase-client')).firebaseReauthenticate('x')).toBe(
+        'wrong-password'
+      )
+    }
   )
 
   it('outro erro (popup fechado) → failed', async () => {
     mocks.auth.mockReturnValue({ currentUser: user(['google.com']) })
     mocks.reauthPopup.mockRejectedValue(new Error('closed'))
-    expect(await (await import('../services/firebase-client')).firebaseReauthenticate()).toBe('failed')
+    expect(await (await import('../services/firebase-client')).firebaseReauthenticate()).toBe(
+      'failed'
+    )
   })
 
   it('sem usuário Firebase → failed', async () => {
     mocks.auth.mockReturnValue({ currentUser: null })
-    expect(await (await import('../services/firebase-client')).firebaseReauthenticate('x')).toBe('failed')
+    expect(await (await import('../services/firebase-client')).firebaseReauthenticate('x')).toBe(
+      'failed'
+    )
     expect(mocks.reauthCredential).not.toHaveBeenCalled()
   })
 

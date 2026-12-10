@@ -60,14 +60,14 @@ const {
   close,
   clearError,
   clearProjection,
-  syncProjectionFlag,
+  syncProjectionFlag
 } = useMediaPlayer()
 
 const playlistAsideEl = ref<HTMLElement | null>(null)
 
 /** Slide/faixa em reprodução visível no painel lateral (auto-scroll). */
 const activeListIndex = computed(() =>
-  queue.value.length > 1 ? queueIndex.value : slideIndex.value,
+  queue.value.length > 1 ? queueIndex.value : slideIndex.value
 )
 
 watch(activeListIndex, async (index) => {
@@ -81,7 +81,7 @@ watch(activeListIndex, async (index) => {
 const stageLyric = computed(() => currentSlide.value?.lyric ?? '')
 const stageTitle = computed(() => session.value?.title ?? '')
 const stageImage = computed(
-  () => resolvedSlideImageUrl.value ?? currentSlide.value?.imageUrl ?? null,
+  () => resolvedSlideImageUrl.value ?? currentSlide.value?.imageUrl ?? null
 )
 const isCover = computed(() => Boolean(currentSlide.value?.isCover))
 
@@ -95,8 +95,8 @@ const playlist = computed(() =>
       ? slide.lyric || t('media.coverSlide')
       : stripHtmlBreaks(slide.lyric).replace(/\s+/g, ' ').slice(0, 90) ||
         t('media.slideOf', { current: index + 1, total: slideCount.value }),
-    isCover: slide.isCover,
-  })),
+    isCover: slide.isCover
+  }))
 )
 
 function syncFullscreenFlag(): void {
@@ -309,7 +309,7 @@ function onStageClick() {
         class="media-window__playlist"
       >
         <template v-if="queue.length > 1">
-          <h2 class="media-window__playlist-title">Fila de reprodução</h2>
+          <h2 class="media-window__playlist-title">{{ t('media.queue') }}</h2>
           <ul class="media-window__playlist-list">
             <li v-for="(item, index) in queue" :key="`${item.musicId}-${index}`">
               <button

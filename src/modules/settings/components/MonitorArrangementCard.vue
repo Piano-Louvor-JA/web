@@ -8,7 +8,7 @@ import { useMonitorArrangement } from '../composables/useMonitorArrangement'
 import {
   isScreenEnumerationSupported,
   listScreens,
-  type WebScreen,
+  type WebScreen
 } from '@shared/services/display-service-web'
 
 const { t } = useI18n()
@@ -45,7 +45,7 @@ const {
   onPointerMove,
   onPointerUp,
   onPointerCancel,
-  resetLayout,
+  resetLayout
 } = useMonitorArrangement(stageRef, displays)
 
 const arrangeable = computed(() => supported && displays.value.length > 0)

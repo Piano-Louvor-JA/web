@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import {
-  computed,
-  onMounted,
-  onUnmounted,
-  useTemplateRef,
-} from 'vue'
+import { computed, onMounted, onUnmounted, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDisplay } from 'vuetify'
 
@@ -24,7 +19,7 @@ function createParticles(): OrbParticle[] {
     id,
     size: Math.random() * 4 + 2, // NOSONAR: visual particle effect, not security-sensitive
     left: Math.random() * 100, // NOSONAR: visual particle effect, not security-sensitive
-    top: Math.random() * 100, // NOSONAR: visual particle effect, not security-sensitive
+    top: Math.random() * 100 // NOSONAR: visual particle effect, not security-sensitive
   }))
 }
 
@@ -38,8 +33,8 @@ const props = withDefaults(
   }>(),
   {
     isProjecting: false,
-    preview: false,
-  },
+    preview: false
+  }
 )
 
 const emit = defineEmits<{
@@ -56,7 +51,7 @@ const animations: Animation[] = []
 let cancelled = false
 
 const hasResult = computed(
-  () => props.runtime.currentDisplay.length > 0 && !props.runtime.isDrawing,
+  () => props.runtime.currentDisplay.length > 0 && !props.runtime.isDrawing
 )
 
 const statusLabel = computed(() => {
@@ -78,10 +73,8 @@ const displayStyle = computed(() => ({
       : props.config.textColor,
   textTransform: props.config.textTransform,
   textShadow:
-    props.runtime.isDrawing || props.preview
-      ? 'none'
-      : `0 10px 40px ${props.config.textColor}60`,
-  opacity: props.runtime.currentDisplay || props.preview ? 1 : 0.55,
+    props.runtime.isDrawing || props.preview ? 'none' : `0 10px 40px ${props.config.textColor}60`,
+  opacity: props.runtime.currentDisplay || props.preview ? 1 : 0.55
 }))
 
 function relocateParticle(el: HTMLElement) {
@@ -99,13 +92,13 @@ function animateParticle(el: HTMLElement) {
   const animation = el.animate(
     [
       { transform: 'translate(0, 0)', opacity: 0.6 },
-      { transform: `translate(${x}px, ${y}px)`, opacity: 0 },
+      { transform: `translate(${x}px, ${y}px)`, opacity: 0 }
     ],
     {
       duration,
       easing: 'ease-out',
-      fill: 'forwards',
-    },
+      fill: 'forwards'
+    }
   )
 
   animations.push(animation)

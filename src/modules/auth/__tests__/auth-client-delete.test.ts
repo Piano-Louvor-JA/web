@@ -16,7 +16,7 @@ describe('auth-client deleteAccount', () => {
       getItem: (k: string) => store.get(k) ?? null,
       setItem: (k: string, v: string) => void store.set(k, v),
       removeItem: (k: string) => void store.delete(k),
-      clear: () => store.clear(),
+      clear: () => store.clear()
     })
     localStorage.setItem(SESSION_KEY, JSON.stringify(session))
   })
@@ -52,7 +52,7 @@ describe('auth-client deleteAccount', () => {
     [400, 'password-required'],
     [403, 'wrong-password'],
     [401, 'unauthorized'],
-    [500, 'failed'],
+    [500, 'failed']
   ])('%s → %s e mantém a sessão', async (status, expected) => {
     vi.stubGlobal('fetch', response(status))
     expect(await deleteAccount('x')).toBe(expected)

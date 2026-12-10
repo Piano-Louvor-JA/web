@@ -19,46 +19,20 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
-const {
-  shouldShowWarning,
-  dismissWarning,
-  goToDesktop,
-} = useMobileRouteGuard({
-  routeKey: props.routeKey,
-  desktopRedirectRoute: props.desktopRedirectRoute,
-  customTitle: props.customTitle,
-  customDescription: props.customDescription,
-})
-
-const showDialog = computed({
-  get: () => props.modelValue && shouldShowWarning.value,
-  set: (val) => {
-    if (!val) {
-      dismissWarning()
-    }
-    emit('update:modelValue', val)
-  },
-})
-
-const title = computed(() =>
-  props.customTitle || t('settings.projection.mobile.desktopOnly.title')
+const { shouldShowWarning, dismissWarning, goToDesktop } = useMobileRouteGuard(
+  props,
+  () => props.modelValue
 )
 
-const description = computed(() =>
-  props.customDescription || t('settings.projection.mobile.desktopOnly.description')
-)
+const title = computed(() => props.customTitle || t('mobile.desktopOnly.title'))
 
-const actionLabel = computed(() =>
-  t('settings.projection.mobile.desktopOnly.actionLabel')
-)
+const description = computed(() => props.customDescription || t('mobile.desktopOnly.description'))
 
-const dismissLabel = computed(() =>
-  t('settings.projection.mobile.desktopOnly.dismiss')
-)
+const actionLabel = computed(() => t('mobile.desktopOnly.actionLabel'))
 
-const hint = computed(() =>
-  t('settings.projection.mobile.desktopOnly.hint')
-)
+const dismissLabel = computed(() => t('mobile.desktopOnly.dismiss'))
+
+const hint = computed(() => t('mobile.desktopOnly.hint'))
 
 function onDismiss() {
   dismissWarning()
@@ -66,7 +40,7 @@ function onDismiss() {
 }
 
 function onGoToDesktop() {
-  goToDesktop()
+  if (props.desktopRedirectRoute) goToDesktop()
   emit('update:modelValue', false)
 }
 </script>
@@ -74,9 +48,9 @@ function onGoToDesktop() {
 <template>
   <Teleport to="body">
     <div
-      v-if="showDialog"
+      v-if="shouldShowWarning"
       class="mobile-route-warning-overlay"
-      @click="onDismiss"
+      @click.self="emit('update:modelValue', false)"
       role="dialog"
       aria-modal="true"
       aria-labelledby="mobile-warning-title"

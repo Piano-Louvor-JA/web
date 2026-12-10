@@ -1,11 +1,4 @@
-import {
-  computed,
-  onMounted,
-  onUnmounted,
-  ref,
-  toValue,
-  type MaybeRefOrGetter,
-} from 'vue'
+import { computed, onMounted, onUnmounted, ref, toValue, type MaybeRefOrGetter } from 'vue'
 
 import type { ClockConfig } from '../types/clock'
 import { useClockStore } from '../stores/useClockStore'
@@ -58,16 +51,12 @@ export function useClockDisplay(configSource?: MaybeRefOrGetter<ClockConfig>) {
     const opts: Intl.DateTimeFormatOptions = {
       hour: '2-digit',
       minute: '2-digit',
-      hour12: !config.value.format24h,
+      hour12: !config.value.format24h
     }
-    return now.value
-      .toLocaleTimeString('pt-BR', opts)
-      .replace(/[a-zA-Z\s]/g, '')
+    return now.value.toLocaleTimeString('pt-BR', opts).replace(/[a-zA-Z\s]/g, '')
   })
 
-  const formattedSeconds = computed(() =>
-    now.value.getSeconds().toString().padStart(2, '0'),
-  )
+  const formattedSeconds = computed(() => now.value.getSeconds().toString().padStart(2, '0'))
 
   const ampm = computed(() => (now.value.getHours() >= 12 ? 'PM' : 'AM'))
 
@@ -79,7 +68,7 @@ export function useClockDisplay(configSource?: MaybeRefOrGetter<ClockConfig>) {
     secondAngle,
     formattedTime,
     formattedSeconds,
-    ampm,
+    ampm
   }
 }
 
@@ -104,6 +93,6 @@ export function useClockFeature() {
     syncProjection: store.syncProjection,
     clearProjection: store.clearProjection,
     toggleProjection: store.toggleProjection,
-    refreshProjectionState: store.refreshProjectionState,
+    refreshProjectionState: store.refreshProjectionState
   }
 }

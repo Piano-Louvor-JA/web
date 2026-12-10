@@ -7,11 +7,11 @@ function ownsKeyboard(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false
   return Boolean(
     (target instanceof HTMLElement && target.isContentEditable) ||
-    target.closest(
-      'input, textarea, select, button, a[href], summary, audio[controls], video[controls], ' +
-      '[contenteditable]:not([contenteditable="false"]), [role="textbox"], ' +
-      '[role="slider"], [role="combobox"], [role="listbox"], [role="button"]',
-    ),
+      target.closest(
+        'input, textarea, select, button, a[href], summary, audio[controls], video[controls], ' +
+          '[contenteditable]:not([contenteditable="false"]), [role="textbox"], ' +
+          '[role="slider"], [role="combobox"], [role="listbox"], [role="button"]'
+      )
   )
 }
 
@@ -23,8 +23,17 @@ export function useMediaPlayerHotkeys(): void {
     if (event.defaultPrevented || event.isComposing) return
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
     if (!player.hasSession || !['ready', 'playing', 'paused'].includes(player.status)) return
-    if (ownsKeyboard(event.composedPath()[0] ?? event.target) || ownsKeyboard(document.activeElement)) return
-    if (document.querySelector('[role="dialog"]:not([hidden]):not([aria-hidden="true"]), dialog[open]')) return
+    if (
+      ownsKeyboard(event.composedPath()[0] ?? event.target) ||
+      ownsKeyboard(document.activeElement)
+    )
+      return
+    if (
+      document.querySelector(
+        '[role="dialog"]:not([hidden]):not([aria-hidden="true"]), dialog[open]'
+      )
+    )
+      return
 
     let action: (() => Promise<void>) | undefined
     if (event.key === 'ArrowLeft') action = player.previousSlide

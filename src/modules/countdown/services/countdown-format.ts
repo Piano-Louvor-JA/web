@@ -1,17 +1,14 @@
 import type {
   CountdownDurationParts,
   CountdownStatus,
-  CountdownTimeFormat,
+  CountdownTimeFormat
 } from '../types/countdown'
 
 function pad2(value: number): string {
   return String(value).padStart(2, '0')
 }
 
-function resolveDisplayFormat(
-  hours: number,
-  timeFormat: CountdownTimeFormat,
-): CountdownTimeFormat {
+function resolveDisplayFormat(hours: number, timeFormat: CountdownTimeFormat): CountdownTimeFormat {
   // Se há horas restantes e o formato omitiu `hh`, força inclusão (ex.: 1:14:40).
   if (hours > 0 && !timeFormat.includes('hh')) {
     return timeFormat.includes('ms') ? 'hh:mm:ss.ms' : 'hh:mm:ss'
@@ -19,10 +16,7 @@ function resolveDisplayFormat(
   return timeFormat
 }
 
-export function formatElapsedMs(
-  elapsedMs: number,
-  timeFormat: CountdownTimeFormat,
-): string {
+export function formatElapsedMs(elapsedMs: number, timeFormat: CountdownTimeFormat): string {
   const safe = Math.max(0, Math.floor(elapsedMs))
   const hours = Math.floor(safe / 3_600_000)
   const minutes = Math.floor((safe % 3_600_000) / 60_000)
@@ -33,7 +27,7 @@ export function formatElapsedMs(
     hh: pad2(hours),
     mm: pad2(minutes),
     ss: pad2(seconds),
-    ms: pad2(centiseconds),
+    ms: pad2(centiseconds)
   }
 
   const effectiveFormat = resolveDisplayFormat(hours, timeFormat)
@@ -44,7 +38,7 @@ export function computeElapsedMs(
   accumulatedMs: number,
   segmentStartedAt: number | null,
   status: CountdownStatus,
-  nowMs: number,
+  nowMs: number
 ): number {
   if (status !== 'running' || segmentStartedAt == null) {
     return Math.max(0, accumulatedMs)
@@ -57,7 +51,7 @@ export function computeRemainingMs(
   accumulatedMs: number,
   segmentStartedAt: number | null,
   status: CountdownStatus,
-  nowMs: number,
+  nowMs: number
 ): number {
   const elapsed = computeElapsedMs(accumulatedMs, segmentStartedAt, status, nowMs)
   return Math.max(0, durationMs - elapsed)
@@ -68,7 +62,7 @@ export function computeRemainingRawMs(
   accumulatedMs: number,
   segmentStartedAt: number | null,
   status: CountdownStatus,
-  nowMs: number,
+  nowMs: number
 ): number {
   const elapsed = computeElapsedMs(accumulatedMs, segmentStartedAt, status, nowMs)
   return durationMs - elapsed
@@ -76,7 +70,7 @@ export function computeRemainingRawMs(
 
 export function formatCountdownWithSign(
   remainingMs: number,
-  timeFormat: CountdownTimeFormat,
+  timeFormat: CountdownTimeFormat
 ): string {
   const negative = remainingMs < 0
   const body = formatElapsedMs(Math.abs(remainingMs), timeFormat)
@@ -88,7 +82,7 @@ export function durationPartsFromMs(ms: number): CountdownDurationParts {
   return {
     hours: Math.floor(safe / 3_600_000),
     minutes: Math.floor((safe % 3_600_000) / 60_000),
-    seconds: Math.floor((safe % 60_000) / 1000),
+    seconds: Math.floor((safe % 60_000) / 1000)
   }
 }
 

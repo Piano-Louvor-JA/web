@@ -9,7 +9,7 @@ import {
   LYRIC_ALIGN_OPTIONS,
   LYRIC_WEIGHT_OPTIONS,
   PROJECTION_BACKGROUND_PRESETS,
-  type LyricVerticalAlign,
+  type LyricVerticalAlign
 } from '../types/lyric-customization'
 
 import SettingsToggle from './SettingsToggle.vue'
@@ -27,7 +27,7 @@ const {
   setFontWeight,
   setBackgroundColor,
   setBackgroundImageFromFile,
-  clearBackgroundImage,
+  clearBackgroundImage
 } = useLyricCustomization()
 
 const fileInput = ref<HTMLInputElement | null>(null)
@@ -35,26 +35,26 @@ const fileInput = ref<HTMLInputElement | null>(null)
 const alignIcon: Record<LyricVerticalAlign, string> = {
   top: 'ti-layout-align-top',
   center: 'ti-layout-align-middle',
-  bottom: 'ti-layout-align-bottom',
+  bottom: 'ti-layout-align-bottom'
 }
 
 const alignLabelKey: Record<LyricVerticalAlign, string> = {
   top: 'settings.projection.lyrics.alignTop',
   center: 'settings.projection.lyrics.alignCenter',
-  bottom: 'settings.projection.lyrics.alignBottom',
+  bottom: 'settings.projection.lyrics.alignBottom'
 }
 
 const featureToggles = [
   {
     key: 'showSongTitle' as const,
     labelKey: 'settings.projection.lyrics.showTitle',
-    set: setShowSongTitle,
+    set: setShowSongTitle
   },
   {
     key: 'customTextFormat' as const,
     labelKey: 'settings.projection.lyrics.customTextFormat',
-    set: setCustomTextFormat,
-  },
+    set: setCustomTextFormat
+  }
   // {
   //   key: 'customBackground' as const,
   //   labelKey: 'settings.projection.lyrics.customBackground',

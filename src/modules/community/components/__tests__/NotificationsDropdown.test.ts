@@ -4,7 +4,7 @@ import { mount } from '@vue/test-utils'
 import { createI18n } from 'vue-i18n'
 
 vi.mock('../../services/notifications', () => ({
-  markAllRead: vi.fn(),
+  markAllRead: vi.fn()
 }))
 
 import NotificationsDropdown from '../NotificationsDropdown.vue'
@@ -18,10 +18,10 @@ const i18n = createI18n({
       notifications: {
         title: 'Notificações',
         markRead: 'Marcar como lidas',
-        empty: 'Nada por aqui',
-      },
-    },
-  },
+        empty: 'Nada por aqui'
+      }
+    }
+  }
 })
 
 function makeNotification(id: number, type = 'badge_granted') {
@@ -30,7 +30,7 @@ function makeNotification(id: number, type = 'badge_granted') {
     type,
     title: `Título ${id}`,
     body: `Corpo ${id}`,
-    created_at: '2026-09-17T10:00:00Z',
+    created_at: '2026-09-17T10:00:00Z'
   }
 }
 
@@ -39,7 +39,7 @@ function mountDropdown(notifications: ReturnType<typeof makeNotification>[]) {
   return mount(NotificationsDropdown, {
     props: { notifications },
     global: { plugins: [i18n] },
-    attachTo: document.body,
+    attachTo: document.body
   })
 }
 
@@ -95,9 +95,7 @@ describe('NotificationsDropdown', () => {
   it('marca como lidas e fecha ao clicar no botão', async () => {
     const wrapper = mountDropdown([makeNotification(1)])
 
-    ;(document.body.querySelector(
-      '.notif-dropdown__mark',
-    ) as HTMLButtonElement).click()
+    ;(document.body.querySelector('.notif-dropdown__mark') as HTMLButtonElement).click()
     await wrapper.vm.$nextTick()
 
     expect(markAllRead).toHaveBeenCalledOnce()
@@ -122,9 +120,7 @@ describe('NotificationsDropdown', () => {
     const wrapper = mountDropdown([makeNotification(1)])
     await new Promise((r) => setTimeout(r, 10))
 
-    ;(document.body.querySelector(
-      '.notif-dropdown__head',
-    ) as HTMLElement).click()
+    ;(document.body.querySelector('.notif-dropdown__head') as HTMLElement).click()
     await wrapper.vm.$nextTick()
     // clique interno está contido em rootEl — não fecha
     expect(wrapper.emitted('close')).toBeUndefined()

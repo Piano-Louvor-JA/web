@@ -1,40 +1,30 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
-import {
-  exitPopupModule,
-  isPopupModuleOpen,
-  openPopupModule,
-} from '@shared/services/popup-windows'
+import { exitPopupModule, isPopupModuleOpen, openPopupModule } from '@shared/services/popup-windows'
 import {
   getPopupRoute,
   isCloudDestinationRoute,
-  type PopupRoutableModule,
+  type PopupRoutableModule
 } from '@shared/services/popup-routing'
 
 import { computeElapsedMs, formatElapsedMs } from '../services/timer-format'
 import { publishToStageRelay } from '@shared/services/palco-cloud-bridge'
-import {
-  loadTimerDisplayConfig,
-  saveTimerDisplayConfig,
-} from '../services/timer-preferences'
-import {
-  publishTimerRuntime,
-  readTimerRuntimeFromStorage,
-} from '../services/timer-runtime'
+import { loadTimerDisplayConfig, saveTimerDisplayConfig } from '../services/timer-preferences'
+import { publishTimerRuntime, readTimerRuntimeFromStorage } from '../services/timer-runtime'
 import {
   DEFAULT_TIMER_DISPLAY_CONFIG,
   DEFAULT_TIMER_RUNTIME,
   type TimerDisplayConfig,
   type TimerRuntimeState,
-  type TimerTimeFormat,
+  type TimerTimeFormat
 } from '../types/timer'
 
 export const useTimerStore = defineStore('timer', () => {
   const config = ref<TimerDisplayConfig>({ ...DEFAULT_TIMER_DISPLAY_CONFIG })
   const runtime = ref<TimerRuntimeState>({
     ...DEFAULT_TIMER_RUNTIME,
-    savedTimesMs: [],
+    savedTimesMs: []
   })
   const isProjecting = ref(false)
   const configOpen = ref(false)
@@ -58,7 +48,9 @@ export const useTimerStore = defineStore('timer', () => {
         // WT-5/WT-6A: 'Só TV (nuvem)' e `palco:N` (receiver PWA) não têm popup — não é 'parado'
         try {
           if (isCloudDestinationRoute('timer')) return
-        } catch { /* routing indisponível */ }
+        } catch {
+          /* routing indisponível */
+        }
         isProjecting.value = false
         stopProjectionWatch()
       }
@@ -69,8 +61,13 @@ export const useTimerStore = defineStore('timer', () => {
     publishTimerRuntime(runtime.value)
     // WT-5: display formatado vai pro relay (best-effort, no-op sem sessão).
     const display = formatElapsedMs(
-      computeElapsedMs(runtime.value.accumulatedMs, runtime.value.segmentStartedAt, runtime.value.status, Date.now()),
-      config.value.timeFormat,
+      computeElapsedMs(
+        runtime.value.accumulatedMs,
+        runtime.value.segmentStartedAt,
+        runtime.value.status,
+        Date.now()
+      ),
+      config.value.timeFormat
     )
     publishToStageRelay('timer', { display })
   }
@@ -122,7 +119,7 @@ export const useTimerStore = defineStore('timer', () => {
     runtime.value = {
       ...runtime.value,
       status: 'running',
-      segmentStartedAt: Date.now(),
+      segmentStartedAt: Date.now()
     }
     syncRuntime()
   }
@@ -136,14 +133,14 @@ export const useTimerStore = defineStore('timer', () => {
       runtime.value.accumulatedMs,
       runtime.value.segmentStartedAt,
       'running',
-      Date.now(),
+      Date.now()
     )
 
     runtime.value = {
       ...runtime.value,
       status: 'paused',
       segmentStartedAt: null,
-      accumulatedMs: elapsed,
+      accumulatedMs: elapsed
     }
     syncRuntime()
   }
@@ -155,7 +152,7 @@ export const useTimerStore = defineStore('timer', () => {
       ...runtime.value,
       status: keepRunning ? 'running' : 'idle',
       segmentStartedAt: keepRunning ? Date.now() : null,
-      accumulatedMs: 0,
+      accumulatedMs: 0
     }
     syncRuntime()
   }
@@ -165,12 +162,12 @@ export const useTimerStore = defineStore('timer', () => {
       runtime.value.accumulatedMs,
       runtime.value.segmentStartedAt,
       runtime.value.status,
-      Date.now(),
+      Date.now()
     )
 
     runtime.value = {
       ...runtime.value,
-      savedTimesMs: [...runtime.value.savedTimesMs, elapsed],
+      savedTimesMs: [...runtime.value.savedTimesMs, elapsed]
     }
     syncRuntime()
   }
@@ -178,7 +175,7 @@ export const useTimerStore = defineStore('timer', () => {
   function removeSavedMark(index: number) {
     runtime.value = {
       ...runtime.value,
-      savedTimesMs: runtime.value.savedTimesMs.filter((_, i) => i !== index),
+      savedTimesMs: runtime.value.savedTimesMs.filter((_, i) => i !== index)
     }
     syncRuntime()
   }
@@ -186,7 +183,7 @@ export const useTimerStore = defineStore('timer', () => {
   function clearSavedMarks() {
     runtime.value = {
       ...runtime.value,
-      savedTimesMs: [],
+      savedTimesMs: []
     }
     syncRuntime()
   }
@@ -248,6 +245,6 @@ export const useTimerStore = defineStore('timer', () => {
     toggleProjection,
     syncProjection,
     clearProjection,
-    refreshProjectionState,
+    refreshProjectionState
   }
 })

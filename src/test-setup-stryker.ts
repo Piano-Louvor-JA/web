@@ -15,9 +15,9 @@ function polyfillStorage(name: 'localStorage' | 'sessionStorage'): void {
         key: (i: number) => [...map.keys()][i] ?? null,
         get length() {
           return map.size
-        },
+        }
       }
-    },
+    }
   })
 }
 

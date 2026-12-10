@@ -5,7 +5,7 @@ import type {
   AlbumCollection,
   AlbumLyricDocument,
   AlbumLyricLine,
-  AlbumTrack,
+  AlbumTrack
 } from '../types/albums'
 
 type CatalogTrackRow = {
@@ -101,7 +101,7 @@ function mapTrackRow(row: CatalogTrackRow): AlbumTrack | null {
     name,
     track: trackNumber != null && trackNumber > 0 ? trackNumber : null,
     durationLabel: formatCatalogDuration(row.duration),
-    hasInstrumental: hasInstrumentalFlag(row),
+    hasInstrumental: hasInstrumentalFlag(row)
   }
 }
 
@@ -113,9 +113,7 @@ function withFallbackTrackNumbers(tracks: AlbumTrack[]): AlbumTrack[] {
   })
 }
 
-export async function loadCollectionTracks(
-  collection: AlbumCollection,
-): Promise<AlbumTrack[]> {
+export async function loadCollectionTracks(collection: AlbumCollection): Promise<AlbumTrack[]> {
   if (collection.kind === 'hymnal') {
     const rows = await readOrFetchCatalog<CatalogTrackRow[]>(collection.catalogKey)
     if (!Array.isArray(rows)) return []
@@ -123,7 +121,7 @@ export async function loadCollectionTracks(
       rows
         .map(mapTrackRow)
         .filter((track): track is AlbumTrack => track != null)
-        .sort((a, b) => (a.track ?? a.musicId) - (b.track ?? b.musicId)),
+        .sort((a, b) => (a.track ?? a.musicId) - (b.track ?? b.musicId))
     )
   }
 
@@ -135,14 +133,11 @@ export async function loadCollectionTracks(
     rows
       .map(mapTrackRow)
       .filter((track): track is AlbumTrack => track != null)
-      .sort((a, b) => (a.track ?? a.musicId) - (b.track ?? b.musicId)),
+      .sort((a, b) => (a.track ?? a.musicId) - (b.track ?? b.musicId))
   )
 }
 
-export function filterAlbumTracks(
-  tracks: AlbumTrack[],
-  query: string,
-): AlbumTrack[] {
+export function filterAlbumTracks(tracks: AlbumTrack[], query: string): AlbumTrack[] {
   const normalized = query.trim().toLowerCase()
   if (!normalized) return tracks
 
@@ -163,9 +158,7 @@ function stripHtml(text: string): string {
     .trim()
 }
 
-export async function loadAlbumLyric(
-  musicId: number,
-): Promise<AlbumLyricDocument | null> {
+export async function loadAlbumLyric(musicId: number): Promise<AlbumLyricDocument | null> {
   if (!Number.isFinite(musicId) || musicId <= 0) return null
   // Faixa custom (id >= 1M): letra vem da API custom, não do catálogo oficial
   if (musicId >= CUSTOM_MUSIC_ID_OFFSET) return null
@@ -179,7 +172,7 @@ export async function loadAlbumLyric(
   const lines: AlbumLyricLine[] = rows
     .map((row) => ({
       order: asNumber(row.order) ?? 0,
-      text: stripHtml(String(row.lyric ?? '')),
+      text: stripHtml(String(row.lyric ?? ''))
     }))
     .filter((line) => line.text.length > 0)
     .sort((a, b) => a.order - b.order)
@@ -187,6 +180,6 @@ export async function loadAlbumLyric(
   return {
     musicId,
     title: String(record.name ?? '').trim() || `music_${musicId}`,
-    lines,
+    lines
   }
 }

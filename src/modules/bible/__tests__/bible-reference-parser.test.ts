@@ -6,8 +6,15 @@ import { parseBibleReference } from '../services/scripture-format'
 const books: BibleBook[] = [
   { id: 1, name: 'Gênesis', abbreviation: 'Gn', chapters: 50, bookNumber: 1, languageId: 'pt' },
   { id: 2, name: 'Êxodo', abbreviation: 'Ex', chapters: 40, bookNumber: 2, languageId: 'pt' },
-  { id: 46, name: '1 Coríntios', abbreviation: '1Co', chapters: 16, bookNumber: 46, languageId: 'pt' },
-  { id: 66, name: 'Apocalipse', abbreviation: 'Ap', chapters: 22, bookNumber: 66, languageId: 'pt' },
+  {
+    id: 46,
+    name: '1 Coríntios',
+    abbreviation: '1Co',
+    chapters: 16,
+    bookNumber: 46,
+    languageId: 'pt'
+  },
+  { id: 66, name: 'Apocalipse', abbreviation: 'Ap', chapters: 22, bookNumber: 66, languageId: 'pt' }
 ]
 
 describe('parseBibleReference — formatos completos', () => {
@@ -97,7 +104,7 @@ describe('parseBibleReference — entradas tortas → null', () => {
     // Caso ambíguo verdadeiro precisa de 2 livros com mesmo prefixo:
     const ambiguous = parseBibleReference('g', [
       ...books,
-      { id: 57, name: 'Gálatas', abbreviation: 'Gl', chapters: 6, bookNumber: 48, languageId: 'pt' },
+      { id: 57, name: 'Gálatas', abbreviation: 'Gl', chapters: 6, bookNumber: 48, languageId: 'pt' }
     ])
     // 'g' casa Gênesis E Gálatas por prefixo → ambíguo
     expect(ambiguous).toBeNull()

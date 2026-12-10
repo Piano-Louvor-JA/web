@@ -102,7 +102,7 @@ const {
   onMusicLyric,
   closeLyric,
   setItemDraft,
-  setMusicSearchQuery,
+  setMusicSearchQuery
 } = useLiturgy()
 
 /** Exibe avisos da liturgia e do player (ex.: áudio indisponível). */

@@ -7,11 +7,58 @@ import type {
   BibleTestament,
   BibleVersion,
   CatalogBibleBookRow,
-  CatalogBibleVersionRow,
+  CatalogBibleVersionRow
 } from '../types/bible'
 
 const BOOKS_FILE = 'pt_bible_book'
 const VERSIONS_FILE = 'pt_bible_version'
+
+/**
+ * Prefixos com catálogo de Bíblia publicado no upstream (api-stg): 15 idiomas
+ * da campanha i18n (pt/en/es + fr/ru/uk/it/nl/pl/tr/ja/ko/zh/ar/hi — versões
+ * 100–112). Idioma fora da lista → null → lista vazia (sem fallback pt
+ * silencioso), espelhando o desktop (app PR #625).
+ */
+const BIBLE_CATALOG_PREFIXES = new Set([
+  'pt',
+  'en',
+  'es',
+  'fr',
+  'ru',
+  'uk',
+  'it',
+  'nl',
+  'pl',
+  'tr',
+  'ja',
+  'ko',
+  'zh',
+  'ar',
+  'hi'
+])
+
+/** Idioma ativo (user_data.language → prefixo de 2 letras; fallback pt). */
+function currentLanguagePrefix(): string {
+  try {
+    const stored = localStorage.getItem('user_data')
+    if (stored) {
+      const prefs = JSON.parse(stored)
+      if (typeof prefs.language === 'string') {
+        return prefs.language.slice(0, 2).toLowerCase()
+      }
+    }
+  } catch {
+    // localStorage indisponível (SSR/test) — fallback pt
+  }
+  return 'pt'
+}
+
+/** Arquivo de catálogo do idioma ativo, ou null quando não há catálogo. */
+function bibleCatalogFile(kind: 'book' | 'version'): string | null {
+  const prefix = currentLanguagePrefix()
+  if (!BIBLE_CATALOG_PREFIXES.has(prefix)) return null
+  return kind === 'book' ? `${prefix}_bible_book` : `${prefix}_bible_version`
+}
 
 function mapBook(row: CatalogBibleBookRow): BibleBook {
   return {
@@ -20,7 +67,7 @@ function mapBook(row: CatalogBibleBookRow): BibleBook {
     abbreviation: String(row.abbreviation),
     chapters: Number(row.chapters) || 0,
     bookNumber: Number(row.book_number) || 0,
-    languageId: String(row.id_language ?? 'pt'),
+    languageId: String(row.id_language ?? 'pt')
   }
 }
 
@@ -29,7 +76,7 @@ function mapVersion(row: CatalogBibleVersionRow): BibleVersion {
     id: Number(row.id_bible_version),
     abbreviation: String(row.abbreviation),
     name: String(row.name),
-    languageId: String(row.id_language ?? 'pt'),
+    languageId: String(row.id_language ?? 'pt')
   }
 }
 
@@ -40,36 +87,36 @@ export function resolveTestament(bookNumber: number): BibleTestament {
 /** Tom visual do tile conforme faixas canônicas. */
 export function resolveBookTone(bookNumber: number): BibleBookTone {
   // Antigo Testamento (1-39)
-  if (bookNumber <= 5) return 'law'            // Gênesis–Deuteronômio (Lei)
-  if (bookNumber <= 17) return 'history'       // Josué–Ester (Históricos)
-  if (bookNumber <= 22) return 'poetry'        // Jó–Cânticos (Poéticos/Sapienciais)
+  if (bookNumber <= 5) return 'law' // Gênesis–Deuteronômio (Lei)
+  if (bookNumber <= 17) return 'history' // Josué–Ester (Históricos)
+  if (bookNumber <= 22) return 'poetry' // Jó–Cânticos (Poéticos/Sapienciais)
   if (bookNumber <= 27) return 'major-prophet' // Isaías–Daniel (Profetas Maiores)
   if (bookNumber <= 39) return 'minor-prophet' // Oséias–Malaquias (Profetas Menores)
   // Novo Testamento (40-66)
-  if (bookNumber <= 43) return 'gospels'       // Mateus–João (Evangelhos)
-  if (bookNumber === 44) return 'acts'         // Atos (Livro Histórico)
-  if (bookNumber <= 57) return 'pauline'       // Romanos–Hebreus (Cartas Paulinas)
-  if (bookNumber <= 65) return 'general'       // Tiago–Judas (Cartas Gerais)
-  if (bookNumber === 66) return 'apocalyptic'  // Apocalipse (Profético)
+  if (bookNumber <= 43) return 'gospels' // Mateus–João (Evangelhos)
+  if (bookNumber === 44) return 'acts' // Atos (Livro Histórico)
+  if (bookNumber <= 57) return 'pauline' // Romanos–Hebreus (Cartas Paulinas)
+  if (bookNumber <= 65) return 'general' // Tiago–Judas (Cartas Gerais)
+  if (bookNumber === 66) return 'apocalyptic' // Apocalipse (Profético)
   return 'neutral'
 }
 
-export function chapterRecordKey(
-  versionId: number,
-  bookId: number,
-  chapter: number,
-): string {
+export function chapterRecordKey(versionId: number, bookId: number, chapter: number): string {
   return `bible_${versionId}_${bookId}_${chapter}`
 }
 
 export async function loadBibleBooks(): Promise<BibleBook[]> {
-  const rows = await readOrFetchCatalogJson<CatalogBibleBookRow[]>(BOOKS_FILE)
+  const filename = bibleCatalogFile('book')
+  if (!filename) return []
+  const rows = await readOrFetchCatalogJson<CatalogBibleBookRow[]>(filename)
   if (!rows || !Array.isArray(rows)) return []
   return rows.map(mapBook)
 }
 
 export async function loadBibleVersions(): Promise<BibleVersion[]> {
-  const rows = await readOrFetchCatalogJson<CatalogBibleVersionRow[]>(VERSIONS_FILE)
+  const filename = bibleCatalogFile('version')
+  if (!filename) return []
+  const rows = await readOrFetchCatalogJson<CatalogBibleVersionRow[]>(filename)
   if (!rows || !Array.isArray(rows)) return []
   return rows.map(mapVersion)
 }
@@ -77,7 +124,7 @@ export async function loadBibleVersions(): Promise<BibleVersion[]> {
 export async function loadChapterVerses(
   versionId: number,
   bookId: number,
-  chapter: number,
+  chapter: number
 ): Promise<BibleChapterVerses> {
   const key = chapterRecordKey(versionId, bookId, chapter)
   const verses = await readOrFetchCatalogJson<BibleChapterVerses>(key)
@@ -88,7 +135,7 @@ export async function loadChapterVerses(
 /** Preferência padrão: ARA, senão a primeira versão. */
 export function pickDefaultVersionId(
   versions: BibleVersion[],
-  savedId: number | null,
+  savedId: number | null
 ): number | null {
   if (versions.length === 0) return null
 
@@ -98,8 +145,7 @@ export function pickDefaultVersionId(
 
   const ara = versions.find(
     (version) =>
-      version.abbreviation.toUpperCase() === 'ARA' ||
-      version.name.toUpperCase() === 'ARA',
+      version.abbreviation.toUpperCase() === 'ARA' || version.name.toUpperCase() === 'ARA'
   )
   return ara?.id ?? versions[0].id
 }

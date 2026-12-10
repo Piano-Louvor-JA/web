@@ -1,4 +1,5 @@
 import { onMounted, onUnmounted } from 'vue'
+import i18n from '@/plugins/i18n'
 
 import { appConfirm } from './useAppConfirm'
 
@@ -23,9 +24,7 @@ export function useOperatorEscapeToCloseProjection(options: {
     const target = event.target as HTMLElement | null
     if (
       target &&
-      (target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' ||
-        target.isContentEditable)
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
     ) {
       return
     }
@@ -36,10 +35,10 @@ export function useOperatorEscapeToCloseProjection(options: {
     handling = true
     try {
       const ok = await appConfirm({
-        title: 'Encerrar projeção?',
-        message: 'Há uma projeção ativa. Encerrar agora?',
-        confirmLabel: 'Encerrar',
-        danger: true,
+        title: i18n.global.t('operator.escapeTitle'),
+        message: i18n.global.t('operator.escapeMessage'),
+        confirmLabel: i18n.global.t('operator.escapeConfirm'),
+        danger: true
       })
       if (ok) {
         options.closeProjection()

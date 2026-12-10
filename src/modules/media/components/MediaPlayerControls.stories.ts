@@ -5,7 +5,7 @@ import MediaPlayerControls from '../components/MediaPlayerControls.vue'
 const meta = {
   title: 'Media/PlayerControls',
   component: MediaPlayerControls,
-  tags: ['autodocs'],
+  tags: ['autodocs']
 } satisfies Meta<typeof MediaPlayerControls>
 
 export default meta
@@ -21,8 +21,8 @@ export const Tocando: Story = {
     slideIndex: 2,
     slideCount: 6,
     volume: 0.7,
-    projecting: false,
-  },
+    projecting: false
+  }
 }
 
 export const Pausado: Story = {
@@ -35,8 +35,8 @@ export const Pausado: Story = {
     slideIndex: 1,
     slideCount: 4,
     volume: 0.5,
-    projecting: false,
-  },
+    projecting: false
+  }
 }
 
 export const Projetando: Story = {
@@ -49,8 +49,8 @@ export const Projetando: Story = {
     slideIndex: 3,
     slideCount: 6,
     volume: 0.9,
-    projecting: true,
-  },
+    projecting: true
+  }
 }
 
 export const SemAudio: Story = {
@@ -63,6 +63,6 @@ export const SemAudio: Story = {
     slideIndex: 0,
     slideCount: 1,
     volume: 0,
-    projecting: false,
-  },
+    projecting: false
+  }
 }

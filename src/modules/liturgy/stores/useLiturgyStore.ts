@@ -6,18 +6,18 @@ import type { MediaPlaybackMode } from '@modules/media/types/media'
 import {
   exitPopupModule,
   isLiturgyControlOpen,
-  isPopupModuleOpen,
+  isPopupModuleOpen
 } from '@shared/services/popup-windows'
 
 import {
   executeLiturgyItem,
   openLiturgyMusicPlayer,
-  playLiturgyItemOnScreens,
+  playLiturgyItemOnScreens
 } from '../services/liturgy-actions'
 import {
   filterLiturgyMusicOptions,
   loadLiturgyBibleBooks,
-  loadLiturgyMusicOptions,
+  loadLiturgyMusicOptions
 } from '../services/liturgy-catalog'
 import {
   buildLiturgyItemFromDraft,
@@ -28,22 +28,18 @@ import {
   findCategoryInsertIndex,
   isLiturgyItemDraftValid,
   reconcileMusicItemTitles,
-  reorderLiturgyItems,
+  reorderLiturgyItems
 } from '../services/liturgy-item-helpers'
-import {
-  loadLiturgyState,
-  saveLiturgyState,
-  todayWeekday,
-} from '../services/liturgy-preferences'
+import { loadLiturgyState, saveLiturgyState, todayWeekday } from '../services/liturgy-preferences'
 // sync v2 (web#183): toda mutação enfileira no outbox (local-first) e
 // agenda flush em bg — sem rede o item fica na fila (nada se perde).
 import {
   enqueueOperatorState,
-  scheduleOutboxFlush,
+  scheduleOutboxFlush
 } from '@modules/sync/services/sync-outbox-service'
 import {
   clearLiturgyWebRuntime,
-  readLiturgyWebRuntimeFromStorage,
+  readLiturgyWebRuntimeFromStorage
 } from '../services/liturgy-web-runtime'
 import {
   DEFAULT_LITURGY_ITEM_DRAFT,
@@ -62,7 +58,7 @@ import {
   type LiturgyWeekday,
   type WeekdayLiturgies,
   type WeekdayNotes,
-  type WeekdaySessionTimes,
+  type WeekdaySessionTimes
 } from '../types/liturgy'
 import { pad2 } from '../services/liturgy-format'
 
@@ -121,19 +117,19 @@ export const useLiturgyStore = defineStore('liturgy', () => {
         if (!custom) return
         customLiturgies.value[selectedCustomIndex.value] = {
           ...custom,
-          startTime: value,
+          startTime: value
         }
       } else {
         daySessionTimes.value = {
           ...daySessionTimes.value,
           [selectedDay.value]: {
             ...daySessionTimes.value[selectedDay.value],
-            startTime: value,
-          },
+            startTime: value
+          }
         }
       }
       persist()
-    },
+    }
   })
 
   const currentEndTime = computed({
@@ -149,19 +145,19 @@ export const useLiturgyStore = defineStore('liturgy', () => {
         if (!custom) return
         customLiturgies.value[selectedCustomIndex.value] = {
           ...custom,
-          endTime: value,
+          endTime: value
         }
       } else {
         daySessionTimes.value = {
           ...daySessionTimes.value,
           [selectedDay.value]: {
             ...daySessionTimes.value[selectedDay.value],
-            endTime: value,
-          },
+            endTime: value
+          }
         }
       }
       persist()
-    },
+    }
   })
 
   const canStartCountdown = computed(() => Boolean(currentEndTime.value))
@@ -179,16 +175,16 @@ export const useLiturgyStore = defineStore('liturgy', () => {
         if (!custom) return
         customLiturgies.value[selectedCustomIndex.value] = {
           ...custom,
-          items,
+          items
         }
       } else {
         weekdays.value = {
           ...weekdays.value,
-          [selectedDay.value]: items,
+          [selectedDay.value]: items
         }
       }
       persist()
-    },
+    }
   })
 
   const currentNotes = computed({
@@ -204,16 +200,16 @@ export const useLiturgyStore = defineStore('liturgy', () => {
         if (!custom) return
         customLiturgies.value[selectedCustomIndex.value] = {
           ...custom,
-          notes: value,
+          notes: value
         }
       } else {
         dayNotes.value = {
           ...dayNotes.value,
-          [selectedDay.value]: value,
+          [selectedDay.value]: value
         }
       }
       persist()
-    },
+    }
   })
 
   /** Fontes com itens para clonar no dia/avulsa atual (vazio). */
@@ -228,16 +224,13 @@ export const useLiturgyStore = defineStore('liturgy', () => {
         kind: 'weekday',
         day,
         labelKey: `liturgy.days.${day}`,
-        itemCount: items.length,
+        itemCount: items.length
       })
     }
 
     customLiturgies.value.forEach((custom, index) => {
       if (custom.items.length === 0) return
-      if (
-        selectedDay.value === 'custom' &&
-        selectedCustomIndex.value === index
-      ) {
+      if (selectedDay.value === 'custom' && selectedCustomIndex.value === index) {
         return
       }
       sources.push({
@@ -245,7 +238,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
         id: custom.id,
         index,
         name: custom.name,
-        itemCount: custom.items.length,
+        itemCount: custom.items.length
       })
     })
 
@@ -256,7 +249,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
     () =>
       currentItems.value.length === 0 &&
       cloneSources.value.length > 0 &&
-      (selectedDay.value !== 'custom' || currentCustom.value != null),
+      (selectedDay.value !== 'custom' || currentCustom.value != null)
   )
 
   function deletionLockKey(): string | null {
@@ -281,14 +274,12 @@ export const useLiturgyStore = defineStore('liturgy', () => {
       else delete next[key]
       deletionLocks.value = next
       persist()
-    },
+    }
   })
 
   const currentTitleKey = computed(() => {
     if (selectedDay.value === 'custom') {
-      return currentCustom.value
-        ? null
-        : 'liturgy.custom.title'
+      return currentCustom.value ? null : 'liturgy.custom.title'
     }
     return `liturgy.days.${selectedDay.value}`
   })
@@ -301,11 +292,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
   })
 
   const filteredMusic = computed(() =>
-    filterLiturgyMusicOptions(
-      musicList.value,
-      musicSearchQuery.value,
-      itemDraft.value.musicId,
-    ),
+    filterLiturgyMusicOptions(musicList.value, musicSearchQuery.value, itemDraft.value.musicId)
   )
 
   const isDraftValid = computed(() => isLiturgyItemDraftValid(itemDraft.value))
@@ -313,7 +300,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
   const categoryOptions = computed(() =>
     currentItems.value
       .filter((item) => item.type === 'category')
-      .map((item) => ({ id: item.id, name: item.name })),
+      .map((item) => ({ id: item.id, name: item.name }))
   )
 
   const complementaryTitleSuggestions = computed(() => {
@@ -338,20 +325,14 @@ export const useLiturgyStore = defineStore('liturgy', () => {
   })
 
   const selectedMusic = computed(
-    () =>
-      musicList.value.find((entry) => entry.id === itemDraft.value.musicId) ??
-      null,
+    () => musicList.value.find((entry) => entry.id === itemDraft.value.musicId) ?? null
   )
 
-  const musicCatalogEmpty = computed(
-    () => hydrated.value && musicList.value.length === 0,
-  )
+  const musicCatalogEmpty = computed(() => hydrated.value && musicList.value.length === 0)
 
   const verseChapterOptions = computed(() => {
     if (itemDraft.value.verseBookId == null) return []
-    const book = bibleBooks.value.find(
-      (entry) => entry.id === itemDraft.value.verseBookId,
-    )
+    const book = bibleBooks.value.find((entry) => entry.id === itemDraft.value.verseBookId)
     if (!book) return []
     return Array.from({ length: book.chapters }, (_, index) => index + 1)
   })
@@ -362,7 +343,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
       dayNotes: dayNotes.value,
       daySessionTimes: daySessionTimes.value,
       customLiturgies: customLiturgies.value,
-      deletionLocks: deletionLocks.value,
+      deletionLocks: deletionLocks.value
     }
     saveLiturgyState(state)
     if (markModified) {
@@ -382,7 +363,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
    */
   async function importJaDays(
     parsed: import('../services/liturgy-ja-import').JaLiturgy,
-    mode: 'merge' | 'overwrite' = 'merge',
+    mode: 'merge' | 'overwrite' = 'merge'
   ) {
     let added = 0
     let skipped = 0
@@ -404,7 +385,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
             e.type === item.type &&
             e.name === item.name &&
             e.musicId === item.musicId &&
-            e.filePath === item.filePath,
+            e.filePath === item.filePath
         )
         if (dup) {
           skipped++
@@ -435,7 +416,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
               e.type === item.type &&
               e.name === item.name &&
               e.musicId === item.musicId &&
-              e.filePath === item.filePath,
+              e.filePath === item.filePath
           )
         ) {
           duplicates++
@@ -451,7 +432,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
    * web do app).
    */
   async function enrichJaDurations(
-    parsed: import('../services/liturgy-ja-import').JaLiturgy,
+    parsed: import('../services/liturgy-ja-import').JaLiturgy
   ): Promise<import('../services/liturgy-ja-import').JaLiturgy> {
     const byId = new Map(musicList.value.map((m) => [m.id, m]))
     const result: import('../services/liturgy-ja-import').JaLiturgy = {}
@@ -471,7 +452,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
   function setItemDurationMs(itemId: string, durationMs: number): void {
     if (!Number.isFinite(durationMs) || durationMs <= 0) return
     currentItems.value = currentItems.value.map((item) =>
-      item.id === itemId ? { ...item, durationMs } : item,
+      item.id === itemId ? { ...item, durationMs } : item
     )
   }
 
@@ -489,10 +470,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
 
     catalogLoading.value = true
     try {
-      const [music, books] = await Promise.all([
-        loadLiturgyMusicOptions(),
-        loadLiturgyBibleBooks(),
-      ])
+      const [music, books] = await Promise.all([loadLiturgyMusicOptions(), loadLiturgyBibleBooks()])
       musicList.value = music
       bibleBooks.value = books
 
@@ -572,10 +550,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
     countdownRunning.value = false
     if (day === 'custom' && customLiturgies.value.length === 0) {
       selectedCustomIndex.value = 0
-    } else if (
-      day === 'custom' &&
-      selectedCustomIndex.value >= customLiturgies.value.length
-    ) {
+    } else if (day === 'custom' && selectedCustomIndex.value >= customLiturgies.value.length) {
       selectedCustomIndex.value = Math.max(0, customLiturgies.value.length - 1)
     }
   }
@@ -587,17 +562,13 @@ export const useLiturgyStore = defineStore('liturgy', () => {
     countdownRunning.value = false
   }
 
-  function normalizeTimeHHmm(value: string): string | null { // NOSONAR
+  function normalizeTimeHHmm(value: string): string | null {
+    // NOSONAR
     const match = value.trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/) // NOSONAR
     if (!match) return null
     const hours = Number(match[1])
     const minutes = Number(match[2])
-    if (
-      !Number.isFinite(hours) ||
-      !Number.isFinite(minutes) ||
-      hours > 23 ||
-      minutes > 59
-    ) {
+    if (!Number.isFinite(hours) || !Number.isFinite(minutes) || hours > 23 || minutes > 59) {
       return null
     }
     return `${pad2(hours)}:${pad2(minutes)}`
@@ -646,7 +617,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
       type: 'category',
       accentColor: getTypeDotColor('category'),
       durationMs: 0,
-      categoryId: null,
+      categoryId: null
     }
     itemDialogOpen.value = true
   }
@@ -659,7 +630,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
     musicSearchQuery.value = ''
     itemDraft.value = {
       ...DEFAULT_LITURGY_ITEM_DRAFT,
-      categoryId,
+      categoryId
     }
     itemDialogOpen.value = true
   }
@@ -678,12 +649,10 @@ export const useLiturgyStore = defineStore('liturgy', () => {
       type,
       accentColor: getTypeDotColor(type),
       durationMs:
-        type === 'category'
-          ? 0
-          : itemDraft.value.durationMs || DEFAULT_MOMENT_DURATION_MS,
+        type === 'category' ? 0 : itemDraft.value.durationMs || DEFAULT_MOMENT_DURATION_MS,
       categoryId: type === 'category' ? null : itemDraft.value.categoryId,
       startTime: type === 'category' ? itemDraft.value.startTime : '',
-      endTime: type === 'category' ? itemDraft.value.endTime : '',
+      endTime: type === 'category' ? itemDraft.value.endTime : ''
     }
   }
 
@@ -719,13 +688,8 @@ export const useLiturgyStore = defineStore('liturgy', () => {
       musicList: musicList.value,
       bibleBooks: bibleBooks.value,
       existingId:
-        editingIndex.value != null
-          ? currentItems.value[editingIndex.value]?.id
-          : undefined,
-      done:
-        editingIndex.value != null
-          ? currentItems.value[editingIndex.value]?.done
-          : false,
+        editingIndex.value != null ? currentItems.value[editingIndex.value]?.id : undefined,
+      done: editingIndex.value != null ? currentItems.value[editingIndex.value]?.done : false
     })
 
     const next = [...currentItems.value]
@@ -800,7 +764,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
     return items.map((item) => {
       if (item.type !== 'category') return item
       const children = items.filter(
-        (child) => child.type !== 'category' && child.categoryId === item.id,
+        (child) => child.type !== 'category' && child.categoryId === item.id
       )
       if (children.length === 0) return item
       const allDone = children.every((child) => child.done)
@@ -808,9 +772,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
     })
   }
 
-  function clearSelectionIfMatches(
-    predicate: (item: LiturgyItem, index: number) => boolean,
-  ) {
+  function clearSelectionIfMatches(predicate: (item: LiturgyItem, index: number) => boolean) {
     const selected = selectedItemIndex.value
     if (selected == null) return
     const item = currentItems.value[selected]
@@ -832,15 +794,13 @@ export const useLiturgyStore = defineStore('liturgy', () => {
         return item
       })
       if (nextDone) {
-        clearSelectionIfMatches(
-          (item) => item.id === target.id || item.categoryId === target.id,
-        )
+        clearSelectionIfMatches((item) => item.id === target.id || item.categoryId === target.id)
       }
       return
     }
 
     const next = currentItems.value.map((item, i) =>
-      i === index ? { ...item, done: nextDone } : item,
+      i === index ? { ...item, done: nextDone } : item
     )
     currentItems.value = syncCategoryDoneFromChildren(next)
 
@@ -858,9 +818,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
 
     const previous = currentItems.value
     const selectedId =
-      selectedItemIndex.value != null
-        ? previous[selectedItemIndex.value]?.id
-        : null
+      selectedItemIndex.value != null ? previous[selectedItemIndex.value]?.id : null
 
     const next = reorderLiturgyItems(previous, fromIndex, toIndex)
     if (next === previous) return
@@ -881,7 +839,8 @@ export const useLiturgyStore = defineStore('liturgy', () => {
       const now = new Date()
       currentStartTime.value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`
     }
-    if (sessionStartedAt.value == null) { // NOSONAR
+    if (sessionStartedAt.value == null) {
+      // NOSONAR
       sessionStartedAt.value = Date.now()
     }
 
@@ -911,19 +870,16 @@ export const useLiturgyStore = defineStore('liturgy', () => {
    * Controles do álbum/hinário na linha de música:
    * cantado, instrumental ou slides sem áudio (abre /media).
    */
-  async function playMusicMode(
-    index: number,
-    mode: MediaPlaybackMode,
-    router: Router,
-  ) {
+  async function playMusicMode(index: number, mode: MediaPlaybackMode, router: Router) {
     const item = markItemStarted(index)
-    if (!item || item.type !== 'music') { // NOSONAR
+    if (!item || item.type !== 'music') {
+      // NOSONAR
       lastActionMessageKey.value = 'liturgy.messages.catalogEmpty'
       return false
     }
 
     const result = await openLiturgyMusicPlayer(item, mode, {
-      project: mode === 'no_audio',
+      project: mode === 'no_audio'
     })
     lastActionMessageKey.value = result.messageKey ?? null
     if (!result.ok) return false
@@ -942,7 +898,8 @@ export const useLiturgyStore = defineStore('liturgy', () => {
       const now = new Date()
       currentStartTime.value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`
     }
-    if (sessionStartedAt.value == null) { // NOSONAR
+    if (sessionStartedAt.value == null) {
+      // NOSONAR
       sessionStartedAt.value = Date.now()
     }
 
@@ -1046,8 +1003,8 @@ export const useLiturgyStore = defineStore('liturgy', () => {
         items: [],
         notes: '',
         startTime: null,
-        endTime: null,
-      },
+        endTime: null
+      }
     ]
     selectedDay.value = 'custom'
     selectedCustomIndex.value = customLiturgies.value.length - 1
@@ -1074,10 +1031,9 @@ export const useLiturgyStore = defineStore('liturgy', () => {
     persist()
   }
 
-  function cloneSourceKeyOf(source: LiturgyCloneSource): string { // NOSONAR
-    return source.kind === 'weekday'
-      ? `weekday:${source.day}`
-      : `custom:${source.id}`
+  function cloneSourceKeyOf(source: LiturgyCloneSource): string {
+    // NOSONAR
+    return source.kind === 'weekday' ? `weekday:${source.day}` : `custom:${source.id}`
   }
 
   function openCloneDialog() {
@@ -1126,7 +1082,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
       itemDraft.value = {
         ...itemDraft.value,
         musicId,
-        durationMs: 0,
+        durationMs: 0
       }
       return
     }
@@ -1135,9 +1091,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
       ...itemDraft.value,
       musicId,
       durationMs:
-        music.durationMs && music.durationMs > 0
-          ? clampMomentDurationMs(music.durationMs)
-          : 0,
+        music.durationMs && music.durationMs > 0 ? clampMomentDurationMs(music.durationMs) : 0
     }
   }
 
@@ -1154,7 +1108,7 @@ export const useLiturgyStore = defineStore('liturgy', () => {
   function clearMusicPick() {
     itemDraft.value = {
       ...itemDraft.value,
-      musicId: null,
+      musicId: null
     }
   }
 
@@ -1162,13 +1116,13 @@ export const useLiturgyStore = defineStore('liturgy', () => {
     itemDraft.value = {
       ...itemDraft.value,
       verseBookId: bookId,
-      verseChapter: 1,
+      verseChapter: 1
     }
     const book = bibleBooks.value.find((entry) => entry.id === bookId)
     if (book && !itemDraft.value.name.trim()) {
       itemDraft.value = {
         ...itemDraft.value,
-        name: book.name,
+        name: book.name
       }
     }
   }
@@ -1273,6 +1227,6 @@ export const useLiturgyStore = defineStore('liturgy', () => {
     onBookPick,
     clearActionMessage,
     setActionMessage,
-    setNotes,
+    setNotes
   }
 })

@@ -6,5 +6,5 @@ export interface HomeLocationProfile {
 
 export const DEFAULT_HOME_LOCATION: HomeLocationProfile = {
   district: '',
-  church: '',
+  church: ''
 }

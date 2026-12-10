@@ -1,13 +1,24 @@
 /** Web: persistência direta (localStorage) — retomada após reload. */
 const QUEUE_STORAGE_KEY = 'pianolouvorja:sync:download-queue'
 
-function readPersistedQueue(): Array<{ id: string; label: string; priority: string; status: string; error?: string }> {
+function readPersistedQueue(): Array<{
+  id: string
+  label: string
+  priority: string
+  status: string
+  error?: string
+}> {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(QUEUE_STORAGE_KEY) ?? '[]')
     if (!Array.isArray(value)) return []
-    return value.filter((item) => item && typeof item.id === 'string' && typeof item.label === 'string'
-      && (item.priority === 'user' || item.priority === 'bg')
-      && (item.status === 'pending' || item.status === 'running'))
+    return value.filter(
+      (item) =>
+        item &&
+        typeof item.id === 'string' &&
+        typeof item.label === 'string' &&
+        (item.priority === 'user' || item.priority === 'bg') &&
+        (item.status === 'pending' || item.status === 'running')
+    )
   } catch {
     return []
   }
@@ -46,7 +57,7 @@ for (const item of readPersistedQueue()) {
   if (item.status === 'pending' || item.status === 'running') {
     queue.push({
       item: { ...item, status: 'pending' } as DownloadQueueItem,
-      task: null,
+      task: null
     })
   }
 }
@@ -75,9 +86,7 @@ function schedulePersist(): void {
   }, 300)
 }
 
-export function subscribeDownloadQueue(
-  fn: (snapshot: DownloadQueueItem[]) => void,
-): () => void {
+export function subscribeDownloadQueue(fn: (snapshot: DownloadQueueItem[]) => void): () => void {
   listeners.add(fn)
   fn(snapshot())
   return () => listeners.delete(fn)
@@ -113,9 +122,9 @@ export function enqueueDownload(options: {
       id: options.id,
       label: options.label,
       priority: options.priority,
-      status: 'pending',
+      status: 'pending'
     },
-    task: options.task,
+    task: options.task
   })
   notify()
   void drain()
@@ -132,10 +141,7 @@ async function drain(): Promise<void> {
     for (;;) {
       const next = queue
         .filter((q) => q.item.status === 'pending' && q.task != null)
-        .sort(
-          (a, b) =>
-            PRIORITY_RANK[a.item.priority] - PRIORITY_RANK[b.item.priority],
-        )[0]
+        .sort((a, b) => PRIORITY_RANK[a.item.priority] - PRIORITY_RANK[b.item.priority])[0]
       if (!next) break
       next.item.status = 'running'
       notify()

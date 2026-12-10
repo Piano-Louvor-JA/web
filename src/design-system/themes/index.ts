@@ -14,5 +14,5 @@ export {
   type AccentKey,
   type AccentDefinition,
   type InteractionKey,
-  type InteractionDefinition,
+  type InteractionDefinition
 } from './themes'

@@ -3,7 +3,7 @@ import { luminousClarity } from './luminous'
 
 export const themes = {
   etherealLumens,
-  luminousClarity,
+  luminousClarity
 } as const
 
 export type ThemeKey = keyof typeof themes
@@ -18,11 +18,11 @@ export {
   accentsLegacy,
   defaultAccent,
   type AccentDefinition,
-  type AccentKey,
+  type AccentKey
 } from './accents'
 export {
   interactions,
   defaultInteraction,
   type InteractionDefinition,
-  type InteractionKey,
+  type InteractionKey
 } from './interactions'

@@ -22,14 +22,33 @@ export default {
     back: 'Voltar',
     sendResetToken: 'Gerar token de reset',
     changePassword: 'Trocar senha',
-    forgotHint: 'Informe seu e-mail. Sem e-mail automático: em produção o token de reset é fornecido pelo suporte do projeto.',
+    forgotHint:
+      'Informe seu e-mail. Sem e-mail automático: em produção o token de reset é fornecido pelo suporte do projeto.',
     resetHint: 'Cole o token de reset e defina a senha nova (mín. 8 caracteres).',
     deleteAccount: 'Excluir conta',
     deleteTitle: 'Excluir sua conta',
-    deleteWarning: 'Isso apaga sua conta, suas coletâneas privadas, pontos e notificações. As coletâneas públicas continuam na Comunidade, sem o seu nome. Não dá para desfazer.',
+    deleteWarning:
+      'Isso apaga sua conta, suas coletâneas privadas, pontos e notificações. As coletâneas públicas continuam na Comunidade, sem o seu nome. Não dá para desfazer.',
     deletePasswordHint: 'Digite sua senha para confirmar.',
     deleteGoogleHint: 'Você vai confirmar com sua conta Google.',
     deleteConfirm: 'Excluir definitivamente',
     cancel: 'Cancelar',
-  },
+    messages: {
+      welcome: 'Bem-vindo, {name}!',
+      loginFailed: 'E-mail ou senha incorretos',
+      registerFailed: 'Não foi possível criar a conta (e-mail já existe?)',
+      sessionEnded: 'Sessão encerrada',
+      googleFailed: 'Não foi possível entrar com o Google',
+      tokenGenerated: 'Token gerado — confirme a senha nova',
+      resetTokenHint: 'Se o e-mail existir, o suporte tem o token de reset',
+      passwordChanged: 'Senha alterada! Entre com a senha nova',
+      tokenInvalid: 'Token inválido ou expirado',
+      accountDeleted: 'Conta excluída',
+      wrongPassword: 'Senha incorreta',
+      passwordRequired: 'Digite sua senha para confirmar',
+      sessionExpired: 'Sessão expirada — entre de novo para excluir a conta',
+      deleteFailed: 'Não foi possível excluir a conta',
+      identityFailed: 'Não foi possível confirmar sua identidade'
+    }
+  }
 }

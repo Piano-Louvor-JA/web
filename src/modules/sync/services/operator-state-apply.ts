@@ -1,4 +1,8 @@
-import { setUserPreference, getUserPreference, withoutPreferenceSync } from '@shared/services/user-preferences'
+import {
+  setUserPreference,
+  getUserPreference,
+  withoutPreferenceSync
+} from '@shared/services/user-preferences'
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
 
 /**
@@ -41,7 +45,7 @@ export const SYNCABLE_PREF_KEYS: ReadonlySet<string> = new Set([
   USER_PREFERENCE_KEYS.timerConfig,
   USER_PREFERENCE_KEYS.countdownConfig,
   USER_PREFERENCE_KEYS.randomConfig,
-  USER_PREFERENCE_KEYS.language,
+  USER_PREFERENCE_KEYS.language
 ])
 
 interface OperatorStateItem {
@@ -132,7 +136,6 @@ function applyItems(items: OperatorStateItem[]): boolean {
         localStorage.setItem(PREFS_META_KEY, String(item.updated_at_ms))
         applied = true
       }
-      continue
     }
 
     // namespace desconhecida → ignorada sem quebrar
@@ -165,7 +168,7 @@ export function currentLiturgyOperatorItem(): Omit<OperatorStateItem, 'client_uu
     key: 'week',
     value_json: JSON.stringify(state),
     updated_at_ms: Date.now(),
-    deleted_at: null,
+    deleted_at: null
   }
 }
 
@@ -178,6 +181,6 @@ export function currentScheduledOperatorItem(): Omit<OperatorStateItem, 'client_
     key: 'items',
     value_json: JSON.stringify(state),
     updated_at_ms: Date.now(),
-    deleted_at: null,
+    deleted_at: null
   }
 }

@@ -20,6 +20,12 @@ export type MediaLyricSlide = {
   imageUrl: string | null
   imagePosition: string | null
   isCover: boolean
+  /** RF-1 (SPEC rep-pausas-vozes v1.0.0): estrofe repetida (texto == anterior, regra alternante Delphi). */
+  isRepeated?: boolean
+  /** RF-2: slide de pausa instrumental (texto vazio + time > 0) — só fundo, sem texto. */
+  isPause?: boolean
+  /** RF-3: texto auxiliar de vozes (HOMENS:/MULHERES:/TODOS:) renderizado abaixo da letra. */
+  auxLyric?: string | null
 }
 
 export type MediaAlbumRef = {
@@ -55,13 +61,7 @@ export type MediaSession = {
   slideTimesSec: number[]
 }
 
-export type MediaPlayerStatus =
-  | 'idle'
-  | 'loading'
-  | 'ready'
-  | 'playing'
-  | 'paused'
-  | 'error'
+export type MediaPlayerStatus = 'idle' | 'loading' | 'ready' | 'playing' | 'paused' | 'error'
 
 export type MediaProjectionRuntime = {
   active: boolean
@@ -73,11 +73,15 @@ export type MediaProjectionRuntime = {
   isCover: boolean
   slideIndex: number
   slideCount: number
+  /** RF-1: slide atual é repetição (cor repetido na projeção). */
+  isRepeated: boolean
+  /** RF-2: slide atual é pausa instrumental — só fundo, sem texto e sem título. */
+  isPause: boolean
+  /** RF-3: linha auxiliar de vozes (HOMENS:/MULHERES:/TODOS:) abaixo da letra. */
+  auxLyric: string
 }
 
-export type MediaOpenResult =
-  | { ok: true; warningKey?: string }
-  | { ok: false; messageKey: string }
+export type MediaOpenResult = { ok: true; warningKey?: string } | { ok: false; messageKey: string }
 
 export const DEFAULT_MEDIA_PROJECTION: MediaProjectionRuntime = {
   active: false,
@@ -89,4 +93,7 @@ export const DEFAULT_MEDIA_PROJECTION: MediaProjectionRuntime = {
   isCover: false,
   slideIndex: 0,
   slideCount: 0,
+  isRepeated: false,
+  isPause: false,
+  auxLyric: ''
 }

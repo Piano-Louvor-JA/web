@@ -11,7 +11,7 @@ const mockCollections = {
       authorId: 1,
       musicsCount: 12,
       coverUrl: null,
-      createdAt: '2026-09-01T00:00:00Z',
+      createdAt: '2026-09-01T00:00:00Z'
     },
     {
       id: 8,
@@ -20,18 +20,18 @@ const mockCollections = {
       authorId: 2,
       musicsCount: 8,
       coverUrl: null,
-      createdAt: '2026-11-01T00:00:00Z',
-    },
+      createdAt: '2026-11-01T00:00:00Z'
+    }
   ],
   page: 1,
   lastPage: 1,
-  total: 2,
+  total: 2
 }
 
 const mockRanking = [
   { user_id: 1, display_name: 'Ana', position: 1, total: 100 },
   { user_id: 2, display_name: 'Bruno', position: 2, total: 80 },
-  { user_id: 3, display_name: 'Carlos', position: 3, total: 60 },
+  { user_id: 3, display_name: 'Carlos', position: 3, total: 60 }
 ]
 
 const mockMyPosition = { position: 2, total: 80 }
@@ -39,12 +39,12 @@ const mockMyPosition = { position: 2, total: 80 }
 const mockSeasonal = {
   name: 'Semana do Hinário',
   description: '2x pontos',
-  multiplier: 2,
+  multiplier: 2
 }
 
 const mockTasks = [
   { id: 1, description: 'Use 3 coletâneas', bonus: 10, done: false },
-  { id: 2, description: 'Denuncie 1 coletânea', bonus: 5, done: false },
+  { id: 2, description: 'Denuncie 1 coletânea', bonus: 5, done: false }
 ]
 
 const mockNotifications = [
@@ -53,8 +53,8 @@ const mockNotifications = [
     type: 'ranking',
     title: 'Subiu no ranking',
     body: 'Você subiu 3 posições',
-    created_at: '2026-09-17T10:00:00Z',
-  },
+    created_at: '2026-09-17T10:00:00Z'
+  }
 ]
 
 test.describe('Community — Fluxos E2E', () => {
@@ -66,8 +66,8 @@ test.describe('Community — Fluxos E2E', () => {
         'auth_session',
         JSON.stringify({
           token: 'test-token',
-          user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' },
-        }),
+          user: { id_user: 1, email: 'test@test.com', displayName: 'TestUser' }
+        })
       )
     })
 
@@ -83,8 +83,8 @@ test.describe('Community — Fluxos E2E', () => {
           items,
           page: pageNum,
           lastPage: Math.ceil(mockCollections.items.length / perPage),
-          total: mockCollections.items.length,
-        },
+          total: mockCollections.items.length
+        }
       })
     })
 

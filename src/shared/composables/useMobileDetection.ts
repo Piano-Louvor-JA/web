@@ -1,9 +1,8 @@
 import { ref, computed, type ComputedRef } from 'vue'
 
 const MOBILE_BREAKPOINT = 768
-const mediaQuery = typeof window !== 'undefined'
-  ? window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`)
-  : null
+const mediaQuery =
+  typeof window !== 'undefined' ? window.matchMedia?.(`(max-width: ${MOBILE_BREAKPOINT}px)`) : null
 const isMobileRef = ref(mediaQuery?.matches ?? false)
 
 function onMediaChange(e: MediaQueryListEvent) {
@@ -22,7 +21,7 @@ export function useMobileDetection() {
 
   return {
     isMobile,
-    isDesktop: computed(() => !isMobileRef.value),
+    isDesktop: computed(() => !isMobileRef.value)
   }
 }
 
@@ -41,15 +40,17 @@ export const DESKTOP_ONLY_ROUTES = [
   'clock',
   'timer',
   'countdown',
-  'random',
+  'random'
 ] as const
 
-export type DesktopOnlyRouteName = typeof DESKTOP_ONLY_ROUTES[number]
+export type DesktopOnlyRouteName = (typeof DESKTOP_ONLY_ROUTES)[number]
 
 /**
  * Verifica se uma rota requer desktop.
  */
-export function isDesktopOnlyRoute(routeName: string | null | undefined): routeName is DesktopOnlyRouteName {
+export function isDesktopOnlyRoute(
+  routeName: string | null | undefined
+): routeName is DesktopOnlyRouteName {
   if (!routeName) return false
   return DESKTOP_ONLY_ROUTES.includes(routeName as DesktopOnlyRouteName)
 }
@@ -71,7 +72,7 @@ export function useDesktopOnlyGuard() {
 
   return {
     checkAndWarn,
-    isMobile,
+    isMobile
   }
 }
 
@@ -80,7 +81,8 @@ export function useDesktopOnlyGuard() {
  */
 export const DESKTOP_ONLY_MESSAGE = {
   title: 'Recurso disponível apenas no desktop',
-  description: 'Esta funcionalidade foi projetada para telas maiores e não está disponível em dispositivos móveis.',
+  description:
+    'Esta funcionalidade foi projetada para telas maiores e não está disponível em dispositivos móveis.',
   actionLabel: 'Acessar pelo desktop',
-  actionHref: '/', // ou link para download/versão desktop
+  actionHref: '/' // ou link para download/versão desktop
 } as const

@@ -16,7 +16,7 @@ export const spacing = {
   marginPage: '32px',
   gutterGrid: '24px',
   paddingCard: '20px',
-  bottomNavHeight: '72px',
+  bottomNavHeight: '72px'
 } as const
 
 export type SpacingToken = keyof typeof spacing

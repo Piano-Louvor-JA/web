@@ -6,7 +6,7 @@ import {
   markLocalLiturgyPushed,
   markLocalPrefsPushed,
   markLocalScheduledPushed,
-  SYNCABLE_PREF_KEYS,
+  SYNCABLE_PREF_KEYS
 } from './operator-state-apply'
 
 /**
@@ -73,11 +73,7 @@ function uuid(): string {
 }
 
 /** Enfileira uma mutação do estado do operador. NUNCA toca rede. */
-export function enqueueOperatorState(
-  namespace: string,
-  key: string,
-  value: unknown,
-): void {
+export function enqueueOperatorState(namespace: string, key: string, value: unknown): void {
   const box = readOutbox()
   const k = coalesceKey(namespace, key)
   const existing = box[k]
@@ -87,7 +83,7 @@ export function enqueueOperatorState(
     key,
     value_json: JSON.stringify(value),
     updated_at: Date.now(),
-    deleted_at: null,
+    deleted_at: null
   }
   writeOutbox(box)
   if (namespace === 'liturgy' && key === 'week') markLocalLiturgyPushed(box[k].updated_at)
@@ -137,17 +133,21 @@ export async function flushOutbox(): Promise<OperatorStateItem[] | null> {
 
   const session = getAuthSession()
   // mesma base da API custom (auth/coletâneas): VITE_PALCO_API_URL
-  const base = (
-    import.meta.env.VITE_PALCO_API_URL as string | undefined
-  )?.replace(/\/+$/, '') ?? ''
+  const base = (import.meta.env.VITE_PALCO_API_URL as string | undefined)?.replace(/\/+$/, '') ?? ''
 
   // Os dados são compartilhados no dispositivo, mas a identidade remota é da conta.
-  const outgoing = await Promise.all(entries.map(async (entry) => ({
-    ...entry,
-    client_uuid: sha256ToUuid(await sha256Hex(new TextEncoder().encode(
-      `operator-state:${session!.user.id_user}:${entry.namespace}:${entry.key}`,
-    ))),
-  })))
+  const outgoing = await Promise.all(
+    entries.map(async (entry) => ({
+      ...entry,
+      client_uuid: sha256ToUuid(
+        await sha256Hex(
+          new TextEncoder().encode(
+            `operator-state:${session!.user.id_user}:${entry.namespace}:${entry.key}`
+          )
+        )
+      )
+    }))
+  )
   if (getAuthSession()?.token !== session?.token) return null
 
   let response: Response
@@ -156,12 +156,12 @@ export async function flushOutbox(): Promise<OperatorStateItem[] | null> {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        authorization: `Bearer ${session!.token}`,
+        authorization: `Bearer ${session!.token}`
       },
       body: JSON.stringify({
         collections: [],
-        operator_state: outgoing,
-      }),
+        operator_state: outgoing
+      })
     })
   } catch {
     return null // rede — itens permanecem

@@ -1,8 +1,5 @@
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 import { getBrowserItem, setBrowserItem } from '@shared/services/browser-storage'
 
 import {
@@ -20,13 +17,13 @@ import {
   type LiturgyWeekday,
   type WeekdayLiturgies,
   type WeekdayNotes,
-  type WeekdaySessionTimes,
+  type WeekdaySessionTimes
 } from '../types/liturgy'
 import {
   clearDoneFlags,
   clampMomentDurationMs,
   createLiturgyItemId,
-  normalizeItemType,
+  normalizeItemType
 } from './liturgy-item-helpers'
 
 const CHECKS_CLEARED_KEY = 'liturgy_checks_cleared'
@@ -71,16 +68,9 @@ function normalizeItem(raw: unknown): LiturgyItem | null {
     done: Boolean(source.done),
     durationMs,
     accentColor: getTypeDotColor(type),
-    categoryId:
-      type === 'category' ? null : asString(source.categoryId) || null,
-    startTime:
-      type === 'category'
-        ? normalizeTimeHHmm(source.startTime)
-        : null,
-    endTime:
-      type === 'category'
-        ? normalizeTimeHHmm(source.endTime)
-        : null,
+    categoryId: type === 'category' ? null : asString(source.categoryId) || null,
+    startTime: type === 'category' ? normalizeTimeHHmm(source.startTime) : null,
+    endTime: type === 'category' ? normalizeTimeHHmm(source.endTime) : null,
     complementaryTitle: asString(source.complementaryTitle).trim() || undefined,
     notes: asString(source.notes).trim() || undefined,
     musicId: asNumberOrNull(source.musicId),
@@ -91,14 +81,12 @@ function normalizeItem(raw: unknown): LiturgyItem | null {
     filePath: asString(source.filePath),
     filePaths: (() => {
       if (Array.isArray(source.filePaths)) {
-        return source.filePaths
-          .map((entry) => asString(entry).trim())
-          .filter(Boolean)
+        return source.filePaths.map((entry) => asString(entry).trim()).filter(Boolean)
       }
       const single = asString(source.filePath).trim()
       return single ? [single] : undefined
     })(),
-    url: asString(source.url),
+    url: asString(source.url)
   }
 }
 
@@ -126,12 +114,7 @@ function normalizeTimeHHmm(raw: unknown): string | null {
   if (!match) return null
   const hours = Number(match[1])
   const minutes = Number(match[2])
-  if (
-    !Number.isFinite(hours) ||
-    !Number.isFinite(minutes) ||
-    hours > 23 ||
-    minutes > 59
-  ) {
+  if (!Number.isFinite(hours) || !Number.isFinite(minutes) || hours > 23 || minutes > 59) {
     return null
   }
   return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
@@ -142,7 +125,7 @@ function normalizeSessionTimes(raw: unknown): LiturgySessionTimes {
   const source = raw as Record<string, unknown>
   return {
     startTime: normalizeTimeHHmm(source.startTime),
-    endTime: normalizeTimeHHmm(source.endTime),
+    endTime: normalizeTimeHHmm(source.endTime)
   }
 }
 
@@ -182,7 +165,7 @@ function normalizeCustomLiturgies(raw: unknown): CustomLiturgy[] {
       items: normalizeItems(source.items),
       notes: asString(source.notes),
       startTime: normalizeTimeHHmm(source.startTime),
-      endTime: normalizeTimeHHmm(source.endTime),
+      endTime: normalizeTimeHHmm(source.endTime)
     })
   }
   return result
@@ -207,7 +190,7 @@ export function normalizeLiturgyState(raw: unknown): LiturgyPersistedState {
       dayNotes: createEmptyWeekdayNotes(),
       daySessionTimes: createEmptyWeekdaySessionTimes(),
       customLiturgies: [],
-      deletionLocks: {},
+      deletionLocks: {}
     }
   }
 
@@ -218,7 +201,7 @@ export function normalizeLiturgyState(raw: unknown): LiturgyPersistedState {
     dayNotes: normalizeNotes(source.dayNotes),
     daySessionTimes: normalizeWeekdaySessionTimes(source.daySessionTimes),
     customLiturgies: normalizeCustomLiturgies(source.customLiturgies),
-    deletionLocks: normalizeDeletionLocks(source.deletionLocks),
+    deletionLocks: normalizeDeletionLocks(source.deletionLocks)
   }
 }
 
@@ -233,7 +216,7 @@ export function loadLiturgyState(): LiturgyPersistedState {
     }
     state.customLiturgies = state.customLiturgies.map((custom) => ({
       ...custom,
-      items: clearDoneFlags(custom.items),
+      items: clearDoneFlags(custom.items)
     }))
     saveLiturgyState(state)
     setBrowserItem(CHECKS_CLEARED_KEY, true, 'session')
@@ -248,8 +231,8 @@ export function saveLiturgyState(state: LiturgyPersistedState): void {
     weekdays: sanitizeWeekdayMedia(state.weekdays),
     customLiturgies: state.customLiturgies.map((custom) => ({
       ...custom,
-      items: sanitizeItemsMedia(custom.items),
-    })),
+      items: sanitizeItemsMedia(custom.items)
+    }))
   }
   setUserPreference(USER_PREFERENCE_KEYS.liturgyState, sanitized)
 }
@@ -267,7 +250,7 @@ function sanitizeItemsMedia(items: LiturgyItem[]): LiturgyItem[] {
     return {
       ...item,
       filePath: isEphemeralMediaUrl(item.filePath) ? '' : item.filePath,
-      filePaths: (item.filePaths ?? []).filter((path) => !isEphemeralMediaUrl(path)),
+      filePaths: (item.filePaths ?? []).filter((path) => !isEphemeralMediaUrl(path))
     }
   })
 }

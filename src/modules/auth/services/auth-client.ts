@@ -54,21 +54,33 @@ export function authHeaders(): Record<string, string> {
   return { authorization: `Bearer ${session.token}` }
 }
 
-export type DeleteAccountResult = 'ok' | 'password-required' | 'wrong-password' | 'unauthorized' | 'failed'
+export type DeleteAccountResult =
+  | 'ok'
+  | 'password-required'
+  | 'wrong-password'
+  | 'unauthorized'
+  | 'failed'
 
 /**
  * Exclui a conta (DELETE /auth/me). Sessão legado manda a senha; sessão
  * Firebase passa o ID token fresco e não manda senha (o cliente já
  * reautenticou). Sucesso limpa a sessão local.
  */
-export async function deleteAccount(password?: string, token?: string | null): Promise<DeleteAccountResult> {
+export async function deleteAccount(
+  password?: string,
+  token?: string | null
+): Promise<DeleteAccountResult> {
   const bearer = token ?? getAuthSession()?.token
   if (!bearer) return 'unauthorized'
   try {
     const response = await fetch(`${authBaseUrl()}/me`, {
       method: 'DELETE',
-      headers: { 'X-Tenant': 'piano', authorization: `Bearer ${bearer}`, 'content-type': 'application/json' },
-      body: JSON.stringify(password ? { password } : {}),
+      headers: {
+        'X-Tenant': 'piano',
+        authorization: `Bearer ${bearer}`,
+        'content-type': 'application/json'
+      },
+      body: JSON.stringify(password ? { password } : {})
     })
     if (response.ok) {
       saveSession(null)
@@ -85,13 +97,13 @@ export async function deleteAccount(password?: string, token?: string | null): P
 
 async function authRequest(
   path: 'register' | 'login',
-  body: Record<string, string>,
+  body: Record<string, string>
 ): Promise<AuthSession | null> {
   try {
     const response = await fetch(`${authBaseUrl()}/${path}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify(body)
     })
     if (!response.ok) return null
     const json = (await response.json()) as AuthSession
@@ -106,15 +118,12 @@ async function authRequest(
 export function register(
   email: string,
   password: string,
-  displayName: string,
+  displayName: string
 ): Promise<AuthSession | null> {
   return authRequest('register', { email, password, displayName })
 }
 
-export function login(
-  email: string,
-  password: string,
-): Promise<AuthSession | null> {
+export function login(email: string, password: string): Promise<AuthSession | null> {
   return authRequest('login', { email, password })
 }
 
@@ -125,7 +134,7 @@ export async function logout(): Promise<void> {
     try {
       await fetch(`${authBaseUrl()}/logout`, {
         method: 'POST',
-        headers: { authorization: `Bearer ${session.token}` },
+        headers: { authorization: `Bearer ${session.token}` }
       })
     } catch {
       // best-effort — limpa local de qualquer forma
@@ -145,7 +154,7 @@ export async function requestPasswordReset(email: string): Promise<string | null
     const response = await fetch(`${authBaseUrl()}/forgot-password`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email })
     })
     if (!response.ok) return null
     const json = (await response.json()) as { ok?: boolean; token?: string }
@@ -161,7 +170,7 @@ export async function resetPassword(token: string, password: string): Promise<bo
     const response = await fetch(`${authBaseUrl()}/reset-password`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ token, password }),
+      body: JSON.stringify({ token, password })
     })
     return response.ok
   } catch {

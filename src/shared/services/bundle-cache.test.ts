@@ -10,17 +10,23 @@ afterEach(() => vi.unstubAllGlobals())
 
 it('persiste e recupera snapshot maior que a quota de localStorage sem gravá-lo ali', async () => {
   const snapshot = { bible_10_100_1: JSON.stringify({ '1': 'a'.repeat(8 * 1024 * 1024) }) }
-  const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new DOMException('quota', 'QuotaExceededError') })
+  const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new DOMException('quota', 'QuotaExceededError')
+  })
   try {
     await writeBundleSnapshot('piano:bundle:bible', snapshot)
     expect(await readBundleSnapshot('piano:bundle:bible')).toEqual(snapshot)
     expect(write).not.toHaveBeenCalled()
-  } finally { write.mockRestore() }
+  } finally {
+    write.mockRestore()
+  }
 })
 
 it('gravação inválida não substitui o snapshot anterior', async () => {
   await writeBundleSnapshot('catalog', { config: '{"version":1}' })
-  await expect(writeBundleSnapshot('catalog', { bad: (() => {}) as unknown as string })).rejects.toThrow()
+  await expect(
+    writeBundleSnapshot('catalog', { bad: (() => {}) as unknown as string })
+  ).rejects.toThrow()
   expect(await readBundleSnapshot('catalog')).toEqual({ config: '{"version":1}' })
 })
 
@@ -75,11 +81,15 @@ it('abertura bloqueada usa legado e fecha conexão liberada depois do bloqueio',
 
 it('falha na limpeza legada não invalida o novo commit persistente', async () => {
   localStorage.setItem('catalog', '{"config":"old"}')
-  const cleanup = vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => { throw new Error('storage bloqueado') })
+  const cleanup = vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+    throw new Error('storage bloqueado')
+  })
   try {
     await writeBundleSnapshot('catalog', { config: 'new' })
     expect(await readBundleSnapshot('catalog')).toEqual({ config: 'new' })
-  } finally { cleanup.mockRestore() }
+  } finally {
+    cleanup.mockRestore()
+  }
 })
 
 it('erro de leitura IndexedDB preserva fallback legado', async () => {
@@ -91,32 +101,51 @@ it('erro de leitura IndexedDB preserva fallback legado', async () => {
     queueMicrotask(() => request.onerror?.call(request, new Event('error')))
     return request
   })
-  try { expect(await readBundleSnapshot('catalog')).toEqual({ config: 'old' }) }
-  finally { get.mockRestore() }
+  try {
+    expect(await readBundleSnapshot('catalog')).toEqual({ config: 'old' })
+  } finally {
+    get.mockRestore()
+  }
 })
 
 it('abortar a transação mantém o snapshot anterior', async () => {
   const { IDBDatabase: FakeDatabase } = await import('fake-indexeddb')
   await writeBundleSnapshot('catalog', { config: 'old' })
   const original = FakeDatabase.prototype.transaction
-  const transaction = vi.spyOn(FakeDatabase.prototype, 'transaction').mockImplementation(function (this: IDBDatabase, ...args: Parameters<typeof original>) {
+  const transaction = vi.spyOn(FakeDatabase.prototype, 'transaction').mockImplementation(function (
+    this: IDBDatabase,
+    ...args: Parameters<typeof original>
+  ) {
     const tx = original.apply(this, args)
     if (args[1] === 'readwrite') queueMicrotask(() => tx.abort())
     return tx
   })
-  try { await expect(writeBundleSnapshot('catalog', { config: 'new' })).rejects.toThrow('bundle-cache-aborted') }
-  finally { transaction.mockRestore() }
+  try {
+    await expect(writeBundleSnapshot('catalog', { config: 'new' })).rejects.toThrow(
+      'bundle-cache-aborted'
+    )
+  } finally {
+    transaction.mockRestore()
+  }
   expect(await readBundleSnapshot('catalog')).toEqual({ config: 'old' })
 })
 
 it('erro assíncrono de persistência não remove o legado nem altera outro snapshot', async () => {
   const opened = indexedDB.open('piano-bundle-cache', 1)
-  opened.onupgradeneeded = () => opened.result.createObjectStore('bundles').createIndex('unique-config', 'config', { unique: true })
-  await new Promise<void>((resolve, reject) => { opened.onsuccess = () => resolve(); opened.onerror = () => reject(opened.error) })
+  opened.onupgradeneeded = () =>
+    opened.result
+      .createObjectStore('bundles')
+      .createIndex('unique-config', 'config', { unique: true })
+  await new Promise<void>((resolve, reject) => {
+    opened.onsuccess = () => resolve()
+    opened.onerror = () => reject(opened.error)
+  })
   opened.result.close()
   await writeBundleSnapshot('other', { config: 'same' })
   localStorage.setItem('catalog', '{"config":"old"}')
-  await expect(writeBundleSnapshot('catalog', { config: 'same' })).rejects.toMatchObject({ name: 'ConstraintError' })
+  await expect(writeBundleSnapshot('catalog', { config: 'same' })).rejects.toMatchObject({
+    name: 'ConstraintError'
+  })
   expect(await readBundleSnapshot('catalog')).toEqual({ config: 'old' })
   expect(await readBundleSnapshot('other')).toEqual({ config: 'same' })
 })

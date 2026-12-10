@@ -9,55 +9,52 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import CommunityView from '../CommunityView.vue'
 import { getAuthSession } from '@/modules/auth/services/auth-client'
-import {
-  listCommunityCollectionsPage,
-  saveCommunityCopy,
-} from '../../services/community-catalog'
+import { listCommunityCollectionsPage, saveCommunityCopy } from '../../services/community-catalog'
 import { registerUse, reportCollection } from '../../services/ranking'
 import { getSeasonalEvent } from '../../services/seasonal-event'
 import { getNotifications } from '../../services/notifications'
 import { getWeeklyTasks } from '../../services/weekly-tasks'
 
 vi.mock('@/modules/auth/services/auth-client', () => ({
-  getAuthSession: vi.fn(),
+  getAuthSession: vi.fn()
 }))
 vi.mock('../../services/community-catalog', () => ({
   listCommunityCollectionsPage: vi.fn(),
-  saveCommunityCopy: vi.fn(),
+  saveCommunityCopy: vi.fn()
 }))
 vi.mock('../../services/ranking', () => ({
   registerUse: vi.fn(),
-  reportCollection: vi.fn(),
+  reportCollection: vi.fn()
 }))
 vi.mock('../../services/seasonal-event', () => ({
-  getSeasonalEvent: vi.fn(),
+  getSeasonalEvent: vi.fn()
 }))
 vi.mock('../../services/notifications', () => ({
   getNotifications: vi.fn(),
-  markAllRead: vi.fn(),
+  markAllRead: vi.fn()
 }))
 vi.mock('../../services/weekly-tasks', () => ({
-  getWeeklyTasks: vi.fn(),
+  getWeeklyTasks: vi.fn()
 }))
 const moderation = vi.hoisted(() => ({
   block: vi.fn(),
-  confirm: vi.fn(),
+  confirm: vi.fn()
 }))
 vi.mock('../../services/blocks', () => ({
   blockAuthor: moderation.block,
   listBlockedAuthors: vi.fn(async () => []),
-  unblockAuthor: vi.fn(async () => true),
+  unblockAuthor: vi.fn(async () => true)
 }))
 vi.mock('@/shared/composables/useAppConfirm', () => ({
-  appConfirm: moderation.confirm,
+  appConfirm: moderation.confirm
 }))
 vi.mock('../../components/BlockedAuthorsDialog.vue', () => ({
   default: {
     name: 'BlockedAuthorsDialog',
     props: ['open'],
     emits: ['close'],
-    template: '<div v-if="open" data-test="blocked-dialog-mock" />',
-  },
+    template: '<div v-if="open" data-test="blocked-dialog-mock" />'
+  }
 }))
 
 const mockedCatalog = vi.mocked(listCommunityCollectionsPage)
@@ -76,7 +73,7 @@ const collection = {
   authorId: 2, // outro autor: o usuário logado (id 1) pode denunciar/bloquear
   musicsCount: 12,
   coverUrl: null,
-  createdAt: '2026-09-01T00:00:00Z',
+  createdAt: '2026-09-01T00:00:00Z'
 }
 
 const i18n = createI18n({
@@ -97,16 +94,16 @@ const i18n = createI18n({
         copySaved: 'Salvo',
         byAuthor: 'por {author}',
         trackCount: '{count} faixas',
-        pagination: 'Páginas',
+        pagination: 'Páginas'
       },
       ranking: {
         weeklyTasks: 'Metas semanais',
         points: '+{points} pts',
-        report: 'Denunciar',
+        report: 'Denunciar'
       },
-      notifications: { title: 'Notificações' },
-    },
-  },
+      notifications: { title: 'Notificações' }
+    }
+  }
 })
 
 function makeRouter() {
@@ -115,8 +112,8 @@ function makeRouter() {
     routes: [
       { path: '/', component: { template: '<div />' } },
       { path: '/community', component: CommunityView },
-      { path: '/community/ranking', component: { template: '<div />' } },
-    ],
+      { path: '/community/ranking', component: { template: '<div />' } }
+    ]
   })
 }
 
@@ -124,7 +121,7 @@ function mountView() {
   const router = makeRouter()
   router.push('/community')
   const wrapper = mount(CommunityView, {
-    global: { plugins: [i18n, router] },
+    global: { plugins: [i18n, router] }
   })
   return wrapper
 }
@@ -136,20 +133,20 @@ describe('CommunityView — integração', () => {
       items: [collection],
       page: 1,
       lastPage: 2,
-      total: 25,
+      total: 25
     })
     mockedTasks.mockResolvedValue([
-      { id: 1, description: 'Use 3 coletâneas', bonus: 10, done: false },
+      { id: 1, description: 'Use 3 coletâneas', bonus: 10, done: false }
     ])
     mockedNotifs.mockResolvedValue([])
     mockedSeasonal.mockResolvedValue({
       name: 'Semana do Hinário',
       description: '2x pontos',
-      multiplier: 2,
+      multiplier: 2
     })
     mockedSession.mockReturnValue({
       token: 'tok',
-      user: { id_user: 1, email: 'a@b.c', displayName: 'Rafael' },
+      user: { id_user: 1, email: 'a@b.c', displayName: 'Rafael' }
     })
   })
 
@@ -176,8 +173,8 @@ describe('CommunityView — integração', () => {
         type: 'ranking',
         title: 'Subiu',
         body: '+3',
-        created_at: '2026-09-17T10:00:00Z',
-      },
+        created_at: '2026-09-17T10:00:00Z'
+      }
     ])
     const wrapper = mountView()
     await flushPromises()
@@ -197,13 +194,10 @@ describe('CommunityView — integração', () => {
 
   it('filtra por busca e limpa', async () => {
     mockedCatalog.mockResolvedValue({
-      items: [
-        collection,
-        { ...collection, id: 8, name: 'Cantatas', authorName: null },
-      ],
+      items: [collection, { ...collection, id: 8, name: 'Cantatas', authorName: null }],
       page: 1,
       lastPage: 1,
-      total: 2,
+      total: 2
     })
     const wrapper = mountView()
     await flushPromises()
@@ -241,10 +235,9 @@ describe('CommunityView — integração', () => {
 
     expect(wrapper.text()).not.toContain('Salvo')
     // botão volta a habilitar (savedError não trava)
-    expect(
-      (wrapper.find('.community-view__copy-btn').element as HTMLButtonElement)
-        .disabled,
-    ).toBe(false)
+    expect((wrapper.find('.community-view__copy-btn').element as HTMLButtonElement).disabled).toBe(
+      false
+    )
   })
 
   it('abre dialog de denúncia e submete motivo', async () => {
@@ -255,9 +248,7 @@ describe('CommunityView — integração', () => {
     await wrapper.find('[data-test="community-report"]').trigger('click')
     await wrapper.vm.$nextTick()
 
-    const textarea = document.body.querySelector(
-      'textarea',
-    ) as HTMLTextAreaElement
+    const textarea = document.body.querySelector('textarea') as HTMLTextAreaElement
     textarea.value = 'conteúdo impróprio'
     textarea.dispatchEvent(new Event('input'))
 
@@ -276,7 +267,7 @@ describe('CommunityView — integração', () => {
       items: [],
       page: 2,
       lastPage: 2,
-      total: 25,
+      total: 25
     })
     const buttons = wrapper.findAll('.community-view__page-btn')
     // botões: prev, 1, 2, next — clica no "2"
@@ -292,7 +283,7 @@ describe('CommunityView — integração', () => {
       items: [],
       page: 1,
       lastPage: 1,
-      total: 0,
+      total: 0
     })
     const wrapper = mountView()
     await flushPromises()
@@ -305,12 +296,8 @@ describe('CommunityView — integração', () => {
     await flushPromises()
 
     const buttons = wrapper.findAll('.community-view__page-btn')
-    expect(
-      (buttons[0].element as HTMLButtonElement).disabled,
-    ).toBe(true)
-    expect(
-      (buttons[buttons.length - 1].element as HTMLButtonElement).disabled,
-    ).toBe(false)
+    expect((buttons[0].element as HTMLButtonElement).disabled).toBe(true)
+    expect((buttons[buttons.length - 1].element as HTMLButtonElement).disabled).toBe(false)
   })
 })
 
@@ -323,7 +310,7 @@ describe('CommunityView — denunciar e bloquear (App Store 1.2)', () => {
     mockedSeasonal.mockResolvedValue(null)
     mockedSession.mockReturnValue({
       token: 'tok',
-      user: { id_user: 1, email: 'a@b.c', displayName: 'Rafael' },
+      user: { id_user: 1, email: 'a@b.c', displayName: 'Rafael' }
     })
     moderation.confirm.mockResolvedValue(true)
     moderation.block.mockResolvedValue({ id: 2, name: 'Rafael' })
@@ -334,7 +321,12 @@ describe('CommunityView — denunciar e bloquear (App Store 1.2)', () => {
   })
 
   it('coletânea própria não mostra denunciar nem bloquear', async () => {
-    mockedCatalog.mockResolvedValue({ items: [{ ...collection, authorId: 1 }], page: 1, lastPage: 1, total: 1 })
+    mockedCatalog.mockResolvedValue({
+      items: [{ ...collection, authorId: 1 }],
+      page: 1,
+      lastPage: 1,
+      total: 1
+    })
     const wrapper = mountView()
     await flushPromises()
     expect(wrapper.find('[data-test="community-report"]').exists()).toBe(false)
@@ -350,7 +342,9 @@ describe('CommunityView — denunciar e bloquear (App Store 1.2)', () => {
     expect(moderation.confirm).toHaveBeenCalledWith(expect.objectContaining({ danger: true }))
     expect(moderation.block).toHaveBeenCalledWith(7, 'tok')
     expect(mockedCatalog.mock.calls.length).toBeGreaterThan(loads)
-    expect(wrapper.find('[data-test="community-moderation-msg"]').text()).toContain('community.blockDone')
+    expect(wrapper.find('[data-test="community-moderation-msg"]').text()).toContain(
+      'community.blockDone'
+    )
   })
 
   it('cancelar não bloqueia; falha avisa erro', async () => {

@@ -45,13 +45,9 @@ function postSignal(payload: MirrorSignal) {
   }
 }
 
-async function maybeCropToElement(
-  stream: MediaStream,
-  element: HTMLElement | null,
-): Promise<void> {
+async function maybeCropToElement(stream: MediaStream, element: HTMLElement | null): Promise<void> {
   if (!element) return
-  const CropTarget = (window as unknown as { CropTarget?: CropTargetStatic })
-    .CropTarget
+  const CropTarget = (window as unknown as { CropTarget?: CropTargetStatic }).CropTarget
   const track = stream.getVideoTracks()[0] as CroppableTrack | undefined
   if (!CropTarget?.fromElement || !track?.cropTo) return
   try {
@@ -64,18 +60,18 @@ async function maybeCropToElement(
 
 /** Captura a aba/janela atual (gesto do usuário obrigatório). */
 export async function captureCurrentSurface(
-  cropElement?: HTMLElement | null,
+  cropElement?: HTMLElement | null
 ): Promise<MediaStream> {
   const stream = await navigator.mediaDevices.getDisplayMedia({
     video: {
-      frameRate: { ideal: 30 },
+      frameRate: { ideal: 30 }
     },
     audio: false,
     // Extensões Chromium — ignoradas onde não existirem.
     preferCurrentTab: true,
     selfBrowserSurface: 'include',
     surfaceSwitching: 'exclude',
-    systemAudio: 'exclude',
+    systemAudio: 'exclude'
   } as DisplayMediaStreamOptions)
 
   await maybeCropToElement(stream, cropElement ?? null)
@@ -109,10 +105,7 @@ function resolveControlHost(): MirrorHostWindow | null {
       if (named && !named.closed) {
         // Se criou blank sem stream, fecha e ignora.
         try {
-          if (
-            named.location.href === 'about:blank' &&
-            !named[MIRROR_STREAM_KEY]
-          ) {
+          if (named.location.href === 'about:blank' && !named[MIRROR_STREAM_KEY]) {
             named.close()
             return null
           }
@@ -143,9 +136,7 @@ export type SiteMirrorBroadcaster = {
 }
 
 /** Publica o MediaStream do controle para as telas same-origin. */
-export function startSiteMirrorBroadcaster(
-  stream: MediaStream,
-): SiteMirrorBroadcaster {
+export function startSiteMirrorBroadcaster(stream: MediaStream): SiteMirrorBroadcaster {
   const version = Date.now()
   publishMirrorOnWindow(stream, version)
   postSignal({ type: 'mirror-ready', version })
@@ -188,7 +179,7 @@ export type SiteMirrorViewer = {
 
 /** Nas telas: escuta o sinal e anexa o MediaStream do controle. */
 export function startSiteMirrorViewer(
-  onStream: (stream: MediaStream | null) => void,
+  onStream: (stream: MediaStream | null) => void
 ): SiteMirrorViewer {
   let channel: BroadcastChannel | null = null
   let pollTimer: ReturnType<typeof setInterval> | null = null

@@ -28,6 +28,6 @@ export function createAlertEngine(marks: AlertMark[]): AlertEngine {
     },
     reset(): void {
       fired = new Set<string>()
-    },
+    }
   }
 }

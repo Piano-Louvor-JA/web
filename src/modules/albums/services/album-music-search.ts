@@ -70,9 +70,10 @@ function collectHymnalTracks(row: CatalogMusicIndexRow): number[] {
   return tracks
 }
 
-function preferredHymnalTrack( // NOSONAR
+function preferredHymnalTrack(
+  // NOSONAR
   row: CatalogMusicIndexRow,
-  hymnalTracks: number[],
+  hymnalTracks: number[]
 ): { track: number | null; isHymnal: boolean } {
   // Preferência: Hinário atual → 1996 → qualquer.
   for (const album of row.albums ?? []) {
@@ -123,7 +124,7 @@ function mapMusicIndexRow(row: CatalogMusicIndexRow): AlbumSearchHit | null {
     albumNames,
     displayTitle: name,
     isHymnal,
-    hymnalTracks: [...new Set(hymnalTracks)],
+    hymnalTracks: [...new Set(hymnalTracks)]
   }
 }
 
@@ -138,19 +139,24 @@ function mergeHits(a: AlbumSearchHit, b: AlbumSearchHit): AlbumSearchHit {
       ? a.albumNames
       : [a.albumNames, b.albumNames].filter(Boolean).join(', '),
     hasInstrumental: a.hasInstrumental || b.hasInstrumental,
-    hymnalTracks,
+    hymnalTracks
   }
 }
 
-/** Idioma do catálogo de músicas conforme o locale do app (pt-BR→pt, es→es, en→pt fallback).
- * O locale é persistido em localStorage['user_data'].language (user-preferences). */
-export function catalogMusicLang(): 'pt' | 'es' {
+/** Idioma do catálogo de músicas conforme o locale do app (user_data.language).
+ * Idiomas sem catálogo (404 em {lang}_categories) viram convite — paridade APK #218.
+ * Override persistido (catalog_lang_override) vence: botão "ver em português". */
+const CATALOG_LANG_OVERRIDE_KEY = 'catalog_lang_override'
+
+export function catalogMusicLang(): string {
   try {
+    const override = localStorage.getItem(CATALOG_LANG_OVERRIDE_KEY)
+    if (override) return override
     const stored = localStorage.getItem('user_data')
     if (stored) {
       const prefs = JSON.parse(stored)
-      if (typeof prefs.language === 'string' && prefs.language.startsWith('es')) {
-        return 'es'
+      if (typeof prefs.language === 'string' && prefs.language.length >= 2) {
+        return prefs.language.slice(0, 2).toLowerCase()
       }
     }
   } catch {
@@ -159,11 +165,18 @@ export function catalogMusicLang(): 'pt' | 'es' {
   return 'pt'
 }
 
+/** Troca SÓ o idioma do catálogo (a UI permanece no locale escolhido). */
+export function setCatalogLanguage(lang: string): void {
+  try {
+    localStorage.setItem(CATALOG_LANG_OVERRIDE_KEY, lang)
+  } catch {
+    // localStorage indisponível — override não persiste nesta sessão
+  }
+}
+
 /** Carrega o índice global de músicas ({lang}_musics) no idioma selecionado. */
 export async function loadAlbumMusicIndex(): Promise<AlbumSearchHit[]> {
-  const rows = await readOrFetchCatalog<CatalogMusicIndexRow[]>(
-    `${catalogMusicLang()}_musics`,
-  )
+  const rows = await readOrFetchCatalog<CatalogMusicIndexRow[]>(`${catalogMusicLang()}_musics`)
   if (!Array.isArray(rows) || rows.length === 0) return []
 
   const byId = new Map<number, AlbumSearchHit>()
@@ -171,10 +184,7 @@ export async function loadAlbumMusicIndex(): Promise<AlbumSearchHit[]> {
     const mapped = mapMusicIndexRow(row)
     if (!mapped) continue
     const existing = byId.get(mapped.musicId)
-    byId.set(
-      mapped.musicId,
-      existing ? mergeHits(existing, mapped) : mapped,
-    )
+    byId.set(mapped.musicId, existing ? mergeHits(existing, mapped) : mapped)
   }
 
   return [...byId.values()]
@@ -190,7 +200,8 @@ function hasHymnalNumber(entry: AlbumSearchHit, num: number): boolean {
 
 function hymnalSortScore(entry: AlbumSearchHit, num: number): number {
   if (!hasHymnalNumber(entry, num)) return 0
-  if (entry.albumNames.includes('Hinário Adventista') && !entry.albumNames.includes('1996')) return 2
+  if (entry.albumNames.includes('Hinário Adventista') && !entry.albumNames.includes('1996'))
+    return 2
   if (entry.albumNames.includes('Hinário Adventista 1996')) return 1
   return 0
 }
@@ -217,10 +228,7 @@ function normalizeSearchText(value: string): string {
     .toLowerCase()
 }
 
-export function filterAlbumMusicIndex(
-  index: AlbumSearchHit[],
-  query: string,
-): AlbumSearchHit[] {
+export function filterAlbumMusicIndex(index: AlbumSearchHit[], query: string): AlbumSearchHit[] {
   const trimmed = query.trim()
   if (!trimmed) return []
 

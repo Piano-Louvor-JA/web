@@ -15,7 +15,7 @@ export default {
       number: '#',
       title: 'Título / Coletânea',
       duration: 'Duração',
-      actions: 'Ações',
+      actions: 'Ações'
     },
     trackCount: '{count} faixas',
     loading: 'Carregando…',
@@ -26,19 +26,25 @@ export default {
       hymnalsSubtitle: 'Coleções litúrgicas oficiais.',
       youthAlbums: 'CDs Jovem & Coletâneas',
       albumsSubtitle: 'Álbuns anuais e produções especiais.',
-      defaultSubtitle: 'Álbuns e produções especiais.',
+      defaultSubtitle: 'Álbuns e produções especiais.'
     },
     hymnal: {
       edition1996Name: 'Hinário Adventista - Edição 1996',
       officialSubtitle: '{count} hinos com partituras e letras',
-      edition1996Subtitle: 'Histórico - {count} hinos tradicionais',
+      edition1996Subtitle: 'Histórico - {count} hinos tradicionais'
     },
     lyric: {
       title: 'Letra',
-      close: 'Fechar letra',
+      close: 'Fechar letra'
     },
     messages: {
       catalogEmpty: 'Nenhuma coletânea encontrada no catálogo local.',
+      conviteTitulo: 'Catálogo em construção',
+      conviteCatalogo:
+        'O catálogo musical ainda não está disponível no seu idioma. Junte-se à comunidade e ajude a formar o catálogo do LouvorJA no seu próprio idioma.',
+      conviteHint:
+        'Enquanto isso, o preview acima mostra o catálogo em Português — em breve no seu idioma com sua ajuda.',
+      conviteVerPt: 'Ver em Português',
       catalogFailed: 'Não foi possível carregar o catálogo de álbuns.',
       catalogSearchEmpty: 'Nenhuma coletânea encontrada para essa busca.',
       collectionMissing: 'Coletânea não encontrada.',
@@ -46,8 +52,19 @@ export default {
       tracksFailed: 'Não foi possível carregar as faixas.',
       searchEmpty: 'Nenhuma música encontrada.',
       lyricMissing: 'Letra indisponível para esta faixa.',
-      projectionFailed:
-        'Não foi possível abrir a projeção nas telas configuradas.',
+      dragReorder: 'Arraste para reorganizar',
+      addToPlaylist: 'Adicionar à playlist',
+      suggestCorrection: 'Sugerir correção em {name}',
+      addedTo: '“{item}” adicionada a “{target}”',
+      addFailed: 'Não foi possível adicionar a “{target}”',
+      alreadyIn: '“{item}” já está em “{target}”',
+      fallbackCollection: 'coletânea',
+      fallbackPlaylist: 'playlist',
+      noPlaylists:
+        'Você ainda não tem playlists.<br>Crie uma na seção Playlists da Central de Mídia.',
+      myCollections: 'Minhas Coletâneas',
+      addToPlaylistNamed: 'Adicionar {name} à playlist',
+      projectionFailed: 'Não foi possível abrir a projeção nas telas configuradas.'
     },
     playlists: {
       rename: 'Renomear playlist {name}',
@@ -59,7 +76,8 @@ export default {
       close: 'Fechar',
       searchPlaceholder: 'Procure aqui...',
       searchMusic: 'Pesquisar músicas',
-      searchHint: 'A busca considera o título, a coletânea e a letra da música. Alguns resultados podem corresponder apenas a um trecho da letra.',
+      searchHint:
+        'A busca considera o título, a coletânea e a letra da música. Alguns resultados podem corresponder apenas a um trecho da letra.',
       searchEmptyPrompt: 'Digite o nome ou número de uma música para pesquisar.',
       searchNoResults: 'Nenhuma música encontrada.',
       tableTitleCollection: 'TÍTULO / COLETÂNEA',
@@ -70,7 +88,8 @@ export default {
       play: 'Tocar {name}',
       remove: 'Excluir playlist {name}',
       deleteConfirmTitle: 'Excluir playlist “{name}”?',
-      deleteConfirmMessage: 'A playlist será excluída. As músicas e os arquivos baixados serão mantidos.',
+      deleteConfirmMessage:
+        'A playlist será excluída. As músicas e os arquivos baixados serão mantidos.',
       deleteConfirmButton: 'Excluir playlist',
       removeTrack: 'Remover {name} da playlist',
       title: 'Playlists',
@@ -95,7 +114,7 @@ export default {
       playShuffle: 'Tocar {name} aleatoriamente',
       newName: 'Novo nome da playlist',
       saveName: 'Salvar',
-      emptyPlaylistFeedback: 'Playlist vazia — adicione faixas antes de tocar.',
+      emptyPlaylistFeedback: 'Playlist vazia — adicione faixas antes de tocar.'
     },
     custom: {
       title: 'Minhas Coletâneas',
@@ -107,7 +126,7 @@ export default {
       trackCount: '{count} faixa(s)',
       empty: 'Nenhuma coletânea criada ainda. Importe um .slja no editor.',
       newPlaceholder: 'Nome da nova coletânea...',
-      create: 'Criar',
-    },
-  },
+      create: 'Criar'
+    }
+  }
 }

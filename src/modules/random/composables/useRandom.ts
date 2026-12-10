@@ -47,6 +47,6 @@ export function useRandomFeature() {
     toggleProjection: store.toggleProjection,
     syncProjection: store.syncProjection,
     clearProjection: store.clearProjection,
-    refreshProjectionState: store.refreshProjectionState,
+    refreshProjectionState: store.refreshProjectionState
   }
 }

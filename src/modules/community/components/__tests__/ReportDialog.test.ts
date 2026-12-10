@@ -14,13 +14,13 @@ const i18n = createI18n({
       ranking: {
         report: 'Denunciar',
         reportPrompt: 'Motivo da denúncia',
-        reportTooShort: 'Mínimo {min} caracteres',
+        reportTooShort: 'Mínimo {min} caracteres'
       },
       community: {
-        back: 'Voltar',
-      },
-    },
-  },
+        back: 'Voltar'
+      }
+    }
+  }
 })
 
 // Teleport to="body": o DOM real vai para document.body, não para o wrapper
@@ -28,7 +28,7 @@ function mountDialog(props: { open: boolean; collectionName?: string }) {
   return mount(ReportDialog, {
     props,
     global: { plugins: [i18n] },
-    attachTo: document.body,
+    attachTo: document.body
   })
 }
 
@@ -55,9 +55,7 @@ describe('ReportDialog', () => {
   it('botão submit começa desabilitado', async () => {
     const wrapper = mountDialog({ open: true })
     await nextTick()
-    const submit = document.body.querySelector(
-      'button[type="submit"]',
-    ) as HTMLButtonElement
+    const submit = document.body.querySelector('button[type="submit"]') as HTMLButtonElement
     expect(submit.disabled).toBe(true)
     wrapper.unmount()
   })
@@ -66,9 +64,7 @@ describe('ReportDialog', () => {
     const wrapper = mountDialog({ open: true })
     await nextTick()
 
-    const textarea = document.body.querySelector(
-      'textarea',
-    ) as HTMLTextAreaElement
+    const textarea = document.body.querySelector('textarea') as HTMLTextAreaElement
     textarea.value = '  conteúdo impróprio  '
     textarea.dispatchEvent(new Event('input'))
     await nextTick()
@@ -85,9 +81,7 @@ describe('ReportDialog', () => {
     const wrapper = mountDialog({ open: true })
     await nextTick()
 
-    const textarea = document.body.querySelector(
-      'textarea',
-    ) as HTMLTextAreaElement
+    const textarea = document.body.querySelector('textarea') as HTMLTextAreaElement
     textarea.value = 'ab'
     textarea.dispatchEvent(new Event('input'))
     await nextTick()
@@ -105,9 +99,7 @@ describe('ReportDialog', () => {
     const wrapper = mountDialog({ open: true })
     await nextTick()
 
-    ;(document.body.querySelector(
-      '.report-dialog__backdrop',
-    ) as HTMLElement).click()
+    ;(document.body.querySelector('.report-dialog__backdrop') as HTMLElement).click()
     await nextTick()
     expect(wrapper.emitted('close')).toHaveLength(1)
     wrapper.unmount()
@@ -118,7 +110,7 @@ describe('ReportDialog', () => {
     await nextTick()
 
     const backBtn = document.body.querySelector(
-      '.report-dialog__btn--secondary',
+      '.report-dialog__btn--secondary'
     ) as HTMLButtonElement
     backBtn.click()
     await nextTick()
@@ -130,12 +122,8 @@ describe('ReportDialog', () => {
     const wrapper = mountDialog({ open: true })
     await nextTick()
 
-    const textarea = document.body.querySelector(
-      'textarea',
-    ) as HTMLTextAreaElement
-    textarea.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-    )
+    const textarea = document.body.querySelector('textarea') as HTMLTextAreaElement
+    textarea.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await nextTick()
     expect(wrapper.emitted('close')).toHaveLength(1)
     wrapper.unmount()
@@ -145,9 +133,7 @@ describe('ReportDialog', () => {
     const wrapper = mountDialog({ open: true })
     await nextTick()
 
-    let textarea = document.body.querySelector(
-      'textarea',
-    ) as HTMLTextAreaElement
+    let textarea = document.body.querySelector('textarea') as HTMLTextAreaElement
     textarea.value = 'motivo anterior'
     textarea.dispatchEvent(new Event('input'))
     await nextTick()

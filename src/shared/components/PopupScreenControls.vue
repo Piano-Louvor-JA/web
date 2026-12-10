@@ -3,10 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import PopupCountSelector from '@shared/components/PopupCountSelector.vue'
-import {
-  closeAllPopups,
-  hasLivePopups,
-} from '@shared/services/popup-windows'
+import { closeAllPopups, hasLivePopups } from '@shared/services/popup-windows'
 
 const emit = defineEmits<{
   changed: []

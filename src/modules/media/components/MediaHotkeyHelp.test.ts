@@ -8,10 +8,14 @@ import es from '../locales/es'
 import ptBR from '../locales/pt-BR'
 
 describe('ajuda do teclado do player', () => {
-  it.each([['pt-BR', ptBR], ['en', en], ['es', es]] as const)('oferece tooltip por foco em %s e fecha por Escape', async (locale, messages) => {
+  it.each([
+    ['pt-BR', ptBR],
+    ['en', en],
+    ['es', es]
+  ] as const)('oferece tooltip por foco em %s e fecha por Escape', async (locale, messages) => {
     const wrapper = mount(MediaHotkeyHelp, {
       props: { hasAudio: true },
-      global: { plugins: [createI18n({ legacy: false, locale, messages: { [locale]: messages } })] },
+      global: { plugins: [createI18n({ legacy: false, locale, messages: { [locale]: messages } })] }
     })
     try {
       const button = wrapper.get('button')
@@ -28,6 +32,8 @@ describe('ajuda do teclado do player', () => {
       await wrapper.setProps({ hasAudio: false })
       await button.trigger('focus')
       expect(wrapper.get('[role="tooltip"]').text()).not.toContain(messages.media.hotkeys.toggle)
-    } finally { wrapper.unmount() }
+    } finally {
+      wrapper.unmount()
+    }
   })
 })

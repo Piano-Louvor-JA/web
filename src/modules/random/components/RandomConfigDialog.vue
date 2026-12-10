@@ -12,7 +12,7 @@ import {
   RANDOM_TEXT_TRANSFORMS,
   type RandomAnimationSpeed,
   type RandomDisplayConfig,
-  type RandomTextTransform,
+  type RandomTextTransform
 } from '../types/random'
 
 defineProps<{
@@ -35,19 +35,19 @@ const { t } = useI18n()
 const transformLabels: Record<RandomTextTransform, string> = {
   none: 'random.transformNone',
   uppercase: 'random.transformUpper',
-  lowercase: 'random.transformLower',
+  lowercase: 'random.transformLower'
 }
 
 const speedLabels: Record<RandomAnimationSpeed, string> = {
   fast: 'random.speedFast',
   normal: 'random.speedNormal',
-  slow: 'random.speedSlow',
+  slow: 'random.speedSlow'
 }
 
 const speedIcons: Record<RandomAnimationSpeed, string> = {
   fast: 'ti-run',
   normal: 'ti-run',
-  slow: 'ti-walk',
+  slow: 'ti-walk'
 }
 
 function onBgInput(event: Event) {
@@ -68,7 +68,6 @@ function onFontInput(event: Event) {
 function bumpFont(delta: number, current: number) {
   emit('update:fontSizePc', current + delta)
 }
-
 </script>
 
 <template>

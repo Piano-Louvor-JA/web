@@ -8,7 +8,7 @@ import {
   resolveOnboardingMode,
   saveOnboardingState,
   shouldShowHomeReminder,
-  snoozedUntil,
+  snoozedUntil
 } from '../onboarding-preferences'
 import { DEFAULT_ONBOARDING_STATE, REMINDER_SNOOZE_MS } from '../../types/onboarding'
 
@@ -25,7 +25,11 @@ describe('onboarding-preferences', () => {
     expect(normalizeOnboardingState(null)).toEqual(DEFAULT_ONBOARDING_STATE)
     expect(normalizeOnboardingState('x')).toEqual(DEFAULT_ONBOARDING_STATE)
     expect(
-      normalizeOnboardingState({ completedAt: 'não é data', reminderSnoozedUntil: 3, reminderDismissed: 'sim' }),
+      normalizeOnboardingState({
+        completedAt: 'não é data',
+        reminderSnoozedUntil: 3,
+        reminderDismissed: 'sim'
+      })
     ).toEqual(DEFAULT_ONBOARDING_STATE)
   })
 
@@ -34,7 +38,7 @@ describe('onboarding-preferences', () => {
       completedAt: '2026-11-26T10:00:00.000Z',
       freshInstall: true,
       reminderSnoozedUntil: '2026-12-03T10:00:00.000Z',
-      reminderDismissed: true,
+      reminderDismissed: true
     }
     saveOnboardingState(state)
     expect(JSON.parse(localStorage.getItem('user_data') ?? '{}')['onboarding.state']).toEqual(state)
@@ -53,7 +57,12 @@ describe('onboarding-preferences', () => {
   })
 
   describe('resolveOnboardingMode', () => {
-    const base = { state: DEFAULT_ONBOARDING_STATE, location: EMPTY, isFirstBoot: false, isAutomated: false }
+    const base = {
+      state: DEFAULT_ONBOARDING_STATE,
+      location: EMPTY,
+      isFirstBoot: false,
+      isAutomated: false
+    }
 
     it('instalação nova abre o assistente completo, mesmo com distrito vindo do sync', () => {
       expect(resolveOnboardingMode({ ...base, isFirstBoot: true })).toBe('full')
@@ -83,7 +92,9 @@ describe('onboarding-preferences', () => {
     const now = Date.parse('2026-11-27T10:00:00.000Z')
 
     it('não aparece antes de o assistente ser concluído', () => {
-      expect(shouldShowHomeReminder({ state: DEFAULT_ONBOARDING_STATE, location: EMPTY, now })).toBe(false)
+      expect(
+        shouldShowHomeReminder({ state: DEFAULT_ONBOARDING_STATE, location: EMPTY, now })
+      ).toBe(false)
     })
 
     it('aparece depois do assistente enquanto faltar distrito ou igreja', () => {
@@ -94,11 +105,19 @@ describe('onboarding-preferences', () => {
     it('"Lembrar depois" esconde até a data; depois volta', () => {
       const state = { ...DONE, reminderSnoozedUntil: snoozedUntil(now) }
       expect(shouldShowHomeReminder({ state, location: EMPTY, now })).toBe(false)
-      expect(shouldShowHomeReminder({ state, location: EMPTY, now: now + REMINDER_SNOOZE_MS + 1 })).toBe(true)
+      expect(
+        shouldShowHomeReminder({ state, location: EMPTY, now: now + REMINDER_SNOOZE_MS + 1 })
+      ).toBe(true)
     })
 
     it('"Não perguntar mais" esconde de vez', () => {
-      expect(shouldShowHomeReminder({ state: { ...DONE, reminderDismissed: true }, location: EMPTY, now })).toBe(false)
+      expect(
+        shouldShowHomeReminder({
+          state: { ...DONE, reminderDismissed: true },
+          location: EMPTY,
+          now
+        })
+      ).toBe(false)
     })
   })
 

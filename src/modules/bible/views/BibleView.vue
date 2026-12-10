@@ -49,7 +49,7 @@ const {
   toggleNavPanel,
   toggleProjection,
   clearProjectionWindow,
-  refresh,
+  refresh
 } = useBibleReader()
 
 function onProject() {
@@ -70,7 +70,9 @@ function onNextVerse() {
 
 // ═══ SCROLL CONTROL: mobile ═══
 const { isMobile, booksCollapsed, chaptersCollapsed } = useBibleNavCollapse()
-const navAllCollapsed = computed(() => isMobile.value && booksCollapsed.value && chaptersCollapsed.value)
+const navAllCollapsed = computed(
+  () => isMobile.value && booksCollapsed.value && chaptersCollapsed.value
+)
 </script>
 
 <template>

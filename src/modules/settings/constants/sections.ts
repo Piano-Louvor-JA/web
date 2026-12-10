@@ -4,32 +4,30 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
   {
     id: 'appearance',
     routeName: 'settings-appearance',
-    labelKey: 'settings.tabs.appearance',
+    labelKey: 'settings.tabs.appearance'
   },
   {
     id: 'general',
     routeName: 'settings-general',
-    labelKey: 'settings.tabs.general',
+    labelKey: 'settings.tabs.general'
   },
   {
     id: 'media',
     routeName: 'settings-media',
     labelKey: 'settings.tabs.media',
     // Fora do menu — manter só Aparência e Projeção & Telas.
-    hidden: true,
+    hidden: true
   },
   {
     id: 'projection',
     routeName: 'settings-projection',
-    labelKey: 'settings.tabs.projection',
+    labelKey: 'settings.tabs.projection'
   },
   {
     id: 'remote',
     routeName: 'settings-remote',
-    labelKey: 'settings.tabs.remote',
-  },
+    labelKey: 'settings.tabs.remote'
+  }
 ]
 
-export const VISIBLE_SETTINGS_SECTIONS = SETTINGS_SECTIONS.filter(
-  (section) => !section.hidden,
-)
+export const VISIBLE_SETTINGS_SECTIONS = SETTINGS_SECTIONS.filter((section) => !section.hidden)

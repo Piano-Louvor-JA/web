@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   reauth: vi.fn(),
   fbLogout: vi.fn(),
   fbRevalidate: vi.fn().mockResolvedValue(null),
-  idToken: vi.fn(),
+  idToken: vi.fn()
 }))
 
 vi.mock('../services/auth-client', () => ({
@@ -16,7 +16,7 @@ vi.mock('../services/auth-client', () => ({
   logout: vi.fn(),
   resetPassword: vi.fn(),
   requestPasswordReset: vi.fn(),
-  deleteAccount: mocks.deleteAccount,
+  deleteAccount: mocks.deleteAccount
 }))
 vi.mock('../services/firebase-client', () => ({
   currentAccountProvider: mocks.provider,
@@ -27,16 +27,20 @@ vi.mock('../services/firebase-client', () => ({
   firebaseLoginGoogle: vi.fn(),
   firebaseLogout: mocks.fbLogout,
   revalidateFirebaseSessionOnBoot: mocks.fbRevalidate,
-  subscribeFirebaseSession: vi.fn(() => null),
+  subscribeFirebaseSession: vi.fn(() => null)
 }))
 
 import { authSession, setNotify, useAuth } from '../composables/useAuth'
+import i18n from '@plugins/i18n'
 
 const session = { token: 't', user: { id_user: 1, displayName: 'Ana', email: 'ana@example.org' } }
 const notify = vi.fn()
 
 beforeEach(() => {
   vi.resetAllMocks()
+  // idioma pt-BR explícito: os toasts agora passam por i18n (auth.messages.*)
+  localStorage.setItem('user_data', JSON.stringify({ language: 'pt-BR' }))
+  i18n.global.locale.value = 'pt-BR'
   // a revalidação do boot devolve a mesma sessão (não interfere no resultado)
   mocks.fbRevalidate.mockResolvedValue(session)
   authSession.value = session
@@ -80,7 +84,7 @@ describe('useAuth.deleteAccount', () => {
 
   it.each([
     ['wrong-password', 'Senha incorreta'],
-    ['failed', 'Não foi possível confirmar sua identidade'],
+    ['failed', 'Não foi possível confirmar sua identidade']
   ])('reautenticação %s não chama a API e mantém a sessão', async (reauth, message) => {
     mocks.provider.mockReturnValue('password')
     mocks.reauth.mockResolvedValue(reauth)
@@ -95,7 +99,7 @@ describe('useAuth.deleteAccount', () => {
     ['wrong-password', 'Senha incorreta'],
     ['password-required', 'Digite sua senha para confirmar'],
     ['unauthorized', 'Sessão expirada — entre de novo para excluir a conta'],
-    ['failed', 'Não foi possível excluir a conta'],
+    ['failed', 'Não foi possível excluir a conta']
   ])('API respondeu %s: mantém a sessão e avisa', async (result, message) => {
     mocks.provider.mockReturnValue('legacy')
     mocks.deleteAccount.mockResolvedValue(result)

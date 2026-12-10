@@ -4,7 +4,7 @@ import {
   DEFAULT_STAGE_SETTINGS,
   parseStageSettings,
   resolveBackgroundImage,
-  serializeStageSettings,
+  serializeStageSettings
 } from '../types/stage-settings'
 
 describe('stage-settings (paridade APK)', () => {
@@ -37,7 +37,7 @@ describe('stage-settings (paridade APK)', () => {
       showVer: false,
       bSize: 70,
       bWeight: 700,
-      bFg: '#B8E0FF',
+      bFg: '#B8E0FF'
     })
     expect(s.backgroundColor).toBe('#000000')
     expect(s.textColor).toBe('#FFE9A8')
@@ -57,7 +57,8 @@ describe('stage-settings (paridade APK)', () => {
 
   it('parse clampa valores fora de faixa (como o APK)', () => {
     const s = parseStageSettings({ size: 999, tsBlur: 99, boxBg: 5 })
-    expect(s.fontSize).toBe(160)
+    // Temporizadores aceitam até 600px @1920 (paridade com o app).
+    expect(s.fontSize).toBe(600)
     expect(s.shadowBlur).toBe(5)
     expect(s.boxOpacity).toBeCloseTo(0.9)
   })
@@ -66,7 +67,7 @@ describe('stage-settings (paridade APK)', () => {
     expect(parseStageSettings(null)).toEqual(DEFAULT_STAGE_SETTINGS)
     expect(parseStageSettings('x')).toEqual(DEFAULT_STAGE_SETTINGS)
     expect(parseStageSettings({ bg: 'red' }).backgroundColor).toBe(
-      DEFAULT_STAGE_SETTINGS.backgroundColor,
+      DEFAULT_STAGE_SETTINGS.backgroundColor
     )
   })
 
@@ -78,7 +79,7 @@ describe('stage-settings (paridade APK)', () => {
       fontWeight: 800 as const,
       textAlign: 'right' as const,
       bibleTextColor: '#FFE9A8',
-      backgroundImage: 'data:image/png;base64,xyz',
+      backgroundImage: 'data:image/png;base64,xyz'
     }
     const out = parseStageSettings(serializeStageSettings(s))
     expect(out).toEqual(s)
@@ -110,10 +111,10 @@ describe('stage-settings (paridade APK)', () => {
   })
 })
 
- it('fundo ausente sobrevive ao round-trip sem impor uma cor à imagem', () => {
+it('fundo ausente sobrevive ao round-trip sem impor uma cor à imagem', () => {
   const defaults = parseStageSettings({})
   expect(defaults.backgroundColor).toBeNull()
   expect(serializeStageSettings(defaults)).not.toHaveProperty('bg')
   expect(parseStageSettings(serializeStageSettings(defaults)).backgroundColor).toBeNull()
-  expect(parseStageSettings({bg:'#0A0E1A'}).backgroundColor).toBe('#0A0E1A')
- })
+  expect(parseStageSettings({ bg: '#0A0E1A' }).backgroundColor).toBe('#0A0E1A')
+})

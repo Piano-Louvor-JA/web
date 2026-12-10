@@ -8,11 +8,11 @@ import { getAuthSession } from '@/modules/auth/services/auth-client'
 import { getMyPosition, getRanking } from '../../services/ranking'
 
 vi.mock('@/modules/auth/services/auth-client', () => ({
-  getAuthSession: vi.fn(),
+  getAuthSession: vi.fn()
 }))
 vi.mock('../../services/ranking', () => ({
   getRanking: vi.fn(),
-  getMyPosition: vi.fn(),
+  getMyPosition: vi.fn()
 }))
 
 const mockedRanking = vi.mocked(getRanking)
@@ -21,7 +21,7 @@ const mockedSession = vi.mocked(getAuthSession)
 
 const entries = [
   { user_id: 1, display_name: 'Ana', position: 1, total: 100 },
-  { user_id: 2, display_name: 'Bruno', position: 2, total: 80 },
+  { user_id: 2, display_name: 'Bruno', position: 2, total: 80 }
 ]
 
 const i18n = createI18n({
@@ -37,16 +37,16 @@ const i18n = createI18n({
         myPosition: 'Você está em {position}º',
         notRankedYet: 'Você ainda não está no ranking',
         loginToSeePosition: 'Entre para ver sua posição',
-        points: '{points} pts',
+        points: '{points} pts'
       },
-      community: { back: 'Voltar', loading: 'Carregando…' },
-    },
-  },
+      community: { back: 'Voltar', loading: 'Carregando…' }
+    }
+  }
 })
 
 function mountView() {
   return mount(RankingView, {
-    global: { plugins: [i18n] },
+    global: { plugins: [i18n] }
   })
 }
 
@@ -57,7 +57,7 @@ describe('RankingView — integração', () => {
     mockedMyPosition.mockResolvedValue({ position: 2, total: 80 })
     mockedSession.mockReturnValue({
       token: 'tok',
-      user: { id_user: 2, email: 'b@c.d', displayName: 'Bruno' },
+      user: { id_user: 2, email: 'b@c.d', displayName: 'Bruno' }
     })
   })
 

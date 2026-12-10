@@ -9,13 +9,18 @@ function makeStorage() {
     getItem: (key: string) => store.get(key) ?? null,
     setItem: (key: string, value: string) => store.set(key, value),
     removeItem: (key: string) => store.delete(key),
-    clear: () => store.clear(),
+    clear: () => store.clear()
   }
 }
 
 let mockStorage: ReturnType<typeof makeStorage>
 
-function makeSession(token = 'test-token-123', userId = 42, email = 'test@test.com', displayName = 'Test User') {
+function makeSession(
+  token = 'test-token-123',
+  userId = 42,
+  email = 'test@test.com',
+  displayName = 'Test User'
+) {
   return { token, user: { id_user: userId, email, displayName } }
 }
 
@@ -35,12 +40,18 @@ describe('auth-client — sessão custom (email+senha)', () => {
   })
 
   it('getAuthSession: sessão sem token → null', () => {
-    mockStorage.setItem(SESSION_KEY, JSON.stringify({ user: { id_user: 1, email: 'a@b.c', displayName: 'X' } }))
+    mockStorage.setItem(
+      SESSION_KEY,
+      JSON.stringify({ user: { id_user: 1, email: 'a@b.c', displayName: 'X' } })
+    )
     expect(getAuthSession()).toBeNull()
   })
 
   it('getAuthSession: sessão sem user.id_user → null', () => {
-    mockStorage.setItem(SESSION_KEY, JSON.stringify({ token: 'tok', user: { email: 'a@b.c', displayName: 'X' } }))
+    mockStorage.setItem(
+      SESSION_KEY,
+      JSON.stringify({ token: 'tok', user: { email: 'a@b.c', displayName: 'X' } })
+    )
     expect(getAuthSession()).toBeNull()
   })
 

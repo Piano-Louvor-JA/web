@@ -14,7 +14,7 @@ const primary = {
   width: 1920,
   height: 1080,
   isPrimary: true,
-  isInternal: false,
+  isInternal: false
 }
 const secondary = {
   label: '  ',
@@ -25,10 +25,10 @@ const secondary = {
   width: 1366,
   height: 768,
   isPrimary: false,
-  isInternal: true,
+  isInternal: true
 }
 
-let getScreenDetails: unknown = undefined
+let getScreenDetails: unknown
 
 beforeEach(() => {
   getScreenDetails = undefined
@@ -75,13 +75,13 @@ describe('listScreens / requestScreenAccess', () => {
       label: 'Dell U2718Q',
       width: 1920,
       height: 1040,
-      isPrimary: true,
+      isPrimary: true
     })
     // label vazio → 'Monitor 2'
     expect(res.screens[1]).toMatchObject({
       id: '1920:0',
       label: 'Monitor 2',
-      width: 1366,
+      width: 1366
     })
   })
 
@@ -97,11 +97,11 @@ describe('listScreens / requestScreenAccess', () => {
     setApi(vi.fn().mockRejectedValue(new Error('denied')))
     await expect(mod.listScreens()).resolves.toMatchObject({
       limited: true,
-      supported: true,
+      supported: true
     })
     await expect(mod.requestScreenAccess()).resolves.toMatchObject({
       limited: true,
-      supported: true,
+      supported: true
     })
   })
 
@@ -123,13 +123,29 @@ describe('identifyScreens', () => {
     let call = 0
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => wins[call++] ?? null)
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
-    const create = vi
-      .spyOn(URL, 'createObjectURL')
-      .mockReturnValue('blob:identify')
+    const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:identify')
 
     const opened = mod.identifyScreens([
-      { id: '0:0', label: 'A', left: 0, top: 0, width: 1920, height: 1080, isPrimary: true, isInternal: false },
-      { id: '1920:0', label: 'B', left: 1920, top: 0, width: 1366, height: 768, isPrimary: false, isInternal: true },
+      {
+        id: '0:0',
+        label: 'A',
+        left: 0,
+        top: 0,
+        width: 1920,
+        height: 1080,
+        isPrimary: true,
+        isInternal: false
+      },
+      {
+        id: '1920:0',
+        label: 'B',
+        left: 1920,
+        top: 0,
+        width: 1366,
+        height: 768,
+        isPrimary: false,
+        isInternal: true
+      }
     ])
 
     expect(opened).toHaveLength(2)
@@ -152,7 +168,16 @@ describe('identifyScreens', () => {
     vi.spyOn(window, 'open').mockReturnValue(null)
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
     const opened = mod.identifyScreens([
-      { id: '0:0', label: 'A', left: 0, top: 0, width: 800, height: 600, isPrimary: true, isInternal: false },
+      {
+        id: '0:0',
+        label: 'A',
+        left: 0,
+        top: 0,
+        width: 800,
+        height: 600,
+        isPrimary: true,
+        isInternal: false
+      }
     ])
     expect(opened).toHaveLength(0)
     await vi.advanceTimersByTimeAsync(3100)
@@ -183,37 +208,37 @@ describe('subscribeScreensChanged', () => {
     expect(removeSpy).toHaveBeenCalledWith('screenschange', spy)
   })
 
-describe('display-service-web — caudas', () => {
-  it('getScreenDetails sem screens (undefined) → fallback', async () => {
-    setApi(vi.fn().mockResolvedValue({}))
-    const res = await mod.listScreens()
-    expect(res.limited).toBe(true)
-    expect(res.supported).toBe(true)
-    expect(res.screens).toHaveLength(1)
+  describe('display-service-web — caudas', () => {
+    it('getScreenDetails sem screens (undefined) → fallback', async () => {
+      setApi(vi.fn().mockResolvedValue({}))
+      const res = await mod.listScreens()
+      expect(res.limited).toBe(true)
+      expect(res.supported).toBe(true)
+      expect(res.screens).toHaveLength(1)
+    })
+
+    it('requestScreenAccess: screens vazio → fallback limited=false?? (contrato atual: limited=true só quando vazio)', async () => {
+      setApi(vi.fn().mockResolvedValue({ screens: [] }))
+      const det = await mod.requestScreenAccess()
+      expect(det.screens).toHaveLength(1)
+      expect(det.limited).toBe(true)
+    })
+
+    it('requestScreenAccess: telas presentes → limited=false', async () => {
+      setApi(vi.fn().mockResolvedValue({ screens: [primary, secondary] }))
+      const det = await mod.requestScreenAccess()
+      expect(det.limited).toBe(false)
+      expect(det.screens).toHaveLength(2)
+    })
   })
 
-  it('requestScreenAccess: screens vazio → fallback limited=false?? (contrato atual: limited=true só quando vazio)', async () => {
-    setApi(vi.fn().mockResolvedValue({ screens: [] }))
-    const det = await mod.requestScreenAccess()
-    expect(det.screens).toHaveLength(1)
-    expect(det.limited).toBe(true)
+  describe('display-service-web — última cauda', () => {
+    it('requestScreenAccess: getScreenDetails retorna undefined → fallback (110)', async () => {
+      setApi(vi.fn().mockResolvedValue(undefined))
+      const det = await mod.requestScreenAccess()
+      expect(det.supported).toBe(true)
+      expect(det.screens).toHaveLength(1)
+      expect(det.limited).toBe(true)
+    })
   })
-
-  it('requestScreenAccess: telas presentes → limited=false', async () => {
-    setApi(vi.fn().mockResolvedValue({ screens: [primary, secondary] }))
-    const det = await mod.requestScreenAccess()
-    expect(det.limited).toBe(false)
-    expect(det.screens).toHaveLength(2)
-  })
-})
-
-describe('display-service-web — última cauda', () => {
-  it('requestScreenAccess: getScreenDetails retorna undefined → fallback (110)', async () => {
-    setApi(vi.fn().mockResolvedValue(undefined))
-    const det = await mod.requestScreenAccess()
-    expect(det.supported).toBe(true)
-    expect(det.screens).toHaveLength(1)
-    expect(det.limited).toBe(true)
-  })
-})
 })

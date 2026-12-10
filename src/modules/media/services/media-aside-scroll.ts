@@ -3,7 +3,7 @@ export function revealItemScrollTop({
   containerTop,
   containerHeight,
   itemTop,
-  itemHeight,
+  itemHeight
 }: {
   scrollTop: number
   containerTop: number
@@ -11,10 +11,7 @@ export function revealItemScrollTop({
   itemTop: number
   itemHeight: number
 }): number {
-  return Math.max(
-    0,
-    scrollTop + itemTop - containerTop - (containerHeight - itemHeight) / 2,
-  )
+  return Math.max(0, scrollTop + itemTop - containerTop - (containerHeight - itemHeight) / 2)
 }
 
 export function revealItemInAside(aside: HTMLElement, item: HTMLElement): void {
@@ -27,8 +24,8 @@ export function revealItemInAside(aside: HTMLElement, item: HTMLElement): void {
       containerTop: asideBox.top,
       containerHeight: aside.clientHeight,
       itemTop: itemBox.top,
-      itemHeight: itemBox.height,
+      itemHeight: itemBox.height
     }),
-    behavior: 'auto',
+    behavior: 'auto'
   })
 }

@@ -5,7 +5,7 @@ export const LITURGY_WEEKDAYS = [
   'wednesday',
   'thursday',
   'friday',
-  'saturday',
+  'saturday'
 ] as const
 
 export type LiturgyWeekday = (typeof LITURGY_WEEKDAYS)[number]
@@ -18,7 +18,7 @@ export const LITURGY_DAY_TAB_ORDER: LiturgyWeekday[] = [
   'thursday',
   'friday',
   'saturday',
-  'sunday',
+  'sunday'
 ]
 
 export type LiturgyDayKey = LiturgyWeekday | 'custom'
@@ -50,7 +50,7 @@ export const LITURGY_ITEM_TYPES = [
   'other_files',
   'online_video',
   'site',
-  'verse',
+  'verse'
 ] as const
 
 export type LiturgyItemType = (typeof LITURGY_ITEM_TYPES)[number]
@@ -80,8 +80,8 @@ export const LITURGY_TYPE_GROUPS: LiturgyTypeGroup[] = [
     types: [
       { value: 'category', dot: '#FFD600' }, // amarelo puro
       { value: 'music', dot: '#00E676' }, // verde neon
-      { value: 'annotation', dot: '#FF6D00' }, // laranja vivo
-    ],
+      { value: 'annotation', dot: '#FF6D00' } // laranja vivo
+    ]
   },
   {
     id: 'internal',
@@ -92,8 +92,8 @@ export const LITURGY_TYPE_GROUPS: LiturgyTypeGroup[] = [
       { value: 'video', dot: '#00B8D4' }, // ciano
       { value: 'images', dot: '#6D4C41' }, // marrom
       { value: 'pdf', dot: '#1A237E' }, // índigo/navy
-      { value: 'presentation', dot: '#F5F5F5' }, // branco
-    ],
+      { value: 'presentation', dot: '#F5F5F5' } // branco
+    ]
   },
   {
     id: 'external',
@@ -101,9 +101,9 @@ export const LITURGY_TYPE_GROUPS: LiturgyTypeGroup[] = [
     toneClass: 'tertiary',
     types: [
       { value: 'online_video', dot: '#2979FF' }, // azul royal
-      { value: 'site', dot: '#AEEA00' }, // chartreuse
-    ],
-  },
+      { value: 'site', dot: '#AEEA00' } // chartreuse
+    ]
+  }
 ]
 
 export type LiturgyMusicMode = 'audio' | 'instrumental'
@@ -242,7 +242,7 @@ export const DEFAULT_LITURGY_ITEM_DRAFT: LiturgyItemDraft = {
   verseNumbers: '',
   filePath: '',
   filePaths: [],
-  url: '',
+  url: ''
 }
 
 export function createEmptyWeekdayLiturgies(): WeekdayLiturgies {
@@ -253,7 +253,7 @@ export function createEmptyWeekdayLiturgies(): WeekdayLiturgies {
     wednesday: [],
     thursday: [],
     friday: [],
-    saturday: [],
+    saturday: []
   }
 }
 
@@ -265,7 +265,7 @@ export function createEmptyWeekdayNotes(): WeekdayNotes {
     wednesday: '',
     thursday: '',
     friday: '',
-    saturday: '',
+    saturday: ''
   }
 }
 
@@ -281,7 +281,7 @@ export function createEmptyWeekdaySessionTimes(): WeekdaySessionTimes {
     wednesday: createEmptySessionTimes(),
     thursday: createEmptySessionTimes(),
     friday: createEmptySessionTimes(),
-    saturday: createEmptySessionTimes(),
+    saturday: createEmptySessionTimes()
   }
 }
 
@@ -300,7 +300,7 @@ export const LITURGY_ITEM_TYPE_META: LiturgyItemTypeMeta[] = [
   { value: 'other_files', icon: 'ti-files', tone: 'cyan' },
   { value: 'online_video', icon: 'ti-brand-youtube', tone: 'orange' },
   { value: 'site', icon: 'ti-world', tone: 'cyan' },
-  { value: 'verse', icon: 'ti-book', tone: 'purple' },
+  { value: 'verse', icon: 'ti-book', tone: 'purple' }
 ]
 
 export const EXECUTABLE_ITEM_TYPES: LiturgyItemType[] = [
@@ -313,7 +313,7 @@ export const EXECUTABLE_ITEM_TYPES: LiturgyItemType[] = [
   'presentation',
   'other_files',
   'online_video',
-  'site',
+  'site'
 ]
 
 export const INTERNAL_FILE_TYPES: LiturgyItemType[] = [
@@ -322,5 +322,5 @@ export const INTERNAL_FILE_TYPES: LiturgyItemType[] = [
   'images',
   'pdf',
   'presentation',
-  'other_files',
+  'other_files'
 ]

@@ -1,11 +1,4 @@
-import {
-  computed,
-  onMounted,
-  onUnmounted,
-  ref,
-  toValue,
-  type MaybeRefOrGetter,
-} from 'vue'
+import { computed, onMounted, onUnmounted, ref, toValue, type MaybeRefOrGetter } from 'vue'
 
 import { computeElapsedMs, formatElapsedMs } from '../services/timer-format'
 import type { TimerDisplayConfig, TimerRuntimeState } from '../types/timer'
@@ -35,7 +28,7 @@ export function useTimerTick(active: MaybeRefOrGetter<boolean> = true) {
 
 export function useTimerDisplay(
   configSource?: MaybeRefOrGetter<TimerDisplayConfig>,
-  runtimeSource?: MaybeRefOrGetter<TimerRuntimeState>,
+  runtimeSource?: MaybeRefOrGetter<TimerRuntimeState>
 ) {
   const store = useTimerStore()
   const config = computed(() => toValue(configSource) ?? store.config)
@@ -47,20 +40,18 @@ export function useTimerDisplay(
       runtime.value.accumulatedMs,
       runtime.value.segmentStartedAt,
       runtime.value.status,
-      now.value,
-    ),
+      now.value
+    )
   )
 
-  const formattedTime = computed(() =>
-    formatElapsedMs(elapsedMs.value, config.value.timeFormat),
-  )
+  const formattedTime = computed(() => formatElapsedMs(elapsedMs.value, config.value.timeFormat))
 
   return {
     now,
     config,
     runtime,
     elapsedMs,
-    formattedTime,
+    formattedTime
   }
 }
 
@@ -91,6 +82,6 @@ export function useTimerFeature() {
     toggleProjection: store.toggleProjection,
     syncProjection: store.syncProjection,
     clearProjection: store.clearProjection,
-    refreshProjectionState: store.refreshProjectionState,
+    refreshProjectionState: store.refreshProjectionState
   }
 }

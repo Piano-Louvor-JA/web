@@ -10,7 +10,7 @@ const props = defineProps<{
 
 const surfaceStyle = computed(() => ({
   background: props.config.bgColor,
-  color: props.config.textColor,
+  color: props.config.textColor
 }))
 
 const textStyle = computed(() => ({
@@ -18,10 +18,8 @@ const textStyle = computed(() => ({
     ? `${props.config.fontSizePc * 0.8}vw`
     : `${props.config.fontSizePc}vw`,
   textTransform: props.config.textTransform,
-  textShadow: props.runtime.isDrawing
-    ? 'none'
-    : `0 10px 40px ${props.config.textColor}60`,
-  opacity: props.runtime.currentDisplay ? 1 : 0,
+  textShadow: props.runtime.isDrawing ? 'none' : `0 10px 40px ${props.config.textColor}60`,
+  opacity: props.runtime.currentDisplay ? 1 : 0
 }))
 </script>
 

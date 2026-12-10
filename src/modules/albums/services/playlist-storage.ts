@@ -48,7 +48,7 @@ export function createPlaylist(name: string): Playlist {
     name: name.trim(),
     items: [],
     createdAt: timestamp,
-    updatedAt: timestamp,
+    updatedAt: timestamp
   }
   save([...read(), playlist])
   return playlist
@@ -102,11 +102,7 @@ export function removePlaylistItem(id: string, index: number): Playlist | null {
   return playlist
 }
 
-export function movePlaylistItem(
-  id: string,
-  fromIndex: number,
-  toIndex: number,
-): Playlist | null {
+export function movePlaylistItem(id: string, fromIndex: number, toIndex: number): Playlist | null {
   const playlists = read()
   const playlist = playlists.find((entry) => entry.id === id)
 
@@ -114,12 +110,7 @@ export function movePlaylistItem(
 
   const items = playlist.items
 
-  if (
-    fromIndex < 0 ||
-    fromIndex >= items.length ||
-    toIndex < 0 ||
-    toIndex >= items.length
-  ) {
+  if (fromIndex < 0 || fromIndex >= items.length || toIndex < 0 || toIndex >= items.length) {
     return null
   }
 

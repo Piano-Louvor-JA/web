@@ -18,15 +18,13 @@ export function resolveRemoteFileUrl(urlPath: string): string {
   // Base relativa (ex: /tunnel-file no dev via proxy): absolutizar contra a
   // origem atual. O runtime publicado via relay é consumido por janelas em
   // OUTRA origem (TV/receiver) — URL relativa quebraria o bg/audio lá.
-  const absoluteBase = base.startsWith('/')
-    ? `${window.location.origin}${base}`
-    : base
+  const absoluteBase = base.startsWith('/') ? `${window.location.origin}${base}` : base
   return `${absoluteBase}/${cleanPath}`
 }
 
 /** Resolve URL de áudio (streaming remoto na web). */
 export async function resolveMusicAudioUrl(
-  catalogPath: string | null,
+  catalogPath: string | null
 ): Promise<MediaUrlResolveResult> {
   if (!catalogPath?.trim()) {
     return { ok: false, reason: 'missing' }
@@ -42,12 +40,11 @@ export async function resolveMusicAudioUrl(
 }
 
 /** Resolve URL de imagem de slide/capa (streaming remoto na web). */
-export async function resolveSlideImageUrl(
-  catalogPath: string | null,
-): Promise<string | null> {
+export async function resolveSlideImageUrl(catalogPath: string | null): Promise<string | null> {
   if (!catalogPath?.trim()) return null
   // web#174: capa local do .slja importado é blob: URL — usar na íntegra.
-  if (/^blob:/i.test(catalogPath)) return catalogPath
+  // web#284: background de estrofe local é data: URL (editor grava data URL) — idem.
+  if (/^(blob|data):/i.test(catalogPath)) return catalogPath
   return resolveRemoteFileUrl(catalogPath)
 }
 
@@ -108,7 +105,7 @@ function clearMediaAudioFade(audio: HTMLAudioElement): void {
 export async function fadeVolumeMediaAudio(
   audio: HTMLAudioElement,
   targetVolume: number,
-  durationMs = MEDIA_FADE_MS,
+  durationMs = MEDIA_FADE_MS
 ): Promise<void> {
   clearMediaAudioFade(audio)
   const goal = Math.min(1, Math.max(0, targetVolume))
@@ -133,8 +130,7 @@ export async function fadeVolumeMediaAudio(
     fadeResolvers.set(audio, finish)
     const interval = setInterval(() => {
       const next = audio.volume + step
-      const reached =
-        (step >= 0 && next >= goal) || (step < 0 && next <= goal)
+      const reached = (step >= 0 && next >= goal) || (step < 0 && next <= goal)
       if (!reached) {
         audio.volume = next
         return
@@ -149,7 +145,7 @@ export async function fadeVolumeMediaAudio(
 /** Fade-out suave (~1s) e pausa, como no legado. */
 export async function fadeOutMediaAudio(
   audio: HTMLAudioElement,
-  durationMs = MEDIA_FADE_MS,
+  durationMs = MEDIA_FADE_MS
 ): Promise<void> {
   if (audio.paused || audio.volume <= 0) {
     audio.volume = 0
@@ -166,7 +162,7 @@ export async function fadeOutMediaAudio(
 export async function fadeInMediaAudio(
   audio: HTMLAudioElement,
   targetVolume: number,
-  durationMs = MEDIA_FADE_MS,
+  durationMs = MEDIA_FADE_MS
 ): Promise<boolean> {
   clearMediaAudioFade(audio)
   const goal = Math.min(1, Math.max(0, targetVolume))
@@ -199,7 +195,7 @@ export function detachMediaAudioListeners(
     onPause?: () => void
     onEnded?: () => void
     onError?: () => void
-  },
+  }
 ) {
   if (handlers.onTimeUpdate) {
     audio.removeEventListener('timeupdate', handlers.onTimeUpdate)
@@ -230,7 +226,7 @@ export function attachMediaAudioListeners(
     onPause?: () => void
     onEnded?: () => void
     onError?: () => void
-  },
+  }
 ) {
   if (handlers.onTimeUpdate) {
     audio.addEventListener('timeupdate', handlers.onTimeUpdate)

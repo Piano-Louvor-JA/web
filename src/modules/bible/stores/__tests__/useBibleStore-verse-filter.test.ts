@@ -5,10 +5,9 @@ import { createPinia, setActivePinia } from 'pinia'
 import { useBibleStore } from '../useBibleStore'
 
 vi.mock('../../services/bible-catalog', async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import('../../services/bible-catalog')>()
+  const actual = await importOriginal<typeof import('../../services/bible-catalog')>()
   const genesis = Object.fromEntries(
-    Array.from({ length: 31 }, (_, i) => [String(i + 1), `verso ${i + 1}`]),
+    Array.from({ length: 31 }, (_, i) => [String(i + 1), `verso ${i + 1}`])
   )
   const books = [
     {
@@ -17,18 +16,16 @@ vi.mock('../../services/bible-catalog', async (importOriginal) => {
       abbreviation: 'Gn',
       bookNumber: 1,
       chapters: 50,
-      testament: 'ot',
-    },
+      testament: 'ot'
+    }
   ]
   return {
     ...actual,
     loadBibleBooks: vi.fn().mockResolvedValue(books),
-    loadBibleVersions: vi.fn().mockResolvedValue([
-      { id: 1, name: 'Almeida', abbreviation: 'ARC' },
-    ]),
+    loadBibleVersions: vi.fn().mockResolvedValue([{ id: 1, name: 'Almeida', abbreviation: 'ARC' }]),
     loadChapterVerses: vi.fn().mockResolvedValue(genesis),
     pickDefaultVersionId: actual.pickDefaultVersionId,
-    resolveTestament: actual.resolveTestament,
+    resolveTestament: actual.resolveTestament
   }
 })
 

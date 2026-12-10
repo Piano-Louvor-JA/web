@@ -7,7 +7,7 @@ describe('timer-alert-engine', () => {
     { id: 'open', atMs: 0 },
     { id: '5min', atMs: 5 * 60_000 },
     { id: '1min', atMs: 60_000 },
-    { id: 'end', atMs: 10 * 60_000 },
+    { id: 'end', atMs: 10 * 60_000 }
   ]
 
   it('dispara o marco de abertura (atMs=0) já no primeiro tick', () => {
@@ -58,7 +58,7 @@ describe('timer-alert-engine', () => {
   it('marcos fora de ordem disparam por tempo, não por índice', () => {
     const engine = createAlertEngine([
       { id: 'end', atMs: 60_000 },
-      { id: 'open', atMs: 0 },
+      { id: 'open', atMs: 0 }
     ])
     expect(engine.tick(0).map((m) => m.id)).toEqual(['open'])
     expect(engine.tick(60_000).map((m) => m.id)).toEqual(['end'])

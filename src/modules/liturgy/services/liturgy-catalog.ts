@@ -3,13 +3,10 @@ import { catalogMusicLang } from '@modules/albums/services/album-music-search'
 import {
   listAllCustomMusics,
   toCustomMusicId,
-  CUSTOM_MUSIC_ID_OFFSET,
+  CUSTOM_MUSIC_ID_OFFSET
 } from '@modules/media/services/custom-catalog'
 
-import type {
-  LiturgyBibleBookOption,
-  LiturgyMusicOption,
-} from '../types/liturgy'
+import type { LiturgyBibleBookOption, LiturgyMusicOption } from '../types/liturgy'
 
 type CatalogHymnalRow = {
   id_music?: number | string
@@ -50,7 +47,7 @@ type CatalogBibleBookRow = {
 
 const HYMNAL_SOURCES: Array<{ file: string; albumName: string }> = [
   { file: 'pt_hymnal', albumName: 'Hinário Adventista' },
-  { file: 'pt_hymnal_1996', albumName: 'Hinário Adventista 1996' },
+  { file: 'pt_hymnal_1996', albumName: 'Hinário Adventista 1996' }
 ]
 
 /** Coletâneas excluídas do catálogo (mesmo critério da biblioteca). */
@@ -121,10 +118,7 @@ function hasInstrumentalFlag(row: CatalogHymnalRow): boolean {
   return Boolean(String(row.url_instrumental_music ?? '').trim())
 }
 
-function upsertMusicOption(
-  byId: Map<number, LiturgyMusicOption>,
-  option: LiturgyMusicOption,
-) {
+function upsertMusicOption(byId: Map<number, LiturgyMusicOption>, option: LiturgyMusicOption) {
   const existing = byId.get(option.id)
   if (!existing) {
     byId.set(option.id, option)
@@ -138,14 +132,14 @@ function upsertMusicOption(
     albumNames: joinAlbumNames(existing.albumNames, option.albumNames),
     displayLabel: buildDisplayLabel(existing.name, hymnalTrack),
     durationMs: existing.durationMs ?? option.durationMs,
-    hasInstrumental: existing.hasInstrumental || option.hasInstrumental,
+    hasInstrumental: existing.hasInstrumental || option.hasInstrumental
   })
 }
 
 function mapMusicOption(
   row: CatalogHymnalRow,
   albumName: string,
-  options?: { useTrackInLabel?: boolean },
+  options?: { useTrackInLabel?: boolean }
 ): LiturgyMusicOption | null {
   const id = Number(row.id_music)
   if (!Number.isFinite(id)) return null
@@ -162,7 +156,7 @@ function mapMusicOption(
     albumNames: albumName,
     displayLabel: buildDisplayLabel(name, hymnalTrack),
     durationMs: parseCatalogDurationMs(row.duration),
-    hasInstrumental: hasInstrumentalFlag(row),
+    hasInstrumental: hasInstrumentalFlag(row)
   }
 }
 
@@ -176,15 +170,12 @@ function mapMusicIndexRow(row: CatalogMusicIndexRow): LiturgyMusicOption | null 
   const albumNames =
     joinAlbumNames(
       row.albums_names,
-      ...(Array.isArray(row.albums)
-        ? row.albums.map((album) => album.name)
-        : []),
+      ...(Array.isArray(row.albums) ? row.albums.map((album) => album.name) : [])
     ) || 'Música'
 
   const hymnalTrack = parseTrack(row.track)
   const isHymnalAlbum =
-    albumNames.includes('Hinário Adventista') ||
-    albumNames.includes('Hinário Adventista 1996')
+    albumNames.includes('Hinário Adventista') || albumNames.includes('Hinário Adventista 1996')
 
   return {
     id,
@@ -193,14 +184,12 @@ function mapMusicIndexRow(row: CatalogMusicIndexRow): LiturgyMusicOption | null 
     albumNames,
     displayLabel: buildDisplayLabel(name, isHymnalAlbum ? hymnalTrack : null),
     durationMs: parseCatalogDurationMs(row.duration),
-    hasInstrumental: hasInstrumentalFlag(row),
+    hasInstrumental: hasInstrumentalFlag(row)
   }
 }
 
 async function loadFromMusicIndex(): Promise<LiturgyMusicOption[] | null> {
-  const rows = await readOrFetchCatalog<CatalogMusicIndexRow[]>(
-    `${catalogMusicLang()}_musics`,
-  )
+  const rows = await readOrFetchCatalog<CatalogMusicIndexRow[]>(`${catalogMusicLang()}_musics`)
   if (!rows || !Array.isArray(rows) || rows.length === 0) return null
 
   const byId = new Map<number, LiturgyMusicOption>()
@@ -212,25 +201,21 @@ async function loadFromMusicIndex(): Promise<LiturgyMusicOption[] | null> {
   return byId.size > 0 ? [...byId.values()] : null
 }
 
-async function loadHymnalOptions(
-  byId: Map<number, LiturgyMusicOption>,
-): Promise<void> {
+async function loadHymnalOptions(byId: Map<number, LiturgyMusicOption>): Promise<void> {
   for (const source of HYMNAL_SOURCES) {
     const rows = await readOrFetchCatalog<CatalogHymnalRow[]>(source.file)
     if (!rows || !Array.isArray(rows)) continue
 
     for (const row of rows) {
       const mapped = mapMusicOption(row, source.albumName, {
-        useTrackInLabel: true,
+        useTrackInLabel: true
       })
       if (mapped) upsertMusicOption(byId, mapped)
     }
   }
 }
 
-async function loadCollectionOptions(
-  byId: Map<number, LiturgyMusicOption>,
-): Promise<void> {
+async function loadCollectionOptions(byId: Map<number, LiturgyMusicOption>): Promise<void> {
   const categories = await readOrFetchCatalog<CatalogCategory[]>('pt_categories')
   if (!categories || !Array.isArray(categories)) return
 
@@ -252,19 +237,17 @@ async function loadCollectionOptions(
     const batch = albumEntries.slice(index, index + batchSize)
     await Promise.all(
       batch.map(async ([albumId, albumName]) => {
-        const record = await readOrFetchCatalog<CatalogAlbumRecord>(
-          `album_${albumId}`,
-        )
+        const record = await readOrFetchCatalog<CatalogAlbumRecord>(`album_${albumId}`)
         if (!record?.musics || !Array.isArray(record.musics)) return
 
         const resolvedName = String(record.name ?? albumName).trim() || albumName
         for (const row of record.musics) {
           const mapped = mapMusicOption(row, resolvedName, {
-            useTrackInLabel: false,
+            useTrackInLabel: false
           })
           if (mapped) upsertMusicOption(byId, mapped)
         }
-      }),
+      })
     )
   }
 }
@@ -284,9 +267,7 @@ function sortMusicOptions(options: LiturgyMusicOption[]): LiturgyMusicOption[] {
  * (offset 1M+) — o namespace que `resolveMediaTrack()` já resolve.
  * Oficiais NUNCA são sobrescritas: custom só entra se o id deslocado for livre.
  */
-async function mergeCustomMusicOptions(
-  byId: Map<number, LiturgyMusicOption>,
-): Promise<void> {
+async function mergeCustomMusicOptions(byId: Map<number, LiturgyMusicOption>): Promise<void> {
   try {
     const customs = await listAllCustomMusics()
     for (const custom of customs) {
@@ -302,9 +283,8 @@ async function mergeCustomMusicOptions(
         hymnalTrack: null,
         albumNames: album,
         displayLabel: album ? `${name} — ${album}` : name,
-        durationMs:
-          typeof custom.duration === 'number' ? custom.duration : null,
-        hasInstrumental: false,
+        durationMs: typeof custom.duration === 'number' ? custom.duration : null,
+        hasInstrumental: false
       })
     }
   } catch {
@@ -326,9 +306,9 @@ async function mergeCustomMusicOptions(
         displayLabel: `${local.name} — Importações .slja (local)`,
         durationMs:
           typeof (local as unknown as { durationMs?: unknown }).durationMs === 'number'
-            ? ((local as unknown as { durationMs: number }).durationMs)
+            ? (local as unknown as { durationMs: number }).durationMs
             : null,
-        hasInstrumental: false,
+        hasInstrumental: false
       })
     }
   } catch {
@@ -372,7 +352,7 @@ export async function loadLiturgyBibleBooks(): Promise<LiturgyBibleBookOption[]>
 export function filterLiturgyMusicOptions(
   options: LiturgyMusicOption[],
   query: string,
-  selectedId: number | null,
+  selectedId: number | null
 ): LiturgyMusicOption[] {
   const selected = options.find((entry) => entry.id === selectedId) ?? null
   const trimmed = query.trim().toLowerCase()
@@ -388,11 +368,7 @@ export function filterLiturgyMusicOptions(
     const title = entry.name.toLowerCase()
     const album = entry.albumNames.toLowerCase()
     if (isNum && numQuery != null) {
-      return (
-        title.includes(trimmed) ||
-        album.includes(trimmed) ||
-        entry.hymnalTrack === numQuery
-      )
+      return title.includes(trimmed) || album.includes(trimmed) || entry.hymnalTrack === numQuery
     }
     return title.includes(trimmed) || album.includes(trimmed)
   })

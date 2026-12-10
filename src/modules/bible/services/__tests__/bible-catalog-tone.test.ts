@@ -75,7 +75,7 @@ const EXPECTED_TONE_BY_BOOK_NUMBER: Record<number, BibleBookTone> = {
   63: 'general', // 2 João
   64: 'general', // 3 João
   65: 'general', // Judas
-  66: 'apocalyptic', // Apocalipse
+  66: 'apocalyptic' // Apocalipse
 }
 
 describe('resolveBookTone — taxonomia compartilhada app/web (66 livros)', () => {
@@ -83,14 +83,12 @@ describe('resolveBookTone — taxonomia compartilhada app/web (66 livros)', () =
     const numbers = Object.keys(EXPECTED_TONE_BY_BOOK_NUMBER).map(Number)
     expect(numbers).toHaveLength(66)
     expect(numbers.sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 66 }, (_, index) => index + 1),
+      Array.from({ length: 66 }, (_, index) => index + 1)
     )
   })
 
   it('mesmo livro = mesma categoria em app e web', () => {
-    for (const [bookNumber, expectedTone] of Object.entries(
-      EXPECTED_TONE_BY_BOOK_NUMBER,
-    )) {
+    for (const [bookNumber, expectedTone] of Object.entries(EXPECTED_TONE_BY_BOOK_NUMBER)) {
       expect(resolveBookTone(Number(bookNumber))).toBe(expectedTone)
     }
   })

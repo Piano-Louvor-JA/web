@@ -3,10 +3,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { blockAuthor, listBlockedAuthors, unblockAuthor } from '../blocks'
 
 function respond(status: number, body: unknown = {}) {
-  return vi.fn().mockResolvedValue({ ok: status >= 200 && status < 300, status, json: async () => body })
+  return vi
+    .fn()
+    .mockResolvedValue({ ok: status >= 200 && status < 300, status, json: async () => body })
 }
 
-afterEach(() => { vi.unstubAllGlobals() })
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
 describe('blocks (App Store 1.2)', () => {
   it('blockAuthor: POST /collections/{id}/block-author com Bearer e X-Tenant', async () => {
@@ -19,7 +23,10 @@ describe('blocks (App Store 1.2)', () => {
     expect(init.headers).toMatchObject({ authorization: 'Bearer tok', 'x-tenant': 'piano' })
   })
 
-  it.each([[null, 'sem token'], ['tok', 'erro']])('blockAuthor %s → null (%s)', async (token) => {
+  it.each([
+    [null, 'sem token'],
+    ['tok', 'erro']
+  ])('blockAuthor %s → null (%s)', async (token) => {
     vi.stubGlobal('fetch', respond(400))
     expect(await blockAuthor(10, token)).toBeNull()
   })
@@ -32,9 +39,18 @@ describe('blocks (App Store 1.2)', () => {
   })
 
   it('listBlockedAuthors: GET /blocks, ignora linhas inválidas e nome vazio vira ""', async () => {
-    const f = respond(200, { data: [{ id_user: 12, displayName: 'Autor' }, { id_user: 0 }, { id_user: 3, displayName: '  ' }] })
+    const f = respond(200, {
+      data: [
+        { id_user: 12, displayName: 'Autor' },
+        { id_user: 0 },
+        { id_user: 3, displayName: '  ' }
+      ]
+    })
     vi.stubGlobal('fetch', f)
-    expect(await listBlockedAuthors('tok')).toEqual([{ id: 12, name: 'Autor' }, { id: 3, name: '' }])
+    expect(await listBlockedAuthors('tok')).toEqual([
+      { id: 12, name: 'Autor' },
+      { id: 3, name: '' }
+    ])
     expect(String(f.mock.calls[0][0])).toMatch(/\/v1\/custom\/blocks$/)
   })
 

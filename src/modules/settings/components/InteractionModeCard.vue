@@ -12,7 +12,7 @@ const { interactionKey, setInteractionMode } = useAppearanceSettings()
 const modes: Array<{ id: InteractionKey; labelKey: string }> = [
   { id: 'dynamic', labelKey: 'settings.appearance.interactionDynamic' },
   { id: 'soft', labelKey: 'settings.appearance.interactionSoft' },
-  { id: 'mist', labelKey: 'settings.appearance.interactionMist' },
+  { id: 'mist', labelKey: 'settings.appearance.interactionMist' }
 ]
 
 function selectMode(mode: InteractionKey) {

@@ -4,7 +4,7 @@ import {
   DEFAULT_LITURGY_WEB_RUNTIME,
   clearLiturgyWebRuntime,
   publishLiturgyWebRuntime,
-  type LiturgyWebProjectionRuntime,
+  type LiturgyWebProjectionRuntime
 } from '../services/liturgy-web-runtime'
 
 /**
@@ -68,6 +68,6 @@ export function useLiturgyVideoAutoclose(options: {
       if (options.runtime.value.projectingScreens) {
         clearLiturgyWebRuntime()
       }
-    },
+    }
   )
 }
