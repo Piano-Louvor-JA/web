@@ -1,7 +1,7 @@
 // TDD: EULA por idioma — GARANTE que o texto do EULA segue o locale ativo,
 // com fallback en -> pt-BR, e que todo locale do seletor (exceto en, desabilitado
 // por falta de conteúdo) tem EULA disponível direta ou via fallback.
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
