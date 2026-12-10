@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'Основна навігація',
     "home": "Головна",
     "albums": "Медіа-центр",
     "liturgy": "Літургія",
@@ -56,7 +57,8 @@ export default {
     "decline": "Не приймаю",
     "scrollHint": "Прокрутіть вниз, щоб прочитати весь текст",
     "version": "Версія",
-    "confirmTitle": "Ви впевнені?",
+    fullTextA11y: 'Повний текст ліцензії',
+          "confirmTitle": "Ви впевнені?",
     "confirmMessage": "Якщо ви не приймете умови, ви не зможете користуватися застосунком. Справді відмовитися?",
     "confirmYes": "Так, відмовитися",
     "confirmNo": "Назад",
@@ -114,5 +116,27 @@ export default {
       "retry": "Спробувати ще раз",
       "cancel": "Скасувати"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'Очікування вмісту…',
+    onlineHint: 'Онлайн-відео: відкрийте у вікні оператора (ТВ не відтворює посилання сторінок).',
+    audioLocal: 'Локальне аудіо',
+    videoLocal: 'Локальне відео',
+    openPopupSuffix: 'відкрийте у вікні оператора',
+    notProjectable: 'Вміст не виводиться на цей екран',
+
+    audioUnavailable: 'недоступно для ТВ через браузер (файл лише на комп\'ютері оператора).',
+  },
+  fallbacks: {
+    noTitle: 'Без назви',
+    confirmDeleteCollection: 'Видалити збірку « {name} » і ВСІ її пісні?',
+    confirmDeleteMusic: 'Видалити пісню « {name} »?',
+
+    slidesLjaMissing: '\'slides.lja\' не знайдено у файлі .slja',
+  },
+  operator: {
+    escapeTitle: 'Завершити проєкцію?',
+    escapeMessage: 'Проєкція активна. Завершити зараз?',
+    escapeConfirm: 'Завершити',
+  },
 }

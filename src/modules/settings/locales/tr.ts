@@ -1,7 +1,14 @@
 // TR locale — traduções aplicadas (glossário BARRA).
 export default {
   "settings": {
-    "title": "Ayarlar",
+
+  accentsLabels: {
+  apricot: 'Amber',
+  orange: 'Turuncu',
+  teal: 'Turkuaz',
+  emerald: 'Yeşil',
+  azure: 'Gök mavisi',
+  },    "title": "Ayarlar",
     "remote": {
       "title": "Uzaktan Kumanda",
       "hint": "Telefon uygulamasını bağlayın (uygulamanın Ayarlar'ında Web Link) ve QR'da gösterilen adresi buraya girin.",
@@ -11,7 +18,9 @@ export default {
       "palcoOn": "Sahneyi Aç",
       "palcoOff": "Sahneyi Kapat",
       "connected": "Bağlandı — telefon bu ekranı yönetiyor",
-      "scanQr": "Telefonun QR'ını tara"
+      "scanQr": "Telefonun QR'ını tara",
+      "qrUnsupported": "Bu tarayıcıda QR okuyucu desteklenmiyor. URL'yi aşağıya yapıştırın.",
+      "cameraFailed": "Kamera açılamadı.",
     },
     "sectionTitle": {
       "appearance": "Görünüm Ayarları",
@@ -105,6 +114,9 @@ export default {
     "stage": {
       "title": "Sahneyi Özelleştir",
       "scopeGlobal": "Varsayılan (genel)",
+      "sampleBible": "Çünkü Tanrı dünyayı o kadar sevdi ki",
+      "sampleHymn": "Güneşimiz\nAydınlamaya geldi",
+      "sampleFooter": "Yuhanna 3:16 — KIT",
       "scope": {
         "hymns": "İlahiler",
         "bible": "İncil",
@@ -281,5 +293,5 @@ export default {
       "syncInvalid": "Geçersiz veya uyumsuz sürümlü .louvorja dosyası.",
       "syncCancelled": "İşlem iptal edildi."
     }
-  }
+  },
 }

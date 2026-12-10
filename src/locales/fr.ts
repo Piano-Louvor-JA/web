@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'Navigation principale',
     "home": "Accueil",
     "albums": "Centre multimédia",
     "liturgy": "Liturgie",
@@ -56,7 +57,8 @@ export default {
     "decline": "Je refuse",
     "scrollHint": "Faites défiler pour lire l'intégralité du contrat",
     "version": "Version",
-    "confirmTitle": "Êtes-vous sûr ?",
+    fullTextA11y: 'Texte complet de la licence',
+          "confirmTitle": "Êtes-vous sûr ?",
     "confirmMessage": "Si vous n'acceptez pas les termes, vous ne pourrez pas utiliser l'application. Voulez-vous vraiment refuser ?",
     "confirmYes": "Oui, refuser",
     "confirmNo": "Retour",
@@ -114,5 +116,27 @@ export default {
       "retry": "Réessayer",
       "cancel": "Annuler"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'En attente de contenu…',
+    onlineHint: 'Vidéo en ligne : ouvrez-la dans la fenêtre de l\'opérateur (la TV ne lit pas les liens de page).',
+    audioLocal: 'Audio local',
+    videoLocal: 'Vidéo locale',
+    openPopupSuffix: 'ouvrez-la dans la fenêtre de l\'opérateur',
+    notProjectable: 'Contenu non projetable sur cet écran',
+
+    audioUnavailable: 'indisponible pour la TV via navigateur (fichier uniquement sur l\'ordinateur de l\'opérateur).',
+  },
+  fallbacks: {
+    noTitle: 'Sans titre',
+    confirmDeleteCollection: 'Supprimer la collection « {name} » et TOUTES ses chansons ?',
+    confirmDeleteMusic: 'Supprimer la chanson « {name} » ?',
+
+    slidesLjaMissing: '\'slides.lja\' introuvable dans le fichier .slja',
+  },
+  operator: {
+    escapeTitle: 'Terminer la projection ?',
+    escapeMessage: 'Une projection est active. Terminer maintenant ?',
+    escapeConfirm: 'Terminer',
+  },
 }

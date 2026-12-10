@@ -31,6 +31,23 @@ export default {
     "deletePasswordHint": "Введіть пароль для підтвердження.",
     "deleteGoogleHint": "Ви підтвердите через свій акаунт Google.",
     "deleteConfirm": "Видалити назавжди",
-    "cancel": "Скасувати"
+    "cancel": "Скасувати",
+    messages: {
+    "welcome": "Вітаємо, {name}!",
+    "loginFailed": "Невірний e-mail або пароль",
+    "registerFailed": "Не вдалося створити акаунт (e-mail вже існує?)",
+    "sessionEnded": "Сесію завершено",
+    "googleFailed": "Не вдалося увійти через Google",
+    "tokenGenerated": "Токен створено — підтвердіть новий пароль",
+    "resetTokenHint": "Якщо e-mail існує, підтримка має токен скидання",
+    "passwordChanged": "Пароль змінено! Увійдіть із новим паролем",
+    "tokenInvalid": "Невірний або прострочений токен",
+    "accountDeleted": "Акаунт видалено",
+    "wrongPassword": "Невірний пароль",
+    "passwordRequired": "Введіть пароль для підтвердження",
+    "sessionExpired": "Сесія прострочена — увійдіть знову, щоб видалити акаунт",
+    "deleteFailed": "Не вдалося видалити акаунт",
+    "identityFailed": "Не вдалося підтвердити вашу особу",
+    }
   }
 }

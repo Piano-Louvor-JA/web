@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import i18n from '@/plugins/i18n'
 import { toReceiverMessage } from '../palco-cloud-bridge'
+
+i18n.global.locale.value = 'pt-BR'
 
 // WT-5 paridade visual: toda projection carrega os stage fields do módulo
 // (fontSize/shadow/caixinha/cores/background) — os asserts usam

@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'التنقل الرئيسي',
     "home": "الرئيسية",
     "albums": "مركز الوسائط",
     "liturgy": "الطقوس",
@@ -56,7 +57,8 @@ export default {
     "decline": "لا أوافق",
     "scrollHint": "مرّر للأسفل لقراءة الاتفاقية كاملة",
     "version": "الإصدار",
-    "confirmTitle": "هل أنت متأكد؟",
+    fullTextA11y: 'النص الكامل للترخيص',
+          "confirmTitle": "هل أنت متأكد؟",
     "confirmMessage": "إن لم توافق على الشروط فلن تستطيع استخدام التطبيق. هل تريد الرفض فعلًا؟",
     "confirmYes": "نعم، أرفض",
     "confirmNo": "رجوع",
@@ -114,5 +116,27 @@ export default {
       "retry": "إعادة المحاولة",
       "cancel": "إلغاء"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'في انتظار المحتوى…',
+    onlineHint: 'فيديو عبر الإنترنت: افتحه في نافذة المشغل (التلفاز لا يشغّل روابط الصفحات).',
+    audioLocal: 'صوت محلي',
+    videoLocal: 'فيديو محلي',
+    openPopupSuffix: 'افتحه في نافذة المشغل',
+    notProjectable: 'محتوى غير قابل للعرض على هذه الشاشة',
+
+    audioUnavailable: 'غير متوفر للتلفاز عبر المتصفح (الملف على حاسوب المشغل فقط).',
+  },
+  fallbacks: {
+    noTitle: 'بدون عنوان',
+    confirmDeleteCollection: 'حذف المجموعة "{name}" وجميع أغانيها؟',
+    confirmDeleteMusic: 'حذف الأغنية "{name}"؟',
+
+    slidesLjaMissing: 'لم يتم العثور على \'slides.lja\' في ملف .slja',
+  },
+  operator: {
+    escapeTitle: 'إنهاء العرض؟',
+    escapeMessage: 'يوجد عرض نشط. هل تريد الإنهاء الآن؟',
+    escapeConfirm: 'إنهاء',
+  },
 }

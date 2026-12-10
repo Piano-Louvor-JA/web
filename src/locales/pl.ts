@@ -25,6 +25,7 @@ export default {
     },
   },
   nav: {
+    main: 'Nawigacja główna',
     home: "Strona główna",
     albums: "Centrum multimediów",
     liturgy: "Liturgia",
@@ -56,7 +57,8 @@ export default {
     decline: "Nie akceptuję",
     scrollHint: "Przewiń w dół, aby przeczytać całość warunków",
     version: "Wersja",
-    confirmTitle: "Czy na pewno?",
+    fullTextA11y: 'Pełny tekst licencji',
+          confirmTitle: "Czy na pewno?",
     confirmMessage:
       "Bez akceptacji warunków korzystanie z aplikacji nie będzie możliwe.",
     confirmYes: "Tak, odrzuć",
@@ -119,5 +121,27 @@ export default {
       retry: "Spróbuj ponownie",
       cancel: "Anuluj",
     },
+  },
+  palcoCloud: {
+    idle: 'Oczekiwanie na treść…',
+    onlineHint: 'Film online: otwórz w oknie operatora (telewizor nie odtwarza linków do stron).',
+    audioLocal: 'Lokalne audio',
+    videoLocal: 'Lokalne wideo',
+    openPopupSuffix: 'otwórz w oknie operatora',
+    notProjectable: 'Treść nie do wyświetlenia na tym ekranie',
+
+    audioUnavailable: 'niedostępne dla TV przez przeglądarkę (plik tylko na komputerze operatora).',
+  },
+  fallbacks: {
+    noTitle: 'Bez tytułu',
+    confirmDeleteCollection: 'Usunąć kolekcję "{name}" i WSZYSTKIE jej pieśni?',
+    confirmDeleteMusic: 'Usunąć pieśń "{name}"?',
+
+    slidesLjaMissing: 'Nie znaleziono \'slides.lja\' w pliku .slja',
+  },
+  operator: {
+    escapeTitle: 'Zakończyć projekcję?',
+    escapeMessage: 'Trwa projekcja. Zakończyć teraz?',
+    escapeConfirm: 'Zakończ',
   },
 };

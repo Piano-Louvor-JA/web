@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'मुख्य नेविगेशन',
     "home": "होम",
     "albums": "मीडिया केंद्र",
     "liturgy": "उपासना क्रम",
@@ -56,7 +57,8 @@ export default {
     "decline": "स्वीकार नहीं करता/करती",
     "scrollHint": "पूरा पाठ पढ़ने के लिए नीचे स्क्रॉल करें",
     "version": "संस्करण",
-    "confirmTitle": "क्या आप निश्चित हैं?",
+    fullTextA11y: 'पूर्ण लाइसेंस पाठ',
+          "confirmTitle": "क्या आप निश्चित हैं?",
     "confirmMessage": "यदि आप शर्तें स्वीकार नहीं करते तो ऐप का उपयोग नहीं कर सकते। क्या आप वाकई अस्वीकार करना चाहते हैं?",
     "confirmYes": "हाँ, अस्वीकार करें",
     "confirmNo": "वापस",
@@ -114,5 +116,27 @@ export default {
       "retry": "फिर से प्रयास करें",
       "cancel": "रद्द करें"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'सामग्री की प्रतीक्षा…',
+    onlineHint: 'ऑनलाइन वीडियो: ऑपरेटर पॉपअप में खोलें (टीवी पेज लिंक नहीं चलाता)।',
+    audioLocal: 'स्थानीय ऑडियो',
+    videoLocal: 'स्थानीय वीडियो',
+    openPopupSuffix: 'ऑपरेटर पॉपअप में खोलें',
+    notProjectable: 'यह सामग्री इस स्क्रीन पर प्रदर्शित नहीं हो सकती',
+
+    audioUnavailable: 'ब्राउज़र के माध्यम से टीवी के लिए अनुपलब्ध (फ़ाइल केवल ऑपरेटर कंप्यूटर पर है)।',
+  },
+  fallbacks: {
+    noTitle: 'शीर्षकहीन',
+    confirmDeleteCollection: 'संग्रह "{name}" और उसके सभी गीत हटाएं?',
+    confirmDeleteMusic: 'गीत "{name}" हटाएं?',
+
+    slidesLjaMissing: '.slja फ़ाइल में \'slides.lja\' नहीं मिला',
+  },
+  operator: {
+    escapeTitle: 'प्रोजेक्शन समाप्त करें?',
+    escapeMessage: 'एक प्रोजेक्शन सक्रिय है। अभी समाप्त करें?',
+    escapeConfirm: 'समाप्त करें',
+  },
 }

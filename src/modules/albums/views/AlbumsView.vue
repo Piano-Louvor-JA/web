@@ -446,6 +446,18 @@ async function playPlaylistTrack(
 
 const router = useRouter()
 
+/** Tiles do backdrop do convite: nomes das coletâneas pt-BR (preview real), teto 12. */
+const previewTiles = computed(() => {
+  const tiles: string[] = []
+  for (const category of previewCategories.value) {
+    for (const collection of category.collections) {
+      tiles.push(collection.name)
+      if (tiles.length >= 12) return tiles
+    }
+  }
+  return tiles
+})
+
 const {
   categories,
   musicIndex,
@@ -456,6 +468,9 @@ const {
   isLoadingMusicIndex,
   lastErrorKey,
   lastActionMessageKey,
+  catalogInvite,
+  previewCategories,
+  verEmPortugues,
   lyricOpen,
   lyricDoc,
   isLoadingLyric,
@@ -867,7 +882,7 @@ async function runAction(
                     <span
                       class="albums-view__playlist-track-drag"
                       aria-hidden="true"
-                      title="Arraste para reorganizar"
+                      :title="t('albums.messages.dragReorder')"
                     >
                       <i class="ti ti-grip-vertical" />
                     </span>
@@ -1079,6 +1094,55 @@ async function runAction(
       class="albums-view__state"
     >
       {{ t('albums.loading') }}
+    </div>
+
+    <!-- Convite: catálogo em construção no idioma (404 {lang}_categories) — paridade APK #218 -->
+    <div
+      v-else-if="catalogInvite"
+      class="albums-view__invite"
+    >
+      <!-- Backdrop: preview pt-BR real desfocado (ou mockup) — não interativo -->
+      <div
+        class="albums-view__invite-backdrop"
+        aria-hidden="true"
+      >
+        <template v-if="previewTiles.length > 0">
+          <div
+            v-for="tile in previewTiles"
+            :key="tile"
+            class="albums-view__invite-tile"
+          >
+            {{ tile }}
+          </div>
+        </template>
+        <template v-else>
+          <div
+            v-for="n in 12"
+            :key="n"
+            class="albums-view__invite-tile albums-view__invite-tile--mock"
+          />
+        </template>
+      </div>
+
+      <!-- Card premium central -->
+      <GlassCard class="albums-view__invite-card">
+        <h2 class="albums-view__invite-title">
+          {{ t('albums.messages.conviteTitulo') }}
+        </h2>
+        <p class="albums-view__invite-text">
+          {{ t('albums.messages.conviteCatalogo') }}
+        </p>
+        <p class="albums-view__invite-hint">
+          {{ t('albums.messages.conviteHint') }}
+        </p>
+        <button
+          type="button"
+          class="albums-view__invite-btn"
+          @click="verEmPortugues()"
+        >
+          {{ t('albums.messages.conviteVerPt') }}
+        </button>
+      </GlassCard>
     </div>
 
     <div
@@ -1354,10 +1418,10 @@ async function runAction(
         class="albums-view__playlist-picker"
         role="dialog"
         aria-modal="true"
-        aria-label="Adicionar à playlist"
+        :aria-label="t('albums.messages.addToPlaylist')"
       >
         <header>
-          <h3>Adicionar à playlist</h3>
+          <h3>{{ t('albums.messages.addToPlaylist') }}</h3>
           <button
             type="button"
             :aria-label="t('albums.playlists.close')"
@@ -1763,6 +1827,101 @@ box-shadow: var(--ds-shadow-lg, 0 20px 60px rgba(0, 0, 0, 0.35));
   border: none;
   border-radius: 0;
   background: transparent;
+}
+
+/* Convite: catálogo em construção no idioma (paridade APK #218) */
+.albums-view__invite {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg, 1rem 0 1rem 0);
+  border: 1px solid var(--ds-color-outline-strong);
+}
+
+.albums-view__invite-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 0.75rem;
+  padding: 1.5rem;
+  filter: blur(5px);
+  opacity: 0.8;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.albums-view__invite-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5rem;
+  padding: 0.5rem;
+  border-radius: var(--ds-radius-md, 0.5rem);
+  background: color-mix(in srgb, var(--ds-color-surface-card) 85%, transparent);
+  border: 1px solid var(--ds-color-outline);
+  font-size: 0.7rem;
+  color: var(--ds-color-on-surface-variant);
+  text-align: center;
+  overflow: hidden;
+}
+
+.albums-view__invite-tile--mock {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ds-color-primary) 24%, var(--ds-color-surface-card)),
+    color-mix(in srgb, var(--ds-color-tertiary) 18%, var(--ds-color-surface-card))
+  );
+}
+
+.albums-view__invite-card {
+  position: relative;
+  z-index: 1;
+  max-width: 34rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  background: color-mix(in srgb, var(--ds-color-surface) 86%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--ds-color-outline-strong);
+  border-radius: var(--ds-radius-lg, 1rem 0 1rem 0);
+}
+
+.albums-view__invite-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ds-color-on-surface);
+}
+
+.albums-view__invite-text {
+  margin: 0 0 0.5rem;
+  color: var(--ds-color-on-surface-variant);
+}
+
+.albums-view__invite-hint {
+  margin: 0 0 1.25rem;
+  font-size: 0.85rem;
+  color: var(--ds-color-on-surface-variant);
+  opacity: 0.85;
+}
+
+.albums-view__invite-btn {
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-radius: var(--ds-radius-md, 0.5rem);
+  background: var(--ds-color-primary);
+  color: var(--ds-color-on-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.albums-view__invite-btn:hover {
+  filter: brightness(1.08);
 }
 
 .albums-view__alert {

@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import i18n from '@/plugins/i18n'
 
 /**
  * WT-5c: sessão do Palco via relay cloud (piano-api), SEM desktop.
@@ -293,7 +294,7 @@ export function useStageRelay(): StageRelayState {
 
   async function turnOn(): Promise<boolean> { publish({ type: 'idle', msg: 'Palco ligado' }); return connected.value }
   async function turnOff(): Promise<boolean> { publish({ type: 'idle', msg: '' }); return connected.value }
-  async function idle(): Promise<boolean> { publish({ type: 'idle', msg: 'Aguardando conteúdo…' }); return connected.value }
+  async function idle(): Promise<boolean> { publish({ type: 'idle', msg: i18n.global.t('palcoCloud.idle') }); return connected.value }
 
   // Sem gestão de slots na cloud — cada TV entra/dentro sozinha com o código.
   async function createTv(): Promise<boolean> { return connected.value }

@@ -175,7 +175,7 @@ async function startScanner() {
 	scannerError.value = "";
 	if (!("BarcodeDetector" in window)) {
 		scannerError.value =
-			"Leitor QR não suportado neste navegador. Cole a URL abaixo.";
+			t("settings.remote.qrUnsupported");
 		return;
 	}
 	try {
@@ -187,7 +187,7 @@ async function startScanner() {
 		await new Promise<void>((resolve) =>
 			requestAnimationFrame(() => resolve()),
 		);
-		if (!scannerVideo.value) throw new Error("Câmera indisponível");
+		if (!scannerVideo.value) throw new Error(t("settings.remote.cameraFailed"));
 		scannerVideo.value.srcObject = scannerStream;
 		await scannerVideo.value.play();
 		const Detector = (
@@ -220,7 +220,7 @@ async function startScanner() {
 		scannerError.value =
 			error instanceof Error
 				? error.message
-				: "Não foi possível abrir a câmera.";
+				: t("settings.remote.cameraFailed");
 	}
 }
 

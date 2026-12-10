@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": '주 탐색',
     "home": "홈",
     "albums": "미디어 센터",
     "liturgy": "예배 순서",
@@ -56,7 +57,8 @@ export default {
     "decline": "동의하지 않습니다",
     "scrollHint": "아래로 스크롤하여 전문을 읽어주세요",
     "version": "버전",
-    "confirmTitle": "확실합니까?",
+    fullTextA11y: '전체 라이선스 텍스트',
+          "confirmTitle": "확실합니까?",
     "confirmMessage": "약관에 동의하지 않으면 앱을 사용할 수 없습니다. 정말 거절하시겠습니까?",
     "confirmYes": "예, 거절합니다",
     "confirmNo": "뒤로",
@@ -114,5 +116,27 @@ export default {
       "retry": "다시 시도",
       "cancel": "취소"
     }
-  }
+  },
+  palcoCloud: {
+    idle: '콘텐츠 대기 중…',
+    onlineHint: '온라인 동영상: 운영자 팝업에서 여세요 (TV는 페이지 링크를 재생하지 않습니다).',
+    audioLocal: '로컬 오디오',
+    videoLocal: '로컬 동영상',
+    openPopupSuffix: '운영자 팝업에서 여세요',
+    notProjectable: '이 화면에는 투영할 수 없는 콘텐츠입니다',
+
+    audioUnavailable: '브라우저를 통한 TV에는 사용 불가 (파일은 운영자 컴퓨터에만 있음).',
+  },
+  fallbacks: {
+    noTitle: '제목 없음',
+    confirmDeleteCollection: '컬렉션 "{name}"과 모든 곡을 삭제할까요?',
+    confirmDeleteMusic: '곡 "{name}"을(를) 삭제할까요?',
+
+    slidesLjaMissing: '.slja 파일에서 \'slides.lja\'를 찾을 수 없습니다',
+  },
+  operator: {
+    escapeTitle: '투영을 종료할까요?',
+    escapeMessage: '활성 투영이 있습니다. 지금 종료할까요?',
+    escapeConfirm: '종료',
+  },
 }

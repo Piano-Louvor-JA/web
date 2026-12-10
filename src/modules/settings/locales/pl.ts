@@ -1,6 +1,13 @@
 export default {
   settings: {
-    title: "Ustawienia",
+
+  accentsLabels: {
+  apricot: 'Bursztynowy',
+  orange: 'Pomarańczowy',
+  teal: 'Morski',
+  emerald: 'Zielony',
+  azure: 'Lazur',
+  },    title: "Ustawienia",
     remote: {
       title: "Zdalne sterowanie",
       hint: "Połącz aplikację w telefonie (Łącze internetowe w Ustawieniach aplikacji) i wpisz tutaj adres widoczny w kodzie QR.",
@@ -11,6 +18,8 @@ export default {
       palcoOff: "Wyłącz scenę",
       connected: "Połączono — telefon steruje tym ekranem",
       scanQr: "Zeskanuj kod QR telefonu",
+      "qrUnsupported": "Czytnik QR nie jest obsługiwany w tej przeglądarce. Wklej URL poniżej.",
+      "cameraFailed": "Nie udało się otworzyć kamery.",
     },
     sectionTitle: {
       appearance: "Ustawienia wyglądu",
@@ -108,6 +117,9 @@ export default {
     stage: {
       title: "Dostosuj scenę",
       scopeGlobal: "Domyślne (globalne)",
+      "sampleBible": "Albowiem Bóg tak umiłował świat",
+      "sampleHymn": "Nasze słońce\nPrzyszło świecić",
+      "sampleFooter": "Jana 3:16 — BW",
       scope: {
         hymns: "Hymny",
         bible: "Biblia",

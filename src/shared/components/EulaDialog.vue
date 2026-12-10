@@ -2,15 +2,17 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import eulaText from '../../../docs/LEGAL/eula/pt-BR.txt?raw'
-
 import { GlassCard } from '@design-system/index'
 import { VBtn } from 'vuetify/components'
 
 import { useEula } from '@shared/composables/useEula'
+import { useEulaText } from '@shared/composables/useEulaText'
 
 const { t } = useI18n()
 const { accept, decline, currentVersion } = useEula()
+
+// EULA no idioma ativo — fallback en -> pt-BR (antes: pt-BR hardcoded).
+const { eulaText } = useEulaText()
 
 const hasScrolledToBottom = ref(false)
 const showConfirm = ref(false)
@@ -80,7 +82,7 @@ function onConfirmCancel() {
       <div
         class="eula-dialog__text-area"
         role="region"
-        aria-label="Texto completo da licença"
+        :aria-label="t('eula.fullTextA11y')"
         tabindex="0"
         @scroll="onScroll"
       >

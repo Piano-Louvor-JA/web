@@ -1,3 +1,4 @@
+import i18n from '@/plugins/i18n'
 import * as popupRouting from '@shared/services/popup-routing'
 import { readEffectiveStageSettings } from '@modules/settings/services/stage-settings-runtime'
 import { resolveBackgroundImage } from '@modules/settings/types/stage-settings'
@@ -186,7 +187,7 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
     const active = (payload as Record<string, unknown> | null)?.active === true
     const lyric = field(payload, 'lyric')
     if (!active || lyric === null || !lyric.trim()) {
-      return { v: 2, type: 'idle', msg: 'Aguardando conteúdo…' }
+      return { v: 2, type: 'idle', msg: i18n.global.t('palcoCloud.idle') }
     }
     const st = stageStyle(moduleId)
     // Paridade popup: bg do usuário (backgroundImage) > capa do hino.
@@ -221,14 +222,14 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
   if (moduleId === 'clock') {
     const time = field(payload, 'time')
     if (time === null) return null
-    if (!time.trim()) return { v: 2, type: 'idle', msg: 'Aguardando conteúdo…' }
+    if (!time.trim()) return { v: 2, type: 'idle', msg: i18n.global.t('palcoCloud.idle') }
     return { v: 2, type: 'timer', text: time, ...stageFields(moduleId, stageStyle(moduleId)) }
   }
 
   if (moduleId === 'random') {
     const display = field(payload, 'currentDisplay')
     if (display === null) return null
-    if (!display.trim()) return { v: 2, type: 'idle', msg: 'Aguardando conteúdo…' }
+    if (!display.trim()) return { v: 2, type: 'idle', msg: i18n.global.t('palcoCloud.idle') }
     const st = stageStyle(moduleId)
     return {
       v: 2,
@@ -261,11 +262,11 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
       if (!url) return { v: 2, type: 'idle', msg: '' }
       // YouTube/Vimeo = página, não arquivo — receiver <video> não toca.
       if (kind !== 'video' && kind !== 'audio') {
-        return { v: 2, type: 'idle', msg: 'Vídeo online: abra no popup do operador (TV não reproduz links de página).' }
+        return { v: 2, type: 'idle', msg: i18n.global.t('palcoCloud.onlineHint') }
       }
       if (url.startsWith('blob:')) {
-        const what = kind === 'audio' ? 'Áudio local' : 'Vídeo local'
-        return { v: 2, type: 'idle', msg: `${what}: indisponível para TV via browser (arquivo só no computador do operador).` }
+        const what = kind === 'audio' ? i18n.global.t('palcoCloud.audioLocal') : i18n.global.t('palcoCloud.videoLocal')
+        return { v: 2, type: 'idle', msg: `${what}: ${i18n.global.t('palcoCloud.audioUnavailable')}` }
       }
       return {
         v: 2,
@@ -279,7 +280,7 @@ export async function toReceiverMessage(moduleId: string, payload: unknown): Pro
     return {
       v: 2,
       type: 'idle',
-      msg: title ? `${title} — abra no popup do operador` : 'Conteúdo não projetável nesta tela',
+      msg: title ? `${title} — ${i18n.global.t('palcoCloud.openPopupSuffix')}` : i18n.global.t('palcoCloud.notProjectable'),
     }
   }
 

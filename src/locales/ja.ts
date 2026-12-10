@@ -26,6 +26,7 @@ export default {
     }
   },
   "nav": {
+    "main": 'メインナビゲーション',
     "home": "ホーム",
     "albums": "メディアセンター",
     "liturgy": "礼拝式",
@@ -56,7 +57,8 @@ export default {
     "decline": "同意しない",
     "scrollHint": "下にスクロールして全文を読んでください",
     "version": "バージョン",
-    "confirmTitle": "よろしいですか？",
+    fullTextA11y: 'ライセンス全文',
+          "confirmTitle": "よろしいですか？",
     "confirmMessage": "規約に同意しないとアプリを利用できません。本当に拒否しますか？",
     "confirmYes": "はい、拒否します",
     "confirmNo": "戻る",
@@ -114,5 +116,27 @@ export default {
       "retry": "再試行",
       "cancel": "キャンセル"
     }
-  }
+  },
+  palcoCloud: {
+    idle: 'コンテンツを待機中…',
+    onlineHint: 'オンライン動画: オペレーターのポップアップで開いてください (TV はページリンクを再生しません)。',
+    audioLocal: 'ローカル音声',
+    videoLocal: 'ローカル動画',
+    openPopupSuffix: 'オペレーターのポップアップで開いてください',
+    notProjectable: 'この画面では投影できません',
+
+    audioUnavailable: 'ブラウザ経由のTVでは利用できません (ファイルは運用者 PC のみ)。',
+  },
+  fallbacks: {
+    noTitle: '無題',
+    confirmDeleteCollection: 'コレクション「{name}」とすべての楽曲を削除しますか?',
+    confirmDeleteMusic: '楽曲「{name}」を削除しますか?',
+
+    slidesLjaMissing: '.slja ファイル内に \'slides.lja\' が見つかりません',
+  },
+  operator: {
+    escapeTitle: '投影を終了しますか?',
+    escapeMessage: 'アクティブな投影があります。今すぐ終了しますか?',
+    escapeConfirm: '終了する',
+  },
 }

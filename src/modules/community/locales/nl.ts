@@ -1,6 +1,6 @@
 export default {
   community: {
-    title: "Community",
+    title: "Gemeenschap",
     subtitle: "Openbare collecties van het PIANO-netwerk",
     back: "Terug",
     blockAuthor: "Auteur blokkeren",
