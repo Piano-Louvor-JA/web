@@ -1,14 +1,7 @@
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
-import {
-  DEFAULT_CLOCK_CONFIG,
-  type ClockConfig,
-  type ClockStyle,
-} from '../types/clock'
+import { DEFAULT_CLOCK_CONFIG, type ClockConfig, type ClockStyle } from '../types/clock'
 
 export const CLOCK_CONFIG_CHANNEL = 'louvorja-clock-config'
 
@@ -36,7 +29,7 @@ export function normalizeClockConfig(raw: unknown): ClockConfig {
     showSeconds: asBoolean(source.showSeconds, DEFAULT_CLOCK_CONFIG.showSeconds),
     format24h: asBoolean(source.format24h, DEFAULT_CLOCK_CONFIG.format24h),
     bgColor: asString(source.bgColor, DEFAULT_CLOCK_CONFIG.bgColor),
-    textColor: asString(source.textColor, DEFAULT_CLOCK_CONFIG.textColor),
+    textColor: asString(source.textColor, DEFAULT_CLOCK_CONFIG.textColor)
   }
 }
 

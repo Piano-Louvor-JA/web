@@ -41,6 +41,7 @@
     "vuetify": "^4.3.5"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@playwright/test": "^1.65.1",
     "@storybook/vue3-vite": "11.0.0",
     "@stryker-mutator/core": "^10.1.1",

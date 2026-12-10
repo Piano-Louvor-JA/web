@@ -9,16 +9,30 @@ import MediaProjectionView from '../views/MediaProjectionView.vue'
 const overrides = vi.hoisted(() => ({ value: {} as Record<string, unknown> }))
 vi.mock('@modules/settings/services/stage-settings-runtime', () => ({
   readEffectiveStageSettings: () => ({ ...DEFAULT_STAGE_SETTINGS, ...overrides.value }),
-  subscribeStageSettings: () => () => {},
+  subscribeStageSettings: () => () => {}
 }))
 beforeEach(() => {
   localStorage.clear()
   overrides.value = {}
-  localStorage.setItem(MEDIA_RUNTIME_STORAGE_KEY, JSON.stringify({ ...DEFAULT_MEDIA_PROJECTION, active: true, lyric: 'Minha estrofe', isCover: false }))
+  localStorage.setItem(
+    MEDIA_RUNTIME_STORAGE_KEY,
+    JSON.stringify({
+      ...DEFAULT_MEDIA_PROJECTION,
+      active: true,
+      lyric: 'Minha estrofe',
+      isCover: false
+    })
+  )
 })
 
 it('aplica overrides na estrofe renderizada', async () => {
-  overrides.value = { lyricFontSize: 150, lyricFontWeight: 400, lyricTextColor: '#00C1E6', lyricUpperCase: true, lyricTextShadow: false }
+  overrides.value = {
+    lyricFontSize: 150,
+    lyricFontWeight: 400,
+    lyricTextColor: '#00C1E6',
+    lyricUpperCase: true,
+    lyricTextShadow: false
+  }
   const wrapper = mount(MediaProjectionView)
   await nextTick()
   const lyric = wrapper.get('.media-projection__lyric').element as HTMLElement

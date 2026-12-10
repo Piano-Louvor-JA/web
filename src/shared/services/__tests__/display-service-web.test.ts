@@ -6,7 +6,7 @@ import {
   listScreens,
   requestScreenAccess,
   identifyScreens,
-  subscribeScreensChanged,
+  subscribeScreensChanged
 } from '../display-service-web'
 
 function stubGetScreenDetails(screens: unknown[] | null) {
@@ -46,8 +46,22 @@ describe('display-service-web (WT-5H)', () => {
 
   it('com permissão: mapeia múltiplos monitores com id por posição', async () => {
     stubGetScreenDetails([
-      { availLeft: 0, availTop: 0, availWidth: 1920, availHeight: 1040, isPrimary: true, isInternal: true },
-      { availLeft: 1920, availTop: 0, availWidth: 1366, availHeight: 728, isPrimary: false, isInternal: false },
+      {
+        availLeft: 0,
+        availTop: 0,
+        availWidth: 1920,
+        availHeight: 1040,
+        isPrimary: true,
+        isInternal: true
+      },
+      {
+        availLeft: 1920,
+        availTop: 0,
+        availWidth: 1366,
+        availHeight: 728,
+        isPrimary: false,
+        isInternal: false
+      }
     ])
     const result = await listScreens()
     expect(result.limited).toBe(false)
@@ -73,14 +87,39 @@ describe('display-service-web (WT-5H)', () => {
     vi.stubGlobal(
       'open',
       vi.fn((url: string, name: string, features: string) => {
-        const win = { name, features, closed: false, close: () => { win.closed = true } }
+        const win = {
+          name,
+          features,
+          closed: false,
+          close: () => {
+            win.closed = true
+          }
+        }
         opened.push(win)
         return win
-      }),
+      })
     )
     const wins = identifyScreens([
-      { id: '0:0', label: 'A', left: 0, top: 0, width: 1920, height: 1040, isPrimary: true, isInternal: false },
-      { id: '1920:0', label: 'B', left: 1920, top: 0, width: 1366, height: 728, isPrimary: false, isInternal: false },
+      {
+        id: '0:0',
+        label: 'A',
+        left: 0,
+        top: 0,
+        width: 1920,
+        height: 1040,
+        isPrimary: true,
+        isInternal: false
+      },
+      {
+        id: '1920:0',
+        label: 'B',
+        left: 1920,
+        top: 0,
+        width: 1366,
+        height: 728,
+        isPrimary: false,
+        isInternal: false
+      }
     ])
     expect(wins).toHaveLength(2)
     expect(opened[0]?.name).toBe('identify-0:0')

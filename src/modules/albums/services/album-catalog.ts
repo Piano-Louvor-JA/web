@@ -39,13 +39,10 @@ function resolveRemoteCoverUrl(urlPath: string): string {
 /** Covers oficiais dos hinários servidos pela API (/covers/hinario_*.jpeg). */
 const HYMNAL_COVER_PATHS: Record<string, string> = {
   hymnal: 'covers/hinario_novo.jpeg',
-  hymnal_1996: 'covers/hinario_1996.jpeg',
+  hymnal_1996: 'covers/hinario_1996.jpeg'
 }
 
-async function readOrFetchCatalog<T>(
-  filename: string,
-  strict404 = false,
-): Promise<T | null> {
+async function readOrFetchCatalog<T>(filename: string, strict404 = false): Promise<T | null> {
   return readOrFetchCatalogJson<T>(filename, strict404)
 }
 
@@ -67,7 +64,7 @@ async function buildHymnalCollections(langOverride?: string): Promise<AlbumColle
       subtitle: '',
       coverUrl: resolveRemoteCoverUrl(HYMNAL_COVER_PATHS.hymnal),
       trackCount: hymnal.length,
-      catalogKey: `${lang}_hymnal`,
+      catalogKey: `${lang}_hymnal`
     })
   }
 
@@ -80,7 +77,7 @@ async function buildHymnalCollections(langOverride?: string): Promise<AlbumColle
       subtitle: '',
       coverUrl: resolveRemoteCoverUrl(HYMNAL_COVER_PATHS.hymnal_1996),
       trackCount: hymnal1996.length,
-      catalogKey: `${lang}_hymnal_1996`,
+      catalogKey: `${lang}_hymnal_1996`
     })
   }
 
@@ -98,15 +95,12 @@ export async function loadAlbumCategories(opts?: {
     result.push({
       id: 'hymnals',
       name: 'Hinários',
-      collections: hymnals,
+      collections: hymnals
     })
   }
 
   const lang = opts?.previewLang ?? catalogMusicLang()
-  const categories = await readOrFetchCatalog<CatalogCategory[]>(
-    `${lang}_categories`,
-    true,
-  )
+  const categories = await readOrFetchCatalog<CatalogCategory[]>(`${lang}_categories`, true)
   if (!Array.isArray(categories)) return result
 
   for (const category of categories) {
@@ -128,7 +122,7 @@ export async function loadAlbumCategories(opts?: {
         subtitle: String(album.subtitle ?? '').trim(),
         coverUrl: await resolveCoverUrl(album.url_image),
         trackCount: null,
-        catalogKey: `album_${albumId}`,
+        catalogKey: `album_${albumId}`
       })
     }
 
@@ -136,7 +130,7 @@ export async function loadAlbumCategories(opts?: {
       result.push({
         id: category.id_category ?? category.name ?? collections[0]!.id,
         name: String(category.name ?? '').trim() || 'Coletâneas',
-        collections,
+        collections
       })
     }
   }
@@ -146,7 +140,7 @@ export async function loadAlbumCategories(opts?: {
 
 export function findCollectionById(
   categories: AlbumCategory[],
-  collectionId: string,
+  collectionId: string
 ): AlbumCollection | null {
   for (const category of categories) {
     for (const collection of category.collections) {

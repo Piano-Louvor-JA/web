@@ -1,13 +1,7 @@
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
-import {
-  DEFAULT_HOME_LOCATION,
-  type HomeLocationProfile,
-} from '../types/home'
+import { DEFAULT_HOME_LOCATION, type HomeLocationProfile } from '../types/home'
 
 function asTrimmedString(value: unknown): string {
   return typeof value === 'string' ? value.trim() : ''
@@ -22,21 +16,18 @@ export function normalizeHomeLocation(raw: unknown): HomeLocationProfile {
 
   return {
     district: asTrimmedString(source.district),
-    church: asTrimmedString(source.church),
+    church: asTrimmedString(source.church)
   }
 }
 
 export function loadHomeLocation(): HomeLocationProfile {
-  const stored = getUserPreference<unknown>(
-    USER_PREFERENCE_KEYS.homeLocation,
-    null,
-  )
+  const stored = getUserPreference<unknown>(USER_PREFERENCE_KEYS.homeLocation, null)
   return normalizeHomeLocation(stored)
 }
 
 export function loadLastKnownHomeLocation(): HomeLocationProfile {
   return normalizeHomeLocation(
-    getUserPreference<unknown>(USER_PREFERENCE_KEYS.homeLocationLastKnown, null),
+    getUserPreference<unknown>(USER_PREFERENCE_KEYS.homeLocationLastKnown, null)
   )
 }
 
@@ -54,7 +45,7 @@ export function saveHomeLocation(profile: HomeLocationProfile): void {
   setUserPreference(USER_PREFERENCE_KEYS.homeLocation, next)
   const lastKnown: HomeLocationProfile = {
     district: pickLastKnown(next.district, previous.district, known.district),
-    church: pickLastKnown(next.church, previous.church, known.church),
+    church: pickLastKnown(next.church, previous.church, known.church)
   }
   if (lastKnown.district !== known.district || lastKnown.church !== known.church) {
     setUserPreference(USER_PREFERENCE_KEYS.homeLocationLastKnown, lastKnown)
@@ -70,6 +61,6 @@ export function resolveReportedHomeLocation(): HomeLocationProfile {
   const known = loadLastKnownHomeLocation()
   return {
     district: current.district || known.district,
-    church: current.church || known.church,
+    church: current.church || known.church
   }
 }

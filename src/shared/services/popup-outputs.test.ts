@@ -1,10 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import {
-  displayLabel,
-  getOutputLabel,
-  setOutputLabel,
-} from './popup-outputs'
+import { displayLabel, getOutputLabel, setOutputLabel } from './popup-outputs'
 
 describe('popup-outputs (output registry)', () => {
   beforeEach(() => {

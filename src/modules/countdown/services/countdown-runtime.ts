@@ -2,7 +2,7 @@ import {
   DEFAULT_COUNTDOWN_DURATION_MS,
   DEFAULT_COUNTDOWN_RUNTIME,
   type CountdownRuntimeState,
-  type CountdownStatus,
+  type CountdownStatus
 } from '../types/countdown'
 
 export const COUNTDOWN_RUNTIME_CHANNEL = 'louvorja-countdown-runtime'
@@ -31,7 +31,7 @@ export function normalizeCountdownRuntime(raw: unknown): CountdownRuntimeState {
     return {
       ...DEFAULT_COUNTDOWN_RUNTIME,
       savedTimesMs: [],
-      durationMs: DEFAULT_COUNTDOWN_DURATION_MS,
+      durationMs: DEFAULT_COUNTDOWN_DURATION_MS
     }
   }
 
@@ -43,7 +43,7 @@ export function normalizeCountdownRuntime(raw: unknown): CountdownRuntimeState {
     accumulatedMs: asNumber(source.accumulatedMs, 0),
     durationMs: Math.max(0, asNumber(source.durationMs, DEFAULT_COUNTDOWN_DURATION_MS)),
     savedTimesMs: asNumberArray(source.savedTimesMs),
-    finished: source.finished === true,
+    finished: source.finished === true
   }
 }
 
@@ -54,7 +54,7 @@ export function readCountdownRuntimeFromStorage(): CountdownRuntimeState {
       return {
         ...DEFAULT_COUNTDOWN_RUNTIME,
         savedTimesMs: [],
-        durationMs: DEFAULT_COUNTDOWN_DURATION_MS,
+        durationMs: DEFAULT_COUNTDOWN_DURATION_MS
       }
     }
     return normalizeCountdownRuntime(JSON.parse(raw) as unknown)
@@ -62,7 +62,7 @@ export function readCountdownRuntimeFromStorage(): CountdownRuntimeState {
     return {
       ...DEFAULT_COUNTDOWN_RUNTIME,
       savedTimesMs: [],
-      durationMs: DEFAULT_COUNTDOWN_DURATION_MS,
+      durationMs: DEFAULT_COUNTDOWN_DURATION_MS
     }
   }
 }

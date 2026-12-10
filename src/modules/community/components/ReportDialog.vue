@@ -1,39 +1,39 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
+import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{
-  open: boolean;
-  collectionName?: string;
-}>();
+  open: boolean
+  collectionName?: string
+}>()
 
 const emit = defineEmits<{
-  close: [];
-  submit: [reason: string];
-}>();
+  close: []
+  submit: [reason: string]
+}>()
 
-const { t } = useI18n();
+const { t } = useI18n()
 
-const reason = ref("");
-const inputEl = ref<HTMLTextAreaElement | null>(null);
+const reason = ref('')
+const inputEl = ref<HTMLTextAreaElement | null>(null)
 
-const MIN_CHARS = 3;
+const MIN_CHARS = 3
 
-const isValid = computed(() => reason.value.trim().length >= MIN_CHARS);
+const isValid = computed(() => reason.value.trim().length >= MIN_CHARS)
 
 watch(
   () => props.open,
   (open) => {
     if (open) {
-      reason.value = "";
-      requestAnimationFrame(() => inputEl.value?.focus());
+      reason.value = ''
+      requestAnimationFrame(() => inputEl.value?.focus())
     }
-  },
-);
+  }
+)
 
 function submit() {
-  if (!isValid.value) return;
-  emit("submit", reason.value.trim());
+  if (!isValid.value) return
+  emit('submit', reason.value.trim())
 }
 </script>
 

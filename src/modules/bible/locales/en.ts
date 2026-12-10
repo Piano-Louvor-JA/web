@@ -37,7 +37,7 @@ export default {
     dismiss: 'Dismiss',
     errors: {
       loadCatalogFailed: 'Could not load Bible books and versions.',
-      loadChapterFailed: 'Could not load the selected chapter.',
-    },
-  },
+      loadChapterFailed: 'Could not load the selected chapter.'
+    }
+  }
 }

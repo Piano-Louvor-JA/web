@@ -12,7 +12,7 @@ export function setBrowserItem(key: string, data: unknown, kind: StorageKind = '
 export function getBrowserItem<T = unknown>(
   key: string,
   fallback: T | null = null,
-  kind: StorageKind = 'local',
+  kind: StorageKind = 'local'
 ): T | null {
   const raw = resolveStorage(kind).getItem(key)
   if (raw == null) return fallback

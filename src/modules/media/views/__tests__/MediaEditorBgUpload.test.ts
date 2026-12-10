@@ -19,40 +19,44 @@ const mocks = vi.hoisted(() => ({
   uploadCustomFile: vi.fn(
     async (_bytes: Uint8Array, _name: string): Promise<{ idFile: number; url: string } | null> => ({
       idFile: 88,
-      url: '/custom/bg.png',
-    }),
-  ),
+      url: '/custom/bg.png'
+    })
+  )
 }))
 
 vi.mock('vue-router', () => ({
   useRoute: () => ({ name: 'media-editor', path: '/media/editor', query: {} }),
-  useRouter: () => ({ push: vi.fn(), back: vi.fn(), replace: vi.fn() }),
+  useRouter: () => ({ push: vi.fn(), back: vi.fn(), replace: vi.fn() })
 }))
 
 vi.mock('../../components/MediaSlideStage.vue', () => ({
-  default: { name: 'MediaSlideStage', props: ['lyric', 'title', 'imageUrl', 'isCover'], template: '<div class="stage-stub" />' },
+  default: {
+    name: 'MediaSlideStage',
+    props: ['lyric', 'title', 'imageUrl', 'isCover'],
+    template: '<div class="stage-stub" />'
+  }
 }))
 vi.mock('@modules/albums/services/album-music-search', () => ({
   filterAlbumMusicIndex: vi.fn(() => []),
-  loadAlbumMusicIndex: vi.fn(async () => []),
+  loadAlbumMusicIndex: vi.fn(async () => [])
 }))
 vi.mock('../../../shared/services/slja', () => ({
   buildSlja: vi.fn(async () => new ArrayBuffer(8)),
-  parseSlja: vi.fn(),
+  parseSlja: vi.fn()
 }))
 vi.mock('@modules/liturgy/services/import-slja', () => ({
-  importSljaAsCustomMedia: vi.fn(),
+  importSljaAsCustomMedia: vi.fn()
 }))
 vi.mock('../../../shared/services/content-hash', () => ({
   sha256Hex: vi.fn(async () => 'deadbeef'),
-  sha256ToUuid: vi.fn(() => 'uuid'),
+  sha256ToUuid: vi.fn(() => 'uuid')
 }))
 vi.mock('@shared/composables/useAppConfirm', () => ({
-  appConfirm: vi.fn(async () => true),
+  appConfirm: vi.fn(async () => true)
 }))
 vi.mock('../../services/local-custom-store', () => ({
   isLocalId: mocks.isLocalId,
-  updateLocalLyric: mocks.updateLocalLyric,
+  updateLocalLyric: mocks.updateLocalLyric
 }))
 vi.mock('../../services/custom-catalog', () => ({
   addOfficialMusicToCollection: vi.fn(async () => null),
@@ -72,7 +76,7 @@ vi.mock('../../services/custom-catalog', () => ({
   updateCustomMusic: vi.fn(async () => null),
   uploadCustomFile: mocks.uploadCustomFile,
   loadCustomMusicTrack: vi.fn(async () => null),
-  resolveMediaTrack: vi.fn(async () => null),
+  resolveMediaTrack: vi.fn(async () => null)
 }))
 
 import MediaEditorView from '../MediaEditorView.vue'
@@ -91,15 +95,15 @@ const i18n = createI18n({
           bgUploadFailed: 'Falha ao salvar o background',
           bgMultiExcess: '{n} imagem(ns) ignorada(s) — mais imagens que frases',
           bgLocal: 'Imagem local',
-          bgRemove: 'Remover imagem de fundo',
+          bgRemove: 'Remover imagem de fundo'
         },
         slja: {
           uploadDeclined: 'não subiu {name}',
-          importedExisting: 'importado {name}',
-        },
-      },
-    },
-  },
+          importedExisting: 'importado {name}'
+        }
+      }
+    }
+  }
 })
 
 type Stanza = { id: number | null; lyric: string; time: string; imageUrl: string }
@@ -112,10 +116,10 @@ async function mountEditor() {
         'v-snackbar': {
           name: 'VSnackbar',
           props: ['modelValue'],
-          template: '<div class="snackbar-stub"><slot /></div>',
-        },
-      },
-    },
+          template: '<div class="snackbar-stub"><slot /></div>'
+        }
+      }
+    }
   })
   await flushPromises()
   return w
@@ -158,8 +162,15 @@ describe('RF-1 — upload local de background por estrofe', () => {
     s.lyrics.value = [{ id: 5, lyric: 'V1', time: '00:01', imageUrl: '' }]
     await s.onStanzaBgFile(fakeEvent([png('fundo.png')]))
     await flushPromises()
-    expect(mocks.uploadCustomFile).toHaveBeenCalledWith(expect.any(Uint8Array), 'fundo.png', 'imagens')
-    expect(mocks.updateCustomLyric).toHaveBeenCalledWith(5, expect.objectContaining({ id_file_image: 88 }))
+    expect(mocks.uploadCustomFile).toHaveBeenCalledWith(
+      expect.any(Uint8Array),
+      'fundo.png',
+      'imagens'
+    )
+    expect(mocks.updateCustomLyric).toHaveBeenCalledWith(
+      5,
+      expect.objectContaining({ id_file_image: 88 })
+    )
     expect(s.lyrics.value[0].imageUrl).toBe('/custom/bg.png')
     w.unmount()
   })
@@ -171,7 +182,9 @@ describe('RF-1 — upload local de background por estrofe', () => {
     await s.onStanzaBgFile(fakeEvent([png('fundo.png')]))
     await flushPromises()
     expect(mocks.uploadCustomFile).not.toHaveBeenCalled()
-    expect(mocks.updateLocalLyric).toHaveBeenCalledWith(-3, { image_url: expect.stringMatching(/^data:/) })
+    expect(mocks.updateLocalLyric).toHaveBeenCalledWith(-3, {
+      image_url: expect.stringMatching(/^data:/)
+    })
     expect(s.lyrics.value[0].imageUrl).toMatch(/^data:/)
     w.unmount()
   })
@@ -218,29 +231,33 @@ describe('RF-2 — todas as estrofes / múltiplos backgrounds', () => {
     const s = raw(w)
     s.lyrics.value = [
       { id: 5, lyric: 'V1', time: '00:01', imageUrl: '' },
-      { id: 6, lyric: 'V2', time: '00:05', imageUrl: 'https://velha/x.png' },
+      { id: 6, lyric: 'V2', time: '00:05', imageUrl: 'https://velha/x.png' }
     ]
     await s.onStanzaBgAllFile(fakeEvent([png('todas.png')]))
     await flushPromises()
     expect(mocks.uploadCustomFile).toHaveBeenCalledTimes(1)
-    expect(mocks.updateCustomLyric).toHaveBeenCalledWith(5, expect.objectContaining({ id_file_image: 88 }))
-    expect(mocks.updateCustomLyric).toHaveBeenCalledWith(6, expect.objectContaining({ id_file_image: 88 }))
+    expect(mocks.updateCustomLyric).toHaveBeenCalledWith(
+      5,
+      expect.objectContaining({ id_file_image: 88 })
+    )
+    expect(mocks.updateCustomLyric).toHaveBeenCalledWith(
+      6,
+      expect.objectContaining({ id_file_image: 88 })
+    )
     expect(s.lyrics.value.every((st) => st.imageUrl === '/custom/bg.png')).toBe(true)
     w.unmount()
   })
 
   it('múltiplos: N imagens → atribuição sequencial, excedente ignora com aviso', async () => {
-    mocks.uploadCustomFile.mockImplementation(
-      async (_b: Uint8Array, name: string) => ({
-        idFile: name === 'a.png' ? 11 : 22,
-        url: `/custom/${name}`,
-      }),
-    )
+    mocks.uploadCustomFile.mockImplementation(async (_b: Uint8Array, name: string) => ({
+      idFile: name === 'a.png' ? 11 : 22,
+      url: `/custom/${name}`
+    }))
     const w = await mountEditor()
     const s = raw(w)
     s.lyrics.value = [
       { id: 5, lyric: 'V1', time: '00:01', imageUrl: '' },
-      { id: 6, lyric: 'V2', time: '00:05', imageUrl: '' },
+      { id: 6, lyric: 'V2', time: '00:05', imageUrl: '' }
     ]
     await s.onStanzaBgMultiFile(fakeEvent([png('a.png'), png('b.png'), png('c.png')]))
     await flushPromises()
@@ -257,7 +274,7 @@ describe('RF-2 — todas as estrofes / múltiplos backgrounds', () => {
     const s = raw(w)
     s.lyrics.value = [
       { id: 5, lyric: 'V1', time: '00:01', imageUrl: '' },
-      { id: 6, lyric: 'V2', time: '00:05', imageUrl: 'https://mantida/x.png' },
+      { id: 6, lyric: 'V2', time: '00:05', imageUrl: 'https://mantida/x.png' }
     ]
     await s.onStanzaBgMultiFile(fakeEvent([png('a.png')]))
     await flushPromises()
@@ -286,7 +303,7 @@ describe('RF-3 — cards compactos estáveis na rolagem', () => {
       id: i + 1,
       lyric: `Verso ${i + 1}`,
       time: '00:01',
-      imageUrl: '',
+      imageUrl: ''
     }))
     await flushPromises()
     const textareas = w.findAll('textarea.editor__textarea')
@@ -306,7 +323,9 @@ describe('UX: link data:/blob: NÃO aparece pro usuário (badge + remover)', () 
     const w = await mountEditor()
     const s = raw(w)
     s.selectedMusicId.value = -7
-    s.lyrics.value = [{ id: -3, lyric: 'V1', time: '00:01', imageUrl: 'data:image/webp;base64,QUJD' }]
+    s.lyrics.value = [
+      { id: -3, lyric: 'V1', time: '00:01', imageUrl: 'data:image/webp;base64,QUJD' }
+    ]
     await flushPromises()
     expect(w.find('input[type="url"]').exists()).toBe(false)
     const badge = w.find('[data-testid="stanza-bg-local-badge"]')
@@ -319,7 +338,9 @@ describe('UX: link data:/blob: NÃO aparece pro usuário (badge + remover)', () 
     const w = await mountEditor()
     const s = raw(w)
     s.selectedMusicId.value = -7
-    s.lyrics.value = [{ id: -3, lyric: 'V1', time: '00:01', imageUrl: 'data:image/webp;base64,QUJD' }]
+    s.lyrics.value = [
+      { id: -3, lyric: 'V1', time: '00:01', imageUrl: 'data:image/webp;base64,QUJD' }
+    ]
     await flushPromises()
     await s.onStanzaBgRemove(0)
     await flushPromises()

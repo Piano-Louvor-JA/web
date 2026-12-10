@@ -12,7 +12,7 @@ import type { RouteLocationNormalized } from 'vue-router'
  * nunca /media.
  */
 export function createMediaSessionGuard(
-  hasSession: () => boolean,
+  hasSession: () => boolean
 ): (to: RouteLocationNormalized) => boolean | { name: string; replace: boolean } {
   return (to) => {
     if (to.name !== 'media') return true

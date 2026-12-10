@@ -18,21 +18,24 @@ export default {
     endTime: 'End time',
     startTime: 'Start time',
 
-      "sabbathStart": 'Start',
-      "sabbathEnd": 'End',    configSubtitle: 'Time format, sound alerts and operating mode',
+    sabbathStart: 'Start',
+    sabbathEnd: 'End',
+    configSubtitle: 'Time format, sound alerts and operating mode',
     timeFormat: 'Time Format',
     timeFormatHint: 'Choose how the remaining time will be displayed',
     allowNegative: 'Continue after zero',
     allowNegativeHint: 'The timer goes negative blinking in red (Sabbath School style)',
     alertTones: 'Sound alerts',
-    alertTonesHint: 'Choose the sound played at each timer marker (LouvorJA / Sabbath School default)',
+    alertTonesHint:
+      'Choose the sound played at each timer marker (LouvorJA / Sabbath School default)',
     toneMarkerStart: 'Opening (start)',
     toneMarker5min: '5 minutes remaining',
     customToneTooLarge: 'Audio file too large (~2MB limit). Choose a smaller file.',
     toneMarker1min: '1 minute remaining',
     personalize: 'Customize',
     toneDuration: 'Plays for {dur}',
-    toneMinDurationWarning: 'Duration shorter than the total audio length ({min}). Alerts may overlap.',
+    toneMinDurationWarning:
+      'Duration shorter than the total audio length ({min}). Alerts may overlap.',
     bgColor: 'Background Color',
     bgColorHint: 'Base background color of the display screen',
     textColor: 'Text Color',
@@ -61,6 +64,6 @@ export default {
     hours: 'Hours',
     minutes: 'Minutes',
     seconds: 'Seconds',
-    finished: 'Time expired',
-  },
+    finished: 'Time expired'
+  }
 }

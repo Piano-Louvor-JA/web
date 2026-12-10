@@ -18,14 +18,10 @@ import {
   uploadCustomFile,
   updateCustomMusic,
   toCustomMusicId,
-  loadCustomMusicTrack,
+  loadCustomMusicTrack
 } from '@modules/media/services/custom-catalog'
 import { getAuthSession } from '@modules/auth/services/auth-client'
-import {
-  putLocalAsset,
-  putLocalMusic,
-  type LocalSljaMusic,
-} from './local-slja-store'
+import { putLocalAsset, putLocalMusic, type LocalSljaMusic } from './local-slja-store'
 
 export interface ImportedSljaMusic {
   /** ID usado no catálogo/player: custom (1M+) ou local (900M+). */
@@ -59,16 +55,13 @@ async function ensureImportCollectionId(): Promise<number | null> {
 
 export async function importSljaAsCustomMusic(
   file: File,
-  options: { localOnly?: boolean } = {},
+  options: { localOnly?: boolean } = {}
 ): Promise<ImportedSljaMusic> {
   const buffer = await file.arrayBuffer()
   const archive = await parseSlja(buffer)
 
-  const genericTitle =
-    /^v[\d.]+$/.test(archive.title?.trim() ?? '') || !archive.title?.trim()
-  const name = genericTitle
-    ? file.name.replace(/\.slja$/i, '')
-    : archive.title.trim()
+  const genericTitle = /^v[\d.]+$/.test(archive.title?.trim() ?? '') || !archive.title?.trim()
+  const name = genericTitle ? file.name.replace(/\.slja$/i, '') : archive.title.trim()
 
   const slides = [...archive.slides]
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
@@ -78,7 +71,12 @@ export async function importSljaAsCustomMusic(
   // A API exige identidade pra escrita e quota (api#82), então sem login
   // nada sobe; o import continua funcionando e nada se perde com reload.
   if (options.localOnly || !getAuthSession()) {
-    return importSljaLocal({ name, archive, slides, clientUuid: sha256ToUuid(await sha256Hex(new Uint8Array(buffer))) })
+    return importSljaLocal({
+      name,
+      archive,
+      slides,
+      clientUuid: sha256ToUuid(await sha256Hex(new Uint8Array(buffer)))
+    })
   }
 
   const collectionId = await ensureImportCollectionId()
@@ -93,14 +91,18 @@ export async function importSljaAsCustomMusic(
   const clientUuid = sha256ToUuid(sljaHash)
   const createdMusic = await createCustomMusic(collectionId, {
     name,
-    client_uuid: clientUuid,
+    client_uuid: clientUuid
   })
   if (!createdMusic) {
     throw new Error('SLJA_IMPORT_MUSIC_FAILED')
   }
   if (createdMusic.existed) {
     const existing = await loadCustomMusicTrack(createdMusic.id)
-    if (!existing || existing.lyrics.length !== slides.length || (archive.audio && !existing.audioUrl)) {
+    if (
+      !existing ||
+      existing.lyrics.length !== slides.length ||
+      (archive.audio && !existing.audioUrl)
+    ) {
       throw new Error('SLJA_EXISTING_UPLOAD_INCOMPLETE')
     }
     return {
@@ -109,21 +111,19 @@ export async function importSljaAsCustomMusic(
       collectionId,
       slides: existing.lyrics.length,
       hasAudio: Boolean(existing.audioUrl),
-      uploadedImages: existing.lyrics.filter(slide => slide.imageUrl).length,
+      uploadedImages: existing.lyrics.filter((slide) => slide.imageUrl).length,
       durationMs: slides.reduce((max, slide) => Math.max(max, slide.timeMs), 0) + 30_000,
-      local: false,
+      local: false
     }
   }
 
   let hasAudio = false
   if (archive.audio) {
-    const uploadedAudio = await uploadCustomFile(
-      archive.audio.bytes,
-      archive.audio.name,
-      'audio',
-    )
+    const uploadedAudio = await uploadCustomFile(archive.audio.bytes, archive.audio.name, 'audio')
     if (uploadedAudio) {
-      hasAudio = Boolean(await updateCustomMusic(createdMusic.id, { id_file_audio: uploadedAudio.idFile }))
+      hasAudio = Boolean(
+        await updateCustomMusic(createdMusic.id, { id_file_audio: uploadedAudio.idFile })
+      )
     }
   }
 
@@ -150,14 +150,14 @@ export async function importSljaAsCustomMusic(
       const match = uploadedAssets.find(
         (a) =>
           slide.image!.name.toLowerCase().includes(a.path.toLowerCase()) ||
-          a.path.toLowerCase().includes(slide.image!.name.toLowerCase()),
+          a.path.toLowerCase().includes(slide.image!.name.toLowerCase())
       )
       if (match) imageUrl = match.url
     }
     const createdLyric = await createCustomLyric(createdMusic.id, {
       lyric: text,
       time: formatMsAsTime(slide.timeMs),
-      id_file_image: imageIdByUrl.get(imageUrl),
+      id_file_image: imageIdByUrl.get(imageUrl)
     })
     if (!createdLyric) throw new Error('SLJA_IMPORT_LYRIC_FAILED')
     slideCount += 1
@@ -176,11 +176,9 @@ export async function importSljaAsCustomMusic(
     hasAudio,
     uploadedImages,
     durationMs: apiDurationMs,
-    local: false,
+    local: false
   }
 }
-
-
 
 /**
  * Import 100% local (sem login): áudio/imagem como Blob no IndexedDB,
@@ -190,7 +188,7 @@ async function importSljaLocal({
   name,
   archive,
   slides,
-  clientUuid,
+  clientUuid
 }: {
   name: string
   archive: SljaArchive
@@ -200,13 +198,16 @@ async function importSljaLocal({
   let audioAssetId: number | null = null
   if (archive.audio) {
     audioAssetId = await putLocalAsset(
-      new Blob([archive.audio.bytes as BlobPart], { type: 'audio/mpeg' }),
+      new Blob([archive.audio.bytes as BlobPart], { type: 'audio/mpeg' })
     )
   }
 
   const localAssets = new Map<string, number>()
   for (const asset of archive.assets ?? []) {
-    localAssets.set(asset.path, await putLocalAsset(new Blob([asset.bytes as BlobPart], { type: 'image/png' })))
+    localAssets.set(
+      asset.path,
+      await putLocalAsset(new Blob([asset.bytes as BlobPart], { type: 'image/png' }))
+    )
   }
   const coverAssetId = localAssets.values().next().value ?? null
 
@@ -229,9 +230,13 @@ async function importSljaLocal({
       lyric: slide.lyric.trim(),
       timeMs: slide.timeMs,
       imageAssetId: slide.image?.name
-        ? [...localAssets].find(([path]) => slide.image!.name.toLowerCase().includes(path.toLowerCase()) || path.toLowerCase().includes(slide.image!.name.toLowerCase()))?.[1] ?? null
-        : null,
-    })),
+        ? ([...localAssets].find(
+            ([path]) =>
+              slide.image!.name.toLowerCase().includes(path.toLowerCase()) ||
+              path.toLowerCase().includes(slide.image!.name.toLowerCase())
+          )?.[1] ?? null)
+        : null
+    }))
   } as Parameters<typeof putLocalMusic>[0] & Record<string, unknown>)
 
   return {
@@ -242,7 +247,7 @@ async function importSljaLocal({
     hasAudio: audioAssetId != null,
     uploadedImages: localAssets.size,
     durationMs,
-    local: true,
+    local: true
   }
 }
 

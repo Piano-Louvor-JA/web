@@ -5,7 +5,7 @@ import {
   assignScreenToSlot,
   clearScreenAssignment,
   findSlotForScreen,
-  pickSlotForScreen,
+  pickSlotForScreen
 } from '../slot-monitors'
 
 const monitor = {
@@ -16,7 +16,7 @@ const monitor = {
   width: 2560,
   height: 1080,
   isPrimary: true,
-  isInternal: false,
+  isInternal: false
 }
 
 describe('slot-monitors', () => {
@@ -26,7 +26,10 @@ describe('slot-monitors', () => {
     assignScreenToSlot('2', monitor)
     expect(findSlotForScreen(monitor.id)).toBe('2')
     expect(getLayoutEntry('PopupWindow2')).toMatchObject({
-      left: 2560, top: 472, width: 2560, height: 1080,
+      left: 2560,
+      top: 472,
+      width: 2560,
+      height: 1080
     })
   })
 

@@ -10,7 +10,7 @@ import {
   type LiturgyItemDraft,
   type LiturgyItemType,
   type LiturgyMusicOption,
-  type LiturgyBibleBookOption,
+  type LiturgyBibleBookOption
 } from '../types/liturgy'
 import { normalizeLiturgyTimeHHmm, pad2 } from './liturgy-format'
 
@@ -24,7 +24,7 @@ export function createLiturgyItemId(): string {
 /** Categoria preferida ao adicionar item (seleção atual ou última sessão). */
 export function resolvePreferredCategoryId(
   items: LiturgyItem[],
-  selected: LiturgyItem | null | undefined,
+  selected: LiturgyItem | null | undefined
 ): string | null {
   if (selected?.type === 'category') return selected.id
   if (selected?.categoryId) return selected.categoryId
@@ -40,12 +40,9 @@ export function resolvePreferredCategoryId(
  * Índice de inserção: imediatamente após o último filho da categoria
  * (necessário para a timeline aninhar por sequência contígua).
  */
-export function findCategoryInsertIndex(
-  items: LiturgyItem[],
-  categoryId: string,
-): number {
+export function findCategoryInsertIndex(items: LiturgyItem[], categoryId: string): number {
   const categoryIndex = items.findIndex(
-    (item) => item.type === 'category' && item.id === categoryId,
+    (item) => item.type === 'category' && item.id === categoryId
   )
   if (categoryIndex < 0) return items.length
 
@@ -60,10 +57,7 @@ export function findCategoryInsertIndex(
 }
 
 /** Fim exclusivo do bloco categoria + filhos contíguos. */
-export function getCategoryBlockEnd(
-  items: LiturgyItem[],
-  categoryIndex: number,
-): number {
+export function getCategoryBlockEnd(items: LiturgyItem[], categoryIndex: number): number {
   const category = items[categoryIndex]
   if (category?.type !== 'category') return categoryIndex + 1
   return findCategoryInsertIndex(items, category.id)
@@ -73,26 +67,19 @@ export function getCategoryBlockEnd(
  * Resolve o índice da categoria-alvo ao soltar sobre um filho
  * (ou o próprio índice se já for categoria / item solto).
  */
-function resolveDropCategoryIndex(
-  items: LiturgyItem[],
-  toIndex: number,
-): number {
+function resolveDropCategoryIndex(items: LiturgyItem[], toIndex: number): number {
   const target = items[toIndex]
   if (!target) return toIndex
   if (target.type === 'category') return toIndex
   if (!target.categoryId) return toIndex
   const parentIndex = items.findIndex(
-    (item) => item.type === 'category' && item.id === target.categoryId,
+    (item) => item.type === 'category' && item.id === target.categoryId
   )
   return parentIndex >= 0 ? parentIndex : toIndex
 }
 
 /** Move um item simples (não-categoria) dentro da lista. */
-function moveSimpleItem(
-  items: LiturgyItem[],
-  fromIndex: number,
-  toIndex: number,
-): LiturgyItem[] {
+function moveSimpleItem(items: LiturgyItem[], fromIndex: number, toIndex: number): LiturgyItem[] {
   const next = [...items]
   const [item] = next.splice(fromIndex, 1)
   if (!item) return items
@@ -105,7 +92,7 @@ function resolveCategoryInsertAt(
   items: LiturgyItem[],
   fromIndex: number,
   toIndex: number,
-  blockEnd: number,
+  blockEnd: number
 ): number | null {
   if (toIndex >= fromIndex && toIndex < blockEnd) return null
 
@@ -129,7 +116,7 @@ function moveCategoryBlock(
   items: LiturgyItem[],
   fromIndex: number,
   blockEnd: number,
-  insertAt: number,
+  insertAt: number
 ): LiturgyItem[] {
   const block = items.slice(fromIndex, blockEnd)
   const next = [...items.slice(0, fromIndex), ...items.slice(blockEnd)]
@@ -146,7 +133,7 @@ function moveCategoryBlock(
 export function reorderLiturgyItems(
   items: LiturgyItem[],
   fromIndex: number,
-  toIndex: number,
+  toIndex: number
 ): LiturgyItem[] {
   if (
     fromIndex === toIndex ||
@@ -180,13 +167,12 @@ export function cloneLiturgyItems(items: LiturgyItem[]): LiturgyItem[] {
   }
 
   return items.map((item) => {
-    const nextCategoryId =
-      item.categoryId != null ? (idMap.get(item.categoryId) ?? null) : null
+    const nextCategoryId = item.categoryId != null ? (idMap.get(item.categoryId) ?? null) : null
     return {
       ...item,
       id: idMap.get(item.id) ?? createLiturgyItemId(),
       categoryId: nextCategoryId,
-      done: false,
+      done: false
     }
   })
 }
@@ -213,10 +199,7 @@ export function normalizeItemType(raw: unknown): LiturgyItemType | null {
   return null
 }
 
-export function getSectionItemNumber(
-  items: LiturgyItem[],
-  index: number,
-): number | null {
+export function getSectionItemNumber(items: LiturgyItem[], index: number): number | null {
   if (!items[index] || items[index].type === 'category') return null
 
   let count = 0
@@ -234,10 +217,7 @@ export function getSectionItemNumber(
 export function clampMomentDurationMs(value: number): number {
   if (value <= 0) return 0
   const stepped = Math.round(value / 1000) * 1000
-  return Math.min(
-    MOMENT_DURATION_MAX_MS,
-    Math.max(MOMENT_DURATION_MIN_MS, stepped),
-  )
+  return Math.min(MOMENT_DURATION_MAX_MS, Math.max(MOMENT_DURATION_MIN_MS, stepped))
 }
 
 export function formatMomentDuration(ms: number): string {
@@ -281,11 +261,7 @@ function hasValidTypeSpecificFields(draft: LiturgyItemDraft): boolean {
   if (draft.type === 'images') {
     return resolveImagePaths(draft).length > 0
   }
-  if (
-    draft.type === 'video' ||
-    draft.type === 'pdf' ||
-    draft.type === 'presentation'
-  ) {
+  if (draft.type === 'video' || draft.type === 'pdf' || draft.type === 'presentation') {
     return draft.filePath.trim().length > 0
   }
   if (draft.type === 'site' || draft.type === 'online_video') {
@@ -305,7 +281,7 @@ function applyMusicFields(
   item: LiturgyItem,
   draft: LiturgyItemDraft,
   details: string,
-  musicList: LiturgyMusicOption[],
+  musicList: LiturgyMusicOption[]
 ): void {
   item.musicId = draft.musicId
   item.musicMode = draft.musicMode
@@ -328,7 +304,7 @@ function applyVerseFields(
   item: LiturgyItem,
   draft: LiturgyItemDraft,
   details: string,
-  bibleBooks: LiturgyBibleBookOption[],
+  bibleBooks: LiturgyBibleBookOption[]
 ): void {
   item.verseBookId = draft.verseBookId
   item.verseChapter = draft.verseChapter
@@ -343,11 +319,10 @@ function applyVerseFields(
 function applyInternalFileFields(
   item: LiturgyItem,
   draft: LiturgyItemDraft,
-  details: string,
+  details: string
 ): void {
   const type = draft.type
-  const paths =
-    type === 'images' ? resolveImagePaths(draft) : resolveSingleFilePath(draft.filePath)
+  const paths = type === 'images' ? resolveImagePaths(draft) : resolveSingleFilePath(draft.filePath)
 
   item.filePath = paths[0] ?? ''
   if (type === 'images' && paths.length > 0) {
@@ -375,7 +350,7 @@ export function buildLiturgyItemFromDraft(
     bibleBooks: LiturgyBibleBookOption[]
     existingId?: string
     done?: boolean
-  },
+  }
 ): LiturgyItem {
   if (draft.type == null) {
     throw new Error('Liturgy item draft requires a type')
@@ -392,10 +367,8 @@ export function buildLiturgyItemFromDraft(
     durationMs: resolveDurationMs(type, draft.durationMs),
     accentColor: getTypeDotColor(type),
     categoryId: type === 'category' ? null : draft.categoryId,
-    startTime:
-      type === 'category' ? normalizeLiturgyTimeHHmm(draft.startTime) : null,
-    endTime:
-      type === 'category' ? normalizeLiturgyTimeHHmm(draft.endTime) : null,
+    startTime: type === 'category' ? normalizeLiturgyTimeHHmm(draft.startTime) : null,
+    endTime: type === 'category' ? normalizeLiturgyTimeHHmm(draft.endTime) : null
   }
 
   if (type === 'music') {
@@ -461,15 +434,12 @@ export function draftFromLiturgyItem(item: LiturgyItem): LiturgyItemDraft {
     verseNumbers: item.verseNumbers ?? '',
     filePath: item.filePath ?? '',
     filePaths: resolveFilePathsFromItem(item),
-    url: item.url ?? '',
+    url: item.url ?? ''
   }
 }
 
 /** Resolve a duração (ms) com base no tipo do item. */
-function resolveDurationMs(
-  type: LiturgyItemType,
-  rawDurationMs: number,
-): number {
+function resolveDurationMs(type: LiturgyItemType, rawDurationMs: number): number {
   if (type === 'category') return 0
   if (type === 'music') {
     return rawDurationMs > 0 ? clampMomentDurationMs(rawDurationMs) : 0
@@ -499,7 +469,7 @@ function resolveSingleFilePath(filePath: string): string[] {
 /** Alinha nome/álbum da música ao catálogo e separa anotações do subtítulo. */
 export function reconcileMusicItemTitles(
   items: LiturgyItem[],
-  musicList: LiturgyMusicOption[],
+  musicList: LiturgyMusicOption[]
 ): LiturgyItem[] {
   if (musicList.length === 0) return items
 
@@ -517,7 +487,7 @@ export function reconcileMusicItemTitles(
       nextItem = {
         ...nextItem,
         complementaryTitle: item.name,
-        name: music.displayLabel,
+        name: music.displayLabel
       }
     } else if (item.name !== music.displayLabel) {
       changed = true
@@ -531,7 +501,7 @@ export function reconcileMusicItemTitles(
       nextItem = {
         ...nextItem,
         subtitle: music.albumNames,
-        notes: existingNotes || subtitle || undefined,
+        notes: existingNotes || subtitle || undefined
       }
     } else if (nextItem.notes && !existingNotes) {
       changed = true

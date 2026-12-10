@@ -18,13 +18,13 @@ vi.mock('@shared/services/browser-storage', () => ({
   },
   removeBrowserItem: (k: string) => {
     store.delete(k)
-  },
+  }
 }))
 
 vi.mock('@shared/services/popup-layout', () => ({
   getPopupSlotId: (i: number) => `PopupWindow${i}`,
   saveSlotBounds: vi.fn(),
-  clearSlotBounds: vi.fn(),
+  clearSlotBounds: vi.fn()
 }))
 
 import {
@@ -35,12 +35,30 @@ import {
   getOperatorMonitor,
   loadSlotAssignments,
   pickSlotForScreen,
-  setOperatorMonitor,
+  setOperatorMonitor
 } from './slot-monitors'
 import { clearSlotBounds, saveSlotBounds } from '@shared/services/popup-layout'
 
-const SCREEN = { id: '1024x768@0,0', label: 'Tela 1', left: 0, top: 0, width: 1024, height: 768, isPrimary: true, isInternal: false }
-const SCREEN2 = { id: '1920x1080@1920,0', label: 'Tela 2', left: 1920, top: 0, width: 1920, height: 1080, isPrimary: false, isInternal: false }
+const SCREEN = {
+  id: '1024x768@0,0',
+  label: 'Tela 1',
+  left: 0,
+  top: 0,
+  width: 1024,
+  height: 768,
+  isPrimary: true,
+  isInternal: false
+}
+const SCREEN2 = {
+  id: '1920x1080@1920,0',
+  label: 'Tela 2',
+  left: 1920,
+  top: 0,
+  width: 1920,
+  height: 1080,
+  isPrimary: false,
+  isInternal: false
+}
 
 beforeEach(() => {
   store.clear()
@@ -63,7 +81,7 @@ describe('slot-monitors', () => {
       screenLeft: 1920,
       screenTop: 0,
       screenWidth: 1920,
-      screenHeight: 1080,
+      screenHeight: 1080
     })
     expect(loadSlotAssignments()).toEqual({ '2': SCREEN2.id })
     expect(findSlotForScreen(SCREEN2.id)).toBe('2')

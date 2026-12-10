@@ -6,7 +6,7 @@ import {
   clearFinishedDownloads,
   retryDownload,
   subscribeDownloadQueue,
-  type DownloadQueueItem,
+  type DownloadQueueItem
 } from '../services/download-queue-service'
 
 /**
@@ -32,15 +32,10 @@ onBeforeUnmount(() => {
 })
 
 const activeCount = computed(
-  () =>
-    items.value.filter(
-      (item) => item.status === 'pending' || item.status === 'running',
-    ).length,
+  () => items.value.filter((item) => item.status === 'pending' || item.status === 'running').length
 )
 
-const failedCount = computed(
-  () => items.value.filter((item) => item.status === 'failed').length,
-)
+const failedCount = computed(() => items.value.filter((item) => item.status === 'failed').length)
 
 const expanded = ref(false)
 
@@ -51,11 +46,11 @@ const visibleItems = computed(() =>
         running: 0,
         pending: 1,
         failed: 2,
-        done: 3,
+        done: 3
       }
       return rank[a.status] - rank[b.status]
     })
-    .slice(0, 20),
+    .slice(0, 20)
 )
 
 function onRetry(item: DownloadQueueItem) {

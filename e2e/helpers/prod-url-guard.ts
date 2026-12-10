@@ -61,7 +61,7 @@ export function assertNoProdApiUrl(urls: Array<string | undefined>, source: stri
       throw new Error(
         `E2E apontando para PRODUÇÃO (${host} em ${source}) — use staging ` +
           `(api-stg.pianolouvorja.com.br), localhost ou mock (page.route). ` +
-          `URL ofensora: ${url}`,
+          `URL ofensora: ${url}`
       )
     }
   }
@@ -119,7 +119,7 @@ export function readDotenvLayer(path: string, source: string): EnvLayer {
 function lookupEffective(
   key: string,
   processEnv: Record<string, string | undefined>,
-  layers: EnvLayer[],
+  layers: EnvLayer[]
 ): { url: string; source: string } | null {
   const fromProcess = processEnv[key]
   if (fromProcess !== undefined && fromProcess !== '') {
@@ -138,7 +138,7 @@ function lookupEffective(
 export const WEB_API_ENV_KEYS = [
   'VITE_URL_DATABASE',
   'VITE_URL_FILES',
-  'VITE_PALCO_API_URL',
+  'VITE_PALCO_API_URL'
 ] as const
 
 /**
@@ -151,7 +151,7 @@ export const WEB_API_ENV_KEYS = [
  */
 export function resolveEffectiveApiUrls(
   processEnv: Record<string, string | undefined>,
-  layers: EnvLayer[],
+  layers: EnvLayer[]
 ): Array<{ key: string; url: string; source: string }> {
   const resolved: Array<{ key: string; url: string; source: string }> = []
   for (const key of WEB_API_ENV_KEYS) {

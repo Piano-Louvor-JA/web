@@ -9,7 +9,7 @@ const minimumCoverage = coverageThreshold(process.env)
 
 export default defineConfig({
   define: {
-    __APP_VERSION__: JSON.stringify('0.0.0-test'),
+    __APP_VERSION__: JSON.stringify('0.0.0-test')
   },
   plugins: [vue()],
   resolve: {
@@ -24,8 +24,8 @@ export default defineConfig({
       '@themes': path.resolve(__dirname, './src/design-system/themes'),
       '@assets': path.resolve(__dirname, './src/assets'),
       '@styles': path.resolve(__dirname, './src/styles'),
-      '@locales': fileURLToPath(new URL('./src/locales', import.meta.url)),
-    },
+      '@locales': fileURLToPath(new URL('./src/locales', import.meta.url))
+    }
   },
   test: {
     globals: true,
@@ -38,9 +38,9 @@ export default defineConfig({
         lines: minimumCoverage,
         functions: minimumCoverage,
         statements: minimumCoverage,
-        branches: minimumCoverage,
+        branches: minimumCoverage
       },
-      include: ['src/shared/**/*.ts'],
-    },
-  },
+      include: ['src/shared/**/*.ts']
+    }
+  }
 })

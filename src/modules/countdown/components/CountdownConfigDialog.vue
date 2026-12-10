@@ -9,14 +9,14 @@ import {
   type CountdownDisplayConfig,
   type CountdownMode,
   type CountdownTimeFormat,
-  type SabbathModeConfig,
+  type SabbathModeConfig
 } from '../types/countdown'
 import {
   getAvailablePresets,
   getCustomAudio,
   getPresetDurationMs,
   saveCustomTone,
-  type AlertPresetKey,
+  type AlertPresetKey
 } from '../services/alert-tone'
 import { DEFAULT_ALERT_TONE_PRESETS } from '../composables/useCountdown'
 import { useCountdownStore } from '../stores/useCountdownStore'
@@ -26,7 +26,7 @@ type ToneMarkerKey = keyof NonNullable<CountdownDisplayConfig['alertTonePresets'
 const ALERT_MARKERS: Array<{ key: 'start' | '5min' | '1min'; labelKey: string }> = [
   { key: 'start', labelKey: 'countdown.toneMarkerStart' },
   { key: '5min', labelKey: 'countdown.toneMarker5min' },
-  { key: '1min', labelKey: 'countdown.toneMarker1min' },
+  { key: '1min', labelKey: 'countdown.toneMarker1min' }
 ]
 
 const DEFAULT_TONE_PRESETS = DEFAULT_ALERT_TONE_PRESETS
@@ -49,7 +49,10 @@ const emit = defineEmits<{
 const { t } = useI18n()
 
 /** Duração legível (ex.: 30s) do preset selecionado em cada marco. */
-function presetDurationLabel(marker: 'start' | '5min' | '1min', config: CountdownDisplayConfig): string {
+function presetDurationLabel(
+  marker: 'start' | '5min' | '1min',
+  config: CountdownDisplayConfig
+): string {
   const preset = config.alertTonePresets?.[marker] ?? DEFAULT_TONE_PRESETS[marker]
   if (!preset || preset === 'none') return ''
   const ms = getPresetDurationMs(preset, getCustomAudio(marker))
@@ -92,8 +95,6 @@ function onCustomAudioFile(marker: 'start' | '5min' | '1min', event: Event) {
   }
   reader.readAsDataURL(file)
 }
-
-
 </script>
 
 <template>

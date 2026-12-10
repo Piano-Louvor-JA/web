@@ -57,7 +57,7 @@ function mapScreen(s: DetailedScreen, index: number): WebScreen {
     width: s.availWidth,
     height: s.availHeight,
     isPrimary: s.isPrimary,
-    isInternal: s.isInternal,
+    isInternal: s.isInternal
   }
 }
 
@@ -71,7 +71,7 @@ function mapFallback(): WebScreen {
     width: window.screen.availWidth || window.screen.width,
     height: window.screen.availHeight || window.screen.height,
     isPrimary: true,
-    isInternal: false,
+    isInternal: false
   }
 }
 
@@ -111,7 +111,7 @@ export async function requestScreenAccess(): Promise<ScreenListResult> {
     return {
       screens: mapped.length > 0 ? mapped : [mapFallback()],
       limited: mapped.length === 0,
-      supported: true,
+      supported: true
     }
   } catch {
     return { screens: [mapFallback()], limited: true, supported: true }
@@ -125,13 +125,12 @@ export async function requestScreenAccess(): Promise<ScreenListResult> {
 export function identifyScreens(screens: WebScreen[]): Window[] {
   const opened: Window[] = []
   screens.forEach((screen, index) => {
-    const html =
-      `<!doctype html><html><body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#131313;color:#fff;font:700 22vw system-ui;border:6px solid #E0895A;box-sizing:border-box">${index + 1}</body></html>`
+    const html = `<!doctype html><html><body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#131313;color:#fff;font:700 22vw system-ui;border:6px solid #E0895A;box-sizing:border-box">${index + 1}</body></html>`
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
     const win = window.open(
       url,
       `identify-${screen.id}`,
-      `popup=yes,left=${screen.left},top=${screen.top},width=${screen.width},height=${screen.height}`,
+      `popup=yes,left=${screen.left},top=${screen.top},width=${screen.width},height=${screen.height}`
     )
     if (win) opened.push(win)
     window.setTimeout(() => {
@@ -147,9 +146,7 @@ export function identifyScreens(screens: WebScreen[]): Window[] {
 }
 
 /** Inscreve no hotplug (screenschange) — paridade displays:changed do app. */
-export function subscribeScreensChanged(
-  callback: () => void,
-): () => void {
+export function subscribeScreensChanged(callback: () => void): () => void {
   if (!isScreenEnumerationSupported()) return () => {}
   window.addEventListener('screenschange', callback)
   return () => window.removeEventListener('screenschange', callback)

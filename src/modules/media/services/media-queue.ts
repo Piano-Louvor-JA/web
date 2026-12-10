@@ -34,7 +34,7 @@ export function resolvePrevious(state: UpcomingState): QueueItem | null {
 export function appendToQueue(
   items: QueueItem[],
   newItem: QueueItem,
-  currentIndex: number,
+  currentIndex: number
 ): UpcomingState & { items: QueueItem[] } {
   const last = items[items.length - 1]
   if (last && last.musicId === newItem.musicId) {
@@ -47,7 +47,7 @@ export function appendToQueue(
 export function removeFromQueue(
   items: QueueItem[],
   index: number,
-  currentIndex: number,
+  currentIndex: number
 ): { items: QueueItem[]; index: number; removedCurrent: boolean } {
   if (index < 0 || index >= items.length) {
     return { items, index: currentIndex, removedCurrent: false }
@@ -58,8 +58,7 @@ export function removeFromQueue(
     // que agora é a próxima, ou parar).
     return { items: nextItems, index: -1, removedCurrent: true }
   }
-  const nextIndex =
-    index < currentIndex ? currentIndex - 1 : currentIndex
+  const nextIndex = index < currentIndex ? currentIndex - 1 : currentIndex
   return { items: nextItems, index: nextIndex, removedCurrent: false }
 }
 
@@ -68,24 +67,19 @@ export function reorderQueue(
   items: QueueItem[],
   _oldIndex: number,
   orderedMusicIds: number[],
-  currentIndex: number,
+  currentIndex: number
 ): UpcomingState {
   const currentMusicId = items[currentIndex]?.musicId ?? null
   const byId = new Map(items.map((i) => [i.musicId, i]))
   const nextItems = orderedMusicIds
     .map((id) => byId.get(id))
     .filter((i): i is QueueItem => i != null)
-  const nextIndex = currentMusicId
-    ? nextItems.findIndex((i) => i.musicId === currentMusicId)
-    : -1
+  const nextIndex = currentMusicId ? nextItems.findIndex((i) => i.musicId === currentMusicId) : -1
   return { items: nextItems, index: nextIndex }
 }
 
 /** Shuffle: faixa atual no lugar, resto embaralhado (Fisher-Yates). */
-export function shuffleQueue(
-  items: QueueItem[],
-  currentIndex: number,
-): UpcomingState {
+export function shuffleQueue(items: QueueItem[], currentIndex: number): UpcomingState {
   if (items.length <= 2) return { items, index: currentIndex }
   const current = items[currentIndex]
   if (!current) return { items, index: currentIndex }

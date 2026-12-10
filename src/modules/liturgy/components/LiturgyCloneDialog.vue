@@ -22,9 +22,7 @@ const { t } = useI18n()
 const canConfirm = computed(() => Boolean(props.sourceKey))
 
 function sourceOptionValue(source: LiturgyCloneSource): string {
-  return source.kind === 'weekday'
-    ? `weekday:${source.day}`
-    : `custom:${source.id}`
+  return source.kind === 'weekday' ? `weekday:${source.day}` : `custom:${source.id}`
 }
 
 function sourceOptionLabel(source: LiturgyCloneSource): string {
@@ -33,7 +31,6 @@ function sourceOptionLabel(source: LiturgyCloneSource): string {
   }
   return `${t('liturgy.days.custom')}: ${source.name} (${source.itemCount})`
 }
-
 
 function onSelectChange(event: Event) {
   emit('update:sourceKey', (event.target as HTMLSelectElement).value)

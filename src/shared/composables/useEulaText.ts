@@ -11,7 +11,7 @@ const eulaByTexts: Record<string, string> = eulaRawTexts
 function eulaLocaleChain(locale: string): string[] {
   // pt-BR é a fonte canônica — último recurso sempre disponível.
   return [locale, 'en', 'pt-BR'].filter(
-    (l, i, arr) => arr.indexOf(l) === i && Boolean(eulaByTexts[l]),
+    (l, i, arr) => arr.indexOf(l) === i && Boolean(eulaByTexts[l])
   )
 }
 

@@ -28,15 +28,20 @@ async function install() {
 it('envia a chave de staging com plataforma, versão e autenticação existentes', async () => {
   await install()
   await fetch('https://api-stg.pianolouvorja.com.br/v1/custom', {
-    method: 'POST', body: 'conteúdo', headers: { Authorization: 'Bearer sessão', 'Api-Token': 'legado' },
+    method: 'POST',
+    body: 'conteúdo',
+    headers: { Authorization: 'Bearer sessão', 'Api-Token': 'legado' }
   })
   const [url, init] = send.mock.calls[0] ?? []
   expect(url).toBe('https://api-stg.pianolouvorja.com.br/v1/custom')
   expect(init.method).toBe('POST')
   expect(init.body).toBe('conteúdo')
   expect(Object.fromEntries(init.headers)).toMatchObject({
-    'x-partner-key': 'plj_web_stg_teste', 'x-client-platform': 'web',
-    'x-client-version': '1.27.0', authorization: 'Bearer sessão', 'api-token': 'legado',
+    'x-partner-key': 'plj_web_stg_teste',
+    'x-client-platform': 'web',
+    'x-client-version': '1.27.0',
+    authorization: 'Bearer sessão',
+    'api-token': 'legado'
   })
 })
 
@@ -53,7 +58,9 @@ it('preserva Request, identidade explícita, body e instalação única', async 
   installAgain()
   expect(fetch).toBe(wrapper)
   const request = new Request('https://api-stg.pianolouvorja.com.br/v1/custom', {
-    method: 'POST', body: 'conteúdo', headers: { 'x-partner-key': 'plj_explicita', 'X-Client-Version': 'custom' },
+    method: 'POST',
+    body: 'conteúdo',
+    headers: { 'x-partner-key': 'plj_explicita', 'X-Client-Version': 'custom' }
   })
   await fetch(request)
   expect(send.mock.lastCall?.[0]).toBe(request)
@@ -64,16 +71,22 @@ it('preserva Request, identidade explícita, body e instalação única', async 
 
 it('respeita os headers de init ao receber um Request', async () => {
   await install()
-  await fetch(new Request('https://api-stg.pianolouvorja.com.br/v1', {
-    headers: { 'X-Partner-Key': 'plj_request' },
-  }), { headers: { Authorization: 'Bearer init' } })
+  await fetch(
+    new Request('https://api-stg.pianolouvorja.com.br/v1', {
+      headers: { 'X-Partner-Key': 'plj_request' }
+    }),
+    { headers: { Authorization: 'Bearer init' } }
+  )
   const headers = send.mock.lastCall?.[1].headers
   expect(headers.get('X-Partner-Key')).toBe('plj_web_stg_teste')
   expect(headers.get('Authorization')).toBe('Bearer init')
 })
 
-it.each(['https://api.louvorja.com.br/db/manifest.json', 'https://googleapis.com/auth',
-  'https://api.pianolouvorja.com.br.example.com/v1'])('não envia a chave para %s', async url => {
+it.each([
+  'https://api.louvorja.com.br/db/manifest.json',
+  'https://googleapis.com/auth',
+  'https://api.pianolouvorja.com.br.example.com/v1'
+])('não envia a chave para %s', async (url) => {
   await install()
   await fetch(url)
   expect(new Headers(send.mock.lastCall?.[1]?.headers).has('X-Partner-Key')).toBe(false)

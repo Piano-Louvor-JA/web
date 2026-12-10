@@ -19,17 +19,28 @@ const props = defineProps<{
   title?: string
 }>()
 
-const emit = defineEmits<{
-  (e: 'update:modelValue', value: boolean): void
-}>()
+const emit = defineEmits<(e: 'update:modelValue', value: boolean) => void>()
 
-const { session, isLoggedIn, userName, userEmail, login, register, loginGoogle, logout, forgotPassword, resetPassword, accountProvider, deleteAccount } = useAuth()
+const {
+  session,
+  isLoggedIn,
+  userName,
+  userEmail,
+  login,
+  register,
+  loginGoogle,
+  logout,
+  forgotPassword,
+  resetPassword,
+  accountProvider,
+  deleteAccount
+} = useAuth()
 
 // Abertura controlada pelo pai (AppShell) via v-model — sem estado interno
 // para evitar divergência (bug 24/09: dialog nascia aberto/ignorava o pai).
 const formOpen = computed({
   get: () => props.modelValue,
-  set: (v: boolean) => emit('update:modelValue', v),
+  set: (v: boolean) => emit('update:modelValue', v)
 })
 const mode = ref<'login' | 'register' | 'forgot' | 'reset'>('login')
 const email = ref('')
@@ -74,9 +85,10 @@ async function onSubmit(): Promise<void> {
       }
       return
     }
-    const ok = mode.value === 'login'
-      ? await login(email.value, password.value)
-      : await register(email.value, password.value, displayName.value)
+    const ok =
+      mode.value === 'login'
+        ? await login(email.value, password.value)
+        : await register(email.value, password.value, displayName.value)
     if (ok) {
       formOpen.value = false
       password.value = ''

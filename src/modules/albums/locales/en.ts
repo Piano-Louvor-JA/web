@@ -15,7 +15,7 @@ export default {
       number: '#',
       title: 'Title / Collection',
       duration: 'Duration',
-      actions: 'Actions',
+      actions: 'Actions'
     },
     trackCount: '{count} tracks',
     loading: 'Loading…',
@@ -26,23 +26,25 @@ export default {
       hymnalsSubtitle: 'Complete liturgical collections for offline use.',
       youthAlbums: 'Youth CDs & Collections',
       albumsSubtitle: 'Annual albums and special productions.',
-      defaultSubtitle: 'Albums and special productions.',
+      defaultSubtitle: 'Albums and special productions.'
     },
     hymnal: {
       edition1996Name: 'Adventist Hymnal - 1996 Edition',
       officialSubtitle: '{count} hymns with sheet music and lyrics',
-      edition1996Subtitle: 'Historic - {count} traditional hymns',
+      edition1996Subtitle: 'Historic - {count} traditional hymns'
     },
     lyric: {
       title: 'Lyrics',
-      close: 'Close lyrics',
+      close: 'Close lyrics'
     },
     messages: {
       catalogEmpty: 'No collection found in the local catalog.',
-    conviteTitulo: 'Catalog under construction',
-    conviteCatalogo: 'The music catalog is not yet available in your language. Join the community and help build the LouvorJA catalog in your own language.',
-    conviteHint: 'The preview above shows the Portuguese catalog — soon in your language, with your help.',
-    conviteVerPt: 'View in Portuguese',
+      conviteTitulo: 'Catalog under construction',
+      conviteCatalogo:
+        'The music catalog is not yet available in your language. Join the community and help build the LouvorJA catalog in your own language.',
+      conviteHint:
+        'The preview above shows the Portuguese catalog — soon in your language, with your help.',
+      conviteVerPt: 'View in Portuguese',
       catalogFailed: 'Could not load the album catalog.',
       catalogSearchEmpty: 'No collection found for this search.',
       collectionMissing: 'Collection not found.',
@@ -50,18 +52,19 @@ export default {
       tracksFailed: 'Could not load the tracks.',
       searchEmpty: 'No song found.',
       lyricMissing: 'Lyrics unavailable for this track.',
-      "dragReorder": "Drag to reorder",
-      "addToPlaylist": "Add to playlist",
-      "suggestCorrection": "Suggest a correction for {name}",
-      "addedTo": "“{item}” added to “{target}”",
-      "addFailed": "Could not add to “{target}”",
-      "alreadyIn": "“{item}” is already in “{target}”",
-      "fallbackCollection": "collection",
-      "fallbackPlaylist": "playlist",
-      "noPlaylists": "You have no playlists yet.<br>Create one in the Playlists section of the Media Hub.",
-      "myCollections": "My Collections",
-      "addToPlaylistNamed": "Add {name} to playlist",
-      projectionFailed: 'Could not open projection on the configured screens.',
+      dragReorder: 'Drag to reorder',
+      addToPlaylist: 'Add to playlist',
+      suggestCorrection: 'Suggest a correction for {name}',
+      addedTo: '“{item}” added to “{target}”',
+      addFailed: 'Could not add to “{target}”',
+      alreadyIn: '“{item}” is already in “{target}”',
+      fallbackCollection: 'collection',
+      fallbackPlaylist: 'playlist',
+      noPlaylists:
+        'You have no playlists yet.<br>Create one in the Playlists section of the Media Hub.',
+      myCollections: 'My Collections',
+      addToPlaylistNamed: 'Add {name} to playlist',
+      projectionFailed: 'Could not open projection on the configured screens.'
     },
     playlists: {
       rename: 'Rename playlist {name}',
@@ -73,7 +76,8 @@ export default {
       close: 'Close',
       searchPlaceholder: 'Search here...',
       searchMusic: 'Search songs',
-      searchHint: 'Search includes the song title, collection, and lyrics. Some results may match only a portion of the lyrics.',
+      searchHint:
+        'Search includes the song title, collection, and lyrics. Some results may match only a portion of the lyrics.',
       searchEmptyPrompt: 'Enter a song name or number to search.',
       searchNoResults: 'No songs found.',
       tableTitleCollection: 'TITLE / COLLECTION',
@@ -84,7 +88,8 @@ export default {
       play: 'Play {name}',
       remove: 'Delete playlist {name}',
       deleteConfirmTitle: 'Delete playlist “{name}”?',
-      deleteConfirmMessage: 'The playlist will be deleted. Songs and downloaded files will be kept.',
+      deleteConfirmMessage:
+        'The playlist will be deleted. Songs and downloaded files will be kept.',
       deleteConfirmButton: 'Delete playlist',
       removeTrack: 'Remove {name} from playlist',
       title: 'Playlists',
@@ -109,7 +114,7 @@ export default {
       playShuffle: 'Shuffle play {name}',
       newName: 'New playlist name',
       saveName: 'Save',
-      emptyPlaylistFeedback: 'Empty playlist — add tracks before playing.',
+      emptyPlaylistFeedback: 'Empty playlist — add tracks before playing.'
     },
     custom: {
       title: 'My Collections',
@@ -121,7 +126,7 @@ export default {
       trackCount: '{count} track(s)',
       empty: 'No collections yet. Create one to group hymns your way.',
       newPlaceholder: 'Collection name',
-      create: 'Create',
-    },
-  },
+      create: 'Create'
+    }
+  }
 }

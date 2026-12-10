@@ -1,16 +1,16 @@
 export default {
   settings: {
-
-  accentsLabels: {
-  apricot: 'Amber',
-  orange: 'Orange',
-  teal: 'Teal',
-  emerald: 'Green',
-  azure: 'Azure',
-  },    title: 'Settings',
+    accentsLabels: {
+      apricot: 'Amber',
+      orange: 'Orange',
+      teal: 'Teal',
+      emerald: 'Green',
+      azure: 'Azure'
+    },
+    title: 'Settings',
     remote: {
       title: 'Remote Control',
-      hint: 'Connect the phone app (Web Link in the app\'s Settings) and enter the address shown in the QR here.',
+      hint: "Connect the phone app (Web Link in the app's Settings) and enter the address shown in the QR here.",
       connect: 'Connect',
       disconnect: 'Disconnect',
       palco: 'Stage (TV)',
@@ -18,22 +18,22 @@ export default {
       palcoOff: 'Turn Stage Off',
       connected: 'Connected — the phone controls this screen',
       scanQr: 'Scan phone QR',
-      "qrUnsupported": "QR reader not supported in this browser. Paste the URL below.",
-      "cameraFailed": "Could not open the camera.",
+      qrUnsupported: 'QR reader not supported in this browser. Paste the URL below.',
+      cameraFailed: 'Could not open the camera.'
     },
     sectionTitle: {
       appearance: 'Appearance Settings',
       general: 'General Settings',
       media: 'Media & Player',
       projection: 'Projection & Screens',
-      remote: 'Remote Control',
+      remote: 'Remote Control'
     },
     tabs: {
       appearance: 'Appearance',
       general: 'General',
       media: 'Media & Player',
       projection: 'Projection & Screens',
-      remote: 'Remote Control',
+      remote: 'Remote Control'
     },
     appearance: {
       experienceTitle: 'Visual Experience',
@@ -55,8 +55,10 @@ export default {
       preview: 'Preview',
       previewHint: 'This is an example of how your interface will look during presentations.',
       tipTitle: 'Performance Tip',
-      tipDark: 'Dark Mode reduces power consumption on OLED displays and decreases eye strain in worship environments.',
-      tipLight: 'Light Mode offers better readability in brightly lit environments during daytime services.',
+      tipDark:
+        'Dark Mode reduces power consumption on OLED displays and decreases eye strain in worship environments.',
+      tipLight:
+        'Light Mode offers better readability in brightly lit environments during daytime services.'
     },
     projection: {
       monitors: {
@@ -66,7 +68,7 @@ export default {
         extended: 'Extended',
         empty: 'No monitors detected.',
         resetLayout: 'Reset arrangement',
-        hint: 'Drag the monitors to rearrange their physical position.',
+        hint: 'Drag the monitors to rearrange their physical position.'
       },
       popupScreens: 'Projection Screens (popups in this browser)',
       popupScreensDesc: 'Number of screens available for projection (like monitors).',
@@ -95,10 +97,10 @@ export default {
         backgroundImage: 'Background image',
         selectImage: 'Click to select an image',
         removeImage: 'Remove image',
-        changeImage: 'Change image',
+        changeImage: 'Change image'
       },
       errors: {
-        backgroundImage: 'Could not load the background image.',
+        backgroundImage: 'Could not load the background image.'
       },
       mobile: {
         desktopOnly: {
@@ -106,16 +108,16 @@ export default {
           description: 'Projection is only available in the desktop version of Louvor JA.',
           actionLabel: 'Back to home',
           dismiss: 'Dismiss',
-          hint: 'Use the desktop app to project.',
-        },
-      },
+          hint: 'Use the desktop app to project.'
+        }
+      }
     },
     stage: {
       title: 'Customize Stage',
       scopeGlobal: 'Default (global)',
-      "sampleBible": "For God so loved the world",
-      "sampleHymn": "Our sun\nCame to shine",
-      "sampleFooter": "John 3:16 — KJV",
+      sampleBible: 'For God so loved the world',
+      sampleHymn: 'Our sun\nCame to shine',
+      sampleFooter: 'John 3:16 — KJV',
       scope: {
         hymns: 'Hymns',
         bible: 'Bible',
@@ -123,9 +125,10 @@ export default {
         timer: 'Timer',
         random: 'Random',
         clock: 'Clock',
-        countdown: 'Countdown',
+        countdown: 'Countdown'
       },
-      inheritingHint: 'This module is inheriting the global default. Any change here creates its own customization.',
+      inheritingHint:
+        'This module is inheriting the global default. Any change here creates its own customization.',
       backgroundColor: 'Background color',
       backgroundImage: 'Background image',
       officialBackground: 'Official background',
@@ -179,15 +182,15 @@ export default {
       transformNone: 'Normal',
       speedSlow: 'Slow',
       speedNormal: 'Normal',
-      speedFast: 'Fast',
+      speedFast: 'Fast'
     },
     placeholder: {
       general: 'General app preferences coming soon.',
-      media: 'Audio, video and player settings coming soon.',
+      media: 'Audio, video and player settings coming soon.'
     },
     screens: {
       title: 'Stage (Screens)',
-      subtitle: 'Project onto this browser\'s screens — each with its own content',
+      subtitle: "Project onto this browser's screens — each with its own content",
       screensOfStage: 'Stage Screens',
       screensHint: 'Open screens appear here. Open them from the project button in each module.',
       mainScreen: 'Main screen',
@@ -202,12 +205,16 @@ export default {
       routeTv: 'Stage only (TV/monitor)',
       route: 'Screen target',
       routeAria: 'Projection target for {module}',
-      noPopups: 'No screen open. Use the project button in a module (hymns, bible...) to open screens.',
+      noPopups:
+        'No screen open. Use the project button in a module (hymns, bible...) to open screens.',
       localNote: 'Screens work in this browser — nothing else needed.',
       detectedTitle: 'Detected screens',
-      permissionHint: 'Permission granted, but only this screen was detected. Make sure all monitors are connected and visible.',
-      unsupportedHint: 'Your browser does not support automatic monitor detection. Use mirror mode or connect additional monitors manually.',
-      detectedHint: 'Screens detected via Window Management API. Use "Identify" to see numbers on each monitor.',
+      permissionHint:
+        'Permission granted, but only this screen was detected. Make sure all monitors are connected and visible.',
+      unsupportedHint:
+        'Your browser does not support automatic monitor detection. Use mirror mode or connect additional monitors manually.',
+      detectedHint:
+        'Screens detected via Window Management API. Use "Identify" to see numbers on each monitor.',
       monitorN: 'Monitor {n}',
       operatorMonitor: 'Operator monitor',
       operatorNone: 'None — everyone can project',
@@ -216,7 +223,8 @@ export default {
       detecting: 'Detecting…',
       identify: 'Identify screens',
       identifying: 'Identifying…',
-      unchanged: 'Inventory rechecked — no change. If a monitor is missing, check its connection or the system display settings.',
+      unchanged:
+        'Inventory rechecked — no change. If a monitor is missing, check its connection or the system display settings.',
       assignSlot: 'Assign Screen {n} to this monitor',
       assignSlotAria: 'Screen {n} monitor',
       monitorAuto: 'Automatic (current monitor)',
@@ -231,8 +239,8 @@ export default {
         random: 'Draw',
         clock: 'Clock',
         timer: 'Timer',
-        countdown: 'Countdown',
-      },
+        countdown: 'Countdown'
+      }
     },
     palco: {
       tvsPlain: 'Stage TVs',
@@ -261,10 +269,12 @@ export default {
       start: 'Start',
       stop: 'Stop',
       tvs: 'TVs (via Desktop)',
-      webHint: 'Real TVs (receiver on the TV set). Requires the desktop app running on the same network — it does the broadcasting.',
+      webHint:
+        'Real TVs (receiver on the TV set). Requires the desktop app running on the same network — it does the broadcasting.',
       desktopConnected: 'Desktop connected',
       desktopOffline: 'Desktop offline',
-      connectFirst: 'To see TVs: open the desktop app on the same network and connect this browser to it in Remote Control (QR). This tab commands; the desktop broadcasts.',
+      connectFirst:
+        'To see TVs: open the desktop app on the same network and connect this browser to it in Remote Control (QR). This tab commands; the desktop broadcasts.',
       senderStatus: 'Stage',
       senderOn: 'on',
       senderOff: 'off',
@@ -277,20 +287,22 @@ export default {
       toggleError: 'Failed to run the command on the desktop.',
       actionOn: 'Turn on',
       actionOff: 'Turn off',
-      actionIdle: 'Waiting screen',
+      actionIdle: 'Waiting screen'
     },
     general: {
       languageTitle: 'Language',
       languageHint: 'Choose the application interface language.',
       syncTitle: 'Synchronization',
-      syncHint: 'Export or import a .louvorja package with your liturgy. Use it to transfer between mobile, desktop and web.',
+      syncHint:
+        'Export or import a .louvorja package with your liturgy. Use it to transfer between mobile, desktop and web.',
       syncExport: 'Export package',
       syncImport: 'Import package',
       syncExported: 'Package exported successfully.',
       syncImported: 'Package imported: {applied}.',
-      syncNothingToApply: 'Nothing to import — local data is already up to date (local: {localModified}; package: {packageModified}).',
+      syncNothingToApply:
+        'Nothing to import — local data is already up to date (local: {localModified}; package: {packageModified}).',
       syncInvalid: 'Invalid or incompatible .louvorja file.',
-      syncCancelled: 'Operation cancelled.',
-    },
-  },
+      syncCancelled: 'Operation cancelled.'
+    }
+  }
 }

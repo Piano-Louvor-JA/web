@@ -10,15 +10,15 @@ function makeCtx(lastPlayed: number[] = []) {
       frequency: { value: 0, setValueAtTime: vi.fn() },
       connect: vi.fn(),
       start: vi.fn(),
-      stop: vi.fn(),
+      stop: vi.fn()
     }),
     createGain: () => ({
       gain: {
         setValueAtTime: vi.fn(),
-        exponentialRampToValueAtTime: vi.fn(),
+        exponentialRampToValueAtTime: vi.fn()
       },
-      connect: vi.fn(),
-    }),
+      connect: vi.fn()
+    })
   }
   return { ctx, lastPlayed }
 }
@@ -41,17 +41,17 @@ describe('alert-tone', () => {
           frequency: { value: 0, setValueAtTime: vi.fn() },
           connect: () => played.push('osc'),
           start: vi.fn(),
-          stop: vi.fn(),
+          stop: vi.fn()
         }
         return osc
       },
       createGain: () => ({
         gain: {
           setValueAtTime: vi.fn(),
-          exponentialRampToValueAtTime: vi.fn(),
+          exponentialRampToValueAtTime: vi.fn()
         },
-        connect: vi.fn(),
-      }),
+        connect: vi.fn()
+      })
     }
     expect(() => playAlertTone('beep', ctx as unknown as AudioContext)).not.toThrow()
     expect(played).toContain('osc')

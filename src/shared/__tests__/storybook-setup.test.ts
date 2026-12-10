@@ -11,7 +11,7 @@ describe('Storybook: plugins de apresentação', () => {
     const { installStorybookPlugins } = await import('../../../.storybook/setup')
     const wrapper = mount(LiturgyDayTabs, {
       props: { selectedDay: 'saturday' },
-      global: { plugins: [{ install: installStorybookPlugins }] },
+      global: { plugins: [{ install: installStorybookPlugins }] }
     })
     expect(wrapper.text()).toContain('Sáb')
     expect(wrapper.text()).not.toContain('liturgy.')

@@ -9,8 +9,21 @@ import { _getEulaTextFor, useEulaText } from '@shared/composables/useEulaText'
 
 // Mesma lista canônica do i18n-locale-parity.test.ts (15 idiomas).
 const SUPPORTED_LOCALES = [
-  'pt-BR', 'en', 'es', 'fr', 'ru', 'uk', 'ja', 'ko', 'zh', 'tr', 'ar', 'hi',
-  'it', 'nl', 'pl',
+  'pt-BR',
+  'en',
+  'es',
+  'fr',
+  'ru',
+  'uk',
+  'ja',
+  'ko',
+  'zh',
+  'tr',
+  'ar',
+  'hi',
+  'it',
+  'nl',
+  'pl'
 ] as const
 
 const EULA_DIR = join(__dirname, '..', '..', '..', '..', 'docs', 'LEGAL', 'eula')
@@ -64,7 +77,7 @@ describe('useEulaText: composable reativo', () => {
         const { eulaText, availableLocales } = useEulaText()
         available = availableLocales.value
         return () => h('div', eulaText.value)
-      },
+      }
     })
     const w = mount(Probe, { global: { plugins: [i18n] } })
     expect(w.text()).toContain('Лицензионное соглашение')
@@ -75,8 +88,6 @@ describe('useEulaText: composable reativo', () => {
 })
 
 describe('paridade EULA x locales do produto', () => {
-  it.todo(
-    'RF futuro: todo locale do produto com EULA próprio (hoje: fallback en)',
-  )
+  it.todo('RF futuro: todo locale do produto com EULA próprio (hoje: fallback en)')
   void SUPPORTED_LOCALES
 })

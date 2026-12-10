@@ -6,11 +6,7 @@
  * openPopupModule inteiro (mirror/rotas) nasce no monitor certo.
  */
 import { getBrowserItem, setBrowserItem } from '@shared/services/browser-storage'
-import {
-  clearSlotBounds,
-  getPopupSlotId,
-  saveSlotBounds,
-} from '@shared/services/popup-layout'
+import { clearSlotBounds, getPopupSlotId, saveSlotBounds } from '@shared/services/popup-layout'
 import type { WebScreen } from '@shared/services/display-service-web'
 
 const KEY = 'louvorja-slot-monitors'
@@ -38,7 +34,7 @@ function buildMonitorBounds(screen: WebScreen) {
     screenLeft: screen.left,
     screenTop: screen.top,
     screenWidth: screen.width,
-    screenHeight: screen.height,
+    screenHeight: screen.height
   }
 }
 

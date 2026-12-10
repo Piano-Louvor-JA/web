@@ -5,10 +5,13 @@ import {
   MEDIA_RUNTIME_CHANNEL,
   MEDIA_RUNTIME_STORAGE_KEY,
   normalizeMediaRuntime,
-  readMediaRuntimeFromStorage,
+  readMediaRuntimeFromStorage
 } from '../services/media-runtime'
 import { stripHtmlBreaks } from '../services/media-slides'
-import { readEffectiveStageSettings, subscribeStageSettings } from '../../settings/services/stage-settings-runtime'
+import {
+  readEffectiveStageSettings,
+  subscribeStageSettings
+} from '../../settings/services/stage-settings-runtime'
 import type { StageSettings } from '../../settings/types/stage-settings'
 import { resolveBackgroundImage } from '../../settings/types/stage-settings'
 import type { MediaProjectionRuntime } from '../types/media'
@@ -69,12 +72,14 @@ onUnmounted(() => {
 
 // ===== Estilos derivados da personalização =====
 const stageStyle = computed(() => ({
-  backgroundColor: stage.value.backgroundColor ?? 'transparent',
+  backgroundColor: stage.value.backgroundColor ?? 'transparent'
 }))
 
 // BG custom do Palco tem prioridade sobre a capa do álbum (como o APK:
 // bg do usuário > fallback oficial).
-const bgImage = computed(() => resolveBackgroundImage(stage.value.backgroundImage) ?? runtime.value.imageUrl)
+const bgImage = computed(
+  () => resolveBackgroundImage(stage.value.backgroundImage) ?? runtime.value.imageUrl
+)
 
 const contentStyle = computed(() => ({
   alignItems:
@@ -88,7 +93,7 @@ const contentStyle = computed(() => ({
       ? 'flex-start'
       : stage.value.textAlign === 'right'
         ? 'flex-end'
-        : 'center',
+        : 'center'
 }))
 
 const textStyle = computed(() => ({
@@ -98,7 +103,7 @@ const textStyle = computed(() => ({
   textAlign: stage.value.textAlign,
   textShadow: stage.value.textShadow
     ? `0 0 ${(stage.value.shadowBlur / 108) * 100}cqw rgba(0,0,0,${stage.value.shadowIntensity})`
-    : 'none',
+    : 'none'
 }))
 
 // Estrofes com personalização própria; fallback = estilo geral (paridade app).
@@ -109,21 +114,20 @@ const lyricStyle = computed(() => {
     fontSize: `${((st.lyricFontSize ?? st.fontSize) / 1920) * 100}cqw`,
     fontWeight: String(st.lyricFontWeight ?? st.fontWeight),
     color: st.lyricTextColor ?? st.textColor ?? undefined,
-    textShadow: (st.lyricTextShadow ?? st.textShadow)
-      ? `0 0 ${(st.shadowBlur / 108) * 100}cqw rgba(0,0,0,${st.shadowIntensity})`
-      : 'none',
-    textTransform: st.lyricUpperCase ? 'uppercase' : 'none',
+    textShadow:
+      (st.lyricTextShadow ?? st.textShadow)
+        ? `0 0 ${(st.shadowBlur / 108) * 100}cqw rgba(0,0,0,${st.shadowIntensity})`
+        : 'none',
+    textTransform: st.lyricUpperCase ? 'uppercase' : 'none'
   }
 })
 
 const boxClass = computed(() => ({
   'media-projection__boxed': stage.value.textBox,
-  'media-projection__boxed--border': stage.value.textBox && stage.value.boxBorder,
+  'media-projection__boxed--border': stage.value.textBox && stage.value.boxBorder
 }))
 const boxStyle = computed(() =>
-  stage.value.textBox
-    ? { backgroundColor: `rgba(0,0,0,${stage.value.boxOpacity})` }
-    : {},
+  stage.value.textBox ? { backgroundColor: `rgba(0,0,0,${stage.value.boxOpacity})` } : {}
 )
 </script>
 

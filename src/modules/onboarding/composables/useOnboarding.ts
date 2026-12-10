@@ -7,13 +7,13 @@ import {
   resolveOnboardingMode,
   saveOnboardingState,
   shouldShowHomeReminder,
-  snoozedUntil,
+  snoozedUntil
 } from '../services/onboarding-preferences'
 import {
   ONBOARDING_STEPS,
   type OnboardingMode,
   type OnboardingState,
-  type OnboardingStep,
+  type OnboardingStep
 } from '../types/onboarding'
 
 function isAutomatedBrowser(): boolean {
@@ -38,17 +38,15 @@ export function useOnboarding() {
   const { profile } = useHomeLocation()
 
   const steps = computed<OnboardingStep[]>(() =>
-    mode.value === 'none' ? [] : ONBOARDING_STEPS[mode.value],
+    mode.value === 'none' ? [] : ONBOARDING_STEPS[mode.value]
   )
   const isOpen = computed(() => steps.value.length > 0)
-  const currentStep = computed<OnboardingStep | null>(
-    () => steps.value[stepIndex.value] ?? null,
-  )
+  const currentStep = computed<OnboardingStep | null>(() => steps.value[stepIndex.value] ?? null)
   const isLastStep = computed(() => stepIndex.value >= steps.value.length - 1)
   const showHomeReminder = computed(
     () =>
       !isOpen.value &&
-      shouldShowHomeReminder({ state: state.value, location: profile.value, now: now.value }),
+      shouldShowHomeReminder({ state: state.value, location: profile.value, now: now.value })
   )
 
   function persist(next: OnboardingState) {
@@ -64,7 +62,7 @@ export function useOnboarding() {
       state: state.value,
       location: profile.value,
       isFirstBoot: options.isFirstBoot,
-      isAutomated: isAutomatedBrowser(),
+      isAutomated: isAutomatedBrowser()
     })
     stepIndex.value = 0
   }
@@ -108,6 +106,6 @@ export function useOnboarding() {
     back,
     finish,
     snoozeReminder,
-    dismissReminder,
+    dismissReminder
   }
 }

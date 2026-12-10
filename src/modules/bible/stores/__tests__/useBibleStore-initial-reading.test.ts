@@ -11,18 +11,20 @@ vi.mock('@shared/services/remote-catalog', () => ({ readOrFetchCatalogJson: vi.f
 const catalog: Record<string, unknown> = {
   pt_bible_book: [
     { id_bible_book: 8, book_number: 43, name: 'João', abbreviation: 'Jo', chapters: 21 },
-    { id_bible_book: 17, book_number: 1, name: 'Gênesis', abbreviation: 'Gn', chapters: 50 },
+    { id_bible_book: 17, book_number: 1, name: 'Gênesis', abbreviation: 'Gn', chapters: 50 }
   ],
   pt_bible_version: [{ id_bible_version: 3, name: 'Almeida', abbreviation: 'ARA' }],
   bible_3_17_1: { '1': 'Texto de Gênesis.' },
-  bible_3_8_4: { '1': 'Texto de João.' },
+  bible_3_8_4: { '1': 'Texto de João.' }
 }
 
 describe('leitura inicial da Bíblia', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     clearUserPreferences()
-    vi.mocked(readOrFetchCatalogJson).mockImplementation(async <T>(file: string) => (catalog[file] as T) ?? null)
+    vi.mocked(readOrFetchCatalogJson).mockImplementation(
+      async <T>(file: string) => (catalog[file] as T) ?? null
+    )
   })
 
   it('carrega os versículos de Gênesis 1 na primeira visita usando o número canônico do livro', async () => {

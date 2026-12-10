@@ -11,14 +11,14 @@ import {
   closeScreenPopups,
   hasLivePopups,
   openPopupModule,
-  syncPopupWindows,
+  syncPopupWindows
 } from '@shared/services/popup-windows'
 import {
   assignScreenToSlot,
   clearScreenAssignment,
   getOperatorMonitor,
   loadSlotAssignments,
-  setOperatorMonitor,
+  setOperatorMonitor
 } from '@shared/services/slot-monitors'
 import { resetStageRelayModule } from '@shared/services/palco-cloud-bridge'
 import {
@@ -27,12 +27,12 @@ import {
   listScreens,
   requestScreenAccess,
   subscribeScreensChanged,
-  type WebScreen,
+  type WebScreen
 } from '@shared/services/display-service-web'
 import {
   useDesktopPalcoSession,
   type PalcoSlotInfo,
-  type PalcoStatusInfo,
+  type PalcoStatusInfo
 } from '../../remote/services/desktop-palco-session'
 import { attachStoredSession, useStageRelay } from '../../remote/services/stage-relay'
 import { kioskCommandFor } from '@shared/services/kiosk-command'
@@ -108,15 +108,25 @@ function setOperatorScreen(event: Event): void {
 // browsers não expõem o monitor físico de outra máquina/aba.
 const RECEIVER_MONITORS_KEY = 'louvorja-receiver-monitors-v1'
 const receiverMonitorAssignments = ref<Record<string, string>>({})
-try { receiverMonitorAssignments.value = JSON.parse(localStorage.getItem(RECEIVER_MONITORS_KEY) ?? '{}') } catch { /* defaults */ }
+try {
+  receiverMonitorAssignments.value = JSON.parse(localStorage.getItem(RECEIVER_MONITORS_KEY) ?? '{}')
+} catch {
+  /* defaults */
+}
 function assignReceiverToScreen(receiverId: string, event: Event): void {
   const monitorId = (event.target as HTMLSelectElement).value
   if (monitorId) receiverMonitorAssignments.value[receiverId] = monitorId
   else delete receiverMonitorAssignments.value[receiverId]
-  try { localStorage.setItem(RECEIVER_MONITORS_KEY, JSON.stringify(receiverMonitorAssignments.value)) } catch { /* private mode */ }
+  try {
+    localStorage.setItem(RECEIVER_MONITORS_KEY, JSON.stringify(receiverMonitorAssignments.value))
+  } catch {
+    /* private mode */
+  }
 }
 function receiverMonitor(receiverId: string): string | null {
-  const screen = detectedScreens.value.find((item) => item.id === receiverMonitorAssignments.value[receiverId])
+  const screen = detectedScreens.value.find(
+    (item) => item.id === receiverMonitorAssignments.value[receiverId]
+  )
   return screen?.label ?? null
 }
 
@@ -146,7 +156,9 @@ function monitorForSlot(slotId: string): string | null {
   if (!monitorId) return null
   const screen = detectedScreens.value.find((s) => s.id === monitorId)
   if (!screen) return null
-  return screen.label || t('settings.screens.monitorN', { n: detectedScreens.value.indexOf(screen) + 1 })
+  return (
+    screen.label || t('settings.screens.monitorN', { n: detectedScreens.value.indexOf(screen) + 1 })
+  )
 }
 
 /** Change do <select> de monitor na linha do slot. */
@@ -171,9 +183,14 @@ const diagnosisCopied = ref(false)
 async function copyDiagnostics(): Promise<void> {
   let permission = 'desconhecida'
   try {
-    permission = await navigator.permissions.query({
-      name: 'window-management' as PermissionName,
-    }).then((s) => s.state, () => 'não suportada')
+    permission = await navigator.permissions
+      .query({
+        name: 'window-management' as PermissionName
+      })
+      .then(
+        (s) => s.state,
+        () => 'não suportada'
+      )
   } catch {
     // Firefox/Safari: sem queryPermissions p/ window-management
   }
@@ -186,8 +203,8 @@ async function copyDiagnostics(): Promise<void> {
     `inventário: ${detectedScreens.value.length} tela(s), limitado=${screensLimited.value}`,
     ...detectedScreens.value.map(
       (s) =>
-        `  - ${s.label}: ${s.width}x${s.height} @(${s.left},${s.top}) primary=${s.isPrimary} internal=${s.isInternal}`,
-    ),
+        `  - ${s.label}: ${s.width}x${s.height} @(${s.left},${s.top}) primary=${s.isPrimary} internal=${s.isInternal}`
+    )
   ].join('\n')
   await navigator.clipboard.writeText(report).catch(() => {})
   diagnosisCopied.value = true
@@ -219,7 +236,7 @@ const {
   createTv,
   removeTv,
   startTv,
-  stopTv,
+  stopTv
 } = useDesktopPalcoSession()
 
 const tvLoading = ref(false)
@@ -233,7 +250,10 @@ const cloudInput = ref('')
 const cloudMode = computed(() => !desktopConnected.value)
 const receiverUrl = computed(() => {
   if (!relay.code.value) return ''
-  const configured = new URLSearchParams(window.location.search).get('palcoApi') || localStorage.getItem('palcoApiBase') || import.meta.env.VITE_PALCO_API_URL
+  const configured =
+    new URLSearchParams(window.location.search).get('palcoApi') ||
+    localStorage.getItem('palcoApiBase') ||
+    import.meta.env.VITE_PALCO_API_URL
   // O receiver vive na API (static/palco). Em dev o origin do web é o Vite
   // (não serve /palco/) — fallback tem que ser a API local. Em prod, web e
   // API compartilham domínio → location.origin serve os dois.
@@ -296,7 +316,7 @@ void watch(
       void router.replace({ query: { ...route.query, palco: undefined } })
     }
   },
-  { immediate: true },
+  { immediate: true }
 )
 
 async function createSession(): Promise<void> {
@@ -356,8 +376,8 @@ const aliveSlots = computed(() => {
 const slots = computed(() =>
   Array.from({ length: popupCount.value }, (_, i) => ({
     id: String(i + 1),
-    alive: aliveSlots.value.has(String(i + 1)),
-  })),
+    alive: aliveSlots.value.has(String(i + 1))
+  }))
 )
 
 let pollTimer: ReturnType<typeof setInterval> | null = null

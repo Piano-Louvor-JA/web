@@ -1,9 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import {
-  getProjectionFullscreenMode,
-  setProjectionFullscreenMode,
-} from '../projection-preferences'
+import { getProjectionFullscreenMode, setProjectionFullscreenMode } from '../projection-preferences'
 
 // user-preferences mantém cache de module; reset explícito do campo basta.
 describe('projection fullscreen preference', () => {

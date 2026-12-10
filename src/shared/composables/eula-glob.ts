@@ -8,10 +8,10 @@ export const eulaRawTexts: Record<string, string> = Object.fromEntries(
     import.meta.glob<{ default: string }>('../../../docs/LEGAL/eula/*.txt', {
       query: '?raw',
       import: 'default',
-      eager: true,
-    }),
+      eager: true
+    })
   ).map(([path, load]) => [
     path.split('/').pop()?.replace('.txt', '') ?? '',
-    (load as unknown as string) ?? '',
-  ]),
+    (load as unknown as string) ?? ''
+  ])
 )

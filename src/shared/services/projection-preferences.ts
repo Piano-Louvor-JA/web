@@ -1,8 +1,5 @@
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
 const POPUP_COUNT_MIN = 1
 const POPUP_COUNT_MAX = 6
@@ -61,7 +58,7 @@ export function getTargetPopupSlots(): number[] {
   const allowed = availableSlots(count)
   const stored = asSlotArray(
     getUserPreference<unknown>(USER_PREFERENCE_KEYS.targetPopupSlots, null),
-    count,
+    count
   )
 
   if (stored == null) {
@@ -114,7 +111,7 @@ export function toggleTargetPopupSlot(slot: number): number[] {
 export function reconcileTargetPopupSlots(
   current: number[],
   previousCount: number,
-  nextCount: number,
+  nextCount: number
 ): number[] {
   const allowed = availableSlots(nextCount)
   const kept = current.filter((slot) => allowed.includes(slot))
@@ -171,5 +168,5 @@ export function setMediaFadeAudio(enabled: boolean): void {
 export const PROJECTION_DEFAULTS = {
   popupCount: POPUP_COUNT_DEFAULT,
   popupCountMin: POPUP_COUNT_MIN,
-  popupCountMax: POPUP_COUNT_MAX,
+  popupCountMax: POPUP_COUNT_MAX
 } as const

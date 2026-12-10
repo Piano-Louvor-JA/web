@@ -19,8 +19,7 @@ import { useOnboarding } from '../composables/useOnboarding'
 const { t } = useI18n()
 const { profile, setLocation } = useHomeLocation()
 const { setAccentColor, setInteractionMode } = useAppearanceSettings()
-const { mode, steps, stepIndex, currentStep, isOpen, isLastStep, next, back } =
-  useOnboarding()
+const { mode, steps, stepIndex, currentStep, isOpen, isLastStep, next, back } = useOnboarding()
 
 const district = ref('')
 const church = ref('')
@@ -32,7 +31,7 @@ watch(
     district.value = profile.value.district
     church.value = profile.value.church
   },
-  { immediate: true },
+  { immediate: true }
 )
 
 const isLocationOnly = computed(() => mode.value === 'location')
@@ -53,7 +52,7 @@ function saveLocationDraft() {
 }
 
 const isLocationFilled = computed(
-  () => district.value.trim().length > 0 && church.value.trim().length > 0,
+  () => district.value.trim().length > 0 && church.value.trim().length > 0
 )
 
 const canContinue = computed(() => currentStep.value !== 'location' || isLocationFilled.value)

@@ -29,13 +29,13 @@ export const POPUP_ROUTABLE_MODULES: PopupRoutableModule[] = [
   'random',
   'clock',
   'timer',
-  'countdown',
+  'countdown'
 ]
 
 type RouteMap = Record<PopupRoutableModule, PopupRoute>
 
 let routes: RouteMap = Object.fromEntries(
-  POPUP_ROUTABLE_MODULES.map((module) => [module, 'mirror']),
+  POPUP_ROUTABLE_MODULES.map((module) => [module, 'mirror'])
 ) as RouteMap
 
 try {
@@ -87,7 +87,7 @@ export function isCloudDestinationRoute(module: PopupRoutableModule): boolean {
  */
 export function resolveSlotsForModule(
   module: PopupRoutableModule,
-  availableSlots: number[],
+  availableSlots: number[]
 ): number[] | undefined {
   const route = getPopupRoute(module)
   if (route === 'mirror') return undefined

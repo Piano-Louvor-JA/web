@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
     localStorage.setItem('eula_accepted_v1', 'true')
     localStorage.setItem('language', 'pt-BR')
   })
-  await page.route('**/*', route => {
+  await page.route('**/*', (route) => {
     const host = new URL(route.request().url()).hostname
     if (host === 'localhost' || host === '127.0.0.1') return route.continue()
     return route.fulfill({ json: [] })
@@ -23,7 +23,9 @@ test('link direto no celular redireciona para a Home com o aviso', async ({ page
   const warning = page.getByRole('dialog', { name: 'Disponível apenas no desktop' })
   await expect(warning).toBeVisible()
   await expect(warning).toHaveAccessibleDescription(/esta funcionalidade/i)
-  await test.info().attach('aviso-mobile-768px', { body: await page.screenshot(), contentType: 'image/png' })
+  await test
+    .info()
+    .attach('aviso-mobile-768px', { body: await page.screenshot(), contentType: 'image/png' })
   await warning.getByRole('button', { name: 'Dispensar' }).click()
   await expect(warning).toHaveCount(0)
   await expect(page.locator('.home-view')).toBeVisible()
@@ -33,7 +35,9 @@ test('link direto no celular redireciona para a Home com o aviso', async ({ page
   await expect(warning).toBeVisible()
 })
 
-test('voltar ao início fecha o aviso e a próxima tentativa continua protegida', async ({ page }) => {
+test('voltar ao início fecha o aviso e a próxima tentativa continua protegida', async ({
+  page
+}) => {
   await page.goto('/utilities')
   const warning = page.getByRole('dialog', { name: 'Disponível apenas no desktop' })
   await warning.getByRole('button', { name: 'Voltar ao início' }).click()
@@ -56,7 +60,9 @@ test('acima de 768 px o link abre a Liturgia diretamente', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'Disponível apenas no desktop' })).toHaveCount(0)
 })
 
-test('dispensa no desktop não silencia o próximo aviso no celular na mesma aba', async ({ page }) => {
+test('dispensa no desktop não silencia o próximo aviso no celular na mesma aba', async ({
+  page
+}) => {
   await page.goto('/liturgy', { waitUntil: 'domcontentloaded' })
   const warning = page.getByRole('dialog', { name: 'Disponível apenas no desktop' })
   await expect(warning).toBeVisible()
@@ -72,7 +78,9 @@ test('dispensa no desktop não silencia o próximo aviso no celular na mesma aba
   await expect(warning).toHaveCount(0)
 })
 
-test('link legado de Mídia volta à Home no celular e abre Aparência no desktop', async ({ page }) => {
+test('link legado de Mídia volta à Home no celular e abre Aparência no desktop', async ({
+  page
+}) => {
   await page.goto('/settings/media?origem=menu#visual')
   await expect(page).toHaveURL(new URL('/', page.url()).href)
   await expect(page.getByRole('dialog', { name: 'Disponível apenas no desktop' })).toBeVisible()

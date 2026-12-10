@@ -9,15 +9,15 @@ export const albumsRoutes: RouteRecordRaw[] = [
     name: 'albums',
     component: AlbumsView,
     meta: {
-      navKey: 'albums',
-    },
+      navKey: 'albums'
+    }
   },
   {
     path: 'albums/:collectionId',
     name: 'albums-collection',
     component: AlbumCollectionView,
     meta: {
-      navKey: 'albums',
-    },
-  },
+      navKey: 'albums'
+    }
+  }
 ]

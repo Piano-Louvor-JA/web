@@ -9,7 +9,7 @@ export const remoteRoutes: RouteRecordRaw[] = [
     component: RemoteControlView,
     meta: {
       navKey: 'settings',
-      desktopOnly: false,
-    },
-  },
+      desktopOnly: false
+    }
+  }
 ]

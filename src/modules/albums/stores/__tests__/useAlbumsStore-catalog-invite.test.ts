@@ -5,7 +5,7 @@ const readOrFetchCatalogJson = vi.fn()
 
 vi.mock('@shared/services/remote-catalog', () => ({
   CatalogNotFoundError: class CatalogNotFoundError extends Error {},
-  readOrFetchCatalogJson: (...a: unknown[]) => readOrFetchCatalogJson(...(a as [string, boolean?])),
+  readOrFetchCatalogJson: (...a: unknown[]) => readOrFetchCatalogJson(...(a as [string, boolean?]))
 }))
 
 vi.mock('../../services/album-music-search', () => {
@@ -14,7 +14,7 @@ vi.mock('../../services/album-music-search', () => {
     catalogMusicLang: () => lang,
     setCatalogLanguage: (l: string) => {
       lang = l
-    },
+    }
   }
 })
 
@@ -25,11 +25,9 @@ vi.mock('../../services/album-catalog', async () => {
       const { catalogMusicLang } = await import('../../services/album-music-search')
       const lang = opts?.previewLang ?? catalogMusicLang()
       if (lang === 'ru') throw new CatalogNotFoundError('ru_categories')
-      return [
-        { id: 1, name: 'Categorias PT', collections: [] },
-      ]
+      return [{ id: 1, name: 'Categorias PT', collections: [] }]
     }),
-    loadAlbumMusicIndex: vi.fn(async () => []),
+    loadAlbumMusicIndex: vi.fn(async () => [])
   }
 })
 

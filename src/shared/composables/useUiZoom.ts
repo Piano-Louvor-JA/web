@@ -2,10 +2,7 @@ import { computed, onMounted, ref } from 'vue'
 
 import { breakpoints } from '@design-system/tokens/breakpoints'
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
 /** Limites alinhados aos botões (70%–150%). */
 const ZOOM_MIN = 0.7
@@ -61,9 +58,7 @@ function isProjectionPopupLocation(): boolean {
   return href.includes('#/popup') || path.includes('/popup') || href.includes('/popup?')
 }
 const mobileMediaQuery =
-  typeof window !== 'undefined'
-    ? window.matchMedia(`(max-width: ${MOBILE_MAX_WIDTH}px)`)
-    : null
+  typeof window !== 'undefined' ? window.matchMedia(`(max-width: ${MOBILE_MAX_WIDTH}px)`) : null
 const isMobileViewport = ref(mobileMediaQuery?.matches ?? false)
 
 function onMobileViewportChange(event: MediaQueryListEvent) {
@@ -170,12 +165,9 @@ function onZoomShortcut(event: KeyboardEvent): void {
   const key = event.key
   const code = event.code
 
-  const zoomInKey =
-    key === '+' || key === '=' || code === 'NumpadAdd' || code === 'Equal'
-  const zoomOutKey =
-    key === '-' || key === '_' || code === 'NumpadSubtract' || code === 'Minus'
-  const zoomResetKey =
-    key === '0' || code === 'Digit0' || code === 'Numpad0'
+  const zoomInKey = key === '+' || key === '=' || code === 'NumpadAdd' || code === 'Equal'
+  const zoomOutKey = key === '-' || key === '_' || code === 'NumpadSubtract' || code === 'Minus'
+  const zoomResetKey = key === '0' || code === 'Digit0' || code === 'Numpad0'
 
   if (zoomInKey) {
     event.preventDefault()
@@ -214,12 +206,8 @@ export function initUiZoom(): void {
 
 export function useUiZoom() {
   const zoomPercent = computed(() => formatZoomPercent(zoom.value))
-  const canZoomIn = computed(
-    () => !isZoomDisabled() && zoom.value < ZOOM_MAX - 1e-9,
-  )
-  const canZoomOut = computed(
-    () => !isZoomDisabled() && zoom.value > ZOOM_MIN + 1e-9,
-  )
+  const canZoomIn = computed(() => !isZoomDisabled() && zoom.value < ZOOM_MAX - 1e-9)
+  const canZoomOut = computed(() => !isZoomDisabled() && zoom.value > ZOOM_MIN + 1e-9)
 
   onMounted(() => {
     installMobileViewportListener()
@@ -237,6 +225,6 @@ export function useUiZoom() {
     resetZoom,
     setZoom,
     min: ZOOM_MIN,
-    max: ZOOM_MAX,
+    max: ZOOM_MAX
   }
 }

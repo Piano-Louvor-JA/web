@@ -6,7 +6,7 @@ import { useLiturgyVideoAutoclose } from '../composables/useLiturgyVideoAutoclos
 import {
   publishLiturgyWebRuntime,
   clearLiturgyWebRuntime,
-  type LiturgyWebProjectionRuntime,
+  type LiturgyWebProjectionRuntime
 } from '../services/liturgy-web-runtime'
 
 vi.mock('../services/liturgy-web-runtime', () => ({
@@ -19,8 +19,8 @@ vi.mock('../services/liturgy-web-runtime', () => ({
     urls: [],
     videoId: '',
     title: '',
-    projectingScreens: false,
-  },
+    projectingScreens: false
+  }
 }))
 
 function makeRuntime(overrides: Partial<LiturgyWebProjectionRuntime> = {}) {
@@ -32,7 +32,7 @@ function makeRuntime(overrides: Partial<LiturgyWebProjectionRuntime> = {}) {
     videoId: '',
     title: 'V',
     projectingScreens: true,
-    ...overrides,
+    ...overrides
   })
 }
 
@@ -42,18 +42,20 @@ function mountHook(runtime: ReturnType<typeof makeRuntime>, isControl = false) {
       setup() {
         useLiturgyVideoAutoclose({ runtime, isControl: ref(isControl) })
         return () => undefined
-      },
-    }),
+      }
+    })
   )
 }
 
 function handle(runtime: ReturnType<typeof makeRuntime>) {
-  const h = (runtime.value as LiturgyWebProjectionRuntime & {
-    __autoclose?: {
-      onLocalVideoEnded: () => void
-      handleYtStateChange: (state: number) => void
+  const h = (
+    runtime.value as LiturgyWebProjectionRuntime & {
+      __autoclose?: {
+        onLocalVideoEnded: () => void
+        handleYtStateChange: (state: number) => void
+      }
     }
-  }).__autoclose
+  ).__autoclose
   if (!h) throw new Error('__autoclose nao anexado')
   return h
 }
@@ -77,7 +79,7 @@ describe('useLiturgyVideoAutoclose', () => {
     handle(runtime).onLocalVideoEnded()
 
     expect(publishLiturgyWebRuntime).toHaveBeenCalledWith(
-      expect.objectContaining({ active: false }),
+      expect.objectContaining({ active: false })
     )
     wrapper.unmount()
   })

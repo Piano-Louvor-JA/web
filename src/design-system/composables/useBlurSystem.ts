@@ -6,18 +6,10 @@ import { useThemeManager } from './useThemeManager'
 
 /** Acesso focado à intensidade de vidro (blur + fill). */
 export function useBlurSystem() {
-  const {
-    glassIntensity,
-    blurLevel,
-    currentBlur,
-    currentGlassFill,
-    setGlassIntensity,
-    setBlur,
-  } = useThemeManager()
+  const { glassIntensity, blurLevel, currentBlur, currentGlassFill, setGlassIntensity, setBlur } =
+    useThemeManager()
 
-  const backdropFilter = computed(
-    () => `blur(${currentBlur.value}) saturate(140%)`,
-  )
+  const backdropFilter = computed(() => `blur(${currentBlur.value}) saturate(140%)`)
 
   function setBlurLevel(level: BlurToken) {
     setBlur(level)
@@ -31,6 +23,6 @@ export function useBlurSystem() {
     blurTokens: blur,
     backdropFilter,
     setBlurLevel,
-    setGlassIntensity,
+    setGlassIntensity
   }
 }

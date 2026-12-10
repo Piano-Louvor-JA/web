@@ -10,8 +10,8 @@ const props = withDefaults(
     activeKey?: string
   }>(),
   {
-    activeKey: undefined,
-  },
+    activeKey: undefined
+  }
 )
 
 const emit = defineEmits<{

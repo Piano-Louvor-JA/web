@@ -12,16 +12,16 @@ vi.mock('vuetify/components', () => ({
     name: 'VBtn',
     emits: ['click'],
     props: { variant: String, size: String, disabled: Boolean },
-    template: '<button :disabled="disabled" @click="$emit(\'click\')"><slot /></button>',
-  },
+    template: '<button :disabled="disabled" @click="$emit(\'click\')"><slot /></button>'
+  }
 }))
 
 // Mock design-system GlassCard
 vi.mock('@design-system/index', () => ({
   GlassCard: {
     name: 'GlassCard',
-    template: '<div class="glass-card-stub"><slot /></div>',
-  },
+    template: '<div class="glass-card-stub"><slot /></div>'
+  }
 }))
 
 // Mock useEula
@@ -33,13 +33,13 @@ vi.mock('@shared/composables/useEula', () => ({
     isAccepted: { value: false },
     accept: mockAccept,
     decline: mockDecline,
-    currentVersion: 1,
-  }),
+    currentVersion: 1
+  })
 }))
 
 // Mock do EULA text raw import
 vi.mock('../../../docs/LEGAL/eula/pt-BR.txt?raw', () => ({
-  default: 'Mocked EULA full text for testing purposes',
+  default: 'Mocked EULA full text for testing purposes'
 }))
 
 // Importar DEPOIS dos mocks
@@ -48,16 +48,16 @@ import EulaDialog from '../EulaDialog.vue'
 const i18n = createI18n({
   legacy: false,
   locale: 'pt-BR',
-  messages: { 'pt-BR': ptBR },
+  messages: { 'pt-BR': ptBR }
 })
 
 const globalConfig = {
   plugins: [i18n],
   stubs: {
     Teleport: {
-      template: '<div class="teleport-stub"><slot /></div>',
-    },
-  },
+      template: '<div class="teleport-stub"><slot /></div>'
+    }
+  }
 }
 
 function makeWrapper() {

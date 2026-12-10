@@ -1,6 +1,9 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 
-import { readEffectiveStageSettings, subscribeStageSettings } from '../services/stage-settings-runtime'
+import {
+  readEffectiveStageSettings,
+  subscribeStageSettings
+} from '../services/stage-settings-runtime'
 
 // Setup jsdom environment with BroadcastChannel polyfill
 class MockBroadcastChannel {
@@ -17,7 +20,9 @@ class MockBroadcastChannel {
 
   postMessage(data: any) {
     const msg = { data }
-    this.listeners.forEach(fn => fn(msg))
+    this.listeners.forEach((fn) => {
+      fn(msg)
+    })
     if (this.onmessage) this.onmessage(msg)
   }
 
@@ -52,10 +57,13 @@ describe('stage-settings-runtime (projeção popup)', () => {
   })
 
   it('lê override salvo por escopo (herança global)', () => {
-    localStorage.setItem('user_data', JSON.stringify({
-      'stage.settings.global': { bg: '#111111', fg: '#FFFFFF' },
-      'stage.settings.bible': { bg: '#222222', fg: '#FFFF00' }, // override completo
-    }))
+    localStorage.setItem(
+      'user_data',
+      JSON.stringify({
+        'stage.settings.global': { bg: '#111111', fg: '#FFFFFF' },
+        'stage.settings.bible': { bg: '#222222', fg: '#FFFF00' } // override completo
+      })
+    )
     const s = readEffectiveStageSettings('bible')
     expect(s.backgroundColor).toBe('#222222') // override do bible
     expect(s.textColor).toBe('#FFFF00') // do override (não herdado campo a campo)

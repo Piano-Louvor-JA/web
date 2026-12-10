@@ -24,7 +24,7 @@ import {
   resolveBackgroundImage,
   type StageFontWeight,
   type StageModuleScope,
-  type StageSettings,
+  type StageSettings
 } from '../types/stage-settings'
 
 import SettingsToggle from './SettingsToggle.vue'
@@ -46,7 +46,7 @@ const {
   setActiveScope,
   patch,
   setBackgroundImage,
-  resetScope,
+  resetScope
 } = useStageSettings()
 
 // Atalho contextual: ao montar com escopo definido, seleciona a tab daquele módulo.
@@ -71,8 +71,8 @@ const scopeTabs = [
   { id: 'global' as const, labelKey: 'settings.stage.scopeGlobal' },
   ...STAGE_MODULE_SCOPES.filter((id) => !DESKTOP_ONLY_SCOPES.has(id)).map((id) => ({
     id: id as StageModuleScope,
-    labelKey: `settings.stage.scope.${id}`,
-  })),
+    labelKey: `settings.stage.scope.${id}`
+  }))
 ]
 
 // No modo onlyScope as tabs somem (só o módulo sendo personalizado).
@@ -83,28 +83,30 @@ const visibleScopeTabs = props.onlyScope
 const weightOptions: { value: StageFontWeight; label: string }[] = [
   { value: 400, label: t('settings.stage.weightNormal') },
   { value: 600, label: t('settings.stage.weightMedium') },
-  { value: 800, label: t('settings.stage.weightStrong') },
+  { value: 800, label: t('settings.stage.weightStrong') }
 ]
 
 // --- Características próprias por módulo (aditivas) ---
 
 const clockStyleOptions = [
   { value: 'digital' as const, label: t('clock.digital') },
-  { value: 'analog' as const, label: t('clock.analog') },
+  { value: 'analog' as const, label: t('clock.analog') }
 ]
 
 const timerFormatOptions = TIMER_TIME_FORMAT_OPTIONS.map((value) => ({
   value,
-  label: value,
+  label: value
 }))
 
 const countdownFormatOptions = COUNTDOWN_TIME_FORMAT_OPTIONS.map((value) => ({
   value,
-  label: value,
+  label: value
 }))
 
 function patchClock(partial: Partial<NonNullable<StageSettings['clock']>>) {
-  draftPatch({ clock: { ...(draft.value ?? settings.value).clock, ...partial } as StageSettings['clock'] })
+  draftPatch({
+    clock: { ...(draft.value ?? settings.value).clock, ...partial } as StageSettings['clock']
+  })
   return
 }
 function _patchClockOld(partial: Partial<NonNullable<StageSettings['clock']>>) {
@@ -115,10 +117,17 @@ function _patchClockOld(partial: Partial<NonNullable<StageSettings['clock']>>) {
 function patchModuleTimeFormat(value: string) {
   if (activeScope.value === 'timer') {
     const current = effectiveSettings.value.timer ?? DEFAULT_TIMER_MODULE_SETTINGS
-    draftPatch({ timer: { ...current, timeFormat: value as NonNullable<StageSettings['timer']>['timeFormat'] } })
+    draftPatch({
+      timer: { ...current, timeFormat: value as NonNullable<StageSettings['timer']>['timeFormat'] }
+    })
   } else if (activeScope.value === 'countdown') {
     const current = effectiveSettings.value.countdown ?? DEFAULT_COUNTDOWN_MODULE_SETTINGS
-    draftPatch({ countdown: { ...current, timeFormat: value as NonNullable<StageSettings['countdown']>['timeFormat'] } })
+    draftPatch({
+      countdown: {
+        ...current,
+        timeFormat: value as NonNullable<StageSettings['countdown']>['timeFormat']
+      }
+    })
   }
 }
 
@@ -142,17 +151,19 @@ const moduleTimeFormat = computed(() => {
 const randomTransformOptions = [
   { value: 'none' as const, label: t('settings.stage.bibleTransformNone') },
   { value: 'uppercase' as const, label: 'AA' },
-  { value: 'lowercase' as const, label: 'aa' },
+  { value: 'lowercase' as const, label: 'aa' }
 ]
 
 const randomSpeedOptions = [
   { value: 'slow' as const, label: t('settings.stage.speedSlow') },
   { value: 'normal' as const, label: t('settings.stage.speedNormal') },
-  { value: 'fast' as const, label: t('settings.stage.speedFast') },
+  { value: 'fast' as const, label: t('settings.stage.speedFast') }
 ]
 
 function patchRandom(partial: Partial<NonNullable<StageSettings['random']>>) {
-  draftPatch({ random: { ...(draft.value ?? settings.value).random, ...partial } as StageSettings['random'] })
+  draftPatch({
+    random: { ...(draft.value ?? settings.value).random, ...partial } as StageSettings['random']
+  })
   return
 }
 function _patchRandomOld(partial: Partial<NonNullable<StageSettings['random']>>) {
@@ -163,25 +174,25 @@ function _patchRandomOld(partial: Partial<NonNullable<StageSettings['random']>>)
 const bibleWeightOptions: { value: StageSettings['bibleFontWeight']; label: string }[] = [
   { value: 400, label: t('settings.stage.weightNormal') },
   { value: 500, label: t('settings.stage.weightLightPlus') },
-  { value: 700, label: t('settings.stage.weightStrong') },
+  { value: 700, label: t('settings.stage.weightStrong') }
 ]
 
 const bibleTransformOptions: { value: StageSettings['bibleTextTransform']; label: string }[] = [
   { value: 'none', label: t('settings.stage.bibleTransformNone') },
   { value: 'uppercase', label: t('settings.stage.bibleTransformUppercase') },
-  { value: 'capitalize', label: t('settings.stage.bibleTransformCapitalize') },
+  { value: 'capitalize', label: t('settings.stage.bibleTransformCapitalize') }
 ]
 
 const alignOptions = [
   { value: 'left', label: t('settings.stage.alignLeft') },
   { value: 'center', label: t('settings.stage.alignCenter') },
-  { value: 'right', label: t('settings.stage.alignRight') },
+  { value: 'right', label: t('settings.stage.alignRight') }
 ] as const
 
 const vAlignOptions = [
   { value: 'top', label: t('settings.stage.alignTop') },
   { value: 'middle', label: t('settings.stage.alignMiddle') },
-  { value: 'bottom', label: t('settings.stage.alignBottom') },
+  { value: 'bottom', label: t('settings.stage.alignBottom') }
 ] as const
 
 function onFileSelected(event: Event) {

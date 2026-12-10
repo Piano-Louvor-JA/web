@@ -31,7 +31,7 @@ function asHex(value: unknown): string | null {
 
 /** Tabela de conversão campo-a-campo (doc da task P1): */
 export function migrateLegacyLyricCustomization(
-  legacy: LegacyLyricCustomization | null | undefined,
+  legacy: LegacyLyricCustomization | null | undefined
 ): {
   lyricFontSize: number | null
   lyricFontWeight: 400 | 600 | 800 | null
@@ -45,7 +45,7 @@ export function migrateLegacyLyricCustomization(
       lyricFontWeight: null,
       lyricTextColor: null,
       lyricUpperCase: false,
-      lyricTextShadow: null,
+      lyricTextShadow: null
     }
   }
   // customTextFormat=false no legado = a personalização de TEXTO não estava
@@ -74,6 +74,6 @@ export function migrateLegacyLyricCustomization(
     lyricFontWeight: weight,
     lyricTextColor: textColor,
     lyricUpperCase: false,
-    lyricTextShadow: null,
+    lyricTextShadow: null
   }
 }

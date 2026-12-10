@@ -1,43 +1,43 @@
 <script setup lang="ts">
-import { GlassCard } from "@design-system/index";
-import { getAuthSession } from "@/modules/auth/services/auth-client";
-import { onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
-import { useRouter } from "vue-router";
+import { GlassCard } from '@design-system/index'
+import { getAuthSession } from '@/modules/auth/services/auth-client'
+import { onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
 import {
   getMyPosition,
   getRanking,
   type MyPosition,
   type RankingEntry,
-  type RankingWindow,
-} from "../services/ranking";
+  type RankingWindow
+} from '../services/ranking'
 
-const { t } = useI18n();
-const router = useRouter();
+const { t } = useI18n()
+const router = useRouter()
 
-const window = ref<RankingWindow>("all");
-const entries = ref<RankingEntry[]>([]);
-const me = ref<MyPosition | null>(null);
-const isLogged = ref(false);
-const isLoading = ref(true);
+const window = ref<RankingWindow>('all')
+const entries = ref<RankingEntry[]>([])
+const me = ref<MyPosition | null>(null)
+const isLogged = ref(false)
+const isLoading = ref(true)
 
 async function load() {
-  isLoading.value = true;
-  const session = getAuthSession();
-  isLogged.value = session !== null;
-  const token = session?.token ?? null;
+  isLoading.value = true
+  const session = getAuthSession()
+  isLogged.value = session !== null
+  const token = session?.token ?? null
   const [ranking, position] = await Promise.all([
     getRanking(window.value),
-    getMyPosition(window.value, token),
-  ]);
-  entries.value = ranking;
-  me.value = position;
-  isLoading.value = false;
+    getMyPosition(window.value, token)
+  ])
+  entries.value = ranking
+  me.value = position
+  isLoading.value = false
 }
 
-watch(window, load);
-onMounted(load);
+watch(window, load)
+onMounted(load)
 </script>
 
 <template>

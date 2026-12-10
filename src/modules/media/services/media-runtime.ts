@@ -39,7 +39,7 @@ export function normalizeMediaRuntime(raw: unknown): MediaProjectionRuntime {
     // RF-1/2/3 (SPEC rep-pausas-vozes v1.0.0): repetição, pausa e vozes
     isRepeated: source.isRepeated === true,
     isPause: source.isPause === true,
-    auxLyric: asString(source.auxLyric, ''),
+    auxLyric: asString(source.auxLyric, '')
   }
 }
 

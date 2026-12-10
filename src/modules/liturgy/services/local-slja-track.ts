@@ -3,11 +3,7 @@
  * num MediaTrackRecord pro player — áudio/capa via blob: URL gerada na
  * leitura, lyrics com o timing do .slja.
  */
-import {
-  getLocalMusic,
-  getLocalAssetUrl,
-  type LocalSljaMusic,
-} from './local-slja-store'
+import { getLocalMusic, getLocalAssetUrl, type LocalSljaMusic } from './local-slja-store'
 import type { MediaTrackRecord } from '@modules/media/types/media'
 
 interface LocalSlide {
@@ -24,9 +20,7 @@ function formatDurationLabel(ms: unknown): string | null {
   return `${m}:${String(s).padStart(2, '0')}`
 }
 
-export async function loadLocalSljaTrack(
-  musicId: number,
-): Promise<MediaTrackRecord | null> {
+export async function loadLocalSljaTrack(musicId: number): Promise<MediaTrackRecord | null> {
   const meta = (await getLocalMusic(musicId)) as
     | (LocalSljaMusic & {
         slides?: LocalSlide[]
@@ -35,13 +29,9 @@ export async function loadLocalSljaTrack(
     | null
   if (!meta) return null
 
-  const audioUrl = meta.audioAssetId != null
-    ? await getLocalAssetUrl(meta.audioAssetId)
-    : null
+  const audioUrl = meta.audioAssetId != null ? await getLocalAssetUrl(meta.audioAssetId) : null
 
-  const coverUrl = meta.coverAssetId != null
-    ? await getLocalAssetUrl(meta.coverAssetId)
-    : null
+  const coverUrl = meta.coverAssetId != null ? await getLocalAssetUrl(meta.coverAssetId) : null
 
   const slides = meta.slides ?? []
   const firstTimeMs = slides[0]?.timeMs ?? 0
@@ -50,9 +40,7 @@ export async function loadLocalSljaTrack(
   return {
     id: musicId,
     name: meta.name,
-    durationLabel:
-      formatDurationLabel(slides.length > 1 ? lastTimeMs - firstTimeMs : null) ??
-      '',
+    durationLabel: formatDurationLabel(slides.length > 1 ? lastTimeMs - firstTimeMs : null) ?? '',
     audioUrl,
     instrumentalUrl: null,
     coverUrl,
@@ -70,8 +58,8 @@ export async function loadLocalSljaTrack(
       instrumentalTime: '',
       imageUrl: null,
       imagePosition: null,
-      isCover: index === 0,
-    })),
+      isCover: index === 0
+    }))
   } satisfies MediaTrackRecord
 }
 

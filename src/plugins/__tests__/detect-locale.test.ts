@@ -6,8 +6,21 @@ import { describe, expect, it } from 'vitest'
 import { detectBrowserLocale } from '@plugins/i18n'
 
 const SUPPORTED = [
-  'pt-BR', 'en', 'es', 'fr', 'ru', 'uk', 'ja', 'ko', 'zh', 'tr', 'ar', 'hi',
-  'it', 'nl', 'pl',
+  'pt-BR',
+  'en',
+  'es',
+  'fr',
+  'ru',
+  'uk',
+  'ja',
+  'ko',
+  'zh',
+  'tr',
+  'ar',
+  'hi',
+  'it',
+  'nl',
+  'pl'
 ]
 
 describe('detectBrowserLocale', () => {

@@ -11,14 +11,10 @@ import { useAlbums } from '../composables/useAlbums'
 
 const { t } = useI18n()
 
-import {
-  addPlaylistItem,
-  listPlaylists,
-  type PlaylistItem,
-} from '../services/playlist-storage'
+import { addPlaylistItem, listPlaylists, type PlaylistItem } from '../services/playlist-storage'
 import {
   addOfficialMusicToCollection,
-  listCustomCollections,
+  listCustomCollections
 } from '@modules/media/services/custom-catalog'
 import type { AlbumTrack } from '../types/albums'
 import { VBtn, VCard, VDialog } from 'vuetify/components'
@@ -43,14 +39,14 @@ function openPlaylistPicker(track: AlbumTrack) {
   playlistItem.value = {
     musicId: track.musicId,
     albumId: Number(activeCollection.value?.id) || null,
-    title: track.name,
+    title: track.name
   }
   // Hinos de coletânea oficial podem ir p/ Minhas Coletâneas (link).
   void listCustomCollections().then((collections) => {
     customCollectionsForAdd.value = collections.map((c) => ({
       id: c.id,
       name: c.name,
-      musicsCount: c.musicsCount,
+      musicsCount: c.musicsCount
     }))
   })
 }
@@ -66,9 +62,18 @@ async function addToCustomCollection(collectionId: number) {
   playlistItem.value = null
   const target = customCollectionsForAdd.value.find((c) => c.id === collectionId)
   if (created) {
-    showPlaylistFeedback(t('albums.messages.addedTo', { item: item.title, target: target?.name ?? t('albums.messages.fallbackCollection') }))
+    showPlaylistFeedback(
+      t('albums.messages.addedTo', {
+        item: item.title,
+        target: target?.name ?? t('albums.messages.fallbackCollection')
+      })
+    )
   } else {
-    showPlaylistFeedback(t('albums.messages.addFailed', { target: target?.name ?? t('albums.messages.fallbackCollection') }))
+    showPlaylistFeedback(
+      t('albums.messages.addFailed', {
+        target: target?.name ?? t('albums.messages.fallbackCollection')
+      })
+    )
   }
 }
 
@@ -84,9 +89,19 @@ function addToPlaylist(id: string) {
   playlists.value = listPlaylists()
   playlistItem.value = null
   if (result?.added) {
-    showPlaylistFeedback(t('albums.messages.addedTo', { item: item.title, target: target?.name ?? t('albums.messages.fallbackPlaylist') }))
+    showPlaylistFeedback(
+      t('albums.messages.addedTo', {
+        item: item.title,
+        target: target?.name ?? t('albums.messages.fallbackPlaylist')
+      })
+    )
   } else {
-    showPlaylistFeedback(t('albums.messages.alreadyIn', { item: item.title, target: target?.name ?? t('albums.messages.fallbackPlaylist') }))
+    showPlaylistFeedback(
+      t('albums.messages.alreadyIn', {
+        item: item.title,
+        target: target?.name ?? t('albums.messages.fallbackPlaylist')
+      })
+    )
   }
 }
 const route = useRoute()
@@ -110,16 +125,14 @@ const {
   playSlides,
   openLyric,
   closeLyric,
-  playAllInActiveCollection,
+  playAllInActiveCollection
 } = useAlbums()
 
 const busyMusicId = ref<number | null>(null)
 
 const collectionId = computed(() => String(route.params.collectionId ?? ''))
 
-const title = computed(
-  () => activeCollection.value?.name || t('albums.collectionFallback'),
-)
+const title = computed(() => activeCollection.value?.name || t('albums.collectionFallback'))
 
 async function load() {
   clearError()
@@ -138,10 +151,7 @@ function goBack() {
   router.push({ name: 'albums' })
 }
 
-async function runAction(
-  musicId: number,
-  action: () => Promise<boolean | void>,
-) {
+async function runAction(musicId: number, action: () => Promise<boolean | void>) {
   busyMusicId.value = musicId
   try {
     await action()

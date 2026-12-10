@@ -13,7 +13,11 @@ let remoteApplyDepth = 0
 /** Aplicar dados recebidos não deve gerar uma nova escrita remota. */
 export function withoutPreferenceSync<T>(fn: () => T): T {
   remoteApplyDepth++
-  try { return fn() } finally { remoteApplyDepth-- }
+  try {
+    return fn()
+  } finally {
+    remoteApplyDepth--
+  }
 }
 
 let prefsChangedHook: ((key: string) => void) | null = null

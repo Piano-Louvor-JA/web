@@ -7,7 +7,7 @@ import {
   CLOCK_BG_PRESETS,
   CLOCK_TEXT_PRESETS,
   type ClockConfig,
-  type ClockStyle,
+  type ClockStyle
 } from '../types/clock'
 
 defineProps<{
@@ -36,7 +36,6 @@ function onTextInput(event: Event) {
   const target = event.target as HTMLInputElement
   emit('update:textColor', target.value)
 }
-
 </script>
 
 <template>

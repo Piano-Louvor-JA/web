@@ -21,19 +21,19 @@ export default {
       published: 'Corrección publicada — esperando el concilio.',
       publishFailed: 'No se pudo publicar: {error}',
       statusPublished: 'Publicada',
-      statusDraft: 'Borrador',
-    },
+      statusDraft: 'Borrador'
+    }
   },
   nav: {
     main: 'Navegación principal',
-      home: 'Inicio',
-      albums: 'Centro de Medios',
-      liturgy: 'Liturgia',
-      bible: 'Biblia',
-      community: 'Comunidad',
-      utilities: 'Utilidades',
-      settings: 'Configuración'
-    },
+    home: 'Inicio',
+    albums: 'Centro de Medios',
+    liturgy: 'Liturgia',
+    bible: 'Biblia',
+    community: 'Comunidad',
+    utilities: 'Utilidades',
+    settings: 'Configuración'
+  },
   popupCount: {
     label: 'Pantallas',
     tooltip: 'Seleccionar pantallas de proyección'
@@ -57,7 +57,7 @@ export default {
     scrollHint: 'Desplácese hacia abajo para leer todo el término',
     version: 'Versión',
     fullTextA11y: 'Texto completo de la licencia',
-          confirmTitle: '¿Está seguro?',
+    confirmTitle: '¿Está seguro?',
     confirmMessage: 'Si no acepta los términos, no podrá utilizar la aplicación.',
     confirmYes: 'Sí, rechazar',
     confirmNo: 'Volver',
@@ -69,7 +69,7 @@ export default {
       description: 'Este recurso está disponible solo en la versión de escritorio.',
       actionLabel: 'Volver al inicio',
       dismiss: 'Cerrar',
-      hint: 'Algunos recursos de proyección requieren la aplicación de escritorio.',
+      hint: 'Algunos recursos de proyección requieren la aplicación de escritorio.'
     },
     projection: {
       desktopOnly: {
@@ -77,14 +77,14 @@ export default {
         description: 'La proyección está disponible solo en la versión de escritorio de Louvor JA.',
         actionLabel: 'Volver al inicio',
         dismiss: 'Descartar',
-        hint: 'Use la aplicación de escritorio para proyectar.',
-      },
-    },
+        hint: 'Use la aplicación de escritorio para proyectar.'
+      }
+    }
   },
   uiZoom: {
     label: 'Zoom de página',
     zoomIn: 'Aumentar zoom',
-    zoomOut: 'Disminuir zoom',
+    zoomOut: 'Disminuir zoom'
   },
   countdown: {
     title: 'Cuenta regresiva',
@@ -106,36 +106,38 @@ export default {
     sabbathSchedule: 'Agenda Escuela Sabática',
     sabbathScheduleHint: 'Defina la hora de término (obligatorio) y opcionalmente la de inicio',
     scheduleEndOnly: 'Solo término',
-    scheduleStartEnd: 'Inicio y término',
+    scheduleStartEnd: 'Inicio y término'
   },
   sync: {
     downloadQueue: {
       title: 'Descargas',
       clearFinished: 'Limpiar finalizadas',
       retry: 'Reintentar',
-      cancel: 'Cancelar',
-    },
+      cancel: 'Cancelar'
+    }
   },
   palcoCloud: {
     idle: 'Esperando contenido…',
-    onlineHint: 'Vídeo en línea: ábrelo en la ventana del operador (la TV no reproduce enlaces de página).',
+    onlineHint:
+      'Vídeo en línea: ábrelo en la ventana del operador (la TV no reproduce enlaces de página).',
     audioLocal: 'Audio local',
     videoLocal: 'Vídeo local',
     openPopupSuffix: 'ábrelo en la ventana del operador',
     notProjectable: 'Contenido no proyectable en esta pantalla',
 
-    audioUnavailable: 'no disponible para TV vía navegador (archivo solo en la computadora del operador).',
+    audioUnavailable:
+      'no disponible para TV vía navegador (archivo solo en la computadora del operador).'
   },
   fallbacks: {
     noTitle: 'Sin título',
     confirmDeleteCollection: '¿Eliminar la colección "{name}" y TODAS sus canciones?',
     confirmDeleteMusic: '¿Eliminar la canción "{name}"?',
 
-    slidesLjaMissing: 'No se encontró \'slides.lja\' en el archivo .slja',
+    slidesLjaMissing: "No se encontró 'slides.lja' en el archivo .slja"
   },
   operator: {
     escapeTitle: '¿Finalizar proyección?',
     escapeMessage: 'Hay una proyección activa. ¿Finalizar ahora?',
-    escapeConfirm: 'Finalizar',
-  },
+    escapeConfirm: 'Finalizar'
+  }
 }

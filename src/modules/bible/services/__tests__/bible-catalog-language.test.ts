@@ -1,39 +1,64 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import {
-  loadBibleBooks,
-  loadBibleVersions,
-} from '../bible-catalog'
+import { loadBibleBooks, loadBibleVersions } from '../bible-catalog'
 
 const fixtures: Record<string, unknown> = {
   pt_bible_version: [
-    { id_bible_version: 2, name: 'Almeida Revista e Atualizada', abbreviation: 'ARA' },
+    { id_bible_version: 2, name: 'Almeida Revista e Atualizada', abbreviation: 'ARA' }
   ],
-  es_bible_version: [
-    { id_bible_version: 10, name: 'Reina-Valera', abbreviation: 'RV' },
-  ],
-  en_bible_version: [
-    { id_bible_version: 100, name: 'World English Bible', abbreviation: 'WEB' },
-  ],
+  es_bible_version: [{ id_bible_version: 10, name: 'Reina-Valera', abbreviation: 'RV' }],
+  en_bible_version: [{ id_bible_version: 100, name: 'World English Bible', abbreviation: 'WEB' }],
   fr_bible_version: [
-    { id_bible_version: 101, name: 'Sainte Bible libre pour le monde', abbreviation: 'SBL' },
+    { id_bible_version: 101, name: 'Sainte Bible libre pour le monde', abbreviation: 'SBL' }
   ],
   pt_bible_book: [
-    { id_bible_book: 1, book_number: 1, name: 'Gênesis', chapters: 50, abbreviation: 'Gn', testament: 1, keywords: 'genesis' },
+    {
+      id_bible_book: 1,
+      book_number: 1,
+      name: 'Gênesis',
+      chapters: 50,
+      abbreviation: 'Gn',
+      testament: 1,
+      keywords: 'genesis'
+    }
   ],
   es_bible_book: [
-    { id_bible_book: 67, book_number: 1, name: 'Génesis', chapters: 50, abbreviation: 'Gn', testament: 1, keywords: 'genesis' },
+    {
+      id_bible_book: 67,
+      book_number: 1,
+      name: 'Génesis',
+      chapters: 50,
+      abbreviation: 'Gn',
+      testament: 1,
+      keywords: 'genesis'
+    }
   ],
   en_bible_book: [
-    { id_bible_book: 130, book_number: 1, name: 'Genesis', chapters: 50, abbreviation: 'Gn', testament: 1, keywords: 'genesis' },
+    {
+      id_bible_book: 130,
+      book_number: 1,
+      name: 'Genesis',
+      chapters: 50,
+      abbreviation: 'Gn',
+      testament: 1,
+      keywords: 'genesis'
+    }
   ],
   fr_bible_book: [
-    { id_bible_book: 131, book_number: 1, name: 'Genèse', chapters: 50, abbreviation: 'Gn', testament: 1, keywords: 'genesis' },
-  ],
+    {
+      id_bible_book: 131,
+      book_number: 1,
+      name: 'Genèse',
+      chapters: 50,
+      abbreviation: 'Gn',
+      testament: 1,
+      keywords: 'genesis'
+    }
+  ]
 }
 
 vi.mock('@shared/services/remote-catalog', () => ({
-  readOrFetchCatalogJson: vi.fn(async (filename: string) => fixtures[filename] ?? null),
+  readOrFetchCatalogJson: vi.fn(async (filename: string) => fixtures[filename] ?? null)
 }))
 
 function setLanguage(language: string | null) {

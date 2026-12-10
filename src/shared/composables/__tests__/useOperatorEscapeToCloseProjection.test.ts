@@ -19,8 +19,8 @@ describe('useOperatorEscapeToCloseProjection', () => {
         setup() {
           useOperatorEscapeToCloseProjection({ isProjectionActive, closeProjection })
           return () => h('div')
-        },
-      }),
+        }
+      })
     )
   }
 
@@ -43,7 +43,7 @@ describe('useOperatorEscapeToCloseProjection', () => {
       title: 'Encerrar projeção?',
       message: 'Há uma projeção ativa. Encerrar agora?',
       confirmLabel: 'Encerrar',
-      danger: true,
+      danger: true
     })
     expect(closeProjection).toHaveBeenCalledOnce()
     wrapper.unmount()
@@ -119,7 +119,11 @@ describe('useOperatorEscapeToCloseProjection', () => {
     const wrapper = mountHook()
     const ta = document.createElement('textarea')
     document.body.appendChild(ta)
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', target: ta } as KeyboardEventInit & { target: HTMLElement }))
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', target: ta } as KeyboardEventInit & {
+        target: HTMLElement
+      })
+    )
     await nextTick()
     await nextTick()
     expect(appConfirm).not.toHaveBeenCalled()
@@ -128,7 +132,11 @@ describe('useOperatorEscapeToCloseProjection', () => {
     const ce = document.createElement('div')
     ce.contentEditable = 'true'
     document.body.appendChild(ce)
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', target: ce } as KeyboardEventInit & { target: HTMLElement }))
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', target: ce } as KeyboardEventInit & {
+        target: HTMLElement
+      })
+    )
     await nextTick()
     await nextTick()
     expect(appConfirm).not.toHaveBeenCalled()
@@ -139,7 +147,11 @@ describe('useOperatorEscapeToCloseProjection', () => {
   it('reentrada durante confirm em andamento é bloqueada (handling flag)', async () => {
     isProjectionActive.mockReturnValue(true)
     let resolveConfirm!: (v: boolean) => void
-    vi.mocked(appConfirm).mockReturnValue(new Promise((r) => { resolveConfirm = r }))
+    vi.mocked(appConfirm).mockReturnValue(
+      new Promise((r) => {
+        resolveConfirm = r
+      })
+    )
     const wrapper = mountHook()
 
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))

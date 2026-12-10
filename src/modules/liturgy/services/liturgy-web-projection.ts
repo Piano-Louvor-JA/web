@@ -3,7 +3,7 @@ import {
   closeScreenPopups,
   exitPopupModule,
   openLiturgyControlWindow,
-  openPopupModule,
+  openPopupModule
 } from '@shared/services/popup-windows'
 import { getTargetPopupSlots } from '@shared/services/projection-preferences'
 
@@ -14,7 +14,7 @@ import {
   publishLiturgyWebRuntime,
   readLiturgyWebRuntimeFromStorage,
   setLiturgyProjectingScreens,
-  type LiturgyWebKind,
+  type LiturgyWebKind
 } from './liturgy-web-runtime'
 
 const LITURGY_WEB_MODULE_ID = 'liturgy-web'
@@ -28,7 +28,7 @@ async function openLiturgyPopup(
   kind: LiturgyWebKind,
   url: string,
   title: string,
-  options?: { videoId?: string; urls?: string[]; withScreens?: boolean },
+  options?: { videoId?: string; urls?: string[]; withScreens?: boolean }
 ): Promise<boolean> {
   const withScreens = options?.withScreens ?? true
 
@@ -40,7 +40,7 @@ async function openLiturgyPopup(
     kind,
     videoId: options?.videoId ?? '',
     startedAt: Date.now(),
-    projectingScreens: withScreens,
+    projectingScreens: withScreens
   })
 
   // Sempre abre o controle dedicado (≈ Electron sourceWindow).
@@ -64,7 +64,7 @@ async function openLiturgyPopup(
 export async function openLiturgyWebOnConfiguredScreens(
   rawUrl: string,
   title = '',
-  options: LiturgyWebProjectionOptions = {},
+  options: LiturgyWebProjectionOptions = {}
 ): Promise<boolean> {
   const target = parseLiturgyWebTarget(rawUrl)
   if (!target) return false
@@ -80,47 +80,38 @@ export async function openLiturgyWebOnConfiguredScreens(
 
   return openLiturgyPopup(kind, target.url, label, {
     videoId: target.videoId,
-    withScreens: options.withScreens ?? true,
+    withScreens: options.withScreens ?? true
   })
 }
 
 /** Popup de controle do site (mesma stack de popups na web). */
-export async function openLiturgySiteControl(
-  rawUrl: string,
-  title = '',
-): Promise<boolean> {
+export async function openLiturgySiteControl(rawUrl: string, title = ''): Promise<boolean> {
   return openLiturgyWebOnConfiguredScreens(rawUrl, title, {
     mode: 'site',
-    withScreens: false,
+    withScreens: false
   })
 }
 
 /** Popup de controle do vídeo online. */
-export async function openLiturgyVideoControl(
-  rawUrl: string,
-  title = '',
-): Promise<boolean> {
+export async function openLiturgyVideoControl(rawUrl: string, title = ''): Promise<boolean> {
   return openLiturgyWebOnConfiguredScreens(rawUrl, title, {
     mode: 'video',
-    withScreens: false,
+    withScreens: false
   })
 }
 
 /** Site + projeção nas telas (popups). */
-export async function openLiturgySiteOnScreens(
-  rawUrl: string,
-  title = '',
-): Promise<boolean> {
+export async function openLiturgySiteOnScreens(rawUrl: string, title = ''): Promise<boolean> {
   return openLiturgyWebOnConfiguredScreens(rawUrl, title, {
     mode: 'site',
-    withScreens: true,
+    withScreens: true
   })
 }
 
 /** Abre vídeo online nas telas configuradas. */
 export async function playLiturgyWebOnConfiguredScreens(
   rawUrl: string,
-  title = '',
+  title = ''
 ): Promise<boolean> {
   const target = parseLiturgyWebTarget(rawUrl)
   if (!target) return false
@@ -131,14 +122,14 @@ export async function playLiturgyWebOnConfiguredScreens(
 
   return openLiturgyWebOnConfiguredScreens(rawUrl, title, {
     mode: 'video',
-    withScreens: true,
+    withScreens: true
   })
 }
 
 async function openLiturgyLocalVideo(
   filePath: string,
   title = '', // NOSONAR
-  withScreens: boolean,
+  withScreens: boolean
 ): Promise<boolean> {
   const path = filePath.trim()
   if (!isBrowsableMediaUrl(path)) return false
@@ -147,16 +138,13 @@ async function openLiturgyLocalVideo(
   return openLiturgyPopup('video', path, label, { withScreens })
 }
 
-export async function openLiturgyLocalVideoControl(
-  filePath: string,
-  title = '',
-): Promise<boolean> {
+export async function openLiturgyLocalVideoControl(filePath: string, title = ''): Promise<boolean> {
   return openLiturgyLocalVideo(filePath, title, false)
 }
 
 export async function playLiturgyLocalVideoOnScreens(
   filePath: string,
-  title = '',
+  title = ''
 ): Promise<boolean> {
   return openLiturgyLocalVideo(filePath, title, true)
 }
@@ -165,7 +153,7 @@ export async function playLiturgyLocalVideoOnScreens(
 async function openLiturgyLocalAudio(
   filePath: string,
   title = '', // NOSONAR
-  withScreens: boolean,
+  withScreens: boolean
 ): Promise<boolean> {
   const path = filePath.trim()
   if (!isBrowsableMediaUrl(path)) return false
@@ -174,16 +162,13 @@ async function openLiturgyLocalAudio(
   return openLiturgyPopup('audio', path, label, { withScreens })
 }
 
-export async function openLiturgyLocalAudioControl(
-  filePath: string,
-  title = '',
-): Promise<boolean> {
+export async function openLiturgyLocalAudioControl(filePath: string, title = ''): Promise<boolean> {
   return openLiturgyLocalAudio(filePath, title, false)
 }
 
 export async function playLiturgyLocalAudioOnScreens(
   filePath: string,
-  title = '',
+  title = ''
 ): Promise<boolean> {
   return openLiturgyLocalAudio(filePath, title, true)
 }
@@ -191,30 +176,28 @@ export async function playLiturgyLocalAudioOnScreens(
 async function openLiturgyLocalImages(
   filePaths: string[],
   title = '', // NOSONAR
-  withScreens: boolean,
+  withScreens: boolean
 ): Promise<boolean> {
-  const paths = filePaths
-    .map((entry) => entry.trim())
-    .filter((entry) => isBrowsableMediaUrl(entry))
+  const paths = filePaths.map((entry) => entry.trim()).filter((entry) => isBrowsableMediaUrl(entry))
   if (paths.length === 0) return false
 
   const label = title.trim() || paths[0]?.split(/[\\/]/).pop() || 'Imagens'
   return openLiturgyPopup('image', paths[0]!, label, {
     urls: paths,
-    withScreens,
+    withScreens
   })
 }
 
 export async function openLiturgyLocalImageControl(
   filePaths: string[],
-  title = '',
+  title = ''
 ): Promise<boolean> {
   return openLiturgyLocalImages(filePaths, title, false)
 }
 
 export async function playLiturgyLocalImageOnScreens(
   filePaths: string[],
-  title = '',
+  title = ''
 ): Promise<boolean> {
   return openLiturgyLocalImages(filePaths, title, true)
 }
@@ -222,7 +205,7 @@ export async function playLiturgyLocalImageOnScreens(
 async function openLiturgyLocalPdf(
   filePath: string,
   title = '', // NOSONAR
-  withScreens: boolean,
+  withScreens: boolean
 ): Promise<boolean> {
   const path = filePath.trim()
   if (!isBrowsableMediaUrl(path)) return false
@@ -231,17 +214,11 @@ async function openLiturgyLocalPdf(
   return openLiturgyPopup('pdf', path, label, { withScreens })
 }
 
-export async function openLiturgyLocalPdfControl(
-  filePath: string,
-  title = '',
-): Promise<boolean> {
+export async function openLiturgyLocalPdfControl(filePath: string, title = ''): Promise<boolean> {
   return openLiturgyLocalPdf(filePath, title, false)
 }
 
-export async function playLiturgyLocalPdfOnScreens(
-  filePath: string,
-  title = '',
-): Promise<boolean> {
+export async function playLiturgyLocalPdfOnScreens(filePath: string, title = ''): Promise<boolean> {
   return openLiturgyLocalPdf(filePath, title, true)
 }
 
@@ -249,21 +226,21 @@ export async function playLiturgyLocalPdfOnScreens(
 async function openLiturgyLocalPresentation(
   _filePath: string,
   _title = '', // NOSONAR
-  _withScreens: boolean,
+  _withScreens: boolean
 ): Promise<boolean> {
   return false
 }
 
 export async function openLiturgyLocalPresentationControl(
   filePath: string,
-  title = '',
+  title = ''
 ): Promise<boolean> {
   return openLiturgyLocalPresentation(filePath, title, false)
 }
 
 export async function playLiturgyLocalPresentationOnScreens(
   filePath: string,
-  title = '',
+  title = ''
 ): Promise<boolean> {
   return openLiturgyLocalPresentation(filePath, title, true)
 }
@@ -281,7 +258,7 @@ export async function toggleLiturgyScreensFromControl(): Promise<boolean> {
 
   const slots = getTargetPopupSlots()
   const opened = await openPopupModule(LITURGY_WEB_MODULE_ID, {
-    slots: slots.length ? slots : undefined,
+    slots: slots.length ? slots : undefined
   })
   setLiturgyProjectingScreens(opened)
   return opened

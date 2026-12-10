@@ -25,6 +25,6 @@ export default {
     savedTimes: 'Tempos Salvos',
     clearAll: 'Limpar Todos',
     noSavedTimes: 'Nenhum tempo salvo',
-    removeSaved: 'Remover tempo salvo',
-  },
+    removeSaved: 'Remover tempo salvo'
+  }
 }

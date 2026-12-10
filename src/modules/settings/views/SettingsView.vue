@@ -21,9 +21,7 @@ const activeSection = computed<SettingsSectionId>(() => {
 
 const isAppearance = computed(() => activeSection.value === 'appearance')
 
-const sectionTitleKey = computed(
-  () => `settings.sectionTitle.${activeSection.value}`,
-)
+const sectionTitleKey = computed(() => `settings.sectionTitle.${activeSection.value}`)
 
 function goBack() {
   router.push({ name: 'home' })

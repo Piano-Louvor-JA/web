@@ -11,7 +11,7 @@ import {
   LOCATION_DEBOUNCE_MS,
   isHeartbeatLoopRunning,
   startHeartbeatLoop,
-  stopHeartbeatLoopForTests,
+  stopHeartbeatLoopForTests
 } from '../heartbeat-loop'
 
 function setWebdriver(value: boolean) {

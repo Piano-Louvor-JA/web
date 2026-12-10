@@ -51,17 +51,28 @@ function openDb(): Promise<IDBDatabase> {
 async function withStore<T>(
   storeName: string,
   mode: IDBTransactionMode,
-  fn: (store: IDBObjectStore) => IDBRequest<T>,
+  fn: (store: IDBObjectStore) => IDBRequest<T>
 ): Promise<T> {
   const db = await openDb()
   return new Promise<T>((resolve, reject) => {
     const tx = db.transaction(storeName, mode)
     const request = fn(tx.objectStore(storeName))
     let result: T
-    request.onsuccess = () => { result = request.result }
-    tx.oncomplete = () => { db.close(); resolve(result) }
-    tx.onabort = () => { db.close(); reject(tx.error ?? request.error) }
-    tx.onerror = () => { db.close(); reject(tx.error ?? request.error) }
+    request.onsuccess = () => {
+      result = request.result
+    }
+    tx.oncomplete = () => {
+      db.close()
+      resolve(result)
+    }
+    tx.onabort = () => {
+      db.close()
+      reject(tx.error ?? request.error)
+    }
+    tx.onerror = () => {
+      db.close()
+      reject(tx.error ?? request.error)
+    }
   })
 }
 
@@ -77,23 +88,37 @@ async function addWithNextId(storeName: string, value: object, minimum: number):
       id = Math.max(Number(cursor.result?.key ?? minimum), minimum) + 1
       store.add({ ...value, id })
     }
-    tx.oncomplete = () => { db.close(); resolve(id) }
-    tx.onabort = () => { db.close(); reject(tx.error ?? cursor.error) }
-    tx.onerror = () => { db.close(); reject(tx.error ?? cursor.error) }
+    tx.oncomplete = () => {
+      db.close()
+      resolve(id)
+    }
+    tx.onabort = () => {
+      db.close()
+      reject(tx.error ?? cursor.error)
+    }
+    tx.onerror = () => {
+      db.close()
+      reject(tx.error ?? cursor.error)
+    }
   })
 }
 
-export async function putLocalAsset(
-  blob: Blob,
-): Promise<number> {
+export async function putLocalAsset(blob: Blob): Promise<number> {
   const bytes = await blob.arrayBuffer()
-  return addWithNextId(STORE_ASSETS, {
-    mime: blob.type || 'application/octet-stream', bytes,
-  }, 0)
+  return addWithNextId(
+    STORE_ASSETS,
+    {
+      mime: blob.type || 'application/octet-stream',
+      bytes
+    },
+    0
+  )
 }
 
 export async function getLocalAsset(assetId: number): Promise<LocalSljaAsset | undefined> {
-  return withStore<LocalSljaAsset | undefined>(STORE_ASSETS, 'readonly', store => store.get(assetId))
+  return withStore<LocalSljaAsset | undefined>(STORE_ASSETS, 'readonly', (store) =>
+    store.get(assetId)
+  )
 }
 
 export async function getLocalAssetUrl(assetId: number): Promise<string | null> {
@@ -101,7 +126,7 @@ export async function getLocalAssetUrl(assetId: number): Promise<string | null> 
     const asset = await withStore<LocalSljaAsset | undefined>(
       STORE_ASSETS,
       'readonly',
-      (store) => store.get(assetId) as IDBRequest<LocalSljaAsset | undefined>,
+      (store) => store.get(assetId) as IDBRequest<LocalSljaAsset | undefined>
     )
     if (!asset) return null
     return URL.createObjectURL(new Blob([asset.bytes], { type: asset.mime }))
@@ -119,7 +144,7 @@ export async function getLocalMusic(id: number): Promise<LocalSljaMusic | null> 
     const meta = await withStore<LocalSljaMusic | undefined>(
       STORE_METAS,
       'readonly',
-      (store) => store.get(id) as IDBRequest<LocalSljaMusic | undefined>,
+      (store) => store.get(id) as IDBRequest<LocalSljaMusic | undefined>
     )
     return meta ?? null
   } catch {
@@ -132,7 +157,7 @@ export async function listLocalMusics(): Promise<LocalSljaMusic[]> {
     const all = await withStore<LocalSljaMusic[]>(
       STORE_METAS,
       'readonly',
-      (store) => store.getAll() as IDBRequest<LocalSljaMusic[]>,
+      (store) => store.getAll() as IDBRequest<LocalSljaMusic[]>
     )
     return all.sort((a, b) => b.createdAt - a.createdAt)
   } catch {

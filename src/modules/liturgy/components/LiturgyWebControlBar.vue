@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import {
   getPopupCount,
   getTargetPopupSlots,
-  toggleTargetPopupSlot,
+  toggleTargetPopupSlot
 } from '@shared/services/projection-preferences'
 
 const props = defineProps<{
@@ -51,12 +51,10 @@ const seekRatio = computed(() => {
 
 const { t } = useI18n()
 
-const timeLabel = computed(
-  () => `${formatTime(props.currentTime)} / ${formatTime(props.duration)}`,
-)
+const timeLabel = computed(() => `${formatTime(props.currentTime)} / ${formatTime(props.duration)}`)
 
 const projectTitle = computed(() =>
-  props.projecting ? t('liturgy.actions.stopProjection') : t('liturgy.actions.projectToScreens'),
+  props.projecting ? t('liturgy.actions.stopProjection') : t('liturgy.actions.projectToScreens')
 )
 
 function formatTime(seconds: number): string {

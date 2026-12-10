@@ -6,14 +6,7 @@ export const LITURGY_PROJECTING_STORAGE_KEY = 'louvorja-liturgy-projecting-scree
 
 import { publishToStageRelay } from '@shared/services/palco-cloud-bridge'
 
-export type LiturgyWebKind =
-  | 'youtube'
-  | 'vimeo'
-  | 'site'
-  | 'audio'
-  | 'video'
-  | 'image'
-  | 'pdf'
+export type LiturgyWebKind = 'youtube' | 'vimeo' | 'site' | 'audio' | 'video' | 'image' | 'pdf'
 
 export type LiturgyWebProjectionRuntime = {
   active: boolean
@@ -54,7 +47,7 @@ export const DEFAULT_LITURGY_WEB_RUNTIME: LiturgyWebProjectionRuntime = {
   kind: 'site',
   videoId: '',
   startedAt: 0,
-  projectingScreens: false,
+  projectingScreens: false
 }
 
 function asString(value: unknown, fallback = ''): string {
@@ -112,7 +105,7 @@ export function parseLiturgyWebTarget(raw: string): LiturgyWebTarget | null {
       return {
         kind: 'youtube',
         videoId: youtubeId,
-        url: `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeId)}`,
+        url: `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeId)}`
       }
     }
 
@@ -122,7 +115,7 @@ export function parseLiturgyWebTarget(raw: string): LiturgyWebTarget | null {
         return {
           kind: 'vimeo',
           videoId: id,
-          url: `https://vimeo.com/${id}`,
+          url: `https://vimeo.com/${id}`
         }
       }
     }
@@ -160,9 +153,7 @@ export function toProjectionEmbedUrl(raw: string): string | null {
   return parseLiturgyWebTarget(raw)?.url ?? null
 }
 
-export function normalizeLiturgyWebRuntime(
-  raw: unknown,
-): LiturgyWebProjectionRuntime {
+export function normalizeLiturgyWebRuntime(raw: unknown): LiturgyWebProjectionRuntime {
   if (!raw || typeof raw !== 'object') {
     return { ...DEFAULT_LITURGY_WEB_RUNTIME }
   }
@@ -192,7 +183,7 @@ export function normalizeLiturgyWebRuntime(
     kind,
     videoId: asString(source.videoId).trim(),
     startedAt: asNumber(source.startedAt, 0),
-    projectingScreens: source.projectingScreens === true,
+    projectingScreens: source.projectingScreens === true
   }
 }
 
@@ -206,9 +197,7 @@ export function readLiturgyWebRuntimeFromStorage(): LiturgyWebProjectionRuntime 
   }
 }
 
-export function publishLiturgyWebRuntime(
-  runtime: LiturgyWebProjectionRuntime,
-): void {
+export function publishLiturgyWebRuntime(runtime: LiturgyWebProjectionRuntime): void {
   try {
     localStorage.removeItem('louvorja-liturgy-yt-leader')
   } catch {
@@ -222,10 +211,7 @@ export function publishLiturgyWebRuntime(
   }
 
   try {
-    localStorage.setItem(
-      LITURGY_PROJECTING_STORAGE_KEY,
-      runtime.projectingScreens ? '1' : '0',
-    )
+    localStorage.setItem(LITURGY_PROJECTING_STORAGE_KEY, runtime.projectingScreens ? '1' : '0')
   } catch {
     // ignore
   }
@@ -244,11 +230,11 @@ export function publishLiturgyWebRuntime(
 }
 
 export function patchLiturgyWebRuntime(
-  patch: Partial<LiturgyWebProjectionRuntime>,
+  patch: Partial<LiturgyWebProjectionRuntime>
 ): LiturgyWebProjectionRuntime {
   const next = {
     ...readLiturgyWebRuntimeFromStorage(),
-    ...patch,
+    ...patch
   }
   publishLiturgyWebRuntime(next)
   return next
@@ -291,13 +277,11 @@ export function normalizeLiturgyYtSync(raw: unknown): LiturgyYtSyncPayload | nul
     isPaused: source.isPaused === true,
     volume: Math.min(1, Math.max(0, asNumber(source.volume, 1))),
     muted: source.muted === true,
-    updatedAt: asNumber(source.updatedAt, Date.now()),
+    updatedAt: asNumber(source.updatedAt, Date.now())
   }
 }
 
-export function normalizeLiturgySiteSync(
-  raw: unknown,
-): LiturgySiteSyncPayload | null {
+export function normalizeLiturgySiteSync(raw: unknown): LiturgySiteSyncPayload | null {
   if (!raw || typeof raw !== 'object') return null
   const source = raw as Record<string, unknown>
   const url = asString(source.url).trim()
@@ -307,6 +291,6 @@ export function normalizeLiturgySiteSync(
     scrollX: asNumber(source.scrollX, 0),
     scrollY: asNumber(source.scrollY, 0),
     reloadToken: asNumber(source.reloadToken, 0),
-    updatedAt: asNumber(source.updatedAt, Date.now()),
+    updatedAt: asNumber(source.updatedAt, Date.now())
   }
 }

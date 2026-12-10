@@ -142,7 +142,8 @@ export async function parseSlja(zipBuffer: ArrayBuffer): Promise<SljaArchive> {
   const slidesCount = parseInt(geral.slides || '0', 10)
 
   // Título: tentar várias fontes
-  const title = geral.titulo || (geral.versao ? `v${geral.versao}` : i18n.global.t('fallbacks.noTitle'))
+  const title =
+    geral.titulo || (geral.versao ? `v${geral.versao}` : i18n.global.t('fallbacks.noTitle'))
 
   // Áudio (url_musica pode usar backslash no Delphi)
   let audio: SljaAudio | undefined
@@ -178,7 +179,7 @@ export async function parseSlja(zipBuffer: ArrayBuffer): Promise<SljaArchive> {
     assets,
     rawIni: ini,
     version: geral.versao,
-    slides,
+    slides
   }
 }
 
@@ -308,7 +309,7 @@ function parseSlideSection(section: Record<string, string>, index: number): Slja
     lyric,
     type: type as 'CAPA' | 'LETRA',
     timeMs,
-    auxiliaryLyric,
+    auxiliaryLyric
   }
 
   // Cores

@@ -27,8 +27,8 @@ function makeFakeWindow(name: string, slot?: number): FakeWin {
     postMessage: vi.fn(),
     location: { href: '' },
     document: {
-      documentElement: { requestFullscreen: vi.fn().mockResolvedValue(undefined) },
-    },
+      documentElement: { requestFullscreen: vi.fn().mockResolvedValue(undefined) }
+    }
   }
   if (slot !== undefined) w.__popupSlot = slot
   return w as unknown as FakeWin
@@ -48,7 +48,7 @@ vi.stubGlobal('window', {
   location: { origin: 'https://x', href: 'https://x/' },
   addEventListener: (type: string, fn: (e: MessageEvent) => void) => {
     if (type === 'message') windowMessageListeners.push(fn)
-  },
+  }
 })
 
 // popup-layout
@@ -66,32 +66,40 @@ vi.mock('@shared/services/popup-layout', () => ({
   saveSlotBounds: vi.fn(),
   captureCurrentBounds: vi.fn(() => null),
   scheduleRestoreOnWindow: vi.fn(),
-  requestWindowManagementPermission: vi.fn(() => Promise.resolve()),
+  requestWindowManagementPermission: vi.fn(() => Promise.resolve())
 }))
 
 // projection-preferences
 const prefs = {
   count: 3,
   fullscreen: true,
-  slots: [1, 2, 3],
+  slots: [1, 2, 3]
 }
 vi.mock('@shared/services/projection-preferences', () => ({
   getPopupCount: () => prefs.count,
   getProjectionFullscreenMode: () => prefs.fullscreen,
-  getTargetPopupSlots: () => prefs.slots,
+  getTargetPopupSlots: () => prefs.slots
 }))
 
 // popup-routing
 vi.mock('./popup-routing', () => ({
-  POPUP_ROUTABLE_MODULES: ['bible', 'media', 'liturgy-web', 'random', 'clock', 'timer', 'countdown'],
-  getPopupRoute: vi.fn(() => 'mirror'),
+  POPUP_ROUTABLE_MODULES: [
+    'bible',
+    'media',
+    'liturgy-web',
+    'random',
+    'clock',
+    'timer',
+    'countdown'
+  ],
+  getPopupRoute: vi.fn(() => 'mirror')
 }))
 
 // slot-monitors
 const slotAssignments: Record<string, string> = {}
 vi.mock('@shared/services/slot-monitors', () => ({
   excludeOperatorSlots: (slots: number[]) => slots,
-  loadSlotAssignments: vi.fn(() => slotAssignments),
+  loadSlotAssignments: vi.fn(() => slotAssignments)
 }))
 
 // browser-storage (módulo ativo)
@@ -103,7 +111,7 @@ vi.mock('@shared/services/browser-storage', () => ({
   },
   setBrowserItem: (k: string, v: unknown) => {
     store.set(k, JSON.stringify(v))
-  },
+  }
 }))
 
 // popup-registry em memória
@@ -113,7 +121,7 @@ vi.mock('./popup-registry', () => ({
   setPopupRefs: (p: FakeWin[] | null | undefined) => {
     registry = (p || []).filter((x) => x && !x.closed)
     return registry
-  },
+  }
 }))
 
 function openPopupModuleSync(moduleId: string, slots: number[]): boolean {
@@ -141,13 +149,10 @@ import {
   openLiturgyControlWindow,
   openPopupModule,
   POPUP_STATE_CHANNEL,
-  syncPopupWindows,
+  syncPopupWindows
 } from './popup-windows'
 import { getPopupRoute } from './popup-routing'
-import {
-  captureCurrentBounds,
-  saveSlotBounds,
-} from '@shared/services/popup-layout'
+import { captureCurrentBounds, saveSlotBounds } from '@shared/services/popup-layout'
 
 const routeMock = vi.mocked(getPopupRoute)
 
@@ -197,7 +202,7 @@ describe('popup-windows — openPopupModule', () => {
     const byName: Record<string, FakeWin> = {
       PopupWindow1: makeFakeWindow('PopupWindow1', 1),
       PopupWindow2: makeFakeWindow('PopupWindow2', 2),
-      PopupWindow3: makeFakeWindow('PopupWindow3', 3),
+      PopupWindow3: makeFakeWindow('PopupWindow3', 3)
     }
     mockOpen.mockImplementation((_url: string, name: string) => byName[name] ?? null)
     const res = await openPopupModule('clock')
@@ -274,7 +279,7 @@ describe('popup-windows — openPopupModule', () => {
       left: 1,
       top: 2,
       width: 800,
-      height: 600,
+      height: 600
     })
     const res = await openPopupModule('clock', { slots: [1] })
     expect(res).toBe(true)
@@ -283,7 +288,7 @@ describe('popup-windows — openPopupModule', () => {
       left: 1,
       top: 2,
       width: 800,
-      height: 600,
+      height: 600
     })
   })
 
@@ -306,7 +311,7 @@ describe('popup-windows — controle da liturgia', () => {
     expect(mockOpen).toHaveBeenCalledWith(
       expect.stringContaining('role=control'),
       LITURGY_CONTROL_WINDOW_NAME,
-      'feat-control',
+      'feat-control'
     )
     // segunda chamada: foco + href, sem novo open
     mockOpen.mockClear()
@@ -372,7 +377,7 @@ describe('popup-windows — sync e bridges', () => {
     syncPopupWindows()
     expect(alive.postMessage).toHaveBeenCalledWith(
       { param: 'popup_module', value: 'clock' },
-      'https://x',
+      'https://x'
     )
     expect(dead.postMessage).not.toHaveBeenCalled()
   })
@@ -383,7 +388,7 @@ describe('popup-windows — sync e bridges', () => {
       width: 800,
       height: 600,
       left: 0,
-      top: 0,
+      top: 0
     })
   })
 
@@ -394,12 +399,27 @@ describe('popup-windows — sync e bridges', () => {
     expect(windowMessageListeners).toHaveLength(1)
 
     // origin diferente → ignora
-    windowMessageListeners[0]({ origin: 'https://evil', data: { action: 'popup-bounds', slot: 'PopupWindow1', bounds: { width: 800 } } } as MessageEvent)
+    windowMessageListeners[0]({
+      origin: 'https://evil',
+      data: { action: 'popup-bounds', slot: 'PopupWindow1', bounds: { width: 800 } }
+    } as MessageEvent)
     expect(saveSlotBounds).not.toHaveBeenCalled()
 
     // origin certo → grava
-    windowMessageListeners[0]({ origin: 'https://x', data: { action: 'popup-bounds', slot: 'PopupWindow1', bounds: { width: 800, height: 600, left: 0, top: 0 } } } as unknown as MessageEvent)
-    expect(saveSlotBounds).toHaveBeenCalledWith('PopupWindow1', { width: 800, height: 600, left: 0, top: 0 })
+    windowMessageListeners[0]({
+      origin: 'https://x',
+      data: {
+        action: 'popup-bounds',
+        slot: 'PopupWindow1',
+        bounds: { width: 800, height: 600, left: 0, top: 0 }
+      }
+    } as unknown as MessageEvent)
+    expect(saveSlotBounds).toHaveBeenCalledWith('PopupWindow1', {
+      width: 800,
+      height: 600,
+      left: 0,
+      top: 0
+    })
   })
 
   it('constantes de canal/window name expostas', async () => {
@@ -433,9 +453,9 @@ describe('popup-windows — caudas (Electron bridge, erros, controle salvo)', ()
       displays: {
         list: vi.fn().mockResolvedValue([
           { id: 7, bounds: { x: 1920, y: 0 } },
-          { id: 3, bounds: { x: 0, y: 0 } },
-        ]),
-      },
+          { id: 3, bounds: { x: 0, y: 0 } }
+        ])
+      }
     }
     slotAssignments['2'] = '1920:0' // slot 2 no monitor da direita
     const w2 = makeFakeWindow('PopupWindow2', 2)
@@ -451,7 +471,7 @@ describe('popup-windows — caudas (Electron bridge, erros, controle salvo)', ()
   it('Electron sem display compatível → features sem monitor=', async () => {
     ;(window as unknown as { louvorja?: unknown }).louvorja = {
       isElectron: true,
-      displays: { list: vi.fn().mockResolvedValue([{ id: 1, bounds: { x: 0, y: 0 } }]) },
+      displays: { list: vi.fn().mockResolvedValue([{ id: 1, bounds: { x: 0, y: 0 } }]) }
     }
     slotAssignments['1'] = '9999:9999' // atribuição que não casa com display nenhum
     const w1 = makeFakeWindow('PopupWindow1', 1)
@@ -465,7 +485,7 @@ describe('popup-windows — caudas (Electron bridge, erros, controle salvo)', ()
   it('Electron: displays.list rejeita → cache vazio, fluxo web normal', async () => {
     ;(window as unknown as { louvorja?: unknown }).louvorja = {
       isElectron: true,
-      displays: { list: vi.fn().mockRejectedValue(new Error('ipc down')) },
+      displays: { list: vi.fn().mockRejectedValue(new Error('ipc down')) }
     }
     const w1 = makeFakeWindow('PopupWindow1', 1)
     mockOpen.mockReturnValue(w1)
@@ -483,12 +503,19 @@ describe('popup-windows — caudas (Electron bridge, erros, controle salvo)', ()
     // bounds salvos: o ensurePopups de syncPopupWindows usa alvo default [1,2,3]; slot 2 está no alvo → só report, sem save. save acontece no exit:
     vi.mocked(saveSlotBounds).mockClear()
     await fresh.exitPopupModule()
-    expect(saveSlotBounds).toHaveBeenCalledWith('PopupWindow2', { left: 9, top: 9, width: 800, height: 600 })
+    expect(saveSlotBounds).toHaveBeenCalledWith('PopupWindow2', {
+      left: 9,
+      top: 9,
+      width: 800,
+      height: 600
+    })
   })
 
   it('requestBoundsReport com postMessage lançando → console.log e segue', async () => {
     const broken = makeFakeWindow('PopupWindow1', 1)
-    broken.postMessage.mockImplementation(() => { throw new Error('detached') })
+    broken.postMessage.mockImplementation(() => {
+      throw new Error('detached')
+    })
     registry = [broken as never]
     const log = vi.spyOn(console, 'log').mockImplementation(() => {})
     expect(() => fresh.syncPopupWindows()).not.toThrow()
@@ -517,232 +544,251 @@ describe('popup-windows — caudas (Electron bridge, erros, controle salvo)', ()
     expect(w1.close).toHaveBeenCalled()
   })
 
-describe('popup-windows — caudas finais', () => {
-  beforeEach(() => {
-    mockOpen.mockReset()
-    routeMock.mockReset().mockReturnValue('mirror')
-  })
+  describe('popup-windows — caudas finais', () => {
+    beforeEach(() => {
+      mockOpen.mockReset()
+      routeMock.mockReset().mockReturnValue('mirror')
+    })
 
-  it('screenId malformado (não numérico) → features sem monitor=', async () => {
-    ;(window as unknown as { louvorja?: unknown }).louvorja = {
-      isElectron: true,
-      displays: { list: vi.fn().mockResolvedValue([{ id: 1, bounds: { x: 0, y: 0 } }]) },
-    }
-    slotAssignments['1'] = 'abc:def' // parse NaN
-    const w1 = makeFakeWindow('PopupWindow1', 1)
-    mockOpen.mockReturnValue(w1)
-    installPopupOpenerBridge()
-    await new Promise((r) => setTimeout(r, 10))
-    await expect(fresh.openPopupModule('media', { slots: [1] })).resolves.toBe(true)
-    expect(mockOpen.mock.calls[0][2] as string).not.toContain('monitor=')
-  })
-
-  it('closeLocalScreenRefs: popup com bounds+slot → saveSlotBounds antes do close (linha 100)', async () => {
-    const w1 = makeFakeWindow('PopupWindow1', 1)
-    registry = [w1 as never]
-    vi.mocked(captureCurrentBounds).mockReturnValue({ left: 3, top: 4, width: 800, height: 600 })
-    fresh.closeScreenPopups()
-    expect(saveSlotBounds).toHaveBeenCalledWith('PopupWindow1', { left: 3, top: 4, width: 800, height: 600 })
-    expect(w1.close).toHaveBeenCalled()
-  })
-
-  it('popup com __popupSlot já setado: tagPopupSlot não re-indexa (234); requestBoundsReport ignora closed (198)', async () => {
-    const tagged = makeFakeWindow('PopupWindowX', 1) // slot 1 já setado, nome inválido
-    tagged.closed = false
-    registry = [tagged as never]
-    const res = fresh.syncPopupWindows()
-    expect(tagged.__popupSlot).toBe(1) // NÃO re-indexou pelo name (que é inválido)
-    expect(res).toHaveLength(1)
-  })
-
-  it('ensurePopups: popup fechada no registry some no filtro do getPopupRefs; fallbackIndex via name (277)', async () => {
-    const named = makeFakeWindow('PopupWindow3') // sem __popupSlot
-    registry = [named as never]
-    mockOpen.mockReturnValue(makeFakeWindow('PopupWindow1', 1) as never)
-    await expect(fresh.openPopupModule('clock', { slots: [1, 3] })).resolves.toBe(true)
-    // slot 3 veio do name, não foi reaberto
-    const openedNames = mockOpen.mock.calls.map((c) => c[1])
-    expect(openedNames).toEqual(['PopupWindow1'])
-  })
-
-  it('openPopupModule com popups.length 0 e controle aberto → mantém módulo (373/418)', async () => {
-    // tv route: controle aberto → setActiveModule não é chamado de novo, mas módulo setado antes permanece
-    routeMock.mockReturnValue('tv')
-    const ctrl = makeFakeWindow(LITURGY_CONTROL_WINDOW_NAME)
-    mockOpen.mockReturnValue(ctrl)
-    fresh.openLiturgyControlWindow('liturgy-web')
-    const res = await fresh.openPopupModule('liturgy-web')
-    expect(res).toBe(true)
-    expect(fresh.getPopupModule()).toBe('liturgy-web')
-  })
-})
-
-describe('popup-windows — cobertura definitiva de branches', () => {
-  beforeEach(() => {
-    mockOpen.mockReset()
-    routeMock.mockReset().mockReturnValue('mirror')
-    vi.mocked(captureCurrentBounds).mockReset().mockReturnValue(null)
-    vi.mocked(saveSlotBounds).mockClear()
-    mockTimeouts.length = 0
-  })
-
-  it('electronMonitorIdForSlot: screenId "left:top" com parse ok mas display sem match (64-65)', async () => {
-    ;(window as unknown as { louvorja?: unknown }).louvorja = {
-      isElectron: true,
-      displays: { list: vi.fn().mockResolvedValue([{ id: 1, bounds: { x: 0, y: 0 } }]) },
-    }
-    slotAssignments['1'] = '9:9' // parse ok, mas não casa com display (0,0)
-    const w1 = makeFakeWindow('PopupWindow1', 1)
-    mockOpen.mockReturnValue(w1)
-    installPopupOpenerBridge()
-    await new Promise((r) => setTimeout(r, 10))
-    await expect(fresh.openPopupModule('media', { slots: [1] })).resolves.toBe(true)
-    // monitor= não entra nas features porque display não casou
-    expect(mockOpen.mock.calls[0][2] as string).not.toContain('monitor=')
-  })
-
-  it('closeLocalScreenRefs chamada com popup closed (96) — broadcast close-screens', async () => {
-    const dead = makeFakeWindow('PopupWindow1', 1)
-    dead.closed = true
-    registry = [dead as never]
-    fresh.closeScreenPopups()
-    expect(dead.close).not.toHaveBeenCalled()
-  })
-
-  it('closeLocalScreenRefs com bounds mas SEM slot (100 falso) → não salva', () => {
-    const w = makeFakeWindow('PopupWindowX') // sem __popupSlot
-    registry = [w as never]
-    vi.mocked(captureCurrentBounds).mockReturnValue({ left: 1, top: 2, width: 3, height: 4 })
-    fresh.closeScreenPopups()
-    // saveOpenPopupLayouts salva via fallbackIndex (tagPopupSlot MUTA __popupSlot=1);
-    // closeLocalScreenRefs então encontra bounds+slot e salva de novo — contrato real: 2x
-    expect(saveSlotBounds).toHaveBeenCalledTimes(2)
-    expect(saveSlotBounds).toHaveBeenNthCalledWith(1, 'PopupWindow1', { left: 1, top: 2, width: 3, height: 4 })
-    expect(w.close).toHaveBeenCalled()
-  })
-
-  it('BASE_URL custom sem barra final (118-119/130-131) → URL normalizada', async () => {
-    const desc = Object.getOwnPropertyDescriptor(import.meta, 'env')
-    const envObj: Record<string, unknown> = { ...(import.meta.env ?? {}), BASE_URL: '/app' }
-    Object.defineProperty(import.meta, 'env', { value: envObj, configurable: true, writable: true })
-    try {
+    it('screenId malformado (não numérico) → features sem monitor=', async () => {
+      ;(window as unknown as { louvorja?: unknown }).louvorja = {
+        isElectron: true,
+        displays: { list: vi.fn().mockResolvedValue([{ id: 1, bounds: { x: 0, y: 0 } }]) }
+      }
+      slotAssignments['1'] = 'abc:def' // parse NaN
       const w1 = makeFakeWindow('PopupWindow1', 1)
       mockOpen.mockReturnValue(w1)
+      installPopupOpenerBridge()
+      await new Promise((r) => setTimeout(r, 10))
       await expect(fresh.openPopupModule('media', { slots: [1] })).resolves.toBe(true)
-      expect(mockOpen.mock.calls[0][0] as string).toBe('/popup?slot=1&role=screen&module=media')
-      expect(mockOpen.mock.calls[0][0] as string).not.toContain('//popup')
-    } finally {
-      if (desc) Object.defineProperty(import.meta, 'env', desc)
-      else Object.defineProperty(import.meta, 'env', { value: { BASE_URL: '/' }, configurable: true, writable: true })
-    }
+      expect(mockOpen.mock.calls[0][2] as string).not.toContain('monitor=')
+    })
+
+    it('closeLocalScreenRefs: popup com bounds+slot → saveSlotBounds antes do close (linha 100)', async () => {
+      const w1 = makeFakeWindow('PopupWindow1', 1)
+      registry = [w1 as never]
+      vi.mocked(captureCurrentBounds).mockReturnValue({ left: 3, top: 4, width: 800, height: 600 })
+      fresh.closeScreenPopups()
+      expect(saveSlotBounds).toHaveBeenCalledWith('PopupWindow1', {
+        left: 3,
+        top: 4,
+        width: 800,
+        height: 600
+      })
+      expect(w1.close).toHaveBeenCalled()
+    })
+
+    it('popup com __popupSlot já setado: tagPopupSlot não re-indexa (234); requestBoundsReport ignora closed (198)', async () => {
+      const tagged = makeFakeWindow('PopupWindowX', 1) // slot 1 já setado, nome inválido
+      tagged.closed = false
+      registry = [tagged as never]
+      const res = fresh.syncPopupWindows()
+      expect(tagged.__popupSlot).toBe(1) // NÃO re-indexou pelo name (que é inválido)
+      expect(res).toHaveLength(1)
+    })
+
+    it('ensurePopups: popup fechada no registry some no filtro do getPopupRefs; fallbackIndex via name (277)', async () => {
+      const named = makeFakeWindow('PopupWindow3') // sem __popupSlot
+      registry = [named as never]
+      mockOpen.mockReturnValue(makeFakeWindow('PopupWindow1', 1) as never)
+      await expect(fresh.openPopupModule('clock', { slots: [1, 3] })).resolves.toBe(true)
+      // slot 3 veio do name, não foi reaberto
+      const openedNames = mockOpen.mock.calls.map((c) => c[1])
+      expect(openedNames).toEqual(['PopupWindow1'])
+    })
+
+    it('openPopupModule com popups.length 0 e controle aberto → mantém módulo (373/418)', async () => {
+      // tv route: controle aberto → setActiveModule não é chamado de novo, mas módulo setado antes permanece
+      routeMock.mockReturnValue('tv')
+      const ctrl = makeFakeWindow(LITURGY_CONTROL_WINDOW_NAME)
+      mockOpen.mockReturnValue(ctrl)
+      fresh.openLiturgyControlWindow('liturgy-web')
+      const res = await fresh.openPopupModule('liturgy-web')
+      expect(res).toBe(true)
+      expect(fresh.getPopupModule()).toBe('liturgy-web')
+    })
   })
 
-  it('tagPopupSlot: sem __popupSlot e sem name → fallbackIndex (236-237)', async () => {
-    const unnamed = makeFakeWindow('PopupWindowX') // name não parseia
-    registry = [unnamed as never]
-    mockOpen.mockReturnValue(makeFakeWindow('PopupWindow1', 1) as never)
-    await fresh.openPopupModule('media', { slots: [1, 2] })
-    // unnamed saiu do alvo → tagPopupSlot fallbackIndex foi aplicado ao salvar bounds/fechar
-    expect(unnamed.close).toHaveBeenCalled()
-  })
+  describe('popup-windows — cobertura definitiva de branches', () => {
+    beforeEach(() => {
+      mockOpen.mockReset()
+      routeMock.mockReset().mockReturnValue('mirror')
+      vi.mocked(captureCurrentBounds).mockReset().mockReturnValue(null)
+      vi.mocked(saveSlotBounds).mockClear()
+      mockTimeouts.length = 0
+    })
 
-  it('requestBoundsReport com popup fechada (198/242/464) → sem postMessage', async () => {
-    const dead = makeFakeWindow('PopupWindow1', 1)
-    dead.closed = true
-    registry = [dead as never]
-    mockOpen.mockReturnValue(makeFakeWindow('PopupWindow2', 2) as never)
-    await fresh.openPopupModule('media', { slots: [2] })
-    await Promise.resolve()
-    expect(dead.postMessage).not.toHaveBeenCalled()
-  })
-
-  it('ensurePopups: popup no alvo e live mantida sem postMessage de bounds (257 falso: captureCurrentBounds null)', async () => {
-    const w1 = makeFakeWindow('PopupWindow1', 1)
-    vi.mocked(captureCurrentBounds).mockReturnValue(null)
-    registry = [w1 as never]
-    mockOpen.mockReturnValue(w1)
-    await expect(fresh.openPopupModule('media', { slots: [1] })).resolves.toBe(true)
-    expect(saveSlotBounds).not.toHaveBeenCalled()
-  })
-
-  it('syncStateToAll p/ controle aberto (284/290/294) + sort com __popupSlot faltando (316)', async () => {
-    const wA = makeFakeWindow('PopupWindowA', 2)
-    const wB = makeFakeWindow('PopupWindowB') // sem slot → fallback no sort
-    registry = [wA as never, wB as never]
-    fresh.syncPopupWindows()
-    await Promise.resolve()
-    expect(wA.postMessage).toHaveBeenCalled()
-  })
-
-  it('openLiturgyControlWindow: window.open null e popups live (373) → module permanece', async () => {
-    fresh.closeLiturgyControlWindow()
-    store.clear()
-    mockOpen.mockReturnValue(null)
-    const w1 = makeFakeWindow('PopupWindow1', 1)
-    registry = [w1 as never]
-    const res = fresh.openLiturgyControlWindow('liturgy-web')
-    expect(res).toBe(false)
-    expect(fresh.getPopupModule()).toBe('liturgy-web') // popups live → NÃO limpa módulo
-  })
-
-  it('openPopupModule rota tv com controle ABERTO (425 falso) → sem re-set redundante', async () => {
-    fresh.closeLiturgyControlWindow()
-    store.clear()
-    routeMock.mockReturnValue('tv')
-    const ctrl = makeFakeWindow(LITURGY_CONTROL_WINDOW_NAME)
-    mockOpen.mockReturnValue(ctrl)
-    fresh.openLiturgyControlWindow('liturgy-web') // abre controle (setActiveModule liturgy-web)
-    expect(fresh.getPopupModule()).toBe('liturgy-web')
-    // rota tv: setActiveModule('media') incondicional roda; 425 evita RE-set (controle aberto).
-    // Contrato observável: módulo ativo vira 'media' (1º set), sem segundo set.
-    await expect(fresh.openPopupModule('media')).resolves.toBe(true)
-    expect(fresh.getPopupModule()).toBe('media')
-  })
-
-  it('rota numérica inválida (431: NaN / fora do range) → slots default', async () => {
-    routeMock.mockReturnValue('99') // fora do range (count=3)
-    const w1 = makeFakeWindow('PopupWindow1', 1)
-    mockOpen.mockReturnValue(w1)
-    await expect(fresh.openPopupModule('bible', { })).resolves.toBe(true)
-    // abriu slots default (1,2,3)
-    expect(mockOpen.mock.calls.length).toBeGreaterThanOrEqual(2)
-  })
-
-  it('closeLiturgyControlWindow sem janela (445 via exitPopupModule) → setActiveModule("")', async () => {
-    routeMock.mockReturnValue('mirror')
-    const w1 = makeFakeWindow('PopupWindow1', 1)
-    registry = [w1 as never]
-    mockOpen.mockReturnValue(w1)
-    await fresh.openPopupModule('media', { slots: [1] })
-    fresh.exitPopupModule()
-    expect(fresh.getPopupModule()).toBe('')
-  })
-
-  it('closeScreensBridge: BroadcastChannel lançando (528/538) → flag volta false', async () => {
-    vi.resetModules()
-    const fresh2 = await import('./popup-windows')
-    const origBC = globalThis.BroadcastChannel
-    class Boom {
-      constructor() {
-        throw new Error('bc indisponível')
+    it('electronMonitorIdForSlot: screenId "left:top" com parse ok mas display sem match (64-65)', async () => {
+      ;(window as unknown as { louvorja?: unknown }).louvorja = {
+        isElectron: true,
+        displays: { list: vi.fn().mockResolvedValue([{ id: 1, bounds: { x: 0, y: 0 } }]) }
       }
-    }
-    ;(globalThis as unknown as { BroadcastChannel: unknown }).BroadcastChannel = Boom
-    try {
-      expect(() => fresh2.installPopupOpenerBridge()).not.toThrow()
-      expect(() => fresh2.installPopupOpenerBridge()).not.toThrow() // 2ª vez: flag false de novo
-    } finally {
-      ;(globalThis as unknown as { BroadcastChannel: unknown }).BroadcastChannel = origBC
-    }
-  })
+      slotAssignments['1'] = '9:9' // parse ok, mas não casa com display (0,0)
+      const w1 = makeFakeWindow('PopupWindow1', 1)
+      mockOpen.mockReturnValue(w1)
+      installPopupOpenerBridge()
+      await new Promise((r) => setTimeout(r, 10))
+      await expect(fresh.openPopupModule('media', { slots: [1] })).resolves.toBe(true)
+      // monitor= não entra nas features porque display não casou
+      expect(mockOpen.mock.calls[0][2] as string).not.toContain('monitor=')
+    })
 
-  it('window message: popup-bounds sem slot/bounds → ignorado (cauda 517)', async () => {
-    const listener = windowMessageListeners[windowMessageListeners.length - 1]
-    expect(() => listener({ data: { action: 'popup-bounds' } } as MessageEvent)).not.toThrow()
-    expect(() => listener({ data: null } as MessageEvent)).not.toThrow()
-    expect(() => listener({ data: { action: 'outra' } } as MessageEvent)).not.toThrow()
+    it('closeLocalScreenRefs chamada com popup closed (96) — broadcast close-screens', async () => {
+      const dead = makeFakeWindow('PopupWindow1', 1)
+      dead.closed = true
+      registry = [dead as never]
+      fresh.closeScreenPopups()
+      expect(dead.close).not.toHaveBeenCalled()
+    })
+
+    it('closeLocalScreenRefs com bounds mas SEM slot (100 falso) → não salva', () => {
+      const w = makeFakeWindow('PopupWindowX') // sem __popupSlot
+      registry = [w as never]
+      vi.mocked(captureCurrentBounds).mockReturnValue({ left: 1, top: 2, width: 3, height: 4 })
+      fresh.closeScreenPopups()
+      // saveOpenPopupLayouts salva via fallbackIndex (tagPopupSlot MUTA __popupSlot=1);
+      // closeLocalScreenRefs então encontra bounds+slot e salva de novo — contrato real: 2x
+      expect(saveSlotBounds).toHaveBeenCalledTimes(2)
+      expect(saveSlotBounds).toHaveBeenNthCalledWith(1, 'PopupWindow1', {
+        left: 1,
+        top: 2,
+        width: 3,
+        height: 4
+      })
+      expect(w.close).toHaveBeenCalled()
+    })
+
+    it('BASE_URL custom sem barra final (118-119/130-131) → URL normalizada', async () => {
+      const desc = Object.getOwnPropertyDescriptor(import.meta, 'env')
+      const envObj: Record<string, unknown> = { ...(import.meta.env ?? {}), BASE_URL: '/app' }
+      Object.defineProperty(import.meta, 'env', {
+        value: envObj,
+        configurable: true,
+        writable: true
+      })
+      try {
+        const w1 = makeFakeWindow('PopupWindow1', 1)
+        mockOpen.mockReturnValue(w1)
+        await expect(fresh.openPopupModule('media', { slots: [1] })).resolves.toBe(true)
+        expect(mockOpen.mock.calls[0][0] as string).toBe('/popup?slot=1&role=screen&module=media')
+        expect(mockOpen.mock.calls[0][0] as string).not.toContain('//popup')
+      } finally {
+        if (desc) Object.defineProperty(import.meta, 'env', desc)
+        else
+          Object.defineProperty(import.meta, 'env', {
+            value: { BASE_URL: '/' },
+            configurable: true,
+            writable: true
+          })
+      }
+    })
+
+    it('tagPopupSlot: sem __popupSlot e sem name → fallbackIndex (236-237)', async () => {
+      const unnamed = makeFakeWindow('PopupWindowX') // name não parseia
+      registry = [unnamed as never]
+      mockOpen.mockReturnValue(makeFakeWindow('PopupWindow1', 1) as never)
+      await fresh.openPopupModule('media', { slots: [1, 2] })
+      // unnamed saiu do alvo → tagPopupSlot fallbackIndex foi aplicado ao salvar bounds/fechar
+      expect(unnamed.close).toHaveBeenCalled()
+    })
+
+    it('requestBoundsReport com popup fechada (198/242/464) → sem postMessage', async () => {
+      const dead = makeFakeWindow('PopupWindow1', 1)
+      dead.closed = true
+      registry = [dead as never]
+      mockOpen.mockReturnValue(makeFakeWindow('PopupWindow2', 2) as never)
+      await fresh.openPopupModule('media', { slots: [2] })
+      await Promise.resolve()
+      expect(dead.postMessage).not.toHaveBeenCalled()
+    })
+
+    it('ensurePopups: popup no alvo e live mantida sem postMessage de bounds (257 falso: captureCurrentBounds null)', async () => {
+      const w1 = makeFakeWindow('PopupWindow1', 1)
+      vi.mocked(captureCurrentBounds).mockReturnValue(null)
+      registry = [w1 as never]
+      mockOpen.mockReturnValue(w1)
+      await expect(fresh.openPopupModule('media', { slots: [1] })).resolves.toBe(true)
+      expect(saveSlotBounds).not.toHaveBeenCalled()
+    })
+
+    it('syncStateToAll p/ controle aberto (284/290/294) + sort com __popupSlot faltando (316)', async () => {
+      const wA = makeFakeWindow('PopupWindowA', 2)
+      const wB = makeFakeWindow('PopupWindowB') // sem slot → fallback no sort
+      registry = [wA as never, wB as never]
+      fresh.syncPopupWindows()
+      await Promise.resolve()
+      expect(wA.postMessage).toHaveBeenCalled()
+    })
+
+    it('openLiturgyControlWindow: window.open null e popups live (373) → module permanece', async () => {
+      fresh.closeLiturgyControlWindow()
+      store.clear()
+      mockOpen.mockReturnValue(null)
+      const w1 = makeFakeWindow('PopupWindow1', 1)
+      registry = [w1 as never]
+      const res = fresh.openLiturgyControlWindow('liturgy-web')
+      expect(res).toBe(false)
+      expect(fresh.getPopupModule()).toBe('liturgy-web') // popups live → NÃO limpa módulo
+    })
+
+    it('openPopupModule rota tv com controle ABERTO (425 falso) → sem re-set redundante', async () => {
+      fresh.closeLiturgyControlWindow()
+      store.clear()
+      routeMock.mockReturnValue('tv')
+      const ctrl = makeFakeWindow(LITURGY_CONTROL_WINDOW_NAME)
+      mockOpen.mockReturnValue(ctrl)
+      fresh.openLiturgyControlWindow('liturgy-web') // abre controle (setActiveModule liturgy-web)
+      expect(fresh.getPopupModule()).toBe('liturgy-web')
+      // rota tv: setActiveModule('media') incondicional roda; 425 evita RE-set (controle aberto).
+      // Contrato observável: módulo ativo vira 'media' (1º set), sem segundo set.
+      await expect(fresh.openPopupModule('media')).resolves.toBe(true)
+      expect(fresh.getPopupModule()).toBe('media')
+    })
+
+    it('rota numérica inválida (431: NaN / fora do range) → slots default', async () => {
+      routeMock.mockReturnValue('99') // fora do range (count=3)
+      const w1 = makeFakeWindow('PopupWindow1', 1)
+      mockOpen.mockReturnValue(w1)
+      await expect(fresh.openPopupModule('bible', {})).resolves.toBe(true)
+      // abriu slots default (1,2,3)
+      expect(mockOpen.mock.calls.length).toBeGreaterThanOrEqual(2)
+    })
+
+    it('closeLiturgyControlWindow sem janela (445 via exitPopupModule) → setActiveModule("")', async () => {
+      routeMock.mockReturnValue('mirror')
+      const w1 = makeFakeWindow('PopupWindow1', 1)
+      registry = [w1 as never]
+      mockOpen.mockReturnValue(w1)
+      await fresh.openPopupModule('media', { slots: [1] })
+      fresh.exitPopupModule()
+      expect(fresh.getPopupModule()).toBe('')
+    })
+
+    it('closeScreensBridge: BroadcastChannel lançando (528/538) → flag volta false', async () => {
+      vi.resetModules()
+      const fresh2 = await import('./popup-windows')
+      const origBC = globalThis.BroadcastChannel
+      class Boom {
+        constructor() {
+          throw new Error('bc indisponível')
+        }
+      }
+      ;(globalThis as unknown as { BroadcastChannel: unknown }).BroadcastChannel = Boom
+      try {
+        expect(() => fresh2.installPopupOpenerBridge()).not.toThrow()
+        expect(() => fresh2.installPopupOpenerBridge()).not.toThrow() // 2ª vez: flag false de novo
+      } finally {
+        ;(globalThis as unknown as { BroadcastChannel: unknown }).BroadcastChannel = origBC
+      }
+    })
+
+    it('window message: popup-bounds sem slot/bounds → ignorado (cauda 517)', async () => {
+      const listener = windowMessageListeners[windowMessageListeners.length - 1]
+      expect(() => listener({ data: { action: 'popup-bounds' } } as MessageEvent)).not.toThrow()
+      expect(() => listener({ data: null } as MessageEvent)).not.toThrow()
+      expect(() => listener({ data: { action: 'outra' } } as MessageEvent)).not.toThrow()
+    })
   })
-})
 
   it('rota tv SEM controle aberto → setActiveModule (425 true / 445 true)', async () => {
     fresh.closeLiturgyControlWindow()
@@ -793,7 +839,7 @@ describe('popup-windows — cobertura definitiva de branches', () => {
     w.document.documentElement.requestFullscreen.mockRejectedValue(new Error('no fs'))
     ;(window as unknown as { louvorja?: unknown }).louvorja = {
       isElectron: true,
-      displays: { list: vi.fn().mockRejectedValue(new Error('bridge off')) },
+      displays: { list: vi.fn().mockRejectedValue(new Error('bridge off')) }
     }
     mockOpen.mockReturnValue(w)
     await expect(fresh.openPopupModule('media', { slots: [1] })).resolves.toBe(true)
@@ -811,7 +857,7 @@ describe('popup-windows — cobertura definitiva de branches', () => {
     const fresh2 = await import('./popup-windows')
     ;(window as unknown as { louvorja?: unknown }).louvorja = {
       isElectron: true,
-      displays: { list: vi.fn().mockRejectedValue(new Error('bridge caiu')) },
+      displays: { list: vi.fn().mockRejectedValue(new Error('bridge caiu')) }
     }
     expect(() => fresh2.installPopupOpenerBridge()).not.toThrow()
     await new Promise((r) => setTimeout(r, 20))
@@ -819,7 +865,9 @@ describe('popup-windows — cobertura definitiva de branches', () => {
   })
 })
 describe('rotas de popup em subdiretórios e mensagens de bridge', () => {
-  beforeEach(() => { vi.resetModules() })
+  beforeEach(() => {
+    vi.resetModules()
+  })
   it('normaliza BASE_URL com e sem barra e aceita fallback', async () => {
     const module = await import('./popup-windows')
     for (const base of ['/web', undefined]) {
@@ -848,7 +896,10 @@ describe('rotas de popup em subdiretórios e mensagens de bridge', () => {
 it('atribuição Electron incompleta não escolhe um monitor', async () => {
   vi.resetModules()
   const module = await import('./popup-windows')
-  ;(window as unknown as { louvorja?: unknown }).louvorja = { isElectron: true, displays: { list: vi.fn().mockResolvedValue([]) } }
+  ;(window as unknown as { louvorja?: unknown }).louvorja = {
+    isElectron: true,
+    displays: { list: vi.fn().mockResolvedValue([]) }
+  }
   slotAssignments['1'] = '1920'
   mockOpen.mockReturnValue(makeFakeWindow('PopupWindow1', 1))
   await module.openPopupModule('media', { slots: [1] })
@@ -859,7 +910,17 @@ it('bridge registra canal de fechamento uma única vez', async () => {
   const module = await import('./popup-windows')
   const channels: unknown[] = []
   const original = globalThis.BroadcastChannel
-  vi.stubGlobal('BroadcastChannel', class { constructor() { channels.push(this) } addEventListener() {} postMessage() {} close() {} })
+  vi.stubGlobal(
+    'BroadcastChannel',
+    class {
+      constructor() {
+        channels.push(this)
+      }
+      addEventListener() {}
+      postMessage() {}
+      close() {}
+    }
+  )
   module.installPopupOpenerBridge()
   module.installPopupOpenerBridge()
   expect(channels).toHaveLength(1)
@@ -869,7 +930,9 @@ it('janela que fecha ao receber mensagem não é reutilizada', async () => {
   vi.resetModules()
   const module = await import('./popup-windows')
   const popup = makeFakeWindow('PopupWindow1', 1)
-  popup.postMessage.mockImplementation(() => { popup.closed = true })
+  popup.postMessage.mockImplementation(() => {
+    popup.closed = true
+  })
   mockOpen.mockReturnValue(popup)
   await module.openPopupModule('media', { slots: [1] })
   await Promise.resolve()
@@ -881,7 +944,10 @@ it('janela fechada durante captura de bounds não recebe nova mensagem', async (
   const module = await import('./popup-windows')
   const popup = makeFakeWindow('PopupWindow1', 1)
   registry = [popup as never]
-  vi.mocked(captureCurrentBounds).mockImplementationOnce(() => { popup.closed = true; return null })
+  vi.mocked(captureCurrentBounds).mockImplementationOnce(() => {
+    popup.closed = true
+    return null
+  })
   await module.openPopupModule('media', { slots: [2] })
   expect(popup.postMessage).not.toHaveBeenCalled()
   expect(popup.close).not.toHaveBeenCalled()
@@ -891,7 +957,9 @@ it('fechar uma tela pode fechar outra referência antes de sua vez', async () =>
   const module = await import('./popup-windows')
   const first = makeFakeWindow('PopupWindow1', 1)
   const second = makeFakeWindow('PopupWindow2', 2)
-  first.close.mockImplementation(() => { second.closed = true })
+  first.close.mockImplementation(() => {
+    second.closed = true
+  })
   registry = [first as never, second as never]
   module.closeScreenPopups()
   expect(first.close).toHaveBeenCalledOnce()

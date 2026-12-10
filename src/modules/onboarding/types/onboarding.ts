@@ -27,13 +27,13 @@ export const DEFAULT_ONBOARDING_STATE: OnboardingState = {
   completedAt: null,
   freshInstall: false,
   reminderSnoozedUntil: null,
-  reminderDismissed: false,
+  reminderDismissed: false
 }
 
 export const ONBOARDING_STEPS: Record<Exclude<OnboardingMode, 'none'>, OnboardingStep[]> = {
   // Distrito/igreja por último: as escolhas leves primeiro, o obrigatório no fim.
   full: ['accent', 'interaction', 'location'],
-  location: ['location'],
+  location: ['location']
 }
 
 /** "Lembrar depois" esconde o lembrete da Home por 7 dias. */

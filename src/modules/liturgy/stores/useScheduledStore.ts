@@ -8,7 +8,7 @@ import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
 import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 import {
   enqueueOperatorState,
-  scheduleOutboxFlush,
+  scheduleOutboxFlush
 } from '@modules/sync/services/sync-outbox-service'
 
 import { parseDataPacket, type DataPacketRow } from '../services/datapacket-parser'
@@ -37,13 +37,13 @@ interface State {
 }
 
 function loadState(): State {
-  const saved = getUserPreference<Partial<State>>(
-    USER_PREFERENCE_KEYS.scheduledState,
-    { categories: [], items: [] },
-  )
+  const saved = getUserPreference<Partial<State>>(USER_PREFERENCE_KEYS.scheduledState, {
+    categories: [],
+    items: []
+  })
   return {
     categories: saved?.categories ?? [],
-    items: saved?.items ?? [],
+    items: saved?.items ?? []
   }
 }
 
@@ -68,18 +68,17 @@ export const useScheduledStore = defineStore('scheduled', {
 
   getters: {
     /** Itens de uma data ISO (yyyy-mm-dd), qualquer categoria. */
-    itemsOn: (state) => (isoDate: string) =>
-      state.items.filter((i) => i.date === isoDate),
+    itemsOn: (state) => (isoDate: string) => state.items.filter((i) => i.date === isoDate),
 
     categoryName: (state) => (categoryId: string) =>
-      state.categories.find((c) => c.id === categoryId)?.name ?? null,
+      state.categories.find((c) => c.id === categoryId)?.name ?? null
   },
 
   actions: {
     persist() {
       const state = {
         categories: this.categories,
-        items: this.items,
+        items: this.items
       }
       setUserPreference(USER_PREFERENCE_KEYS.scheduledState, state)
       // sync v2 (web#188): toda mutação enfileira no outbox (local-first) e
@@ -119,13 +118,13 @@ export const useScheduledStore = defineStore('scheduled', {
           name: row.NOME ?? '',
           filePath: row.ARQUIVO ?? '',
           isRelativePath: (row.ARQUIVO_INFO ?? '') === 'I',
-          notes: '',
+          notes: ''
         })
         changed++
       }
       this.items = [...byId.values()]
       this.persist()
       return changed
-    },
-  },
+    }
+  }
 })

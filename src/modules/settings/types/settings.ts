@@ -1,9 +1,4 @@
-export type SettingsSectionId =
-  | 'appearance'
-  | 'general'
-  | 'media'
-  | 'projection'
-  | 'remote'
+export type SettingsSectionId = 'appearance' | 'general' | 'media' | 'projection' | 'remote'
 
 export type ThemeMode = 'light' | 'dark'
 

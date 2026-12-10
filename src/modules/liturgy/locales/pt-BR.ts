@@ -11,30 +11,36 @@ export default {
       importButton: 'Importar .slja',
       importing: 'Importando…',
       imported: '"{name}" importada ({slides} estrofes). Ajuste o volume e projete.',
-      importedLocal: '"{name}" importada ({slides} estrofes) e salva NESTE dispositivo (sem conta). Ao entrar, novas importações sobem pra sua conta.',
+      importedLocal:
+        '"{name}" importada ({slides} estrofes) e salva NESTE dispositivo (sem conta). Ao entrar, novas importações sobem pra sua conta.',
       uploadTitle: 'Subir "{name}" pra sua conta?',
-      uploadMessage: 'O arquivo será enviado uma única vez (sem duplicar) e fica disponível em qualquer dispositivo.',
+      uploadMessage:
+        'O arquivo será enviado uma única vez (sem duplicar) e fica disponível em qualquer dispositivo.',
       uploadConfirm: 'Subir pra conta',
       uploadCancel: 'Ficar só neste dispositivo',
-      migrationFailed: 'Alguns itens não foram enviados por completo. Os originais continuam neste dispositivo. Um envio interrompido precisa ser verificado antes de repetir.',
+      migrationFailed:
+        'Alguns itens não foram enviados por completo. Os originais continuam neste dispositivo. Um envio interrompido precisa ser verificado antes de repetir.',
       migrationTitle: 'Subir {count} hino(s) importado(s) pra sua conta?',
-      migrationMessage: 'Você importou .slja sem estar logado. Eles podem ir pra sua conta (uma cópia única, sem duplicar) e ficar disponíveis em qualquer dispositivo.',
+      migrationMessage:
+        'Você importou .slja sem estar logado. Eles podem ir pra sua conta (uma cópia única, sem duplicar) e ficar disponíveis em qualquer dispositivo.',
       keptLocal: '"{name}" ficou salvo apenas neste dispositivo.',
-      importFailed: 'Falha ao importar o arquivo .slja. Verifique o arquivo e tente de novo.',
+      importFailed: 'Falha ao importar o arquivo .slja. Verifique o arquivo e tente de novo.'
     },
     ok: 'OK',
     importJaReadError: 'Não foi possível ler o arquivo.',
     importJaInvalid: 'Arquivo .ja inválido.',
     importJaDone: 'Importado: {added} adicionados, {skipped} duplicados em {days} dia(s).',
     importJaOverwriteTitle: 'Itens duplicados detectados',
-    importJaOverwriteAsk: '{count} item(ns) do arquivo já existem na liturgia. Sobrescrever os dias afetados com o conteúdo do arquivo?',
+    importJaOverwriteAsk:
+      '{count} item(ns) do arquivo já existem na liturgia. Sobrescrever os dias afetados com o conteúdo do arquivo?',
     importJaOverwritten: 'Liturgia sobrescrita: {added} itens em {days} dia(s).',
     importJaKeep: 'Manter e adicionar novos',
     importJaOverwrite: 'Sobrescrever dias',
     scheduled: {
       import: 'Importar itens agendados',
       imported: 'Importados {count} itens agendados',
-      notPorted: 'Arquivo do LouvorJA Delphi reconhecido ({name}), mas este recurso ainda não foi portado — será suportado numa próxima versão.',
+      notPorted:
+        'Arquivo do LouvorJA Delphi reconhecido ({name}), mas este recurso ainda não foi portado — será suportado numa próxima versão.'
     },
     lockDeletions: 'Bloquear edição e exclusões',
     unlockDeletions: 'Desbloquear edição e exclusões',
@@ -50,7 +56,7 @@ export default {
       title: 'Clonar Liturgia',
       hint: 'Escolha um dia ou uma liturgia avulsa com itens cadastrados para copiar para o dia atual.',
       source: 'Origem',
-      emptySources: 'Nenhuma liturgia disponível para clonar',
+      emptySources: 'Nenhuma liturgia disponível para clonar'
     },
     noPreview: 'Selecione um item para visualizar',
     noPreviewHint: 'Clique em um item da lista para ver a pré-visualização aqui.',
@@ -71,18 +77,17 @@ export default {
       pickStart: 'Definir início',
       pickEnd: 'Definir fim',
       startCountdown: 'Iniciar contagem regressiva',
-      stopCountdown: 'Parar contagem',
+      stopCountdown: 'Parar contagem'
     },
     team: {
       title: 'Equipe de Escala',
       empty: 'Nenhum membro na escala deste culto.',
       manage: 'Gerenciar Equipe',
-      comingSoon: 'Gestão de equipe em breve.',
+      comingSoon: 'Gestão de equipe em breve.'
     },
     broadcastNote: {
       title: 'Notas Gerais do Dia',
-      placeholder:
-        'Notas, avisos, lembretes gerais para a equipe técnica de som',
+      placeholder: 'Notas, avisos, lembretes gerais para a equipe técnica de som'
     },
     days: {
       sunday: 'Domingo',
@@ -92,7 +97,7 @@ export default {
       thursday: 'Quinta',
       friday: 'Sexta',
       saturday: 'Sábado',
-      custom: 'Avulsa',
+      custom: 'Avulsa'
     },
     daysShort: {
       sunday: 'Dom',
@@ -102,7 +107,7 @@ export default {
       thursday: 'Qui',
       friday: 'Sex',
       saturday: 'Sáb',
-      custom: 'Avulsa',
+      custom: 'Avulsa'
     },
     types: {
       category: 'Categoria/Separador',
@@ -119,11 +124,10 @@ export default {
       other_files: 'Outros',
       online_video: 'Youtube/Vimeo/Outros',
       site: 'Sites/Redes Sociais',
-      verse: 'Versículo',
+      verse: 'Versículo'
     },
     typeDescriptions: {
-      category:
-        'Categorias servem como separadores visuais entre seções da liturgia.',
+      category: 'Categorias servem como separadores visuais entre seções da liturgia.',
       music: 'Momento musical do culto',
       annotation: 'Texto livre para a equipe',
       notice: 'Avisos e comunicados',
@@ -137,7 +141,7 @@ export default {
       other_files: 'Outros arquivos locais',
       online_video: 'Vídeo online (YouTube, Vimeo e outros)',
       site: 'Sites e redes sociais',
-      verse: 'Versículo bíblico',
+      verse: 'Versículo bíblico'
     },
     dialog: {
       title: 'Novo Momento',
@@ -150,8 +154,7 @@ export default {
       durationDecrease: 'Diminuir duração',
       durationIncrease: 'Aumentar duração',
       momentName: 'Título Descritivo Complementar',
-      momentNamePlaceholder:
-        'Ex: Boas Vindas, Oração Inicial, Ofertório, avisos',
+      momentNamePlaceholder: 'Ex: Boas Vindas, Oração Inicial, Ofertório, avisos',
       complementaryTitle: 'Título Descritivo Complementar',
       complementaryTitlePlaceholder: 'Ex: Regência, Mensagem Musical',
       categoryMomentName: 'Nome do momento da programação',
@@ -167,8 +170,8 @@ export default {
         default: 'Default',
         internal: 'Mídias Internas',
         external: 'Mídias Externas/Link',
-        legacy: 'Legado',
-      },
+        legacy: 'Legado'
+      }
     },
     fields: {
       name: 'Nome',
@@ -198,7 +201,7 @@ export default {
       searchMusic: 'Buscar música…',
       musicMode: 'Modo',
       musicModeAudio: 'Áudio',
-      musicModeInstrumental: 'Instrumental',
+      musicModeInstrumental: 'Instrumental'
     },
     namePlaceholders: {
       category:
@@ -216,7 +219,7 @@ export default {
       other_files: 'Ex.: Arquivo auxiliar',
       online_video: 'Ex.: Hino no YouTube',
       site: 'Ex.: Página da igreja',
-      verse: 'Referência ou título',
+      verse: 'Referência ou título'
     },
     actions: {
       save: 'Salvar',
@@ -247,15 +250,15 @@ export default {
       projectPresentationOnScreens: 'Projetar apresentação nas telas estendidas',
       stopPresentationProjection: 'Parar projeção da apresentação',
       playOnScreens: 'Play nas telas estendidas',
-      "projectToScreens": "Projetar nas telas",
-      "next": "Avançar",
-      "position": "Posição",
-      "selectScreens": "Selecionar telas",
-      "enableSound": "Ativar som",
-      "mute": "Silenciar",
-      "projection": "Projeção",
-      "stopProjection": "Retirar projeção",
-      "mirrorNavigation": "Espelhar navegação e scroll nas telas",
+      projectToScreens: 'Projetar nas telas',
+      next: 'Avançar',
+      position: 'Posição',
+      selectScreens: 'Selecionar telas',
+      enableSound: 'Ativar som',
+      mute: 'Silenciar',
+      projection: 'Projeção',
+      stopProjection: 'Retirar projeção',
+      mirrorNavigation: 'Espelhar navegação e scroll nas telas',
       open: 'Abrir',
       newLiturgy: 'Nova liturgia',
       create: 'Criar',
@@ -267,7 +270,7 @@ export default {
       collapseCategory: 'Minimizar categoria',
       expandCategory: 'Expandir categoria',
       addSubItem: 'Adicionar sub item',
-      reorder: 'Arrastar para reordenar',
+      reorder: 'Arrastar para reordenar'
     },
     messages: {
       confirmDelete: 'Deseja remover este item da liturgia?',
@@ -279,23 +282,20 @@ export default {
       liturgySaved: 'Liturgia salva com sucesso.',
       mediaDesktopOnly: 'Selecione um arquivo de mídia neste item.',
       catalogEmpty: 'Nenhuma música encontrada no catálogo local.',
-      customRequired:
-        'Crie ou selecione uma liturgia personalizada antes de adicionar itens.',
+      customRequired: 'Crie ou selecione uma liturgia personalizada antes de adicionar itens.',
       booksEmpty: 'Nenhum livro bíblico disponível. Conclua a inicialização.',
       urlMissing: 'Informe um link válido neste item.',
       urlInvalid: 'O link informado não é válido para projeção.',
-      projectionFailed:
-        'Não foi possível abrir a projeção nas telas configuradas.',
+      projectionFailed: 'Não foi possível abrir a projeção nas telas configuradas.',
       presentationOfficeMissing:
         'Para projetar PPT/PPTX, instale o LibreOffice (ou defina LIBREOFFICE_PATH).',
-      presentationWebUnsupported:
-        'Apresentações PPT/PPTX não são suportadas no navegador.',
+      presentationWebUnsupported: 'Apresentações PPT/PPTX não são suportadas no navegador.'
     },
     custom: {
       title: 'Liturgias avulsas',
       new: 'Nova liturgia avulsa',
       namePlaceholder: 'Nome da liturgia (ex.: Culto Jovem 12/07)',
-      empty: 'Nenhuma liturgia avulsa. Crie uma para começar.',
-    },
-  },
+      empty: 'Nenhuma liturgia avulsa. Crie uma para começar.'
+    }
+  }
 }

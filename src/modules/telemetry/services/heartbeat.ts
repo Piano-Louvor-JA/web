@@ -58,7 +58,7 @@ const OS_PATTERNS: Array<[RegExp, string]> = [
   [/iPhone|iPad|iPod/i, 'iOS'],
   [/CrOS/i, 'ChromeOS'],
   [/Mac OS X|Macintosh/i, 'macOS'],
-  [/Linux/i, 'Linux'],
+  [/Linux/i, 'Linux']
 ]
 
 const BROWSER_PATTERNS: Array<[RegExp, string]> = [
@@ -67,7 +67,7 @@ const BROWSER_PATTERNS: Array<[RegExp, string]> = [
   [/SamsungBrowser\/(\d+)/, 'Samsung Internet'],
   [/Firefox\/(\d+)/, 'Firefox'],
   [/Chrome\/(\d+)/, 'Chrome'],
-  [/Version\/(\d+).*Safari/, 'Safari'],
+  [/Version\/(\d+).*Safari/, 'Safari']
 ]
 
 /** SO e navegador pelo user agent (ex.: "Windows" + "Chrome 130"). */
@@ -106,7 +106,7 @@ export function buildHeartbeatBody(): HeartbeatBody {
     locale: language || (typeof navigator !== 'undefined' ? navigator.language : null) || null,
     timezone: timezone(),
     district: location.district || null,
-    church: location.church || null,
+    church: location.church || null
   }
 }
 
@@ -127,7 +127,7 @@ export async function sendHeartbeat(fetchImpl: typeof fetch = globalThis.fetch):
         body,
         keepalive: true,
         cache: 'no-store',
-        signal: controller.signal,
+        signal: controller.signal
       })
       if (res.ok) return true
       if (res.status < 500) return false

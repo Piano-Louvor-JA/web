@@ -50,12 +50,11 @@ void attachStoredSession()
 const {
   hasSession: hasMediaSession,
   isProjecting: isMediaProjecting,
-  toggleProjection: toggleMediaProjection,
+  toggleProjection: toggleMediaProjection
 } = useMediaPlayer()
 
 const bibleStore = useBibleStore()
-const { isProjecting: isBibleProjecting, projection: bibleProjection } =
-  storeToRefs(bibleStore)
+const { isProjecting: isBibleProjecting, projection: bibleProjection } = storeToRefs(bibleStore)
 
 const randomStore = useRandomStore()
 const { isProjecting: isRandomProjecting } = storeToRefs(randomStore)
@@ -70,12 +69,8 @@ const clockStore = useClockStore()
 const { isProjecting: isClockProjecting } = storeToRefs(clockStore)
 
 const liturgyStore = useLiturgyStore()
-const {
-  siteProjectionItemId,
-  videoProjectionItemId,
-  selectedItemIndex,
-  selectedItem,
-} = storeToRefs(liturgyStore)
+const { siteProjectionItemId, videoProjectionItemId, selectedItemIndex, selectedItem } =
+  storeToRefs(liturgyStore)
 
 /** Tipos da liturgia que o header Projetar consegue abrir nas telas. */
 const LITURGY_PROJECTABLE = new Set([
@@ -85,7 +80,7 @@ const LITURGY_PROJECTABLE = new Set([
   'video',
   'images',
   'pdf',
-  'presentation',
+  'presentation'
 ])
 
 /** Auth: dialog control + notifier. */
@@ -97,9 +92,7 @@ function showAuthDialog(): void {
 }
 
 const hasBibleContent = computed(
-  () =>
-    bibleProjection.value.verses.length > 0 &&
-    Boolean(bibleProjection.value.text),
+  () => bibleProjection.value.verses.length > 0 && Boolean(bibleProjection.value.text)
 )
 
 const isOnRandomRoute = computed(() => route.name === 'utilities-random')
@@ -109,17 +102,12 @@ const isOnClockRoute = computed(() => route.name === 'utilities-clock')
 const isOnLiturgyRoute = computed(() => route.meta.navKey === 'liturgy')
 
 const isLiturgyProjecting = computed(
-  () =>
-    siteProjectionItemId.value != null || videoProjectionItemId.value != null,
+  () => siteProjectionItemId.value != null || videoProjectionItemId.value != null
 )
 
 const hasLiturgyProjectableSelection = computed(() => {
   const item = selectedItem.value
-  return (
-    item != null &&
-    !item.done &&
-    LITURGY_PROJECTABLE.has(item.type)
-  )
+  return item != null && !item.done && LITURGY_PROJECTABLE.has(item.type)
 })
 
 const isProjecting = computed(
@@ -130,7 +118,7 @@ const isProjecting = computed(
     isTimerProjecting.value ||
     isCountdownProjecting.value ||
     isClockProjecting.value ||
-    isLiturgyProjecting.value,
+    isLiturgyProjecting.value
 )
 
 /** Há conteúdo projetável ou projeção ativa. */
@@ -149,7 +137,7 @@ const canToggleProjection = computed(
     isOnClockRoute.value ||
     isClockProjecting.value ||
     isLiturgyProjecting.value ||
-    (isOnLiturgyRoute.value && hasLiturgyProjectableSelection.value),
+    (isOnLiturgyRoute.value && hasLiturgyProjectableSelection.value)
 )
 
 const projectAriaLabel = computed(() => {
@@ -261,9 +249,9 @@ const navItems = computed<DockNavItem[]>(() =>
         key: item.key,
         icon: item.icon,
         label,
-        to: item.to,
+        to: item.to
       }
-    }),
+    })
 )
 
 function onNavigate(key: string) {

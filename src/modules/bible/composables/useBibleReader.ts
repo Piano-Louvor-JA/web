@@ -32,11 +32,11 @@ export function useBibleReader() {
     locationLabel,
     chapterTitle,
     verseEntries,
-    visibleVerseEntries,
+    visibleVerseEntries
   } = storeToRefs(store)
 
   const hasProjection = computed(
-    () => projection.value.verses.length > 0 && Boolean(projection.value.text),
+    () => projection.value.verses.length > 0 && Boolean(projection.value.text)
   )
 
   const previewSnippet = computed(() => {
@@ -123,6 +123,6 @@ export function useBibleReader() {
     toggleProjection: store.toggleProjection,
     clearProjectionWindow: store.clearProjectionWindow,
     refreshProjectionState: store.refreshProjectionState,
-    refresh: store.bootstrap,
+    refresh: store.bootstrap
   }
 }

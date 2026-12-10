@@ -1,7 +1,7 @@
 import {
   RANDOM_ANIMATION_PROFILES,
   RANDOM_MAX_RANGE_SIZE,
-  type RandomAnimationSpeed,
+  type RandomAnimationSpeed
 } from '../types/random'
 
 export function pickRandomItem<T>(items: readonly T[]): T | null {
@@ -26,7 +26,7 @@ export function parseNameListFromText(text: string): string[] {
 
 export function mergeUniqueNames(
   existing: readonly string[],
-  incoming: readonly string[],
+  incoming: readonly string[]
 ): { next: string[]; addedCount: number } {
   const seen = new Set(existing)
   const next = [...existing]
@@ -69,7 +69,7 @@ export function buildNumberRange(minRaw: number, maxRaw: number): NumberRangeRes
 
 export function remainingCandidates(
   available: readonly string[],
-  drawn: readonly string[],
+  drawn: readonly string[]
 ): string[] {
   const drawnSet = new Set(drawn)
   return available.filter((item) => !drawnSet.has(item))
@@ -87,7 +87,7 @@ export interface DrawAnimationCallbacks {
 export function runDrawAnimation(
   pool: readonly string[],
   speed: RandomAnimationSpeed,
-  callbacks: DrawAnimationCallbacks,
+  callbacks: DrawAnimationCallbacks
 ): () => void {
   const profile = RANDOM_ANIMATION_PROFILES[speed]
   let ticks = 0

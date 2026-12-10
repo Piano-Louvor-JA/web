@@ -4,9 +4,11 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import { GlassCard } from '@design-system/index'
-import { readEffectiveStageSettings, subscribeStageSettings } from '../../settings/services/stage-settings-runtime'
+import {
+  readEffectiveStageSettings,
+  subscribeStageSettings
+} from '../../settings/services/stage-settings-runtime'
 import { resolveBackgroundImage, type StageSettings } from '../../settings/types/stage-settings'
-
 
 import StageCustomizationDialog from '../../settings/components/StageCustomizationDialog.vue'
 import CountdownDurationInput from '../components/CountdownDurationInput.vue'
@@ -16,7 +18,12 @@ import CountdownProjectFab from '../components/CountdownProjectFab.vue'
 import CountdownSavedList from '../components/CountdownSavedList.vue'
 import { useCountdownFeature } from '../composables/useCountdown'
 import { useCountdownStore } from '../stores/useCountdownStore'
-import { DEFAULT_COUNTDOWN_DISPLAY_CONFIG, type CountdownDisplayConfig, type CountdownTimeFormat, type SabbathModeConfig } from '../types/countdown'
+import {
+  DEFAULT_COUNTDOWN_DISPLAY_CONFIG,
+  type CountdownDisplayConfig,
+  type CountdownTimeFormat,
+  type SabbathModeConfig
+} from '../types/countdown'
 import type { AlertPresetKey } from '../services/alert-tone'
 import PopupRouteSelect from '../../settings/components/PopupRouteSelect.vue'
 
@@ -54,13 +61,12 @@ const {
   toggleProjection,
   clearProjection,
   audioPaused,
-  setAudioPaused,
+  setAudioPaused
 } = useCountdownFeature()
 
 function goBack() {
   router.push({ name: 'utilities-temporizador' })
 }
-
 
 function patchMode(mode: 'standard' | 'sabbath') {
   setMode(mode)
@@ -71,10 +77,7 @@ function patchSabbathConfig(sabbathConfig: SabbathModeConfig) {
 }
 
 function patchAlertTonePreset({ marker, preset }: { marker: string; preset: string }) {
-  void setAlertTonePreset(
-    marker as 'start' | '5min' | '1min',
-    preset as AlertPresetKey | 'none',
-  )
+  void setAlertTonePreset(marker as 'start' | '5min' | '1min', preset as AlertPresetKey | 'none')
 }
 
 const sabbathEndTime = computed({
@@ -83,7 +86,7 @@ const sabbathEndTime = computed({
     if (effectiveConfig.value.sabbathConfig) {
       patchSabbathConfig({ ...effectiveConfig.value.sabbathConfig, endTime: v })
     }
-  },
+  }
 })
 
 const sabbathStartTime = computed({
@@ -92,7 +95,7 @@ const sabbathStartTime = computed({
     if (effectiveConfig.value.sabbathConfig) {
       patchSabbathConfig({ ...effectiveConfig.value.sabbathConfig, startTime: v || undefined })
     }
-  },
+  }
 })
 
 const canStartSabbath = computed(() => {
@@ -122,22 +125,26 @@ function msToTime(ms: number): string {
 
 /** Ms do horário de término (para CountdownDurationInput) */
 const endTimeMs = computed({
-  get: () => effectiveConfig.value.sabbathConfig ? timeToMs(effectiveConfig.value.sabbathConfig.endTime) : 0,
+  get: () =>
+    effectiveConfig.value.sabbathConfig ? timeToMs(effectiveConfig.value.sabbathConfig.endTime) : 0,
   set: (ms: number) => {
     if (effectiveConfig.value.sabbathConfig) {
       patchSabbathConfig({ ...effectiveConfig.value.sabbathConfig, endTime: msToTime(ms) })
     }
-  },
+  }
 })
 
 /** Ms do horário de início (para CountdownDurationInput) */
 const startTimeMs = computed({
-  get: () => effectiveConfig.value.sabbathConfig?.startTime ? timeToMs(effectiveConfig.value.sabbathConfig.startTime) : 0,
+  get: () =>
+    effectiveConfig.value.sabbathConfig?.startTime
+      ? timeToMs(effectiveConfig.value.sabbathConfig.startTime)
+      : 0,
   set: (ms: number) => {
     if (effectiveConfig.value.sabbathConfig) {
       patchSabbathConfig({ ...effectiveConfig.value.sabbathConfig, startTime: msToTime(ms) })
     }
-  },
+  }
 })
 
 /** Schedule mode reativo */
@@ -147,12 +154,16 @@ const scheduleMode = computed({
     if (effectiveConfig.value.sabbathConfig) {
       patchSabbathConfig({ ...effectiveConfig.value.sabbathConfig, scheduleMode: v })
     }
-  },
+  }
 })
 
 /** Aliases para o template (o @update:duration-ms espera função) */
-function updateEndTimeMs(ms: number) { endTimeMs.value = ms }
-function updateStartTimeMs(ms: number) { startTimeMs.value = ms }
+function updateEndTimeMs(ms: number) {
+  endTimeMs.value = ms
+}
+function updateStartTimeMs(ms: number) {
+  startTimeMs.value = ms
+}
 
 function onToggleProjection() {
   toggleProjection()
@@ -173,7 +184,7 @@ const stageBg = computed(() => ({
     ? `url(${resolveBackgroundImage(stage.value.backgroundImage)})`
     : undefined,
   backgroundSize: 'cover',
-  backgroundPosition: 'center',
+  backgroundPosition: 'center'
 }))
 
 // Características do módulo vindas do StageSettings (fonte única).
@@ -184,7 +195,7 @@ const effectiveConfig = computed(() => {
   return {
     ...DEFAULT_COUNTDOWN_DISPLAY_CONFIG,
     ...merged,
-    allowNegative: merged.allowNegative ?? false,
+    allowNegative: merged.allowNegative ?? false
   }
 })
 </script>

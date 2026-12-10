@@ -27,14 +27,15 @@ export class CatalogNotFoundError extends Error {
 export async function fetchRemoteCatalogJson<T = unknown>(
   file: string,
   retries = 5,
-  delayMs = 1000,
+  delayMs = 1000
 ): Promise<T> {
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, '') // NOSONAR
   const token = import.meta.env.VITE_API_TOKEN
 
   try {
-    const response = await fetch(`${resolveDatabaseUrl(`/${file}`)}?${date}`, { // NOSONAR
-      headers: token ? { 'Api-Token': token } : undefined,
+    const response = await fetch(`${resolveDatabaseUrl(`/${file}`)}?${date}`, {
+      // NOSONAR
+      headers: token ? { 'Api-Token': token } : undefined
     })
 
     if (response.status === 429 && retries > 0) {
@@ -69,10 +70,7 @@ export async function fetchRemoteCatalogJson<T = unknown>(
   } catch (error) {
     if (error instanceof CatalogNotFoundError) throw error
     const message = error instanceof Error ? error.message : String(error)
-    if (
-      retries > 0 &&
-      (message.includes('Failed to fetch') || message.includes('NetworkError'))
-    ) {
+    if (retries > 0 && (message.includes('Failed to fetch') || message.includes('NetworkError'))) {
       await delay(delayMs)
       return fetchRemoteCatalogJson(file, retries - 1, delayMs * 1.5)
     }
@@ -86,11 +84,9 @@ export async function fetchRemoteCatalogJson<T = unknown>(
 /** Lê cache bundle persistente, sessão, então legado lazy individual. */
 export async function readOrFetchCatalogJson<T = unknown>(
   filename: string,
-  strict404 = false,
+  strict404 = false
 ): Promise<T | null> {
-  const bundleKind = filename.startsWith('bible_')
-    ? 'bible'
-    : 'catalog'
+  const bundleKind = filename.startsWith('bible_') ? 'bible' : 'catalog'
   const bundled = await readCachedBundleJson<T>(bundleKind, filename)
   if (bundled != null) return bundled
 

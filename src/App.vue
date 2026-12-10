@@ -25,12 +25,12 @@ const isPopupWindow = computed(
   () =>
     window.name.startsWith('PopupWindow') ||
     window.name === 'LiturgyWebControl' ||
-    route.path.startsWith('/popup'),
+    route.path.startsWith('/popup')
 )
 const route = useRoute()
 const router = useRouter()
 const { isMobile } = useMobileDetection()
-watch(isMobile, mobile => {
+watch(isMobile, (mobile) => {
   if (mobile && route.meta.desktopOnly === true) {
     // Revalida no mesmo guard se a janela encolher com a rota já aberta.
     void router.replace({ path: route.path, query: route.query, hash: route.hash, force: true })
@@ -39,7 +39,9 @@ watch(isMobile, mobile => {
 const showEula = computed(() => !isAccepted.value && !isPopupWindow.value)
 const showApp = computed(() => isAccepted.value || isPopupWindow.value)
 
-const MobileRouteWarning = defineAsyncComponent(() => import('@shared/components/MobileRouteWarning.vue'))
+const MobileRouteWarning = defineAsyncComponent(
+  () => import('@shared/components/MobileRouteWarning.vue')
+)
 const blockedRoute = shallowRef<MobileRouteGuardOptions | null>(null)
 function onMobileRouteBlocked(event: Event) {
   blockedRoute.value = (event as CustomEvent<{ options: MobileRouteGuardOptions }>).detail.options
@@ -47,9 +49,12 @@ function onMobileRouteBlocked(event: Event) {
 // O primeiro redirect pode ocorrer antes de o AppShell montar.
 window.addEventListener('mobile-route-blocked', onMobileRouteBlocked)
 onUnmounted(() => window.removeEventListener('mobile-route-blocked', onMobileRouteBlocked))
-watch(() => route.name, name => {
-  if (name !== 'home') blockedRoute.value = null
-})
+watch(
+  () => route.name,
+  (name) => {
+    if (name !== 'home') blockedRoute.value = null
+  }
+)
 
 // Telemetria de dispositivos (Fase 5): no web, quem abre sem ter aceitado a
 // EULA é instalação nova → assistente completo (cor, animação, distrito/igreja)
@@ -66,17 +71,26 @@ watch(
     // Sinal de "online" a cada 5 min com a aba visível.
     startHeartbeatLoop()
   },
-  { immediate: true },
+  { immediate: true }
 )
 
 let stopSync: (() => void) | undefined
-const flushMedia = () => { void flushMediaOutbox().catch(console.error) }
+const flushMedia = () => {
+  void flushMediaOutbox().catch(console.error)
+}
 window.addEventListener('online', flushMedia)
-const stopSessionWatch = watch(() => authSession.value?.token, (token) => {
-  if (token && !isPopupWindow.value) flushMedia()
-  if (token && !isPopupWindow.value) void flushOutbox().catch(() => {})
+const stopSessionWatch = watch(
+  () => authSession.value?.token,
+  (token) => {
+    if (token && !isPopupWindow.value) flushMedia()
+    if (token && !isPopupWindow.value) void flushOutbox().catch(() => {})
+  }
+)
+onUnmounted(() => {
+  stopSync?.()
+  stopSessionWatch()
+  window.removeEventListener('online', flushMedia)
 })
-onUnmounted(() => { stopSync?.(); stopSessionWatch(); window.removeEventListener('online', flushMedia) })
 
 onMounted(async () => {
   flushMedia()

@@ -5,12 +5,13 @@ export default {
     back: 'Back',
     blockAuthor: 'Block author',
     blockConfirmTitle: 'Block {name}?',
-    blockConfirmMessage: 'This author\'s collections will no longer appear for you in the Community. You can unblock later in "Blocked users".',
+    blockConfirmMessage:
+      'This author\'s collections will no longer appear for you in the Community. You can unblock later in "Blocked users".',
     blockConfirm: 'Block',
     blockDone: '{name} blocked.',
     blockFailed: 'Block failed — check connection/login',
     blockedUsers: 'Blocked users',
-    blockedEmpty: 'You haven\'t blocked anyone.',
+    blockedEmpty: "You haven't blocked anyone.",
     blockedLoadError: 'Could not load. Try again.',
     blockedNoName: 'Unnamed author',
     unblock: 'Unblock',
@@ -29,7 +30,7 @@ export default {
     pagination: 'Community pagination',
     searchPlaceholder: 'Search collection or author...',
     clearSearch: 'Clear search',
-    noResults: 'Nothing found for this search.',
+    noResults: 'Nothing found for this search.'
   },
   ranking: {
     title: 'Ranking',
@@ -45,11 +46,11 @@ export default {
     loginToSeePosition: 'Sign in to see your position on the ranking.',
     report: 'Report',
     reportPrompt: 'Describe the reason for reporting (min. 3 characters):',
-    reportTooShort: 'Reason too short (min. {min} characters).',
+    reportTooShort: 'Reason too short (min. {min} characters).'
   },
   notifications: {
     title: 'Notifications',
     markRead: 'Mark all as read',
-    empty: 'No notifications yet.',
-  },
+    empty: 'No notifications yet.'
+  }
 }

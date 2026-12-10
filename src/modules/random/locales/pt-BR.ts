@@ -55,6 +55,6 @@ export default {
     projecting: 'Em projeção',
     decreaseFont: 'Diminuir fonte',
     increaseFont: 'Aumentar fonte',
-    placeholderDisplay: '- - - -',
-  },
+    placeholderDisplay: '- - - -'
+  }
 }

@@ -15,7 +15,7 @@ describe('player embutido do YouTube na projeção', () => {
       modestbranding: 1,
       enablejsapi: 1,
       origin: 'https://piano.example',
-      mute: 1,
+      mute: 1
     })
     expect(youtubeEmbedPlayerVars({ origin: 'https://piano.example', muted: false }).mute).toBe(0)
   })

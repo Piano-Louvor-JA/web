@@ -18,21 +18,25 @@ export default {
     endTime: 'Horário de término',
     startTime: 'Horário de início',
 
-      "sabbathStart": 'Início',
-      "sabbathEnd": 'Término',    configSubtitle: 'Formato de tempo, alertas sonoros e modo de operação',
+    sabbathStart: 'Início',
+    sabbathEnd: 'Término',
+    configSubtitle: 'Formato de tempo, alertas sonoros e modo de operação',
     timeFormat: 'Formato do Tempo',
     timeFormatHint: 'Escolha como o tempo restante será exibido',
     allowNegative: 'Continuar após zerar',
     allowNegativeHint: 'O cronômetro fica negativo piscando em vermelho (estilo Escola Sabatina)',
     alertTones: 'Alertas sonoros',
-    alertTonesHint: 'Escolha o som tocado em cada marco do cronômetro (padrão LouvorJA / Escola Sabatina)',
+    alertTonesHint:
+      'Escolha o som tocado em cada marco do cronômetro (padrão LouvorJA / Escola Sabatina)',
     toneMarkerStart: 'Abertura (início)',
     toneMarker5min: '5 minutos restantes',
     customToneTooLarge: 'Arquivo de áudio grande demais (limite ~2MB). Escolha um arquivo menor.',
-    toneMarker1min: '1 minuto restante',    personalize: 'Personalizar',
+    toneMarker1min: '1 minuto restante',
+    personalize: 'Personalizar',
 
     toneDuration: 'Toca por {dur}',
-    toneMinDurationWarning: 'Tempo menor que a soma dos áudios ({min}). Os alertas podem tocar simultaneamente.',
+    toneMinDurationWarning:
+      'Tempo menor que a soma dos áudios ({min}). Os alertas podem tocar simultaneamente.',
     bgColor: 'Cor de Fundo',
     bgColorHint: 'Cor base de fundo da tela de exibição',
     textColor: 'Cor do Texto',
@@ -61,6 +65,6 @@ export default {
     hours: 'Horas',
     minutes: 'Minutos',
     seconds: 'Segundos',
-    finished: 'Tempo esgotado',
-  },
+    finished: 'Tempo esgotado'
+  }
 }

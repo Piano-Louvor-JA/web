@@ -10,8 +10,8 @@ describe('media aside auto-follow', () => {
         containerTop: 100,
         containerHeight: 400,
         itemTop: 350,
-        itemHeight: 40,
-      }),
+        itemHeight: 40
+      })
     ).toBe(270)
   })
 
@@ -22,8 +22,8 @@ describe('media aside auto-follow', () => {
         containerTop: 100,
         containerHeight: 400,
         itemTop: 110,
-        itemHeight: 40,
-      }),
+        itemHeight: 40
+      })
     ).toBe(0)
   })
 })

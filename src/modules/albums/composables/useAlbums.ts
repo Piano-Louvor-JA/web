@@ -32,7 +32,7 @@ export function useAlbums() {
     isLoadingLyric,
     filteredTracks,
     hubSearchResults,
-    isHubSearching,
+    isHubSearching
   } = storeToRefs(store)
 
   onMounted(() => {
@@ -54,9 +54,7 @@ export function useAlbums() {
   }
 
   async function playSlides(musicId: number) {
-    return openPlayerWindow(
-      await store.playTrack(musicId, 'no_audio', { project: true }),
-    )
+    return openPlayerWindow(await store.playTrack(musicId, 'no_audio', { project: true }))
   }
 
   /** Toca todas as faixas da coletânea ativa em fila (exceto hinários). */
@@ -69,10 +67,10 @@ export function useAlbums() {
       list.map((track) => ({
         musicId: track.musicId,
         albumId: Number(collection.id) || null,
-        title: track.name,
+        title: track.name
       })),
       0,
-      mode,
+      mode
     )
     await router.push({ name: 'media' })
     return true
@@ -81,8 +79,8 @@ export function useAlbums() {
   async function playMode(musicId: number, mode: MediaPlaybackMode) {
     return openPlayerWindow(
       await store.playTrack(musicId, mode, {
-        project: mode === 'no_audio',
-      }),
+        project: mode === 'no_audio'
+      })
     )
   }
 
@@ -120,6 +118,6 @@ export function useAlbums() {
     playSlides,
     playMode,
     openLyric: store.openLyric,
-    closeLyric: store.closeLyric,
+    closeLyric: store.closeLyric
   }
 }

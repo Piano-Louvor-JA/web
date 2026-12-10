@@ -16,6 +16,6 @@ export function useStageSettings() {
     patch: store.patch,
     setBackgroundImage: store.setBackgroundImage,
     resetScope: store.resetScope,
-    effective: (scope: StageModuleScope): StageSettings => store.effective(scope),
+    effective: (scope: StageModuleScope): StageSettings => store.effective(scope)
   }
 }

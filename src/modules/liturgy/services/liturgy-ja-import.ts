@@ -19,7 +19,7 @@ const JA_DAYS: Record<number, LiturgyWeekday> = {
   4: 'wednesday',
   5: 'thursday',
   6: 'friday',
-  7: 'saturday',
+  7: 'saturday'
 }
 
 const SECTION_RE = /^\[(.+)\]$/
@@ -51,10 +51,7 @@ function typeFromPath(path: string): LiturgyItemType {
   return 'other_files'
 }
 
-function parseSectionItem(
-  sectionId: string,
-  f: Map<string, string>,
-): LiturgyItem | null {
+function parseSectionItem(sectionId: string, f: Map<string, string>): LiturgyItem | null {
   const tipo = f.get('tipo')?.trim().toLowerCase()
   const name = f.get('item') ?? ''
   const subitem = f.get('subitem') ?? ''
@@ -92,7 +89,7 @@ function parseSectionItem(
     durationMs: 0,
     accentColor: delphiColor(cor),
     musicId: type === 'music' && Number.isFinite(musicId) ? musicId : null,
-    filePath: isFile && dir ? dir : undefined,
+    filePath: isFile && dir ? dir : undefined
   }
 }
 

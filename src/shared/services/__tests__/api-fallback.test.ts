@@ -19,7 +19,12 @@ const fetchMock = vi.fn()
 beforeEach(() => {
   fetchMock.mockReset()
   vi.stubGlobal('fetch', fetchMock)
-  for (const key of ['VITE_URL_DATABASE', 'VITE_URL_FILES', 'VITE_API_TOKEN', 'VITE_API_FALLBACK_URLS']) {
+  for (const key of [
+    'VITE_URL_DATABASE',
+    'VITE_URL_FILES',
+    'VITE_API_TOKEN',
+    'VITE_API_FALLBACK_URLS'
+  ]) {
     setEnv(key, undefined)
   }
 })
@@ -42,12 +47,12 @@ describe('apiCandidateBases', () => {
     setEnv('VITE_URL_DATABASE', 'https://api.pianolouvorja.com.br/json_db')
     setEnv(
       'VITE_API_FALLBACK_URLS',
-      'https://api.pianolouvorja.com.br, https://api.louvorja.com.br ,https://api.louvorja.workers.dev/',
+      'https://api.pianolouvorja.com.br, https://api.louvorja.com.br ,https://api.louvorja.workers.dev/'
     )
     expect(apiCandidateBases('database')).toEqual([
       'https://api.pianolouvorja.com.br/json_db',
       'https://api.louvorja.com.br/json_db',
-      'https://api.louvorja.workers.dev/json_db',
+      'https://api.louvorja.workers.dev/json_db'
     ])
   })
 
@@ -82,7 +87,7 @@ describe('fetchWithApiFallback', () => {
       .mockRejectedValueOnce(new TypeError('Failed to fetch'))
       .mockResolvedValueOnce(new Response(JSON.stringify({ ok: 2 }), { status: 200 }))
     const { data, base } = await fetchWithApiFallback('database', 'pt_categories', {
-      retries: 0,
+      retries: 0
     })
     expect(data).toEqual({ ok: 2 })
     expect(base).toBe('https://api.louvorja.com.br/json_db')
@@ -90,16 +95,13 @@ describe('fetchWithApiFallback', () => {
 
   it('primária e fallback 1 fora → fallback 2 atende', async () => {
     setEnv('VITE_URL_DATABASE', 'https://api.pianolouvorja.com.br/json_db')
-    setEnv(
-      'VITE_API_FALLBACK_URLS',
-      'https://api.louvorja.com.br,https://api.louvorja.workers.dev',
-    )
+    setEnv('VITE_API_FALLBACK_URLS', 'https://api.louvorja.com.br,https://api.louvorja.workers.dev')
     fetchMock
       .mockRejectedValueOnce(new TypeError('Failed to fetch'))
       .mockRejectedValueOnce(new TypeError('Failed to fetch'))
       .mockResolvedValueOnce(new Response(JSON.stringify({ ok: 3 }), { status: 200 }))
     const { data, base } = await fetchWithApiFallback('database', 'pt_musics', {
-      retries: 0,
+      retries: 0
     })
     expect(data).toEqual({ ok: 3 })
     expect(base).toBe('https://api.louvorja.workers.dev/json_db')
@@ -110,7 +112,7 @@ describe('fetchWithApiFallback', () => {
     setEnv('VITE_API_FALLBACK_URLS', 'https://api.louvorja.com.br,https://api.louvorja.workers.dev')
     fetchMock.mockRejectedValue(new TypeError('Failed to fetch'))
     await expect(
-      fetchWithApiFallback('database', 'pt_categories', { retries: 0 }),
+      fetchWithApiFallback('database', 'pt_categories', { retries: 0 })
     ).rejects.toThrow()
     expect(fetchMock).toHaveBeenCalledTimes(3)
   })
@@ -122,7 +124,7 @@ describe('fetchWithApiFallback', () => {
       .mockResolvedValueOnce(new Response('not found', { status: 404 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ ok: 9 }), { status: 200 }))
     const { data, base } = await fetchWithApiFallback('database', 'pt_categories', {
-      retries: 0,
+      retries: 0
     })
     expect(data).toEqual({ ok: 9 })
     expect(base).toBe('https://api.louvorja.com.br/json_db')
@@ -130,7 +132,7 @@ describe('fetchWithApiFallback', () => {
 
   it('sem env: rejeita cedo (nenhuma candidata)', async () => {
     await expect(
-      fetchWithApiFallback('database', 'pt_categories', { retries: 0 }),
+      fetchWithApiFallback('database', 'pt_categories', { retries: 0 })
     ).rejects.toThrow()
     expect(fetchMock).not.toHaveBeenCalled()
   })

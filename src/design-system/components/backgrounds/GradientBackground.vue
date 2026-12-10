@@ -4,8 +4,8 @@ withDefaults(
     intensity?: 'subtle' | 'medium' | 'strong'
   }>(),
   {
-    intensity: 'subtle',
-  },
+    intensity: 'subtle'
+  }
 )
 </script>
 

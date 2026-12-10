@@ -1,12 +1,5 @@
 <script setup lang="ts">
-import {
-  computed,
-  nextTick,
-  onMounted,
-  onUnmounted,
-  ref,
-  watch,
-} from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
@@ -23,7 +16,7 @@ import {
   startSiteMirrorBroadcaster,
   startSiteMirrorViewer,
   type SiteMirrorBroadcaster,
-  type SiteMirrorViewer,
+  type SiteMirrorViewer
 } from '../services/liturgy-site-mirror'
 import {
   DEFAULT_LITURGY_WEB_RUNTIME,
@@ -40,13 +33,13 @@ import {
   readLiturgyWebRuntimeFromStorage,
   type LiturgySiteSyncPayload,
   type LiturgyWebProjectionRuntime,
-  type LiturgyYtSyncPayload,
+  type LiturgyYtSyncPayload
 } from '../services/liturgy-web-runtime'
 
 const route = useRoute()
 
 const runtime = ref<LiturgyWebProjectionRuntime>({
-  ...DEFAULT_LITURGY_WEB_RUNTIME,
+  ...DEFAULT_LITURGY_WEB_RUNTIME
 })
 const imageIndex = ref(0)
 const isPlaying = ref(true)
@@ -97,31 +90,30 @@ const isControl = computed(() => {
 useLiturgyVideoAutoclose({ runtime, isControl })
 const runtimeAutoclose = computed(
   () =>
-    (runtime.value as LiturgyWebProjectionRuntime & {
-      __autoclose?: { onLocalVideoEnded: () => void; handleYtStateChange: (state: number) => void }
-    }).__autoclose,
+    (
+      runtime.value as LiturgyWebProjectionRuntime & {
+        __autoclose?: {
+          onLocalVideoEnded: () => void
+          handleYtStateChange: (state: number) => void
+        }
+      }
+    ).__autoclose
 )
 
-const showContent = computed(
-  () => runtime.value.active && Boolean(runtime.value.url),
-)
+const showContent = computed(() => runtime.value.active && Boolean(runtime.value.url))
 
 const showTransport = computed(
   () =>
     runtime.value.kind === 'youtube' ||
     runtime.value.kind === 'video' ||
-    runtime.value.kind === 'audio',
+    runtime.value.kind === 'audio'
 )
 
-const showSiteNav = computed(
-  () => isControl.value && runtime.value.kind === 'site',
-)
+const showSiteNav = computed(() => isControl.value && runtime.value.kind === 'site')
 
 const canGoBack = computed(() => siteHistoryIndex.value > 0)
 const canGoForward = computed(
-  () =>
-    siteHistoryIndex.value >= 0 &&
-    siteHistoryIndex.value < siteHistory.value.length - 1,
+  () => siteHistoryIndex.value >= 0 && siteHistoryIndex.value < siteHistory.value.length - 1
 )
 
 const showMirrorHint = computed(
@@ -129,7 +121,7 @@ const showMirrorHint = computed(
     isControl.value &&
     runtime.value.kind === 'site' &&
     runtime.value.projectingScreens &&
-    !mirrorActive.value,
+    !mirrorActive.value
 )
 
 const lockScreenInteraction = computed(
@@ -138,7 +130,7 @@ const lockScreenInteraction = computed(
     (runtime.value.kind === 'site' ||
       runtime.value.kind === 'pdf' ||
       runtime.value.kind === 'image' ||
-      Boolean(mirrorStream.value)),
+      Boolean(mirrorStream.value))
 )
 
 const imageUrls = computed(() => {
@@ -150,9 +142,7 @@ const imageUrls = computed(() => {
       : []
 })
 
-const currentImage = computed(
-  () => imageUrls.value[imageIndex.value] ?? imageUrls.value[0] ?? '',
-)
+const currentImage = computed(() => imageUrls.value[imageIndex.value] ?? imageUrls.value[0] ?? '')
 
 const frameSrc = computed(() => {
   if (!showContent.value) return ''
@@ -253,7 +243,7 @@ function readSiteFrameScroll(): { x: number; y: number } | null {
     if (!win) return null
     return {
       x: Math.round(win.scrollX || 0),
-      y: Math.round(win.scrollY || 0),
+      y: Math.round(win.scrollY || 0)
     }
   } catch {
     return null
@@ -272,10 +262,7 @@ function applySiteFrameScroll(x: number, y: number) {
 
 function publishSiteSync(force = false) {
   if (!isControl.value || runtime.value.kind !== 'site') return
-  const url =
-    readSiteFrameLocation() ||
-    siteFrameSrc.value ||
-    runtime.value.url
+  const url = readSiteFrameLocation() || siteFrameSrc.value || runtime.value.url
   if (!url) return
 
   const scroll = readSiteFrameScroll()
@@ -303,7 +290,7 @@ function publishSiteSync(force = false) {
     scrollX: Math.max(0, scrollX),
     scrollY: Math.max(0, scrollY),
     reloadToken: siteReloadTokenValue,
-    updatedAt: Date.now(),
+    updatedAt: Date.now()
   })
 }
 
@@ -377,7 +364,7 @@ function siteReload() {
       scrollX: 0,
       scrollY: 0,
       reloadToken: siteReloadTokenValue,
-      updatedAt: Date.now(),
+      updatedAt: Date.now()
     })
   })
 }
@@ -421,7 +408,7 @@ async function onToggleProject() {
     const projecting = await toggleLiturgyScreensFromControl()
     runtime.value = {
       ...runtime.value,
-      projectingScreens: projecting,
+      projectingScreens: projecting
     }
     stopMirrorBroadcast()
     return
@@ -441,11 +428,13 @@ async function onToggleProject() {
   const [stream, opened] = await Promise.all([capturePromise, openedPromise])
   runtime.value = {
     ...runtime.value,
-    projectingScreens: opened,
+    projectingScreens: opened
   }
 
   if (!opened) {
-    stream?.getTracks().forEach((track) => track.stop())
+    stream?.getTracks().forEach((track) => {
+      track.stop()
+    })
     stopMirrorBroadcast()
     return
   }
@@ -555,8 +544,8 @@ async function mountYtPlayer() {
           runtimeAutoclose.value?.handleYtStateChange(0)
         }
         if (isControl.value) publishSyncFromLocal()
-      },
-    },
+      }
+    }
   })
 }
 
@@ -571,7 +560,7 @@ function readLocalPlayback(): LiturgyYtSyncPayload {
         isPaused: ytPlayer.getPlayerState() !== window.YT!.PlayerState.PLAYING,
         volume: Math.min(1, Math.max(0, (ytPlayer.getVolume() || 0) / 100)),
         muted: ytPlayer.isMuted(),
-        updatedAt: Date.now(),
+        updatedAt: Date.now()
       }
     } catch {
       // fall through
@@ -585,7 +574,7 @@ function readLocalPlayback(): LiturgyYtSyncPayload {
       isPaused: videoEl.value.paused,
       volume: videoEl.value.volume,
       muted: videoEl.value.muted,
-      updatedAt: Date.now(),
+      updatedAt: Date.now()
     }
   }
 
@@ -595,7 +584,7 @@ function readLocalPlayback(): LiturgyYtSyncPayload {
     isPaused: !isPlaying.value,
     volume: volume.value,
     muted: muted.value,
-    updatedAt: Date.now(),
+    updatedAt: Date.now()
   }
 }
 
@@ -842,7 +831,7 @@ watch(
     if (kind === 'site' && url && isControl.value && siteHistory.value.length === 0) {
       resetSiteHistory(url)
     }
-  },
+  }
 )
 
 watch(mirrorStream, async (stream) => {

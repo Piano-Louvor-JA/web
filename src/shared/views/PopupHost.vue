@@ -12,12 +12,12 @@ import {
   requestWindowManagementPermission,
   resolveBoundsForSlot,
   saveSlotBounds,
-  scheduleRestoreOnWindow,
+  scheduleRestoreOnWindow
 } from '@shared/services/popup-layout'
 import {
   POPUP_STATE_CHANNEL,
   type PopupActionPayload,
-  type PopupSyncPayload,
+  type PopupSyncPayload
 } from '@shared/services/popup-windows'
 
 const route = useRoute()
@@ -48,27 +48,17 @@ const slotId = computed(() => {
 })
 
 const moduleViews: Record<string, ReturnType<typeof defineAsyncComponent>> = {
-  bible: defineAsyncComponent(
-    () => import('@modules/bible/views/BibleProjectionView.vue'),
-  ),
-  clock: defineAsyncComponent(
-    () => import('@modules/clock/views/ClockProjectionView.vue'),
-  ),
-  timer: defineAsyncComponent(
-    () => import('@modules/timer/views/TimerProjectionView.vue'),
-  ),
+  bible: defineAsyncComponent(() => import('@modules/bible/views/BibleProjectionView.vue')),
+  clock: defineAsyncComponent(() => import('@modules/clock/views/ClockProjectionView.vue')),
+  timer: defineAsyncComponent(() => import('@modules/timer/views/TimerProjectionView.vue')),
   countdown: defineAsyncComponent(
-    () => import('@modules/countdown/views/CountdownProjectionView.vue'),
+    () => import('@modules/countdown/views/CountdownProjectionView.vue')
   ),
-  media: defineAsyncComponent(
-    () => import('@modules/media/views/MediaProjectionView.vue'),
-  ),
-  random: defineAsyncComponent(
-    () => import('@modules/random/views/RandomProjectionView.vue'),
-  ),
+  media: defineAsyncComponent(() => import('@modules/media/views/MediaProjectionView.vue')),
+  random: defineAsyncComponent(() => import('@modules/random/views/RandomProjectionView.vue')),
   'liturgy-web': defineAsyncComponent(
-    () => import('@modules/liturgy/views/LiturgyWebProjectionView.vue'),
-  ),
+    () => import('@modules/liturgy/views/LiturgyWebProjectionView.vue')
+  )
 }
 
 const activeView = computed(() => {
@@ -136,7 +126,7 @@ function reportBounds() {
     try {
       window.opener.postMessage(
         { action: 'popup-bounds', slot: slotId.value, bounds },
-        window.location.origin,
+        window.location.origin
       )
     } catch (error) {
       console.log(error)
@@ -186,9 +176,7 @@ function handleMessage(event: MessageEvent) {
   }
 }
 
-function onChannelMessage(
-  event: MessageEvent<PopupSyncPayload | PopupActionPayload>,
-) {
+function onChannelMessage(event: MessageEvent<PopupSyncPayload | PopupActionPayload>) {
   const data = event.data
   if (!data || typeof data !== 'object') return
 
@@ -216,7 +204,9 @@ function requestFullscreenOnGesture(): void {
   if (document.fullscreenElement) return
   const root = document.documentElement
   try {
-    void root.requestFullscreen().catch(() => { /* sem permissão de gesto */ })
+    void root.requestFullscreen().catch(() => {
+      /* sem permissão de gesto */
+    })
   } catch {
     // API ausente
   }
@@ -255,7 +245,6 @@ onMounted(() => {
       // ignore
     }
   }
-
 })
 
 onUnmounted(() => {

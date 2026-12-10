@@ -37,7 +37,7 @@ export default {
     dismiss: 'Dispensar',
     errors: {
       loadCatalogFailed: 'Não foi possível carregar livros e versões da Bíblia.',
-      loadChapterFailed: 'Não foi possível carregar o capítulo selecionado.',
-    },
-  },
+      loadChapterFailed: 'Não foi possível carregar o capítulo selecionado.'
+    }
+  }
 }

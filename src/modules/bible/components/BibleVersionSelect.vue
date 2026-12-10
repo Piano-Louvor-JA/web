@@ -27,7 +27,7 @@ const menuEl = ref<HTMLElement | null>(null)
 const menuPosition = ref({ top: 0, left: 0, minWidth: 0 })
 
 const selectedVersion = computed(
-  () => props.versions.find((item) => item.id === props.selectedVersionId) ?? null,
+  () => props.versions.find((item) => item.id === props.selectedVersionId) ?? null
 )
 
 const selectedLabel = computed(() => {
@@ -40,7 +40,7 @@ const menuStyle = computed(() => ({
   left: `${menuPosition.value.left}px`,
   minWidth: `${menuPosition.value.minWidth}px`,
   backdropFilter: backdropFilter.value,
-  WebkitBackdropFilter: backdropFilter.value,
+  WebkitBackdropFilter: backdropFilter.value
 }))
 
 function formatVersionLabel(version: BibleVersion): string {
@@ -60,7 +60,7 @@ function updateMenuPosition() {
   menuPosition.value = {
     top,
     left,
-    minWidth,
+    minWidth
   }
 }
 

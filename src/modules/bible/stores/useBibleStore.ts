@@ -2,27 +2,20 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
 import { USER_PREFERENCE_KEYS } from '@shared/constants/storage-keys'
-import {
-  exitPopupModule,
-  isPopupModuleOpen,
-  openPopupModule,
-} from '@shared/services/popup-windows'
+import { exitPopupModule, isPopupModuleOpen, openPopupModule } from '@shared/services/popup-windows'
 import {
   getPopupRoute,
   isCloudDestinationRoute,
-  type PopupRoutableModule,
+  type PopupRoutableModule
 } from '@shared/services/popup-routing'
-import {
-  getUserPreference,
-  setUserPreference,
-} from '@shared/services/user-preferences'
+import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
 import {
   loadBibleBooks,
   loadBibleVersions,
   loadChapterVerses,
   pickDefaultVersionId,
-  resolveTestament,
+  resolveTestament
 } from '../services/bible-catalog'
 import { publishBibleSelection } from '../services/bible-runtime'
 import {
@@ -30,14 +23,14 @@ import {
   emptySelection,
   formatScripturalReference,
   parseVerseFilter,
-  parseVerseQuery,
+  parseVerseQuery
 } from '../services/scripture-format'
 import type {
   BibleBook,
   BibleChapterVerses,
   BibleSelection,
   BibleTestament,
-  BibleVersion,
+  BibleVersion
 } from '../types/bible'
 
 export const useBibleStore = defineStore('bible', () => {
@@ -80,7 +73,9 @@ export const useBibleStore = defineStore('bible', () => {
         // WT-5/WT-6A: 'Só TV (nuvem)' e `palco:N` (receiver PWA) não têm popup — não é 'parado'
         try {
           if (isCloudDestinationRoute('bible')) return
-        } catch { /* routing indisponível */ }
+        } catch {
+          /* routing indisponível */
+        }
         isProjecting.value = false
         stopProjectionWatch()
       }
@@ -91,13 +86,12 @@ export const useBibleStore = defineStore('bible', () => {
     publishBibleSelection(selection)
   }
 
-  const selectedBook = computed(() =>
-    books.value.find((book) => book.id === selectedBookId.value) ?? null,
+  const selectedBook = computed(
+    () => books.value.find((book) => book.id === selectedBookId.value) ?? null
   )
 
-  const selectedVersion = computed(() =>
-    versions.value.find((version) => version.id === selectedVersionId.value) ??
-    null,
+  const selectedVersion = computed(
+    () => versions.value.find((version) => version.id === selectedVersionId.value) ?? null
   )
 
   const filteredBooks = computed(() => {
@@ -106,8 +100,7 @@ export const useBibleStore = defineStore('bible', () => {
       if (resolveTestament(book.bookNumber) !== testamentFilter.value) return false
       if (!query) return true
       return (
-        book.name.toLowerCase().includes(query) ||
-        book.abbreviation.toLowerCase().includes(query)
+        book.name.toLowerCase().includes(query) || book.abbreviation.toLowerCase().includes(query)
       )
     })
   })
@@ -126,7 +119,7 @@ export const useBibleStore = defineStore('bible', () => {
     return formatScripturalReference({
       bookName: selectedBook.value.name,
       chapter: selectedChapter.value,
-      verses: selectedVerses.value,
+      verses: selectedVerses.value
     })
   })
 
@@ -140,15 +133,13 @@ export const useBibleStore = defineStore('bible', () => {
     const globalQuery = globalSearchQuery.value.trim().toLowerCase()
     const verseQuery = verseSearchQuery.value.trim().toLowerCase()
 
-    function matchesQuery( // NOSONAR
+    function matchesQuery(
+      // NOSONAR
       entry: { number: number; text: string },
-      query: string,
+      query: string
     ): boolean {
       if (!query) return true
-      return (
-        String(entry.number).includes(query) ||
-        entry.text.toLowerCase().includes(query)
-      )
+      return String(entry.number).includes(query) || entry.text.toLowerCase().includes(query)
     }
 
     return Object.keys(verses.value)
@@ -157,11 +148,9 @@ export const useBibleStore = defineStore('bible', () => {
       .sort((a, b) => a - b)
       .map((number) => ({
         number,
-        text: verses.value[String(number)] ?? '',
+        text: verses.value[String(number)] ?? ''
       }))
-      .filter(
-        (entry) => matchesQuery(entry, globalQuery) && matchesQuery(entry, verseQuery),
-      )
+      .filter((entry) => matchesQuery(entry, globalQuery) && matchesQuery(entry, verseQuery))
   })
 
   function clearError() {
@@ -175,9 +164,7 @@ export const useBibleStore = defineStore('bible', () => {
 
   const visibleVerseEntries = computed(() => {
     if (!filteredVerseSet.value) return verseEntries.value
-    return verseEntries.value.filter((entry) =>
-      filteredVerseSet.value!.has(entry.number),
-    )
+    return verseEntries.value.filter((entry) => filteredVerseSet.value!.has(entry.number))
   })
 
   function clearFilteredVerses() {
@@ -208,9 +195,9 @@ export const useBibleStore = defineStore('bible', () => {
         bookName: book.name,
         chapter: selectedChapter.value,
         verses: selectedVerses.value,
-        versionAbbreviation: version.abbreviation,
+        versionAbbreviation: version.abbreviation
       }),
-      text: buildProjectionText(verses.value, selectedVerses.value),
+      text: buildProjectionText(verses.value, selectedVerses.value)
     }
 
     projection.value = selection
@@ -265,22 +252,14 @@ export const useBibleStore = defineStore('bible', () => {
 
   async function refreshChapter() {
     const chapter = selectedChapter.value
-    if (
-      selectedVersionId.value == null ||
-      selectedBookId.value == null ||
-      chapter == null
-    ) {
+    if (selectedVersionId.value == null || selectedBookId.value == null || chapter == null) {
       verses.value = {}
       return
     }
 
     isLoadingVerses.value = true
     try {
-      verses.value = await loadChapterVerses(
-        selectedVersionId.value,
-        selectedBookId.value,
-        chapter,
-      )
+      verses.value = await loadChapterVerses(selectedVersionId.value, selectedBookId.value, chapter)
     } catch (error) {
       console.error('[bible] falha ao carregar capítulo', error)
       setError('bible.errors.loadChapterFailed')
@@ -297,7 +276,7 @@ export const useBibleStore = defineStore('bible', () => {
     try {
       const [loadedBooks, loadedVersions] = await Promise.all([
         loadBibleBooks(),
-        loadBibleVersions(),
+        loadBibleVersions()
       ])
 
       books.value = loadedBooks
@@ -308,20 +287,17 @@ export const useBibleStore = defineStore('bible', () => {
         return
       }
 
-      const saved = getUserPreference<number>(
-        USER_PREFERENCE_KEYS.bibleSelectedVersion,
-        null,
-      )
+      const saved = getUserPreference<number>(USER_PREFERENCE_KEYS.bibleSelectedVersion, null)
       const versionId = pickDefaultVersionId(loadedVersions, saved)
       selectedVersionId.value = versionId
 
       const savedBook = getUserPreference<number | null>(
         USER_PREFERENCE_KEYS.bibleSelectedBook,
-        null,
+        null
       )
       const savedChapter = getUserPreference<number | null>(
         USER_PREFERENCE_KEYS.bibleSelectedChapter,
-        null,
+        null
       )
 
       const firstVisit = savedBook === null && savedChapter === null
@@ -410,13 +386,9 @@ export const useBibleStore = defineStore('bible', () => {
     if (event?.ctrlKey || event?.metaKey) {
       const index = selectedVerses.value.indexOf(verseNumber)
       if (index === -1) {
-        selectedVerses.value = [...selectedVerses.value, verseNumber].sort(
-          (a, b) => a - b,
-        )
+        selectedVerses.value = [...selectedVerses.value, verseNumber].sort((a, b) => a - b)
       } else {
-        selectedVerses.value = selectedVerses.value.filter(
-          (verse) => verse !== verseNumber,
-        )
+        selectedVerses.value = selectedVerses.value.filter((verse) => verse !== verseNumber)
       }
     } else if (event?.shiftKey) {
       const start = Math.min(verseNumber, lastVerseAnchor.value)
@@ -497,9 +469,7 @@ export const useBibleStore = defineStore('bible', () => {
         return
       }
       const current =
-        direction < 0
-          ? Math.min(...selectedVerses.value)
-          : Math.max(...selectedVerses.value)
+        direction < 0 ? Math.min(...selectedVerses.value) : Math.max(...selectedVerses.value)
       const position = ordered.indexOf(current)
       const fallback = direction < 0 ? ordered.length - 1 : 0
       const next = position === -1 ? ordered[fallback] : ordered[position + direction]
@@ -514,9 +484,7 @@ export const useBibleStore = defineStore('bible', () => {
     }
 
     const current =
-      direction < 0
-        ? Math.min(...selectedVerses.value)
-        : Math.max(...selectedVerses.value)
+      direction < 0 ? Math.min(...selectedVerses.value) : Math.max(...selectedVerses.value)
     const next = current + direction
 
     if (verses.value[String(next)]) {
@@ -530,9 +498,7 @@ export const useBibleStore = defineStore('bible', () => {
     const currentChapter = selectedChapter.value
     if (currentChapter == null) return
 
-    const sameBookNextChapter = isForward
-      ? currentChapter < book.chapters
-      : currentChapter > 1
+    const sameBookNextChapter = isForward ? currentChapter < book.chapters : currentChapter > 1
 
     if (sameBookNextChapter) {
       await selectChapter(currentChapter + direction)
@@ -543,7 +509,9 @@ export const useBibleStore = defineStore('bible', () => {
     const index = books.value.findIndex((item) => item.id === book.id)
     const nextBook = isForward
       ? (books.value[index + 1] ?? books.value[0])
-      : (index > 0 ? books.value[index - 1] : books.value[books.value.length - 1]) // NOSONAR
+      : index > 0
+        ? books.value[index - 1]
+        : books.value[books.value.length - 1] // NOSONAR
     if (!nextBook) return
 
     await selectBook(nextBook.id)
@@ -593,6 +561,6 @@ export const useBibleStore = defineStore('bible', () => {
     syncProjection,
     toggleProjection,
     clearProjectionWindow,
-    refreshProjectionState,
+    refreshProjectionState
   }
 })

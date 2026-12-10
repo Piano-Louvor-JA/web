@@ -8,7 +8,7 @@ import {
   TIMER_TEXT_PRESETS,
   TIMER_TIME_FORMATS,
   type TimerDisplayConfig,
-  type TimerTimeFormat,
+  type TimerTimeFormat
 } from '../types/timer'
 
 defineProps<{
@@ -35,7 +35,6 @@ function onTextInput(event: Event) {
   const target = event.target as HTMLInputElement
   emit('update:textColor', target.value)
 }
-
 </script>
 
 <template>

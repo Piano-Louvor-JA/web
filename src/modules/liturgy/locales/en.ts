@@ -11,36 +11,43 @@ export default {
       importButton: 'Import .slja',
       importing: 'Importing…',
       imported: '"{name}" imported ({slides} stanzas). Adjust volume and project.',
-      importedLocal: '"{name}" imported ({slides} stanzas) and saved on THIS device (no account). Sign in and new imports will go to your account.',
+      importedLocal:
+        '"{name}" imported ({slides} stanzas) and saved on THIS device (no account). Sign in and new imports will go to your account.',
       uploadTitle: 'Upload "{name}" to your account?',
-      uploadMessage: 'The file will be uploaded once (never duplicated) and becomes available on any device.',
+      uploadMessage:
+        'The file will be uploaded once (never duplicated) and becomes available on any device.',
       uploadConfirm: 'Upload to account',
       uploadCancel: 'Keep on this device',
-      migrationFailed: 'Some items were not fully uploaded. Originals remain on this device. An interrupted upload must be verified before retrying.',
+      migrationFailed:
+        'Some items were not fully uploaded. Originals remain on this device. An interrupted upload must be verified before retrying.',
       migrationTitle: 'Upload {count} imported hymn(s) to your account?',
-      migrationMessage: 'You imported .slja files while logged out. They can go to your account (a single copy, never duplicated) and be available on any device.',
+      migrationMessage:
+        'You imported .slja files while logged out. They can go to your account (a single copy, never duplicated) and be available on any device.',
       keptLocal: '"{name}" was saved on this device only.',
-      importFailed: 'Failed to import the .slja file. Check the file and try again.',
+      importFailed: 'Failed to import the .slja file. Check the file and try again.'
     },
     ok: 'OK',
     importJaReadError: 'Could not read the file.',
     importJaInvalid: 'Invalid .ja file.',
     importJaDone: 'Imported: {added} added, {skipped} duplicates across {days} day(s).',
     importJaOverwriteTitle: 'Duplicate items detected',
-    importJaOverwriteAsk: '{count} item(s) from the file already exist. Overwrite the affected days with the file contents?',
+    importJaOverwriteAsk:
+      '{count} item(s) from the file already exist. Overwrite the affected days with the file contents?',
     importJaOverwritten: 'Liturgy overwritten: {added} items across {days} day(s).',
     importJaKeep: 'Keep and add new',
     importJaOverwrite: 'Overwrite days',
     scheduled: {
       import: 'Import scheduled items',
       imported: 'Imported {count} scheduled items',
-      notPorted: 'LouvorJA Delphi file recognized ({name}), but this feature is not ported yet — coming in a future version.',
+      notPorted:
+        'LouvorJA Delphi file recognized ({name}), but this feature is not ported yet — coming in a future version.'
     },
     lockDeletions: 'Lock editing and deletions',
     unlockDeletions: 'Unlock editing and deletions',
     editItem: 'Edit item',
     emptyList: 'Empty liturgy',
-    emptyListHint: 'First add a Category/Divider using the button above, then you can add sub-items.',
+    emptyListHint:
+      'First add a Category/Divider using the button above, then you can add sub-items.',
     emptyListCloneLocked: 'After creating your first liturgy, you can clone it to other days.',
     emptyListCloneReady: '--- or clone a liturgy using the button below!',
     clone: {
@@ -48,7 +55,7 @@ export default {
       title: 'Clone Liturgy',
       hint: 'Choose a day or a custom liturgy with items to copy to the current day.',
       source: 'Source',
-      emptySources: 'No liturgy available to clone',
+      emptySources: 'No liturgy available to clone'
     },
     noPreview: 'Select an item to preview',
     noPreviewHint: 'Click an item in the list to see the preview here.',
@@ -69,17 +76,17 @@ export default {
       pickStart: 'Set start',
       pickEnd: 'Set end',
       startCountdown: 'Start countdown',
-      stopCountdown: 'Stop countdown',
+      stopCountdown: 'Stop countdown'
     },
     team: {
       title: 'Team Roster',
       empty: 'No team members assigned to this service.',
       manage: 'Manage Team',
-      comingSoon: 'Team management coming soon.',
+      comingSoon: 'Team management coming soon.'
     },
     broadcastNote: {
       title: 'General Day Notes',
-      placeholder: 'Notes, announcements, general reminders for the sound tech team',
+      placeholder: 'Notes, announcements, general reminders for the sound tech team'
     },
     days: {
       sunday: 'Sunday',
@@ -89,7 +96,7 @@ export default {
       thursday: 'Thursday',
       friday: 'Friday',
       saturday: 'Saturday',
-      custom: 'Custom',
+      custom: 'Custom'
     },
     daysShort: {
       sunday: 'Sun',
@@ -99,7 +106,7 @@ export default {
       thursday: 'Thu',
       friday: 'Fri',
       saturday: 'Sat',
-      custom: 'Custom',
+      custom: 'Custom'
     },
     types: {
       category: 'Category/Divider',
@@ -116,7 +123,7 @@ export default {
       other_files: 'Others',
       online_video: 'YouTube/Vimeo/Others',
       site: 'Websites/Social Media',
-      verse: 'Verse',
+      verse: 'Verse'
     },
     typeDescriptions: {
       category: 'Categories serve as visual dividers between liturgy sections.',
@@ -133,7 +140,7 @@ export default {
       other_files: 'Other local files',
       online_video: 'Online video (YouTube, Vimeo and others)',
       site: 'Websites and social media',
-      verse: 'Bible verse',
+      verse: 'Bible verse'
     },
     dialog: {
       title: 'New Moment',
@@ -162,8 +169,8 @@ export default {
         default: 'Default',
         internal: 'Internal Media',
         external: 'External/Link Media',
-        legacy: 'Legacy',
-      },
+        legacy: 'Legacy'
+      }
     },
     fields: {
       name: 'Name',
@@ -193,10 +200,11 @@ export default {
       searchMusic: 'Search song…',
       musicMode: 'Mode',
       musicModeAudio: 'Audio',
-      musicModeInstrumental: 'Instrumental',
+      musicModeInstrumental: 'Instrumental'
     },
     namePlaceholders: {
-      category: 'e.g.: Opening Leading, Service Start, Welcome, Sabbath School, Divine Service, etc...',
+      category:
+        'e.g.: Opening Leading, Service Start, Welcome, Sabbath School, Divine Service, etc...',
       music: 'e.g.: Leading, Music Message',
       annotation: 'e.g.: Note for the team',
       notice: 'e.g.: Church announcements',
@@ -210,7 +218,7 @@ export default {
       other_files: 'e.g.: Auxiliary file',
       online_video: 'e.g.: Hymn on YouTube',
       site: 'e.g.: Church page',
-      verse: 'Reference or title',
+      verse: 'Reference or title'
     },
     actions: {
       save: 'Save',
@@ -241,15 +249,15 @@ export default {
       projectPresentationOnScreens: 'Project presentation on extended screens',
       stopPresentationProjection: 'Stop presentation projection',
       playOnScreens: 'Play on extended screens',
-      "projectToScreens": "Project on screens",
-      "next": "Next",
-      "position": "Position",
-      "selectScreens": "Select screens",
-      "enableSound": "Enable sound",
-      "mute": "Mute",
-      "projection": "Projection",
-      "stopProjection": "Stop projection",
-      "mirrorNavigation": "Mirror navigation and scroll on screens",
+      projectToScreens: 'Project on screens',
+      next: 'Next',
+      position: 'Position',
+      selectScreens: 'Select screens',
+      enableSound: 'Enable sound',
+      mute: 'Mute',
+      projection: 'Projection',
+      stopProjection: 'Stop projection',
+      mirrorNavigation: 'Mirror navigation and scroll on screens',
       open: 'Open',
       newLiturgy: 'New liturgy',
       create: 'Create',
@@ -261,13 +269,13 @@ export default {
       collapseCategory: 'Collapse category',
       expandCategory: 'Expand category',
       addSubItem: 'Add sub-item',
-      reorder: 'Drag to reorder',
+      reorder: 'Drag to reorder'
     },
     messages: {
       confirmDelete: 'Do you want to remove this item from the liturgy?',
       confirmDeleteCategory: 'Do you want to remove this category/divider and all related items?',
       confirmClear: 'Do you want to clear the entire liturgy for this day?',
-      confirmDeleteCustom: 'Do you want to remove the \'{name}\' liturgy?',
+      confirmDeleteCustom: "Do you want to remove the '{name}' liturgy?",
       itemAdded: 'Item added successfully.',
       liturgySaved: 'Liturgy saved successfully.',
       mediaDesktopOnly: 'Provide the media file path.',
@@ -277,14 +285,15 @@ export default {
       urlMissing: 'Provide a valid link for this item.',
       urlInvalid: 'The provided link is not valid for projection.',
       projectionFailed: 'Could not open projection on the configured screens.',
-      presentationOfficeMissing: 'To project PPT/PPTX, install LibreOffice (or set LIBREOFFICE_PATH).',
-      presentationWebUnsupported: 'PPT/PPTX presentations are not supported in the browser.',
+      presentationOfficeMissing:
+        'To project PPT/PPTX, install LibreOffice (or set LIBREOFFICE_PATH).',
+      presentationWebUnsupported: 'PPT/PPTX presentations are not supported in the browser.'
     },
     custom: {
       title: 'Custom liturgies',
       new: 'New custom liturgy',
       namePlaceholder: 'Liturgy name (e.g.: Youth Service 12/07)',
-      empty: 'No custom liturgy. Create one to get started.',
-    },
-  },
+      empty: 'No custom liturgy. Create one to get started.'
+    }
+  }
 }

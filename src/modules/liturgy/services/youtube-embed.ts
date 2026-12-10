@@ -14,7 +14,7 @@ export function youtubeEmbedPlayerVars(options: { origin: string; muted: boolean
     modestbranding: 1,
     enablejsapi: 1,
     origin: options.origin,
-    mute: options.muted ? 1 : 0,
+    mute: options.muted ? 1 : 0
   }
 }
 
