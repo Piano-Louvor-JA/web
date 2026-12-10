@@ -26,6 +26,16 @@ export default {
       privateHint: 'Solo tú ves esta colección.',
       publicHint: 'Enviada a curaduría; visible en la red tras la aprobación.'
     },
+    editor: {
+      bgUpload: 'Subir imagen de fondo',
+      bgAllBtn: 'Usar esta imagen en todas las frases',
+      bgMultiBtn: 'Varias imágenes (una por frase)',
+      bgSaved: 'Fondo guardado',
+      bgUploadFailed: 'Error al guardar el fondo',
+      bgMultiExcess: '{n} imagen(es) ignorada(s) — más imágenes que frases',
+      bgLocal: 'Imagen local',
+      bgRemove: 'Quitar imagen de fondo',
+    },
     slja: {
       uploadTitle: '¿Subir "{name}" a tu cuenta?',
       uploadMessage:

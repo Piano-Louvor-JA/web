@@ -27,6 +27,16 @@ export default {
       privateHint: 'Alleen u kunt deze collectie zien.',
       publicHint: 'Verzonden voor curatie; na goedkeuring zichtbaar op het netwerk.'
     },
+    editor: {
+      bgUpload: 'Achtergrondafbeelding uploaden',
+      bgAllBtn: 'Deze afbeelding op elke zin gebruiken',
+      bgMultiBtn: 'Meerdere afbeeldingen (één per zin)',
+      bgSaved: 'Achtergrond opgeslagen',
+      bgUploadFailed: 'Achtergrond opslaan mislukt',
+      bgMultiExcess: '{n} afbeelding(en) genegeerd — meer afbeeldingen dan zinnen',
+      bgLocal: 'Lokale afbeelding',
+      bgRemove: 'Achtergrondafbeelding verwijderen',
+    },
     slja: {
       uploadTitle: '"{name}" uploaden naar uw account?',
       uploadMessage:

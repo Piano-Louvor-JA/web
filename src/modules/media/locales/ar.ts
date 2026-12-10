@@ -27,6 +27,16 @@ export default {
       privateHint: 'أنت فقط من يرى هذه المجموعة.',
       publicHint: 'تُرسل للمراجعة؛ بعد الموافقة تصبح مرئية في الشبكة.'
     },
+    editor: {
+      bgUpload: 'رفع صورة الخلفية',
+      bgAllBtn: 'استخدام هذه الصورة في جميع العبارات',
+      bgMultiBtn: 'عدة صور (صورة لكل عبارة)',
+      bgSaved: 'تم حفظ الخلفية',
+      bgUploadFailed: 'فشل حفظ الخلفية',
+      bgMultiExcess: 'تم تجاهل {n} صورة — صور أكثر من العبارات',
+      bgLocal: 'صورة محلية',
+      bgRemove: 'إزالة صورة الخلفية'
+    },
     slja: {
       uploadTitle: 'رفع "{name}" إلى حسابك؟',
       uploadMessage:

@@ -61,9 +61,15 @@ if (props.onlyScope) {
 
 const fileInput = ref<HTMLInputElement | null>(null)
 
+/**
+ * stage-settings.ts é idêntico ao do app (paridade); escopos de módulos que só
+ * existem no desktop (Escola Sabatina) não viram aba aqui.
+ */
+const DESKTOP_ONLY_SCOPES = new Set(['sabbathSchool'])
+
 const scopeTabs = [
   { id: 'global' as const, labelKey: 'settings.stage.scopeGlobal' },
-  ...STAGE_MODULE_SCOPES.map((id) => ({
+  ...STAGE_MODULE_SCOPES.filter((id) => !DESKTOP_ONLY_SCOPES.has(id)).map((id) => ({
     id: id as StageModuleScope,
     labelKey: `settings.stage.scope.${id}`
   }))

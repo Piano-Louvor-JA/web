@@ -27,6 +27,16 @@ export default {
       privateHint: 'このコレクションはあなただけが見られます。',
       publicHint: '審査に送信されました；承認後、ネットワークに表示されます。'
     },
+    editor: {
+      bgUpload: '背景画像をアップロード',
+      bgAllBtn: 'この画像をすべてのフレーズに使う',
+      bgMultiBtn: '複数画像（フレーズごとに1枚）',
+      bgSaved: '背景を保存しました',
+      bgUploadFailed: '背景の保存に失敗しました',
+      bgMultiExcess: '{n} 枚の画像を無視しました — フレーズより多い画像',
+      bgLocal: 'ローカル画像',
+      bgRemove: '背景画像を削除'
+    },
     slja: {
       uploadTitle: '「{name}」をアカウントに上げますか？',
       uploadMessage:

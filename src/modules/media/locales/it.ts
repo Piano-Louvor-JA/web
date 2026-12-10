@@ -28,6 +28,16 @@ export default {
       privateHint: 'Solo tu puoi vedere questa raccolta.',
       publicHint: "Inviata alla curatela; visibile nella rete dopo l'approvazione."
     },
+    editor: {
+      bgUpload: 'Carica immagine di sfondo',
+      bgAllBtn: 'Usa questa immagine in tutte le frasi',
+      bgMultiBtn: 'Più immagini (una per frase)',
+      bgSaved: 'Sfondo salvato',
+      bgUploadFailed: 'Errore nel salvare lo sfondo',
+      bgMultiExcess: '{n} immagine(i) ignorata(e) — più immagini che frasi',
+      bgLocal: 'Immagine locale',
+      bgRemove: 'Rimuovi immagine di sfondo',
+    },
     slja: {
       uploadTitle: 'Caricare "{name}" nel tuo account?',
       uploadMessage:

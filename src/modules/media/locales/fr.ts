@@ -29,6 +29,16 @@ export default {
       privateHint: 'Vous seul voyez cette collection.',
       publicHint: 'Envoyée à la curation ; après approbation, elle devient visible sur le réseau.'
     },
+    editor: {
+      bgUpload: 'Envoyer une image de fond',
+      bgAllBtn: 'Utiliser cette image pour toutes les phrases',
+      bgMultiBtn: 'Plusieurs images (une par phrase)',
+      bgSaved: 'Fond enregistré',
+      bgUploadFailed: "Échec de l'enregistrement du fond",
+      bgMultiExcess: "{n} image(s) ignorée(s) — plus d'images que de phrases",
+      bgLocal: 'Image locale',
+      bgRemove: 'Retirer l’image de fond'
+    },
     slja: {
       uploadTitle: 'Envoyer « {name} » vers votre compte ?',
       uploadMessage:

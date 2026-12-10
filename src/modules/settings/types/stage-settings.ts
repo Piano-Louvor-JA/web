@@ -32,13 +32,21 @@ function viewNameToScope(fileName: string): string | null {
   return name.charAt(0).toLowerCase() + name.slice(1)
 }
 
+/**
+ * Escopos extras sem *ProjectionView própria.
+ * Escola Sabatina projeta pela tela de contagem, mas o fundo/palco é
+ * independente do Timer (countdown) — não pode herdar o mesmo storage.
+ */
+const EXTRA_STAGE_MODULE_SCOPES = ['sabbathSchool'] as const
+
 /** Scopes descobertos (ordenados), sem duplicatas. */
 export const STAGE_MODULE_SCOPES: readonly string[] = [
-  ...new Set(
-    Object.keys(projectionViewModules)
+  ...new Set([
+    ...Object.keys(projectionViewModules)
       .map((p) => viewNameToScope(p.split('/').pop() ?? ''))
-      .filter((s): s is string => Boolean(s))
-  )
+      .filter((s): s is string => Boolean(s)),
+    ...EXTRA_STAGE_MODULE_SCOPES
+  ])
 ].sort()
 
 export type StageModuleScope = (typeof STAGE_MODULE_SCOPES)[number]
@@ -49,6 +57,18 @@ export type StageVerticalAlign = 'top' | 'middle' | 'bottom'
 /** Peso da fonte do texto principal (mesmos passos do APK). */
 export type StageFontWeight = 400 | 600 | 800
 export type StageTextTransform = 'none' | 'uppercase' | 'capitalize'
+
+/** Tamanho máximo da fonte (px @1920) no slider dos módulos de texto. */
+export const STAGE_FONT_SIZE_MAX_TEXT = 160
+/** Temporizadores (relógio, timer, contagem, Escola Sabatina): número ocupa a tela. */
+export const STAGE_FONT_SIZE_MAX = 600
+/** Escopos de temporizador que aceitam fonte acima de 160px. */
+export const STAGE_TIMER_SCOPES: readonly string[] = [
+  'clock',
+  'timer',
+  'countdown',
+  'sabbathSchool'
+]
 
 export type StageSettings = {
   /**
@@ -66,7 +86,7 @@ export type StageSettings = {
    * storage/palco se for escolha explícita. Mesmo contrato do backgroundColor.
    */
   textColor: string | null
-  fontSize: number // px @1920 (60–160)
+  fontSize: number // px @1920 (60–160; temporizadores até STAGE_FONT_SIZE_MAX)
   fontWeight: StageFontWeight
   margin: number
   textShadow: boolean
@@ -115,6 +135,17 @@ export type StageSettings = {
   /** Transição ao trocar o slide da música (só vale com `lyricTransitionEnabled`). */
   lyricTransition: StageTransition
   lyricTransitionSpeed: 'fast' | 'normal' | 'slow'
+  /**
+   * Label de voz (aux_lyric "Homens:/Mulheres:...") — SPEC-voz-label-personalizavel v1.0.0.
+   * `voiceAbove=true` → voz ACIMA da letra (default false = abaixo, como sempre foi).
+   */
+  voiceAbove: boolean
+  /** Label de voz: tamanho % RELATIVO à fonte da letra (30–100; default 55 = CSS atual). */
+  voiceScalePercent: number
+  /** Cor do label de voz null-first: null = cor de fábrica rgb(79 132 235). */
+  voiceTextColor: string | null
+  /** Peso do label de voz (mesmos passos do segmento Normal/Média/Forte; default 700 = atual). */
+  voiceWeight: 400 | 600 | 700
   /** Liga as animações ao trocar o texto da anotação da Liturgia (padrão: desligado). */
   textTransitionEnabled: boolean
   /** Transição ao trocar a anotação (só vale com `textTransitionEnabled`). */
@@ -324,6 +355,10 @@ export const DEFAULT_STAGE_SETTINGS: StageSettings = {
   lyricTransitionEnabled: false,
   lyricTransition: 'fade',
   lyricTransitionSpeed: 'normal',
+  voiceAbove: false,
+  voiceScalePercent: 55,
+  voiceTextColor: null,
+  voiceWeight: 700,
   textTransitionEnabled: false,
   textTransition: 'fade',
   textTransitionSpeed: 'normal',
@@ -436,6 +471,10 @@ export const STAGE_REF_PRESETS = [
 
 const WEIGHTS: StageFontWeight[] = [400, 600, 800]
 const BIBLE_WEIGHTS: StageSettings['bibleFontWeight'][] = [400, 500, 700]
+const VOICE_WEIGHTS: StageSettings['voiceWeight'][] = [400, 600, 700]
+
+/** Opções do segmento de peso do label de voz (Normal/Média/Forte). */
+export const VOICE_WEIGHT_OPTIONS: StageSettings['voiceWeight'][] = [400, 600, 700]
 
 /** Opções de capitalização do versículo (bíblia) — paridade web. */
 export const BIBLE_TEXT_TRANSFORM_OPTIONS: StageSettings['bibleTextTransform'][] = [
@@ -559,7 +598,7 @@ export function parseStageSettings(raw: unknown): StageSettings {
     backgroundColor:
       typeof s['bg'] === 'string' && /^#[0-9a-fA-F]{6}$/.test(s['bg']) ? s['bg'] : null,
     textColor: asColorOrNull(s['fg']),
-    fontSize: clamp(asNumber(s['size'], 96), 60, 160),
+    fontSize: clamp(asNumber(s['size'], 96), 60, STAGE_FONT_SIZE_MAX),
     fontWeight: WEIGHTS.includes(weight) ? weight : 600,
     margin: clamp(asNumber(s['margin'], 120), 0, 480),
     textShadow: typeof s['tsOn'] === 'boolean' ? s['tsOn'] : true,
@@ -645,6 +684,16 @@ export function parseStageSettings(raw: unknown): StageSettings {
     )
       ? (s['lTransSpd'] as StageSettings['lyricTransitionSpeed'])
       : DEFAULT_STAGE_SETTINGS.lyricTransitionSpeed,
+    voiceAbove: s['vAbove'] === true,
+    voiceScalePercent: clamp(
+      asNumber(s['vSize'], DEFAULT_STAGE_SETTINGS.voiceScalePercent),
+      30,
+      100
+    ),
+    voiceTextColor: asColorOrNull(s['vFg']),
+    voiceWeight: VOICE_WEIGHTS.includes(asNumber(s['vWeight'], 700) as StageSettings['voiceWeight'])
+      ? (asNumber(s['vWeight'], 700) as StageSettings['voiceWeight'])
+      : 700,
     textTransitionEnabled:
       typeof s['xTransOn'] === 'boolean'
         ? s['xTransOn']
@@ -796,6 +845,10 @@ export function serializeStageSettings(s: StageSettings): Record<string, unknown
     lTransOn: s.lyricTransitionEnabled,
     lTrans: s.lyricTransition,
     lTransSpd: s.lyricTransitionSpeed,
+    ...(s.voiceAbove ? { vAbove: true } : {}),
+    vSize: s.voiceScalePercent,
+    ...(s.voiceTextColor ? { vFg: s.voiceTextColor } : {}),
+    vWeight: s.voiceWeight,
     xTransOn: s.textTransitionEnabled,
     xTrans: s.textTransition,
     xTransSpd: s.textTransitionSpeed,

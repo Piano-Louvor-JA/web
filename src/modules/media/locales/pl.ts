@@ -27,6 +27,16 @@ export default {
       privateHint: 'Tylko Ty możesz zobaczyć tę kolekcję.',
       publicHint: 'Wysłana do moderacji; widoczna w sieci po zatwierdzeniu.'
     },
+    editor: {
+      bgUpload: 'Wyślij obraz tła',
+      bgAllBtn: 'Użyj tego obrazu we wszystkich frazach',
+      bgMultiBtn: 'Wiele obrazów (po jednym na frazę)',
+      bgSaved: 'Tło zapisane',
+      bgUploadFailed: 'Nie udało się zapisać tła',
+      bgMultiExcess: 'Zignorowano {n} obraz(ów) — więcej obrazów niż fraz',
+      bgLocal: 'Obraz lokalny',
+      bgRemove: 'Usuń obraz tła',
+    },
     slja: {
       uploadTitle: 'Przesłać "{name}" na Twoje konto?',
       uploadMessage:
