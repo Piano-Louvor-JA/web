@@ -1,5 +1,12 @@
 export default {
   media: {
+    hotkeys: {
+      help: 'Atalhos do player',
+      previous: '← — Slide anterior',
+      next: '→ — Próximo slide',
+      toggle: 'Espaço — Reproduzir / pausar',
+      editing: 'Os atalhos ficam disponíveis fora dos campos de edição e controles.',
+    },
     publishRules: {
       title: 'Regras da Comunidade',
       visibleToAll: 'Coletâneas públicas aparecem para toda a rede PIANO.',
@@ -17,6 +24,16 @@ export default {
       public: 'Pública',
       privateHint: 'Somente você vê esta coletânea.',
       publicHint: 'Enviada para curadoria; após aprovação, fica visível na rede.',
+    },
+    editor: {
+      bgUpload: 'Enviar imagem de fundo',
+      bgAllBtn: 'Usar esta imagem em todas as frases',
+      bgMultiBtn: 'Várias imagens (uma por frase)',
+      bgSaved: 'Background salvo',
+      bgUploadFailed: 'Falha ao salvar o background',
+      bgMultiExcess: '{n} imagem(ns) ignorada(s) — mais imagens que frases',
+      bgLocal: 'Imagem local',
+      bgRemove: 'Remover imagem de fundo',
     },
     slja: {
       uploadTitle: 'Subir "{name}" pra sua conta?',

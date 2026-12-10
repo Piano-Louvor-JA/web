@@ -1,5 +1,12 @@
 export default {
   media: {
+    hotkeys: {
+      help: 'Player shortcuts',
+      previous: '← — Previous slide',
+      next: '→ — Next slide',
+      toggle: 'Space — Play / pause',
+      editing: 'Shortcuts are available outside editing fields and controls.',
+    },
     publishRules: {
       title: 'Community rules',
       visibleToAll: 'Public collections appear to the whole PIANO network.',
@@ -17,6 +24,16 @@ export default {
       public: 'Public',
       privateHint: 'Only you can see this collection.',
       publicHint: 'Sent to curation; visible on the network after approval.',
+    },
+    editor: {
+      bgUpload: 'Upload background image',
+      bgAllBtn: 'Use this image on every phrase',
+      bgMultiBtn: 'Multiple images (one per phrase)',
+      bgSaved: 'Background saved',
+      bgUploadFailed: 'Failed to save background',
+      bgMultiExcess: '{n} image(s) ignored — more images than phrases',
+      bgLocal: 'Local image',
+      bgRemove: 'Remove background image',
     },
     slja: {
       uploadTitle: 'Upload "{name}" to your account?',
@@ -47,8 +64,7 @@ export default {
     slideOf: 'Slide {current} of {total}',
     coverSlide: 'Cover / title',
     playlist: 'Slide list',
-    projectionHotkeyHint:
-      'ESC ends projection  ·  Ctrl+Alt+P switches to the operator screen',
+    projectionHotkeyHint: 'ESC ends projection  ·  Ctrl+Alt+P switches to the operator screen',
     ondemandDownload: 'On-demand download',
     ondemandPreplay: 'Please wait — downloading the song...',
     ondemandDownloadSuccess: 'On-demand download completed successfully!',
@@ -68,8 +84,7 @@ export default {
       downloading: 'Downloading…',
       thisTrack: 'this track',
       removeConfirmTitle: 'Remove media',
-      removeConfirmText:
-        'Are you sure you want to remove the media for "{name}"? This will delete the files from your computer.',
+      removeConfirmText: 'Are you sure you want to remove the media for "{name}"? This will delete the files from your computer.',
       removeConfirmYes: 'Remove',
       removeConfirmNo: 'Cancel',
     },
@@ -81,12 +96,9 @@ export default {
     messages: {
       trackMissing: 'Could not load this song in the local catalog.',
       audioMissing: 'This track has no audio available for the selected mode.',
-      notDownloaded:
-        'This collection has not been downloaded. Download it from the Media Center to use offline.',
-      slidesOnlyNotDownloaded:
-        'Audio unavailable (collection not downloaded). Projecting slides only.',
-      slidesOnlyNoAudio:
-        'Audio unavailable for this track. Projecting slides only.',
+      notDownloaded: 'This collection has not been downloaded. Download it from the Media Center to use offline.',
+      slidesOnlyNotDownloaded: 'Audio unavailable (collection not downloaded). Projecting slides only.',
+      slidesOnlyNoAudio: 'Audio unavailable for this track. Projecting slides only.',
       playbackFailed: 'Could not start audio playback.',
     },
   },

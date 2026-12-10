@@ -34,6 +34,7 @@ import { importSljaAsCustomMusic } from '@modules/liturgy/services/import-slja'
 import { loadCustomMusicTrack } from '../services/custom-catalog'
 import { sha256Hex, sha256ToUuid } from '../../../shared/services/content-hash'
 import { appConfirm } from '@shared/composables/useAppConfirm'
+import { isLocalId, updateLocalLyric } from '../services/local-custom-store'
 import { useI18n } from 'vue-i18n'
 
 /**
@@ -72,6 +73,58 @@ const saving = ref(false)
 const statusMessage = ref('')
 const snackbarOpen = ref(false)
 
+/* ---------- Edição de música OFICIAL como sugestão (RF-01, SPEC piano-community-edits) ---------- */
+const editOfficialId = ref<number | null>(null)
+
+/** Abre modo sugestão: carrega track oficial (resolver aplica local/applied p/ contexto) e trava escopo letra/timing. */
+async function loadOfficialForSuggestion(musicId: number): Promise<void> {
+  editOfficialId.value = musicId
+  selectedMusicId.value = null
+  loading.value = true
+  notify('')
+  try {
+    const { resolveMediaTrack } = await import('@modules/media/services/custom-catalog')
+    const track = await resolveMediaTrack(musicId)
+    if (!track) {
+      notify('Música oficial não encontrada')
+      editOfficialId.value = null
+      return
+    }
+    musicName.value = track.name
+    lyrics.value = (track.lyrics ?? []).map((s) => ({
+      id: s.order,
+      lyric: s.lyric,
+      time: s.time ?? '00:00',
+      imageUrl: s.imageUrl ?? '',
+    }))
+    notify('')
+  } finally {
+    loading.value = false
+  }
+}
+
+/** Salva sugestão: somente letra/timing → saveLocalEdit (draft). Nunca faz PUT no catálogo oficial. */
+async function onSaveOfficialSuggestion(): Promise<void> {
+  if (editOfficialId.value == null) return
+  const { saveLocalEdit } = await import('@modules/community-edits/services/local-edit-store')
+  const slides = lyrics.value.map((row, i) => ({
+    order: i + 1,
+    lyric: row.lyric,
+    showSlide: true,
+    time: row.time,
+    instrumentalTime: '',
+    imageUrl: row.imageUrl || null,
+    imagePosition: null,
+    frameDataUrl: null,
+  }))
+  saveLocalEdit(editOfficialId.value, {
+    lyrics: JSON.stringify(slides),
+    timing: null,
+    status: 'draft',
+  })
+  notify('Correção salva localmente — publique em Minhas Edições (Comunidade)')
+}
+
 /** statusMessage + snackbar juntos (toast). */
 function notify(message: string): void {
   statusMessage.value = message
@@ -98,7 +151,7 @@ const newMusicName = ref('')
 /** Assets de imagem upados no último import .slja (path → url) */
 const uploadedAssets = ref<Array<{ path: string; url: string; idFile: number }>>([])
 
-const hasSelection = computed(() => selectedMusicId.value != null)
+const hasSelection = computed(() => selectedMusicId.value != null || editOfficialId.value != null)
 
 /* ---------- Aside de coletâneas colapsável ---------- */
 const asideCollapsed = ref(false)
@@ -340,6 +393,134 @@ async function onAddStanza(): Promise<void> {
       notify('Estrofe adicionada')
     } else {
       notify('Falha ao adicionar estrofe')
+    }
+  } finally {
+    saving.value = false
+  }
+}
+
+/* ---------- SPEC editor-letras-bg-upload (paridade app a4f78ac9): RF-1/RF-2 ----------
+ * Upload LOCAL de background por estrofe (file picker) — remoto: 1 upload pelo
+ * pipeline /custom/... (uploadCustomFile 'imagens') e id_file_image por estrofe;
+ * campo URL permanece. Local (id negativo): o web renderiza LocalLyric.image_url
+ * de ponta a ponta (editor, palco, projeção), então o equivalente ao blob do app
+ * é gravar a data URL direto em image_url (mesmo padrão do audioBase64 local). */
+const stanzaBgInput = ref<HTMLInputElement | null>(null)
+const stanzaBgAllInput = ref<HTMLInputElement | null>(null)
+const stanzaBgMultiInput = ref<HTMLInputElement | null>(null)
+let stanzaBgTargetIndex = 0
+
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result))
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(file)
+  })
+}
+
+/** Resolve a fonte da imagem da estrofe: data/blob/http direto, /custom via API. */
+function stanzaImageSrc(url: string): string {
+  if (!url) return ''
+  if (url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('http')) return url
+  return customFileUrl(url)
+}
+
+/** BG interno (blob:/data:) — não é link útil pro usuário; o campo URL fica escondido. */
+function isLocalStanzaBg(url: string): boolean {
+  return /^(blob:|data:)/i.test(url)
+}
+
+/** Remove o background da estrofe (persiste: image_url local / id_file_image remoto). */
+async function onStanzaBgRemove(index: number): Promise<void> {
+  const stanza = lyrics.value[index]
+  if (!stanza || !stanza.imageUrl || saving.value) return
+  if (stanza.id == null) return
+  saving.value = true
+  try {
+    if (isLocalId(stanza.id)) {
+      updateLocalLyric(stanza.id, { image_url: null })
+    } else {
+      await updateCustomLyric(stanza.id, { id_file_image: null })
+    }
+    stanza.imageUrl = ''
+  } finally {
+    saving.value = false
+  }
+}
+
+/** Sobe/aplica 1 imagem às estrofes dadas. Retorna nº de estrofes OK. */
+async function applyStanzaBackground(stanzas: EditorLyric[], file: File): Promise<number> {
+  const valid = stanzas.filter((s): s is EditorLyric & { id: number } => s.id != null)
+  if (valid.length === 0) return 0
+  const bytes = new Uint8Array(await file.arrayBuffer())
+  let uploaded: { idFile: number; url: string } | null | undefined
+  let okCount = 0
+  for (const stanza of valid) {
+    if (isLocalId(stanza.id)) {
+      const dataUrl = await fileToDataUrl(file)
+      if (updateLocalLyric(stanza.id, { image_url: dataUrl })) {
+        stanza.imageUrl = dataUrl
+        okCount++
+      }
+    } else {
+      if (uploaded === undefined) uploaded = await uploadCustomFile(bytes, file.name, 'imagens')
+      if (uploaded && (await updateCustomLyric(stanza.id, { id_file_image: uploaded.idFile }))) {
+        stanza.imageUrl = uploaded.url
+        okCount++
+      }
+    }
+  }
+  return okCount
+}
+
+async function onStanzaBgFile(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  const stanza = lyrics.value[stanzaBgTargetIndex]
+  if (!file || !stanza) return
+  saving.value = true
+  try {
+    const ok = await applyStanzaBackground([stanza], file)
+    notify(ok > 0 ? t('media.editor.bgSaved') : t('media.editor.bgUploadFailed'))
+  } finally {
+    saving.value = false
+  }
+}
+
+/** RF-2 “usar em todas”: 1 imagem sobrescreve todas as estrofes. */
+async function onStanzaBgAllFile(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file || lyrics.value.length === 0) return
+  saving.value = true
+  try {
+    const ok = await applyStanzaBackground(lyrics.value, file)
+    notify(ok > 0 ? t('media.editor.bgSaved') : t('media.editor.bgUploadFailed'))
+  } finally {
+    saving.value = false
+  }
+}
+
+/** RF-2 múltiplos: N imagens → atribuição sequencial; excedentes ignorados. */
+async function onStanzaBgMultiFile(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files ?? [])
+  input.value = ''
+  if (files.length === 0 || lyrics.value.length === 0) return
+  saving.value = true
+  try {
+    const excess = Math.max(0, files.length - lyrics.value.length)
+    let okCount = 0
+    for (let i = 0; i < Math.min(files.length, lyrics.value.length); i++) {
+      okCount += await applyStanzaBackground([lyrics.value[i]], files[i])
+    }
+    notify(okCount > 0 ? t('media.editor.bgSaved') : t('media.editor.bgUploadFailed'))
+    if (excess > 0) {
+      // Aviso separado: imagens além do nº de estrofes são descartadas.
+      notify(t('media.editor.bgMultiExcess', { n: excess }))
     }
   } finally {
     saving.value = false
@@ -777,14 +958,9 @@ function onAudioPlay(): void {
 
 function onAudioPause(): void {
   isPlaying.value = false
-  // Auto-fill: ao pausar, o instante atual vira o timing da estrofe ativa
-  // (o usuário pausa no momento certo e digita/ajusta a letra).
-  const idx = activeStanzaIndexOverride.value ?? computedActiveIndex.value
-  const stanza = lyrics.value[idx]
-  if (stanza) {
-    stanza.time = timeLabelOf(currentTimeMs.value)
-    void onSaveStanza(idx)
-  }
+  // Feedback Rafael 14/11: pause é SÓ controle de áudio (parar/tocar do começo
+  // p/ conferir sincronia). Timing da estrofe é gravado EXCLUSIVAMENTE pelo
+  // botão "Marcar" — auto-fill no pause causava marcas acidentais.
 }
 
 function onAudioTimeUpdate(): void {
@@ -852,6 +1028,10 @@ onMounted(async () => {
   ) {
     selectedCollectionId.value = null
     musics.value = []
+  }
+  if (route.query.editOfficial) {
+    const id = Number(route.query.editOfficial)
+    if (!Number.isNaN(id) && id > 0) await loadOfficialForSuggestion(id)
   }
   if (route.query.new === '1') {
     newMusicName.value = ''
@@ -1226,7 +1406,7 @@ onMounted(async () => {
                 <MediaSlideStage
                   :lyric="activeStanza.lyric"
                   :title="musicName || ''"
-                  :image-url="activeStanza.imageUrl ? customFileUrl(activeStanza.imageUrl) : null"
+                  :image-url="activeStanza.imageUrl ? stanzaImageSrc(activeStanza.imageUrl) : null"
                   :is-cover="false"
                 />
                 <!-- Player embutido: só o <audio> nativo, posicionado sobre a base do slide -->
@@ -1264,8 +1444,37 @@ onMounted(async () => {
             </div>
           </div>
 
+          <section
+            v-if="editOfficialId != null"
+            class="editor__official-suggestion"
+            data-testid="edit-official-panel"
+          >
+            <h2>Sugerir correção — {{ musicName }}</h2>
+            <p>Edite somente letra e timing. Áudio, fundo, capa e metadados continuam oficiais.</p>
+            <div
+              v-for="(stanza, index) in lyrics"
+              :key="`official-${stanza.id ?? index}`"
+              class="editor__stanza"
+            >
+              <label>Timing <input v-model="stanza.time" type="time" class="editor__input editor__input--time" step="1"></label>
+              <textarea
+                v-model="stanza.lyric"
+                :data-testid="`edit-official-lyric-${index}`"
+                class="editor__textarea"
+                rows="4"
+              />
+            </div>
+            <button
+              type="button"
+              class="editor__btn editor__btn--save"
+              data-testid="edit-official-save"
+              @click="onSaveOfficialSuggestion"
+            >Salvar sugestão local</button>
+          </section>
+
           <!-- Estrofes na MESMA visão: tocar, marcar, adicionar — tudo junto -->
           <ul
+            v-else
             class="editor__stanzas"
           >
             <li
@@ -1336,7 +1545,7 @@ onMounted(async () => {
                   class="editor__stanza-thumb"
                   :style="
                     stanza.imageUrl
-                      ? { backgroundImage: `url(${customFileUrl(stanza.imageUrl)})` }
+                      ? { backgroundImage: `url(${stanzaImageSrc(stanza.imageUrl)})` }
                       : undefined
                   "
                   aria-hidden="true"
@@ -1346,7 +1555,7 @@ onMounted(async () => {
                     class="ti ti-photo"
                   />
                 </div>
-                <label class="editor__bg-label">
+                <label v-if="!isLocalStanzaBg(stanza.imageUrl)" class="editor__bg-label">
                   Background (URL da imagem)
                   <input
                     v-model="stanza.imageUrl"
@@ -1355,9 +1564,99 @@ onMounted(async () => {
                     placeholder="https://…/imagem.jpg"
                   >
                 </label>
+                <span
+                  v-else
+                  class="editor__bg-local"
+                  data-testid="stanza-bg-local-badge"
+                >{{ t('media.editor.bgLocal') }}</span>
+                <button
+                  v-if="stanza.imageUrl"
+                  type="button"
+                  class="editor__btn editor__btn--icon"
+                  data-testid="stanza-bg-remove"
+                  :aria-label="t('media.editor.bgRemove')"
+                  :title="t('media.editor.bgRemove')"
+                  :disabled="saving"
+                  @click="onStanzaBgRemove(index)"
+                >
+                  <i
+                    class="ti ti-trash"
+                    aria-hidden="true"
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="editor__btn editor__btn--icon"
+                  data-testid="stanza-bg-upload"
+                  :aria-label="t('media.editor.bgUpload')"
+                  :title="t('media.editor.bgUpload')"
+                  :disabled="saving"
+                  @click="stanzaBgTargetIndex = index; stanzaBgInput?.click()"
+                >
+                  <i
+                    class="ti ti-upload"
+                    aria-hidden="true"
+                  />
+                </button>
               </div>
             </li>
           </ul>
+          <!-- RF-2 (SPEC editor-letras-bg-upload): aplicar a todas + múltiplos -->
+          <div class="editor__stanza-bg-actions">
+            <button
+              type="button"
+              class="editor__btn editor__btn--icon"
+              data-testid="stanza-bg-all-btn"
+              :aria-label="t('media.editor.bgAllBtn')"
+              :title="t('media.editor.bgAllBtn')"
+              :disabled="saving || lyrics.length === 0"
+              @click="stanzaBgAllInput?.click()"
+            >
+              <i
+                class="ti ti-photo-up"
+                aria-hidden="true"
+              />
+            </button>
+            <button
+              type="button"
+              class="editor__btn editor__btn--icon"
+              data-testid="stanza-bg-multi-btn"
+              :aria-label="t('media.editor.bgMultiBtn')"
+              :title="t('media.editor.bgMultiBtn')"
+              :disabled="saving || lyrics.length === 0"
+              @click="stanzaBgMultiInput?.click()"
+            >
+              <i
+                class="ti ti-photo-plus"
+                aria-hidden="true"
+              />
+            </button>
+            <input
+              ref="stanzaBgInput"
+              type="file"
+              accept="image/*"
+              class="sr-only"
+              data-testid="stanza-bg-input"
+              @change="onStanzaBgFile"
+            >
+            <input
+              ref="stanzaBgAllInput"
+              type="file"
+              accept="image/*"
+              class="sr-only"
+              data-testid="stanza-bg-all-input"
+              @change="onStanzaBgAllFile"
+            >
+            <input
+              ref="stanzaBgMultiInput"
+              type="file"
+              accept="image/*"
+              multiple
+              class="sr-only"
+              data-testid="stanza-bg-multi-input"
+              @change="onStanzaBgMultiFile"
+            >
+          </div>
           <button
             type="button"
             class="editor__btn editor__btn--add"
@@ -1919,6 +2218,22 @@ onMounted(async () => {
   align-items: stretch;
 }
 
+/* RF-2: ações de background (aplicar a todas / vários) + inputs ocultos */
+.editor__stanza-bg-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.editor__stanza-bg-actions .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .editor__textarea {
   width: 100%;
   min-height: 80px;
@@ -1930,7 +2245,11 @@ onMounted(async () => {
   font-family: inherit;
   font-size: 0.9rem;
   line-height: 1.5;
-  resize: vertical;
+  /* RF-3 (SPEC editor-letras-bg-upload): altura limitada — o card de estrofe
+   * não cresce na rolagem (≥20 estrofes continuam compactos e legíveis). */
+  resize: none;
+  max-height: 108px;
+  overflow-y: auto;
   transition:
     border-color var(--ds-motion-duration, 200ms) var(--ds-motion-easing, ease),
     box-shadow var(--ds-motion-duration, 200ms) var(--ds-motion-easing, ease);
@@ -2021,6 +2340,21 @@ onMounted(async () => {
   border-color: var(--ds-color-primary);
   box-shadow: 0 0 0 1px
     color-mix(in srgb, var(--ds-color-primary) 45%, transparent);
+}
+
+/* Badge no lugar do campo URL quando o bg é interno (blob:/data:) */
+.editor__bg-local {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px dashed var(--ds-color-outline, rgb(255 255 255 / 0.25));
+  border-radius: var(--ds-radius-sm, 8px 0 8px 0);
+  background: color-mix(in srgb, var(--ds-color-surface) 55%, transparent);
+  color: var(--ds-color-on-surface-variant, rgb(255 255 255 / 0.6));
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .editor__preview {

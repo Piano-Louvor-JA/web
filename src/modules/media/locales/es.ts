@@ -1,5 +1,12 @@
 export default {
   media: {
+    hotkeys: {
+      help: 'Atajos del reproductor',
+      previous: '← — Diapositiva anterior',
+      next: '→ — Diapositiva siguiente',
+      toggle: 'Espacio — Reproducir / pausar',
+      editing: 'Los atajos están disponibles fuera de los campos de edición y controles.',
+    },
     publishRules: {
       title: 'Reglas de la Comunidad',
       visibleToAll: 'Las colecciones públicas aparecen para toda la red PIANO.',
@@ -17,6 +24,16 @@ export default {
       public: 'Pública',
       privateHint: 'Solo tú ves esta colección.',
       publicHint: 'Enviada a curaduría; visible en la red tras la aprobación.',
+    },
+    editor: {
+      bgUpload: 'Subir imagen de fondo',
+      bgAllBtn: 'Usar esta imagen en todas las frases',
+      bgMultiBtn: 'Varias imágenes (una por frase)',
+      bgSaved: 'Fondo guardado',
+      bgUploadFailed: 'Error al guardar el fondo',
+      bgMultiExcess: '{n} imagen(es) ignorada(s) — más imágenes que frases',
+      bgLocal: 'Imagen local',
+      bgRemove: 'Quitar imagen de fondo',
     },
     slja: {
       uploadTitle: '¿Subir "{name}" a tu cuenta?',
@@ -47,8 +64,7 @@ export default {
     slideOf: 'Diapositiva {current} de {total}',
     coverSlide: 'Portada / título',
     playlist: 'Lista de diapositivas',
-    projectionHotkeyHint:
-      'ESC cierra la proyección  ·  Ctrl+Alt+P alterna con la pantalla del operador',
+    projectionHotkeyHint: 'ESC cierra la proyección  ·  Ctrl+Alt+P alterna con la pantalla del operador',
     ondemandDownload: 'Descarga bajo demanda',
     ondemandPreplay: 'Espera — descargando la canción...',
     ondemandDownloadSuccess: '¡Descarga bajo demanda completada con éxito!',
@@ -68,8 +84,7 @@ export default {
       downloading: 'Descargando…',
       thisTrack: 'esta pista',
       removeConfirmTitle: 'Eliminar medios',
-      removeConfirmText:
-        '¿Está seguro de que desea eliminar los medios de "{name}"? Esto borrará los archivos de su computadora.',
+      removeConfirmText: '¿Está seguro de que desea eliminar los medios de "{name}"? Esto borrará los archivos de su computadora.',
       removeConfirmYes: 'Eliminar',
       removeConfirmNo: 'Cancelar',
     },
@@ -81,12 +96,9 @@ export default {
     messages: {
       trackMissing: 'No se pudo cargar esta canción en el catálogo local.',
       audioMissing: 'Esta pista no tiene audio disponible para el modo seleccionado.',
-      notDownloaded:
-        'Esta colección aún no ha sido descargada. Descárguela desde el Centro de Medios para usar sin conexión.',
-      slidesOnlyNotDownloaded:
-        'Audio no disponible (colección no descargada). Proyectando solo diapositivas.',
-      slidesOnlyNoAudio:
-        'Audio no disponible para esta pista. Proyectando solo diapositivas.',
+      notDownloaded: 'Esta colección aún no ha sido descargada. Descárguela desde el Centro de Medios para usar sin conexión.',
+      slidesOnlyNotDownloaded: 'Audio no disponible (colección no descargada). Proyectando solo diapositivas.',
+      slidesOnlyNoAudio: 'Audio no disponible para esta pista. Proyectando solo diapositivas.',
       playbackFailed: 'No se pudo iniciar la reproducción del audio.',
     },
   },
