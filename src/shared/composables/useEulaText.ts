@@ -9,10 +9,11 @@ const eulaByTexts: Record<string, string> = eulaRawTexts
 
 /** Ordem de preferência do EULA para um locale ativo. */
 function eulaLocaleChain(locale: string): string[] {
-  // pt-BR é a fonte canônica — último recurso sempre disponível.
-  return [locale, 'en', 'pt-BR'].filter(
-    (l, i, arr) => arr.indexOf(l) === i && Boolean(eulaByTexts[l])
-  )
+  const out: string[] = []
+  for (const l of [locale, 'en', 'pt-BR']) {
+    if (eulaByTexts[l] && !out.includes(l)) out.push(l)
+  }
+  return out
 }
 
 /**
@@ -24,7 +25,7 @@ export function useEulaText() {
 
   const eulaText = computed<string>(() => {
     const chain = eulaLocaleChain(String(locale.value))
-    return eulaByTexts[chain[0] ?? 'pt-BR'] ?? eulaByTexts['pt-BR'] ?? ''
+    return chain.length > 0 ? eulaByTexts[chain[0]!] : ''
   })
 
   /** Idiomas que possuem EULA traduzido (para gate de teste/paridade). */
@@ -36,5 +37,5 @@ export function useEulaText() {
 /** @internal — exposto para testes inspecionarem o mapa sem mockar glob. */
 export function _getEulaTextFor(locale: string): string {
   const chain = eulaLocaleChain(locale)
-  return eulaByTexts[chain[0] ?? 'pt-BR'] ?? ''
+  return chain.length > 0 ? eulaByTexts[chain[0]!] : ''
 }

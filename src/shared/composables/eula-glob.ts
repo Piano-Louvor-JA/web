@@ -10,8 +10,8 @@ export const eulaRawTexts: Record<string, string> = Object.fromEntries(
       import: 'default',
       eager: true
     })
-  ).map(([path, load]) => [
-    path.split('/').pop()?.replace('.txt', '') ?? '',
-    (load as unknown as string) ?? ''
-  ])
+  ).map(([path, load]) => {
+    const file = path.split('/').pop()!.replace('.txt', '')
+    return [file, load as unknown as string]
+  })
 )

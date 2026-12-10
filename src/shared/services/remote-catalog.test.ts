@@ -103,6 +103,14 @@ describe('remote-catalog', () => {
     expect(res).toBeNull()
   })
 
+  it('readOrFetchCatalogJson: strict404 propaga CatalogNotFoundError', async () => {
+    mockedFetch.mockResolvedValue(reply(404))
+    mockedFallback.mockRejectedValue(new Error('HTTP 404'))
+    await expect(readOrFetchCatalogJson('ru_categories.json', true)).rejects.toBeInstanceOf(
+      CatalogNotFoundError
+    )
+  })
+
   it('readOrFetchCatalogJson: cache presente nem chama rede', async () => {
     sessionStorage.setItem('db:cached.json', JSON.stringify({ do: 'cache' }))
     const res = await readOrFetchCatalogJson('cached.json')
