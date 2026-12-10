@@ -1,10 +1,15 @@
 import { readOrFetchCatalogJson } from '@shared/services/remote-catalog'
 
-import type { MediaAlbumRef, MediaLyricSlide, MediaTrackRecord } from '../types/media'
+import type {
+  MediaAlbumRef,
+  MediaLyricSlide,
+  MediaTrackRecord,
+} from '../types/media'
 
 type CatalogLyricRow = {
   order?: number | string
   lyric?: string
+  aux_lyric?: string | null
   show_slide?: number | string | boolean
   time?: string
   instrumental_time?: string
@@ -65,7 +70,9 @@ function mapLyricEntries(raw: CatalogMusicRow['lyric']): MediaLyricSlide[] {
       instrumentalTime: asString(row.instrumental_time, '00:00:00'),
       imageUrl: asNullableString(row.url_image),
       imagePosition: asNullableString(row.image_position),
-      isCover: false
+      // RF-3 (SPEC rep-pausas-vozes v1.0.0): vozes HOMENS:/MULHERES:/TODOS:
+      auxLyric: asNullableString(row.aux_lyric),
+      isCover: false,
     }))
     .sort((a, b) => a.order - b.order)
 }
@@ -81,7 +88,7 @@ function mapAlbums(raw: CatalogAlbumRow[] | undefined): MediaAlbumRef[] {
         id,
         name: asString(row.name).trim(),
         track: trackRaw != null && Number.isFinite(trackRaw) ? trackRaw : null,
-        imageUrl: asNullableString(row.url_image)
+        imageUrl: asNullableString(row.url_image),
       } satisfies MediaAlbumRef
     })
     .filter((entry): entry is MediaAlbumRef => entry != null)
@@ -108,11 +115,13 @@ function mapTrack(row: CatalogMusicRow, musicId: number): MediaTrackRecord | nul
     categories: Array.isArray(row.categories)
       ? row.categories.filter((item): item is string => typeof item === 'string')
       : [],
-    lyrics: mapLyricEntries(row.lyric)
+    lyrics: mapLyricEntries(row.lyric),
   }
 }
 
-export async function loadMediaTrack(musicId: number): Promise<MediaTrackRecord | null> {
+export async function loadMediaTrack(
+  musicId: number,
+): Promise<MediaTrackRecord | null> {
   if (!Number.isFinite(musicId) || musicId <= 0) return null
 
   const row = await readOrFetchCatalogJson<CatalogMusicRow>(`music_${musicId}`)
@@ -120,10 +129,16 @@ export async function loadMediaTrack(musicId: number): Promise<MediaTrackRecord 
   return mapTrack(row, musicId)
 }
 
-export function resolveAlbumSubtitle(track: MediaTrackRecord, albumId: number | null): string {
+export function resolveAlbumSubtitle(
+  track: MediaTrackRecord,
+  albumId: number | null,
+): string {
   if (track.albums.length === 0) return ''
 
-  const preferred = albumId != null ? track.albums.find((album) => album.id === albumId) : undefined
+  const preferred =
+    albumId != null
+      ? track.albums.find((album) => album.id === albumId)
+      : undefined
 
   return (preferred ?? track.albums[0])?.name ?? ''
 }

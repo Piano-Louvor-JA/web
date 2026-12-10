@@ -35,7 +35,11 @@ export function normalizeMediaRuntime(raw: unknown): MediaProjectionRuntime {
     imagePosition: asNullableString(source.imagePosition),
     isCover: source.isCover === true,
     slideIndex: asNumber(source.slideIndex, 0),
-    slideCount: asNumber(source.slideCount, 0)
+    slideCount: asNumber(source.slideCount, 0),
+    // RF-1/2/3 (SPEC rep-pausas-vozes v1.0.0): repetição, pausa e vozes
+    isRepeated: source.isRepeated === true,
+    isPause: source.isPause === true,
+    auxLyric: asString(source.auxLyric, ''),
   }
 }
 
