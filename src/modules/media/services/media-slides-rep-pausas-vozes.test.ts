@@ -21,7 +21,7 @@ const track = (over: Partial<MediaTrackRecord> = {}): MediaTrackRecord =>
     albums: [],
     categories: [],
     lyrics: [],
-    ...over,
+    ...over
   }) as never as MediaTrackRecord
 
 const line = (
@@ -31,7 +31,7 @@ const line = (
     time?: string
     showSlide?: boolean
     auxLyric?: string | null
-  } = {},
+  } = {}
 ) => ({
   order,
   lyric,
@@ -41,7 +41,7 @@ const line = (
   imageUrl: null,
   imagePosition: null,
   isCover: false,
-  auxLyric: over.auxLyric ?? null,
+  auxLyric: over.auxLyric ?? null
 })
 
 describe('RF-1 — destaque de repetição (regra alternante Delphi)', () => {
@@ -53,16 +53,16 @@ describe('RF-1 — destaque de repetição (regra alternante Delphi)', () => {
           line(2, 'Sou de Jesus'),
           line(3, 'Outra'),
           line(4, 'Outra'),
-          line(5, 'Outra'),
-        ],
-      }),
+          line(5, 'Outra')
+        ]
+      })
     )
     expect(slides.slice(1).map((s) => s.isRepeated)).toEqual([false, true, false, true, false])
   })
 
   it('comparação com trim; A,B,A nada repetido', () => {
     const slides = buildMediaSlides(
-      track({ lyrics: [line(1, 'Refrão'), line(2, '  Refrão  '), line(3, 'A')] }),
+      track({ lyrics: [line(1, 'Refrão'), line(2, '  Refrão  '), line(3, 'A')] })
     )
     expect(slides[1]!.isRepeated).toBe(false)
     expect(slides[2]!.isRepeated).toBe(true)
@@ -79,9 +79,9 @@ describe('RF-2 — pausas', () => {
           line(2, '', { time: '00:20' }),
           line(3, '', { time: '00:00:00' }),
           line(4, '', { showSlide: false, time: '00:15' }),
-          line(5, 'duas', { time: '00:30' }),
-        ],
-      }),
+          line(5, 'duas', { time: '00:30' })
+        ]
+      })
     )
     expect(slides).toHaveLength(4) // capa + uma + pausa + duas
     expect(slides[2]!.isPause).toBe(true)
@@ -95,9 +95,9 @@ describe('RF-2 — pausas', () => {
         lyrics: [
           line(1, 'A', { time: '00:10' }),
           line(2, '', { time: '00:20' }),
-          line(3, 'B', { time: '00:30' }),
-        ],
-      }),
+          line(3, 'B', { time: '00:30' })
+        ]
+      })
     )
     const times = buildSlideTimesSec(slides, 'audio')
     expect(times).toEqual([0, 10, 20, 30]) // capa 0 + tempos crescentes com pausa
@@ -109,8 +109,8 @@ describe('RF-3 — auxLyric', () => {
   it('auxLyric atravessa o build (não-nulo preservado, null mantido)', () => {
     const slides = buildMediaSlides(
       track({
-        lyrics: [line(1, 'Sou de Jesus', { auxLyric: 'HOMENS:' }), line(2, 'Outra')],
-      }),
+        lyrics: [line(1, 'Sou de Jesus', { auxLyric: 'HOMENS:' }), line(2, 'Outra')]
+      })
     )
     expect(slides[1]!.auxLyric).toBe('HOMENS:')
     expect(slides[2]!.auxLyric).toBeNull()

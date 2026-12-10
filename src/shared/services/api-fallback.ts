@@ -90,7 +90,6 @@ export async function fetchWithApiFallback<T = unknown>(
       return { data, base }
     } catch (error) {
       lastError = error
-      continue
     }
   }
   throw lastError ?? new Error('api-fallback-exhausted')
@@ -109,12 +108,12 @@ async function fetchWithRetry<T>(
     try {
       const response = await fetch(`${base}${path}?${date}`, { headers })
       if (response.status === 429 && attempt < retries) {
-        await delay(delayMs * Math.pow(1.5, attempt))
+        await delay(delayMs * 1.5 ** attempt)
         continue
       }
       if (!response.ok) {
         if (response.status >= 500 && attempt < retries) {
-          await delay(delayMs * Math.pow(1.5, attempt))
+          await delay(delayMs * 1.5 ** attempt)
           continue
         }
         throw new Error(`api-exhausted: ${response.status}`)
@@ -126,7 +125,7 @@ async function fetchWithRetry<T>(
         attempt < retries &&
         (message.includes('Failed to fetch') || message.includes('NetworkError'))
       ) {
-        await delay(delayMs * Math.pow(1.5, attempt))
+        await delay(delayMs * 1.5 ** attempt)
         continue
       }
       throw error

@@ -81,7 +81,7 @@ export function main(args = process.argv.slice(2)) {
   const reportPath = 'reports/mutation/mutation-diff.json'
   const configPath = resolve(`.mutation-diff-${process.pid}.json`)
   // Uma lista em JSON evita shell injection e a ambiguidade de múltiplos --mutate.
-  const literalGlobs = files.map((file) => file.replace(/[?*\[\]{}()!+@]/g, '\\$&'))
+  const literalGlobs = files.map((file) => file.replace(/[?*[\]{}()!+@]/g, '\\$&'))
   writeFileSync(
     configPath,
     JSON.stringify({

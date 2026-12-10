@@ -28,7 +28,7 @@ const secondary = {
   isInternal: true
 }
 
-let getScreenDetails: unknown = undefined
+let getScreenDetails: unknown
 
 beforeEach(() => {
   getScreenDetails = undefined

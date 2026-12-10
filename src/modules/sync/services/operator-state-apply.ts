@@ -136,7 +136,6 @@ function applyItems(items: OperatorStateItem[]): boolean {
         localStorage.setItem(PREFS_META_KEY, String(item.updated_at_ms))
         applied = true
       }
-      continue
     }
 
     // namespace desconhecida → ignorada sem quebrar
