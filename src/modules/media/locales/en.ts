@@ -25,6 +25,16 @@ export default {
       privateHint: 'Only you can see this collection.',
       publicHint: 'Sent to curation; visible on the network after approval.',
     },
+    editor: {
+      bgUpload: 'Upload background image',
+      bgAllBtn: 'Use this image on every phrase',
+      bgMultiBtn: 'Multiple images (one per phrase)',
+      bgSaved: 'Background saved',
+      bgUploadFailed: 'Failed to save background',
+      bgMultiExcess: '{n} image(s) ignored — more images than phrases',
+      bgLocal: 'Local image',
+      bgRemove: 'Remove background image',
+    },
     slja: {
       uploadTitle: 'Upload "{name}" to your account?',
       uploadMessage: 'The file is uploaded to your account once (it never duplicates). If you prefer, it stays saved on this device only.',

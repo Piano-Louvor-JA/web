@@ -25,6 +25,16 @@ export default {
       privateHint: 'Somente você vê esta coletânea.',
       publicHint: 'Enviada para curadoria; após aprovação, fica visível na rede.',
     },
+    editor: {
+      bgUpload: 'Enviar imagem de fundo',
+      bgAllBtn: 'Usar esta imagem em todas as frases',
+      bgMultiBtn: 'Várias imagens (uma por frase)',
+      bgSaved: 'Background salvo',
+      bgUploadFailed: 'Falha ao salvar o background',
+      bgMultiExcess: '{n} imagem(ns) ignorada(s) — mais imagens que frases',
+      bgLocal: 'Imagem local',
+      bgRemove: 'Remover imagem de fundo',
+    },
     slja: {
       uploadTitle: 'Subir "{name}" pra sua conta?',
       uploadMessage: 'O arquivo sobe uma única vez pra sua conta (nunca duplica). Se preferir, fica salvo só neste dispositivo.',

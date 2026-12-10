@@ -829,6 +829,8 @@ export async function updateCustomLyric(
     aux_lyric?: string
     time?: string
     order?: number
+    /** Background da estrofe via asset /custom/... (upload); null = limpar. */
+    id_file_image?: number | null
   },
 ): Promise<boolean> {
   if (isLocalId(lyricId)) return updateLocalLyric(lyricId, input)
