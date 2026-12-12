@@ -139,5 +139,22 @@ export default {
     escapeTitle: '¿Finalizar proyección?',
     escapeMessage: 'Hay una proyección activa. ¿Finalizar ahora?',
     escapeConfirm: 'Finalizar'
-  }
+  },
+  languages: {
+    ptBR: 'Portugués',
+    en: 'Inglés',
+    es: 'Español',
+    ru: 'Ruso',
+    uk: 'Ucraniano',
+    fr: 'Francés',
+    ja: 'Japonés',
+    ko: 'Coreano',
+    zh: 'Chino',
+    tr: 'Turco',
+    ar: 'Árabe',
+    hi: 'Hindi',
+    it: 'Italiano',
+    nl: 'Neerlandés',
+    pl: 'Polaco',
+  },
 }

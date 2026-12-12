@@ -139,5 +139,22 @@ export default {
     escapeTitle: 'Projectie beëindigen?',
     escapeMessage: 'Er is een actieve projectie. Nu beëindigen?',
     escapeConfirm: 'Beëindigen'
-  }
+  },
+  languages: {
+    ptBR: 'Portugees',
+    en: 'Engels',
+    es: 'Spaans',
+    ru: 'Russisch',
+    uk: 'Oekraïens',
+    fr: 'Frans',
+    ja: 'Japans',
+    ko: 'Koreaans',
+    zh: 'Chinees',
+    tr: 'Turks',
+    ar: 'Arabisch',
+    hi: 'Hindi',
+    it: 'Italiaans',
+    nl: 'Nederlands',
+    pl: 'Pools',
+  },
 }

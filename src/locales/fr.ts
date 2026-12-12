@@ -145,5 +145,22 @@ export default {
     escapeTitle: 'Terminer la projection ?',
     escapeMessage: 'Une projection est active. Terminer maintenant ?',
     escapeConfirm: 'Terminer'
-  }
+  },
+  languages: {
+    ptBR: 'Portugais',
+    en: 'Anglais',
+    es: 'Espagnol',
+    ru: 'Russe',
+    uk: 'Ukrainien',
+    fr: 'Français',
+    ja: 'Japonais',
+    ko: 'Coréen',
+    zh: 'Chinois',
+    tr: 'Turc',
+    ar: 'Arabe',
+    hi: 'Hindi',
+    it: 'Italien',
+    nl: 'Néerlandais',
+    pl: 'Polonais',
+  },
 }

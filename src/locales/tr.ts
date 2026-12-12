@@ -142,5 +142,22 @@ export default {
     escapeTitle: 'Projeksiyon sonlandırılsın mı?',
     escapeMessage: 'Aktif bir projeksiyon var. Şimdi sonlandırılsın mı?',
     escapeConfirm: 'Sonlandır'
-  }
+  },
+  languages: {
+    ptBR: 'Portekizce',
+    en: 'İngilizce',
+    es: 'İspanyolca',
+    ru: 'Rusça',
+    uk: 'Ukraynaca',
+    fr: 'Fransızca',
+    ja: 'Japonca',
+    ko: 'Korece',
+    zh: 'Çince',
+    tr: 'Türkçe',
+    ar: 'Arapça',
+    hi: 'Hintçe',
+    it: 'İtalyanca',
+    nl: 'Felemenkçe',
+    pl: 'Lehçe',
+  },
 }

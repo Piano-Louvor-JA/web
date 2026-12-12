@@ -138,5 +138,22 @@ export default {
     escapeTitle: '结束投影?',
     escapeMessage: '当前有正在进行的投影。现在结束?',
     escapeConfirm: '结束'
-  }
+  },
+  languages: {
+    ptBR: '葡萄牙语',
+    en: '英语',
+    es: '西班牙语',
+    ru: '俄语',
+    uk: '乌克兰语',
+    fr: '法语',
+    ja: '日语',
+    ko: '韩语',
+    zh: '中文',
+    tr: '土耳其语',
+    ar: '阿拉伯语',
+    hi: '印地语',
+    it: '意大利语',
+    nl: '荷兰语',
+    pl: '波兰语',
+  },
 }

@@ -139,5 +139,22 @@ export default {
     escapeTitle: '투영을 종료할까요?',
     escapeMessage: '활성 투영이 있습니다. 지금 종료할까요?',
     escapeConfirm: '종료'
-  }
+  },
+  languages: {
+    ptBR: '포르투갈어',
+    en: '영어',
+    es: '스페인어',
+    ru: '러시아어',
+    uk: '우크라이나어',
+    fr: '프랑스어',
+    ja: '일본어',
+    ko: '한국어',
+    zh: '중국어',
+    tr: '터키어',
+    ar: '아랍어',
+    hi: '힌디어',
+    it: '이탈리아어',
+    nl: '네덜란드어',
+    pl: '폴란드어',
+  },
 }
