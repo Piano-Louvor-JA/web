@@ -139,5 +139,22 @@ export default {
     escapeTitle: 'Zakończyć projekcję?',
     escapeMessage: 'Trwa projekcja. Zakończyć teraz?',
     escapeConfirm: 'Zakończ'
-  }
+  },
+  languages: {
+    ptBR: 'Portugalski',
+    en: 'Angielski',
+    es: 'Hiszpański',
+    ru: 'Rosyjski',
+    uk: 'Ukraiński',
+    fr: 'Francuski',
+    ja: 'Japoński',
+    ko: 'Koreański',
+    zh: 'Chiński',
+    tr: 'Turecki',
+    ar: 'Arabski',
+    hi: 'Hindi',
+    it: 'Włoski',
+    nl: 'Niderlandzki',
+    pl: 'Polski',
+  },
 }

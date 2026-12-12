@@ -140,5 +140,22 @@ export default {
     escapeTitle: 'Encerrar projeção?',
     escapeMessage: 'Há uma projeção ativa. Encerrar agora?',
     escapeConfirm: 'Encerrar'
-  }
+  },
+  languages: {
+    ptBR: 'Português (Brasil)',
+    en: 'Inglês',
+    es: 'Espanhol',
+    ru: 'Russo',
+    uk: 'Ucraniano',
+    fr: 'Francês',
+    ja: 'Japonês',
+    ko: 'Coreano',
+    zh: 'Chinês',
+    tr: 'Turco',
+    ar: 'Árabe',
+    hi: 'Híndi',
+    it: 'Italiano',
+    nl: 'Holandês',
+    pl: 'Polonês',
+  },
 }

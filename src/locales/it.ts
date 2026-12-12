@@ -137,5 +137,22 @@ export default {
     escapeTitle: 'Terminare la proiezione?',
     escapeMessage: "C'è una proiezione attiva. Terminare ora?",
     escapeConfirm: 'Termina'
-  }
+  },
+  languages: {
+    ptBR: 'Portoghese',
+    en: 'Inglese',
+    es: 'Spagnolo',
+    ru: 'Russo',
+    uk: 'Ucraino',
+    fr: 'Francese',
+    ja: 'Giapponese',
+    ko: 'Coreano',
+    zh: 'Cinese',
+    tr: 'Turco',
+    ar: 'Arabo',
+    hi: 'Hindi',
+    it: 'Italiano',
+    nl: 'Olandese',
+    pl: 'Polacco',
+  },
 }
