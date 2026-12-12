@@ -85,4 +85,9 @@ export default {
         scheduleEndOnly: 'Solo término',
         scheduleStartEnd: 'Inicio y término',
       },
-    }
+  languages: {
+    ptBR: 'Portugués (Brasil)',
+    es: 'Español',
+    en: 'Inglés',
+  },
+}

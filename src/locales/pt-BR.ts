@@ -99,4 +99,9 @@ export default {
       cancel: 'Cancelar',
     },
   },
+  languages: {
+    ptBR: 'Português (Brasil)',
+    es: 'Espanhol',
+    en: 'Inglês',
+  },
 }

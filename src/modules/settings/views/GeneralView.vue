@@ -18,13 +18,13 @@ import {
 } from '@modules/sync/services/louvorja-package'
 
 const { t, locale } = useI18n()
-
 // EN desabilitado por hora — sem assets/conteúdo em inglês.
 // ES habilitado (paridade de chaves 100%).
+// Labels transliterados: cada idioma vê o nome na própria língua (languages.*).
 const locales = [
-  { value: 'pt-BR', label: 'Português (Brasil)' },
-  { value: 'es', label: 'Español' },
-  // { value: 'en', label: 'English' },
+  { value: 'pt-BR', key: 'ptBR' },
+  { value: 'es', key: 'es' },
+  // { value: 'en', key: 'en' },
 ] as const
 
 const currentLanguage = ref(
@@ -124,7 +124,7 @@ async function handleSyncImport() {
           class="general-settings__language"
           @click="changeLanguage(item.value)"
         >
-          {{ item.label }}
+          {{ t(`languages.${item.key}`) }}
         </button>
       </div>
     </GlassCard>
