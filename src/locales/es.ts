@@ -155,6 +155,6 @@ export default {
     hi: 'Hindi',
     it: 'Italiano',
     nl: 'Neerlandés',
-    pl: 'Polaco',
-  },
+    pl: 'Polaco'
+  }
 }

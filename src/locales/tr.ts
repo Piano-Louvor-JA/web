@@ -158,6 +158,6 @@ export default {
     hi: 'Hintçe',
     it: 'İtalyanca',
     nl: 'Felemenkçe',
-    pl: 'Lehçe',
-  },
+    pl: 'Lehçe'
+  }
 }

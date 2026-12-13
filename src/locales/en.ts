@@ -153,6 +153,6 @@ export default {
     hi: 'Hindi',
     it: 'Italian',
     nl: 'Dutch',
-    pl: 'Polish',
-  },
+    pl: 'Polish'
+  }
 }

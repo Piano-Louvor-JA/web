@@ -161,6 +161,6 @@ export default {
     hi: 'Hindi',
     it: 'Italien',
     nl: 'Néerlandais',
-    pl: 'Polonais',
-  },
+    pl: 'Polonais'
+  }
 }
