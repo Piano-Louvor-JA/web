@@ -97,6 +97,47 @@ jobs:
           PARIDADE_BRANCH: ${{ github.event_name == 'pull_request' && github.base_ref == 'staging' && (github.head_ref == 'feat/stage-settings-parity-app458' && 'dev-tudo' || github.head_ref == 'fix/stage-background-parity-app435' && 'fix/diagnostics-glitchtip-send') || 'staging' }}
         run: node scripts/check-paridade.mjs
 
+  tokens-sync:
+    name: Design Tokens Sync (PG-021)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Testes do catálogo canônico (node --test)
+        run: node --test packages/shared/scripts/__tests__/tokens.test.mjs
+      - name: Catálogo JSON ↔ artefatos TS/Dart/SCSS sincronizados (EM-1)
+        run: node packages/shared/scripts/check-tokens-sync.mjs
+
+  a11y:
+    name: A11y — axe-playwright (rotas críticas)
+    runs-on: ubuntu-latest
+    needs: [lint, typecheck]
+    # PG-021 EM-3/R-05: começa NÃO-bloqueante (burn-in). Promover a error só
+    # após burn-in, por decisão documentada. Baseline 13/12/2026: violações
+    # reais detectadas (bible: select-name critical, color-contrast serious).
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: axe nas rotas críticas (home, bible, liturgy, settings/appearance)
+        run: npm run test:a11y
+      - name: Salva relatório como artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: a11y-axe-report
+          path: test-results/
+          if-no-files-found: ignore
+
   regression-gate:
     name: Regression Gate (anti-regressão)
     runs-on: ubuntu-latest
@@ -154,7 +195,7 @@ jobs:
   quality-gate:
     name: Quality Gate
     runs-on: ubuntu-latest
-    needs: [lint, typecheck, test, build, regression-gate, paridade]
+    needs: [lint, typecheck, test, build, regression-gate, paridade, tokens-sync]
     if: always()
     steps:
       - name: Verifica se todos os gates passaram
@@ -165,7 +206,8 @@ jobs:
           echo "build: ${{ needs.build.result }}"
           echo "regression-gate: ${{ needs.regression-gate.result }}"
           echo "paridade: ${{ needs.paridade.result }}"
-          if [[ "${{ needs.lint.result }}" != "success" || "${{ needs.typecheck.result }}" != "success" || "${{ needs.test.result }}" != "success" || "${{ needs.build.result }}" != "success" || "${{ needs.paridade.result }}" != "success" ]]; then
+          echo "tokens-sync: ${{ needs.tokens-sync.result }}"
+          if [[ "${{ needs.lint.result }}" != "success" || "${{ needs.typecheck.result }}" != "success" || "${{ needs.test.result }}" != "success" || "${{ needs.build.result }}" != "success" || "${{ needs.paridade.result }}" != "success" || "${{ needs.tokens-sync.result }}" != "success" ]]; then
             echo "::error::Quality Gate FALHOU — corrija os erros antes do merge"
             exit 1
           fi
