@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 // Valida que o aceite/recusa persiste entre reloads no navegador.
 
 test.describe('EULA — Fluxo E2E', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async () => {
     // Nao usar addInitScript — ele roda em TODAS as navegacoes incluindo
     // reloads, apagando o aceite que acabou de ser salvo.
     // Em vez disso, limpar via goto + evaluate antes do teste.
