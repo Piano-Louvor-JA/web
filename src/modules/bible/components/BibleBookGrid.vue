@@ -205,7 +205,9 @@ const { t } = useI18n()
   &--active:first-child,
   &--active:nth-child(1) {
     background: color-mix(in srgb, var(--ds-color-brand-yellow) 70%, var(--ds-color-primary));
-    color: #fffbeb;
+    // a11y: #fffbeb sobre o âmbar mixado dá 1.78:1 (axe color-contrast
+    // serious, WCAG 2.2 AA exige 4.5:1) — texto escuro terroso
+    color: #451a03;
     box-shadow: 0 1px 2px color-mix(in srgb, var(--ds-color-brand-yellow) 30%, transparent);
   }
 
