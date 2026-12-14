@@ -164,7 +164,7 @@ export function useMonitorArrangement(
   }
 
   onMounted(() => {
-    void nextTick(() => {
+    void nextTick().then(() => {
       measureStage()
       if (typeof ResizeObserver === 'undefined' || !stageRef.value) return
       resizeObserver = new ResizeObserver(() => measureStage())
@@ -178,7 +178,7 @@ export function useMonitorArrangement(
   })
 
   watch(displays, () => {
-    void nextTick(() => measureStage())
+    void nextTick().then(() => measureStage())
   })
 
   return {
