@@ -52,7 +52,10 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       vue(),
-      vueDevTools(),
+      // a11y: o job de axe-playwright sobe `npm run dev` no CI — o devtools
+      // injeta div[aria-label] sem role (axe: aria-prohibited-attr serious)
+      // nas páginas auditadas. Devtools só no dev LOCAL (CI=true no Actions).
+      ...(process.env.CI ? [] : [vueDevTools()]),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',

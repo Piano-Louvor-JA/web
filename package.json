@@ -19,6 +19,9 @@
     "type-check": "vue-tsc --build",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:a11y": "playwright test e2e/a11y.spec.ts",
+    "tokens:generate": "node packages/shared/scripts/generate-tokens.mjs",
+    "tokens:check": "node packages/shared/scripts/check-tokens-sync.mjs",
     "test:mutation": "stryker run",
     "git:tag": "git tag -a \"v$npm_package_version\" -m \"Versão $npm_package_version\" && git push origin \"v$npm_package_version\"",
     "git:publish": "git push -u origin HEAD --follow-tags",
@@ -41,6 +44,7 @@
     "vuetify": "^4.3.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
     "@playwright/test": "^1.65.1",
     "@storybook/vue3-vite": "11.0.0",
