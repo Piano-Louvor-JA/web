@@ -29,9 +29,7 @@ function labelFor(value: string): string {
 }
 
 /** Locale ativo — tolera valor não-suportado persistido (fallback pt-BR). */
-const activeLocale = computed(() =>
-  LOCALES.includes(locale.value) ? locale.value : 'pt-BR',
-)
+const activeLocale = computed(() => (LOCALES.includes(locale.value) ? locale.value : 'pt-BR'))
 
 const currentLabel = computed(() => labelFor(activeLocale.value))
 

@@ -13,13 +13,27 @@ vi.mock('@plugins/i18n', () => ({
   // espelha o SUPPORTED_LOCALES real do web (15 locales, EN incluso na lista
   // de suporte da UI i18n — o seletor filtra EN por não haver conteúdo)
   SUPPORTED_LOCALES: [
-    'pt-BR', 'en', 'es', 'fr', 'hi', 'it', 'ja', 'ko', 'nl', 'pl', 'ru', 'tr', 'uk', 'zh', 'ar',
-  ],
+    'pt-BR',
+    'en',
+    'es',
+    'fr',
+    'hi',
+    'it',
+    'ja',
+    'ko',
+    'nl',
+    'pl',
+    'ru',
+    'tr',
+    'uk',
+    'zh',
+    'ar'
+  ]
 }))
 
 const mockSetUserPreference = vi.fn()
 vi.mock('@shared/services/user-preferences', () => ({
-  setUserPreference: (...args: unknown[]) => mockSetUserPreference(...args),
+  setUserPreference: (...args: unknown[]) => mockSetUserPreference(...args)
 }))
 
 // Importar DEPOIS dos mocks
@@ -29,14 +43,14 @@ function makeI18n(locale: string) {
   return createI18n({
     legacy: false,
     locale,
-    messages: { 'pt-BR': ptBR, en, es },
+    messages: { 'pt-BR': ptBR, en, es }
   })
 }
 
 function mountSelector(locale: string) {
   return mount(UiLanguageSelector, {
     global: { plugins: [makeI18n(locale)] },
-    attachTo: document.body,
+    attachTo: document.body
   })
 }
 
