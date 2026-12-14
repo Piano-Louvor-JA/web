@@ -9,12 +9,12 @@ import { getUserPreference, setUserPreference } from '@shared/services/user-pref
 import { exportLouvorjaFile, importLouvorjaFile } from '@modules/sync/services/louvorja-file'
 import {
   exportLouvorjaFromBrowser,
-  importLouvorjaIntoBrowser,
+  importLouvorjaIntoBrowser
 } from '@modules/sync/services/louvorja-adapter'
 import {
   decodeLouvorjaPackage,
   encodeLouvorjaPackage,
-  isValidLouvorjaContent,
+  isValidLouvorjaContent
 } from '@modules/sync/services/louvorja-package'
 
 const { t, locale } = useI18n()
@@ -40,10 +40,10 @@ const locales = [
 ] as const
 
 const currentLanguage = ref(
-  getUserPreference<string>(USER_PREFERENCE_KEYS.language, 'pt-BR') ?? 'pt-BR',
+  getUserPreference<string>(USER_PREFERENCE_KEYS.language, 'pt-BR') ?? 'pt-BR'
 )
 
-function changeLanguage(value: typeof locales[number]['value']) {
+function changeLanguage(value: (typeof locales)[number]['value']) {
   currentLanguage.value = value
   locale.value = value
   setUserPreference(USER_PREFERENCE_KEYS.language, value)
@@ -98,7 +98,7 @@ async function handleSyncImport() {
       syncStatus.value = {
         kind: 'success',
         messageKey: 'settings.general.syncImported',
-        params: { applied: result.applied.join(', ') },
+        params: { applied: result.applied.join(', ') }
       }
     } else {
       syncStatus.value = {
@@ -106,8 +106,8 @@ async function handleSyncImport() {
         messageKey: 'settings.general.syncNothingToApply',
         params: {
           localModified: result.localModified ?? '—',
-          packageModified: result.packageModified ?? '—',
-        },
+          packageModified: result.packageModified ?? '—'
+        }
       }
     }
   } catch (error) {
