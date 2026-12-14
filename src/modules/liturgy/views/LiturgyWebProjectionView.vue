@@ -301,7 +301,7 @@ function applyRemoteSiteSync(payload: LiturgySiteSyncPayload) {
     if (payload.reloadToken !== screenReloadToken.value) {
       screenReloadToken.value = payload.reloadToken
       siteFrameSrc.value = ''
-      void nextTick().then(() => {
+      void nextTick(() => {
         siteFrameSrc.value = payload.url
         runtime.value = { ...runtime.value, url: payload.url }
         window.setTimeout(() => {
@@ -357,7 +357,7 @@ function siteReload() {
   siteReloadToken.value = siteReloadTokenValue
   // Remonta o iframe no controle e nas telas.
   siteFrameSrc.value = ''
-  void nextTick().then(() => {
+  void nextTick(() => {
     siteFrameSrc.value = url
     publishLiturgySiteSync({
       url,
