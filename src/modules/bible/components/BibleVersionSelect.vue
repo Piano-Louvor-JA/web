@@ -137,7 +137,7 @@ onUnmounted(() => {
       :disabled="disabled || versions.length === 0"
       :aria-expanded="open"
       aria-haspopup="listbox"
-      :aria-label="t('bible.version')"
+      :aria-label="`${t('bible.version')}: ${selectedLabel}`"
       @click="toggle"
     >
       <span class="bible-version-select__value bible-version-select__value--desktop">{{ selectedLabel }}</span>

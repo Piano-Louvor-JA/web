@@ -31,7 +31,7 @@ test('permite staging em .env.local', () => {
 test('aborta com produção no arquivo específico de modo e variável expandida', () => {
   writeFileSync(
     join(root, '.env.development.local'),
-    'API_HOST=https://api.pianolouvorja.com.br\nVITE_PALCO_API_URL=${API_HOST}\n'
+    'API_HOST=https://api.pianolouvorja.com.br\nVITE_PALCO_API_URL=$' + '{API_HOST}\n'
   )
   expect(() => globalSetup()).toThrow(/PRODUÇÃO/)
 })

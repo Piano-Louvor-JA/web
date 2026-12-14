@@ -84,6 +84,7 @@ function update(value: string): void {
     />
     <span>{{ t('settings.screens.route') }}</span>
     <select
+      :aria-label="t('settings.screens.route')"
       :value="selectedRoute"
       @change="update(($event.target as HTMLSelectElement).value)"
     >
