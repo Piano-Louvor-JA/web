@@ -3,17 +3,25 @@ import { createPinia, setActivePinia } from 'pinia'
 
 /** Locale reativo simulado (o store lê i18n.global.locale — ref real p/ watch disparar). */
 const { catalogByLang, loadAlbumCategoriesMock, loadAlbumMusicIndexMock } = vi.hoisted(() => {
-  const catalogByLang: Record<string, Array<{ id: string; name: string; collections: unknown[] }>> = {
+  const catalogByLang: Record<
+    string,
+    Array<{ id: string; name: string; collections: unknown[] }>
+  > = {
     pt: [{ id: 'cat-pt', name: 'Categorias PT', collections: [] }],
     es: [{ id: 'cat-es', name: 'Categorías ES', collections: [] }]
   }
   const loadAlbumCategoriesMock = vi.fn(async (opts?: { lang?: string; previewLang?: string }) => {
     const lang = opts?.lang ?? opts?.previewLang ?? 'pt'
     const data = catalogByLang[lang]
-    if (!data) throw new (await import('@shared/services/remote-catalog')).CatalogNotFoundError(`${lang}_categories`)
+    if (!data)
+      throw new (await import('@shared/services/remote-catalog')).CatalogNotFoundError(
+        `${lang}_categories`
+      )
     return structuredClone(data)
   })
-  const loadAlbumMusicIndexMock = vi.fn(async (lang?: string) => [{ musicId: 1, name: `Música ${lang ?? 'pt'}` }])
+  const loadAlbumMusicIndexMock = vi.fn(async (lang?: string) => [
+    { musicId: 1, name: `Música ${lang ?? 'pt'}` }
+  ])
   return { catalogByLang, loadAlbumCategoriesMock, loadAlbumMusicIndexMock }
 })
 
@@ -157,23 +165,23 @@ describe('useAlbumsStore — catálogo reativo ao locale (SPEC t_8f0dd7ef, AC-1.
     // (mesmo ref de locale mockado) também disparam — TODOS os chamadores de
     // lang='es' esperam a mesma promise até ela ser resolvida.
     let resolveFn: (v: unknown) => void = () => {}
-    const pending = new Promise((resolve) => { resolveFn = resolve })
+    const pending = new Promise((resolve) => {
+      resolveFn = resolve
+    })
     let esResolved = false
-    loadAlbumCategoriesMock.mockImplementation(
-      async (opts?: { lang?: string }) => {
-        if (!esResolved && opts?.lang === 'es') {
-          const value = await pending
-          esResolved = true
-          return value as Array<{ id: string; name: string; collections: unknown[] }>
-        }
-        const data = catalogByLang[opts?.lang ?? 'pt']
-        if (!data) {
-          const { CatalogNotFoundError } = await import('@shared/services/remote-catalog')
-          throw new CatalogNotFoundError(`${opts?.lang}_categories`)
-        }
-        return structuredClone(data)
+    loadAlbumCategoriesMock.mockImplementation(async (opts?: { lang?: string }) => {
+      if (!esResolved && opts?.lang === 'es') {
+        const value = await pending
+        esResolved = true
+        return value as Array<{ id: string; name: string; collections: unknown[] }>
       }
-    )
+      const data = catalogByLang[opts?.lang ?? 'pt']
+      if (!data) {
+        const { CatalogNotFoundError } = await import('@shared/services/remote-catalog')
+        throw new CatalogNotFoundError(`${opts?.lang}_categories`)
+      }
+      return structuredClone(data)
+    })
     setLocale('es')
     await new Promise((r) => setTimeout(r, 0))
     expect(store.isLoadingCatalog).toBe(true)
@@ -187,7 +195,10 @@ describe('useAlbumsStore — catálogo reativo ao locale (SPEC t_8f0dd7ef, AC-1.
       async (opts?: { lang?: string; previewLang?: string }) => {
         const lang = opts?.lang ?? opts?.previewLang ?? 'pt'
         const data = catalogByLang[lang]
-        if (!data) throw new (await import('@shared/services/remote-catalog')).CatalogNotFoundError(`${lang}_categories`)
+        if (!data)
+          throw new (await import('@shared/services/remote-catalog')).CatalogNotFoundError(
+            `${lang}_categories`
+          )
         return structuredClone(data)
       }
     )

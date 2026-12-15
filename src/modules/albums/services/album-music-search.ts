@@ -167,7 +167,7 @@ export function catalogMusicLang(): string {
  * `lang` (passado pelo store — SPEC t_8f0dd7ef D1.1) vence o default do locale. */
 export async function loadAlbumMusicIndex(lang?: string): Promise<AlbumSearchHit[]> {
   const rows = await readOrFetchCatalog<CatalogMusicIndexRow[]>(
-    `${lang ?? catalogMusicLang()}_musics`,
+    `${lang ?? catalogMusicLang()}_musics`
   )
   if (!Array.isArray(rows) || rows.length === 0) return []
 
