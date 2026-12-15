@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
+import { i18n } from '@plugins/i18n'
 import { openMusicPlayer } from '@modules/media/services/open-music-player'
 import type { MediaPlaybackMode } from '@modules/media/types/media'
 
@@ -20,7 +21,6 @@ import { findCollectionById, loadAlbumCategories } from '../services/album-catal
 import { customFileUrl } from '@modules/media/services/custom-catalog'
 import { formatCatalogDuration } from '../services/album-tracks'
 import { filterAlbumMusicIndex, loadAlbumMusicIndex } from '../services/album-music-search'
-import { setCatalogLanguage } from '../services/album-music-search'
 import { CatalogNotFoundError } from '@shared/services/remote-catalog'
 import { filterAlbumTracks, loadAlbumLyric, loadCollectionTracks } from '../services/album-tracks'
 import type {
@@ -58,6 +58,23 @@ export const useAlbumsStore = defineStore('albums', () => {
     filterAlbumMusicIndex(musicIndex.value, hubSearchQuery.value)
   )
 
+  /**
+   * Idioma do catálogo (SPEC t_8f0dd7ef D1): fonte única = locale ativo do
+   * vue-i18n; preview "ver em português" é transitório (memória) e é zerado
+   * por qualquer mudança de locale. Sem override persistido em localStorage.
+   */
+  const previewLang = ref<string | null>(null)
+  const catalogLang = computed(
+    () =>
+      previewLang.value ??
+      String(i18n.global.locale.value || 'pt-BR')
+        .slice(0, 2)
+        .toLowerCase()
+  )
+
+  /** Generation token: respostas de geração antiga são descartadas (race PT→ES→PT). */
+  let catalogGeneration = 0
+
   const isHubSearching = computed(() => hubSearchQuery.value.trim().length > 0)
 
   async function hydrateMusicIndex() {
@@ -70,7 +87,7 @@ export const useAlbumsStore = defineStore('albums', () => {
     }
     isLoadingMusicIndex.value = true
     try {
-      musicIndex.value = await loadAlbumMusicIndex()
+      musicIndex.value = await loadAlbumMusicIndex(catalogLang.value)
     } catch (error) {
       console.error('[albums] falha ao carregar índice de músicas', error)
       musicIndex.value = []
@@ -83,13 +100,18 @@ export const useAlbumsStore = defineStore('albums', () => {
     if (categories.value.length > 0) return
     isLoadingCatalog.value = true
     lastErrorKey.value = null
+    const generation = ++catalogGeneration
+    const lang = catalogLang.value
     try {
-      categories.value = await loadAlbumCategories()
+      const loaded = await loadAlbumCategories({ lang })
+      if (generation !== catalogGeneration) return // resposta de geração antiga
+      categories.value = loaded
       if (categories.value.length === 0) {
         lastErrorKey.value = 'albums.messages.catalogEmpty'
       }
       void hydrateMusicIndex()
     } catch (error) {
+      if (generation !== catalogGeneration) return
       if (error instanceof CatalogNotFoundError) {
         // 404 = catálogo ainda não existe no idioma → convite, NÃO erro de rede
         catalogInvite.value = true
@@ -101,9 +123,46 @@ export const useAlbumsStore = defineStore('albums', () => {
       lastErrorKey.value = 'albums.messages.catalogFailed'
       categories.value = []
     } finally {
-      isLoadingCatalog.value = false
+      if (generation === catalogGeneration) isLoadingCatalog.value = false
     }
   }
+
+  /**
+   * Troca de idioma → recarrega o catálogo (SPEC t_8f0dd7ef D1.3):
+   * zera estado, sinaliza loading, descarta respostas antigas via
+   * generation token e resolve a coletânea ativa (se existir no novo idioma).
+   */
+  async function reloadCatalog() {
+    previewCategories.value = []
+    catalogInvite.value = false
+    lastErrorKey.value = null
+    categories.value = []
+    musicIndex.value = []
+    const hadCollection = activeCollection.value != null
+    const collectionId = activeCollection.value?.id ?? null
+    clearCollection()
+    await hydrateCatalog()
+    void hydrateMusicIndex()
+    if (hadCollection && collectionId != null) {
+      const stillThere =
+        categories.value.length > 0 &&
+        findCollectionById(categories.value, String(collectionId)) != null
+      if (stillThere) {
+        await openCollection(String(collectionId))
+      } else {
+        lastErrorKey.value = 'albums.messages.collectionMissing'
+      }
+    }
+  }
+
+  // Locale mudou: preview transitório cai e o catálogo segue o idioma novo.
+  watch(
+    () => String(i18n.global.locale.value),
+    () => {
+      previewLang.value = null
+      void reloadCatalog()
+    }
+  )
 
   /** Carrega o preview pt-BR (backdrop do convite) sem alterar o idioma ativo. */
   async function loadCatalogPreview() {
@@ -115,11 +174,14 @@ export const useAlbumsStore = defineStore('albums', () => {
     }
   }
 
-  /** Botão "ver em português": troca SÓ o catálogo, a UI segue no idioma escolhido. */
+  /** Botão "ver em português": preview TRANSITÓRIO (memória — SPEC t_8f0dd7ef D1.2),
+   * troca SÓ o catálogo, a UI segue no idioma escolhido. Qualquer mudança de
+   * locale posterior zera o preview (watch acima) e o catálogo segue o locale. */
   async function verEmPortugues() {
-    setCatalogLanguage('pt')
+    previewLang.value = 'pt'
     catalogInvite.value = false
     categories.value = []
+    musicIndex.value = []
     await hydrateCatalog()
     void hydrateMusicIndex()
   }
@@ -319,6 +381,7 @@ export const useAlbumsStore = defineStore('albums', () => {
     lastActionMessageKey,
     catalogInvite,
     previewCategories,
+    catalogLang,
     loadCatalogPreview,
     verEmPortugues,
     lyricOpen,

@@ -496,7 +496,7 @@ function loadSavedLocale(): string {
 
 const savedLocale = loadSavedLocale()
 
-export default createI18n({
+const i18n = createI18n({
   legacy: false,
   locale: (SUPPORTED_LOCALES as readonly string[]).includes(savedLocale) ? savedLocale : 'pt-BR',
   fallbackLocale: 'pt-BR',
@@ -518,3 +518,6 @@ export default createI18n({
     pl: { ...pl, ...modulesPl }
   }
 })
+
+export { i18n }
+export default i18n

@@ -145,13 +145,11 @@ function mergeHits(a: AlbumSearchHit, b: AlbumSearchHit): AlbumSearchHit {
 
 /** Idioma do catálogo de músicas conforme o locale do app (user_data.language).
  * Idiomas sem catálogo (404 em {lang}_categories) viram convite — paridade APK #218.
- * Override persistido (catalog_lang_override) vence: botão "ver em português". */
-const CATALOG_LANG_OVERRIDE_KEY = 'catalog_lang_override'
-
+ * (SPEC t_8f0dd7ef D1.2) NÃO existe mais override persistido: o preview
+ * "ver em português" é transitório em memória no store; a UI passa `lang`
+ * explicitamente para este serviço. */
 export function catalogMusicLang(): string {
   try {
-    const override = localStorage.getItem(CATALOG_LANG_OVERRIDE_KEY)
-    if (override) return override
     const stored = localStorage.getItem('user_data')
     if (stored) {
       const prefs = JSON.parse(stored)
@@ -165,18 +163,12 @@ export function catalogMusicLang(): string {
   return 'pt'
 }
 
-/** Troca SÓ o idioma do catálogo (a UI permanece no locale escolhido). */
-export function setCatalogLanguage(lang: string): void {
-  try {
-    localStorage.setItem(CATALOG_LANG_OVERRIDE_KEY, lang)
-  } catch {
-    // localStorage indisponível — override não persiste nesta sessão
-  }
-}
-
-/** Carrega o índice global de músicas ({lang}_musics) no idioma selecionado. */
-export async function loadAlbumMusicIndex(): Promise<AlbumSearchHit[]> {
-  const rows = await readOrFetchCatalog<CatalogMusicIndexRow[]>(`${catalogMusicLang()}_musics`)
+/** Carrega o índice global de músicas ({lang}_musics) no idioma selecionado.
+ * `lang` (passado pelo store — SPEC t_8f0dd7ef D1.1) vence o default do locale. */
+export async function loadAlbumMusicIndex(lang?: string): Promise<AlbumSearchHit[]> {
+  const rows = await readOrFetchCatalog<CatalogMusicIndexRow[]>(
+    `${lang ?? catalogMusicLang()}_musics`,
+  )
   if (!Array.isArray(rows) || rows.length === 0) return []
 
   const byId = new Map<number, AlbumSearchHit>()
