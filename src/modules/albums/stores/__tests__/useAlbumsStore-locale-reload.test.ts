@@ -79,6 +79,45 @@ function setLocale(value: string) {
 }
 
 describe('useAlbumsStore — catálogo reativo ao locale (SPEC t_8f0dd7ef, AC-1..AC-8)', () => {
+  it('AC-9/F1: índice PT em voo → locale vira es → resposta PT descartada, ES carrega', async () => {
+    // mocks lang-aware: pt deferido, es imediato
+    const deferredPt: { resolve: (v: unknown) => void } = { resolve: () => {} }
+    const ptPending = new Promise((resolve) => { deferredPt.resolve = resolve })
+    loadAlbumMusicIndexMock.mockImplementation(
+      async (lang?: string) => {
+        if (lang === 'pt') {
+          const rows = (await ptPending) as Array<{ musicId: number; name: string }>
+          return [...rows, { musicId: 999, name: 'PT stale' }]
+        }
+        if (lang === 'es') return [{ musicId: 1, name: 'Música ES' }]
+        return []
+      }
+    )
+    const store = useAlbumsStore()
+    await store.hydrateCatalog() // pt: categorias ok, índice PT fica EM VOO
+
+    setLocale('es') // troca com PT em voo
+    await vi.waitFor(() => {
+      expect(store.categories[0]?.name).toBe('Categorías ES')
+    })
+
+    // resposta PT (stale) chega DEPOIS da troca — deve ser descartada
+    deferredPt.resolve([])
+    await new Promise((r) => setTimeout(r, 20))
+
+    // índice carregado é ES; 'PT stale' jamais aparece
+    await vi.waitFor(() => {
+      expect(store.musicIndex.length).toBeGreaterThan(0)
+    })
+    expect(store.musicIndex.map((m) => m.name)).toEqual(['Música ES'])
+    expect(store.musicIndex.some((m) => m.name === 'PT stale')).toBe(false)
+    expect(store.isLoadingMusicIndex).toBe(false)
+
+    // restaura impl padrão
+    loadAlbumMusicIndexMock.mockImplementation(async () => [])
+  })
+
+
   beforeEach(() => {
     setActivePinia(createPinia())
     vi.clearAllMocks()

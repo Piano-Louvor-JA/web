@@ -77,22 +77,30 @@ export const useAlbumsStore = defineStore('albums', () => {
 
   const isHubSearching = computed(() => hubSearchQuery.value.trim().length > 0)
 
+  /** Token anti-race do índice musical (F1 do review t_9005dbc1): resposta de
+   * geração antiga (ex.: fetch PT em voo quando o locale virou es) é descartada,
+   * e o loading só é baixado pela geração dona dele. */
+  let musicIndexGeneration = 0
+
   async function hydrateMusicIndex() {
     const first = musicIndex.value[0]
-    if (
-      (musicIndex.value.length > 0 && Array.isArray(first?.hymnalTracks)) ||
-      isLoadingMusicIndex.value
-    ) {
+    if (musicIndex.value.length > 0 && Array.isArray(first?.hymnalTracks)) {
       return
     }
+    const generation = ++musicIndexGeneration
     isLoadingMusicIndex.value = true
     try {
-      musicIndex.value = await loadAlbumMusicIndex(catalogLang.value)
+      const rows = await loadAlbumMusicIndex(catalogLang.value)
+      if (generation !== musicIndexGeneration) return // resposta stale — descarta
+      musicIndex.value = rows
     } catch (error) {
+      if (generation !== musicIndexGeneration) return
       console.error('[albums] falha ao carregar índice de músicas', error)
       musicIndex.value = []
     } finally {
-      isLoadingMusicIndex.value = false
+      if (generation === musicIndexGeneration) {
+        isLoadingMusicIndex.value = false
+      }
     }
   }
 
