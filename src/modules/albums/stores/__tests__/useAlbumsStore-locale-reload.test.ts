@@ -82,17 +82,17 @@ describe('useAlbumsStore — catálogo reativo ao locale (SPEC t_8f0dd7ef, AC-1.
   it('AC-9/F1: índice PT em voo → locale vira es → resposta PT descartada, ES carrega', async () => {
     // mocks lang-aware: pt deferido, es imediato
     const deferredPt: { resolve: (v: unknown) => void } = { resolve: () => {} }
-    const ptPending = new Promise((resolve) => { deferredPt.resolve = resolve })
-    loadAlbumMusicIndexMock.mockImplementation(
-      async (lang?: string) => {
-        if (lang === 'pt') {
-          const rows = (await ptPending) as Array<{ musicId: number; name: string }>
-          return [...rows, { musicId: 999, name: 'PT stale' }]
-        }
-        if (lang === 'es') return [{ musicId: 1, name: 'Música ES' }]
-        return []
+    const ptPending = new Promise((resolve) => {
+      deferredPt.resolve = resolve
+    })
+    loadAlbumMusicIndexMock.mockImplementation(async (lang?: string) => {
+      if (lang === 'pt') {
+        const rows = (await ptPending) as Array<{ musicId: number; name: string }>
+        return [...rows, { musicId: 999, name: 'PT stale' }]
       }
-    )
+      if (lang === 'es') return [{ musicId: 1, name: 'Música ES' }]
+      return []
+    })
     const store = useAlbumsStore()
     await store.hydrateCatalog() // pt: categorias ok, índice PT fica EM VOO
 
@@ -116,7 +116,6 @@ describe('useAlbumsStore — catálogo reativo ao locale (SPEC t_8f0dd7ef, AC-1.
     // restaura impl padrão
     loadAlbumMusicIndexMock.mockImplementation(async () => [])
   })
-
 
   beforeEach(() => {
     setActivePinia(createPinia())
