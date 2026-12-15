@@ -17,27 +17,16 @@ import {
   isValidLouvorjaContent
 } from '@modules/sync/services/louvorja-package'
 
+import { SUPPORTED_LOCALES } from '@plugins/i18n'
+
 const { t, locale } = useI18n()
-// EN desabilitado por hora — sem assets/conteúdo em inglês.
+// Fonte ÚNICA de locales (SPEC t_8f0dd7ef D2): SUPPORTED_LOCALES do plugin i18n.
+// EN desabilitado por hora — sem assets/conteúdo em inglês (reabilitar = remover o filtro).
 // ES habilitado (paridade de chaves 100%).
 // Labels transliterados: cada idioma vê o nome na própria língua (languages.*).
-const locales = [
-  { value: 'pt-BR', key: 'ptBR' },
-  { value: 'es', key: 'es' },
-  { value: 'it', key: 'it' },
-  { value: 'nl', key: 'nl' },
-  { value: 'pl', key: 'pl' },
-  { value: 'ru', key: 'ru' },
-  { value: 'uk', key: 'uk' },
-  { value: 'fr', key: 'fr' },
-  { value: 'tr', key: 'tr' },
-  { value: 'hi', key: 'hi' },
-  { value: 'ar', key: 'ar' },
-  { value: 'ja', key: 'ja' },
-  { value: 'ko', key: 'ko' },
-  { value: 'zh', key: 'zh' }
-  // { value: 'en', key: 'en' },
-] as const
+const locales = (SUPPORTED_LOCALES as readonly string[])
+  .filter((l) => l !== 'en')
+  .map((value) => ({ value, key: value.replace('-', '') }))
 
 const currentLanguage = ref(
   getUserPreference<string>(USER_PREFERENCE_KEYS.language, 'pt-BR') ?? 'pt-BR'

@@ -54,7 +54,6 @@ async function resolveCoverUrl(urlImage: string | null | undefined): Promise<str
 async function buildHymnalCollections(langOverride?: string): Promise<AlbumCollection[]> {
   const collections: AlbumCollection[] = []
   const lang = langOverride ?? catalogMusicLang()
-
   const hymnal = await readOrFetchCatalog<CatalogHymnalEntry[]>(`${lang}_hymnal`)
   if (Array.isArray(hymnal) && hymnal.length > 0) {
     collections.push({
@@ -84,13 +83,16 @@ async function buildHymnalCollections(langOverride?: string): Promise<AlbumColle
   return collections
 }
 
-/** Catálogo de hinários e coletâneas para navegação no módulo Álbuns. */
+/** Catálogo de hinários e coletâneas para navegação no módulo Álbuns.
+ * `lang` = idioma ativo passado pelo store (SPEC t_8f0dd7ef D1.1);
+ * `previewLang` = preview isolado (backdrop do convite), não altera idioma. */
 export async function loadAlbumCategories(opts?: {
+  lang?: string
   previewLang?: string
 }): Promise<AlbumCategory[]> {
   const result: AlbumCategory[] = []
 
-  const hymnals = await buildHymnalCollections(opts?.previewLang)
+  const hymnals = await buildHymnalCollections(opts?.lang ?? opts?.previewLang)
   if (hymnals.length > 0) {
     result.push({
       id: 'hymnals',
@@ -99,7 +101,7 @@ export async function loadAlbumCategories(opts?: {
     })
   }
 
-  const lang = opts?.previewLang ?? catalogMusicLang()
+  const lang = opts?.lang ?? opts?.previewLang ?? catalogMusicLang()
   const categories = await readOrFetchCatalog<CatalogCategory[]>(`${lang}_categories`, true)
   if (!Array.isArray(categories)) return result
 
