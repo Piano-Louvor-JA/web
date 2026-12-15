@@ -21,7 +21,6 @@ import { mainNavRoutes } from '@shared/constants/navigation'
 import DownloadQueueIndicator from '@modules/sync/components/DownloadQueueIndicator.vue'
 import PopupScreenControls from '@shared/components/PopupScreenControls.vue'
 import UiZoomControls from '@shared/components/UiZoomControls.vue'
-import UiLanguageSelector from '@shared/components/UiLanguageSelector.vue'
 import { useOperatorEscapeToCloseAllProjections } from '@shared/composables/useOperatorEscapeToCloseAllProjections'
 import logoUrl from '@assets/brand/logo-louvor-ja.svg'
 import CodenameLogo from '@assets/brand/CodenameLogo.vue'
@@ -291,8 +290,7 @@ function viewKey(viewRoute: typeof route) {
 
         <!-- Zoom + projeção + multi-telas: desktop only (mesmo critério smAndDown do dock) -->
         <UiZoomControls v-if="!smAndDown" />
-        <!-- Seletor de idioma transliterado (paridade site/app) -->
-        <UiLanguageSelector v-if="!smAndDown" />
+        <!-- Seletor de idioma consolidado em Configurações → Geral (SPEC t_8f0dd7ef D2) -->
         <div
           v-if="!smAndDown"
           class="app-shell__projection"
