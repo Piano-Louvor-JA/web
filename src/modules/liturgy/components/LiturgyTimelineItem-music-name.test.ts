@@ -10,7 +10,7 @@ import { createI18n } from 'vue-i18n'
 import ptBR from '../locales/pt-BR'
 
 vi.mock('@shared/components/MusicTrackActions.vue', () => ({
-  default: { name: 'MusicTrackActions', template: '<div />' },
+  default: { name: 'MusicTrackActions', template: '<div />' }
 }))
 
 import LiturgyTimelineItem from './LiturgyTimelineItem.vue'
@@ -25,9 +25,9 @@ function mountItem(item: Record<string, unknown>) {
       index: 0,
       selected: false,
       startLabel: '10:00',
-      durationLabel: '0:00',
+      durationLabel: '0:00'
     },
-    global: { plugins: [i18n] },
+    global: { plugins: [i18n] }
   })
 }
 
@@ -41,7 +41,7 @@ describe('LiturgyTimelineItem — SPEC liturgia v1 (A5, paridade web)', () => {
       subtitle: 'Adoradores 5',
       durationMs: 0,
       done: false,
-      musicId: 42,
+      musicId: 42
     })
     expect(wrapper.get('.liturgy-item__name').text()).toBe('Louvor da abertura')
     expect(wrapper.get('[data-testid="liturgy-item-music-name"]').text()).toBe('571 - Tu És Digno')
@@ -55,7 +55,7 @@ describe('LiturgyTimelineItem — SPEC liturgia v1 (A5, paridade web)', () => {
       subtitle: 'Adoradores 5',
       durationMs: 0,
       done: false,
-      musicId: 42,
+      musicId: 42
     })
     expect(wrapper.get('.liturgy-item__name').text()).toBe('571 - Tu És Digno')
     expect(wrapper.find('[data-testid="liturgy-item-music-name"]').exists()).toBe(false)
@@ -68,7 +68,7 @@ describe('LiturgyTimelineItem — SPEC liturgia v1 (A5, paridade web)', () => {
       name: 'Pregação',
       complementaryTitle: 'Estudo',
       durationMs: 0,
-      done: false,
+      done: false
     })
     expect(wrapper.get('.liturgy-item__name').text()).toContain('Pregação')
     expect(wrapper.find('[data-testid="liturgy-item-music-name"]').exists()).toBe(false)
@@ -76,14 +76,24 @@ describe('LiturgyTimelineItem — SPEC liturgia v1 (A5, paridade web)', () => {
 
   it('A4: descrição (subtitle) preenchida aparece; vazia não gera linha', () => {
     const withDesc = mountItem({
-      id: 'm-3', type: 'music', name: '571 - Tu És Digno', subtitle: 'Adoradores 5',
-      durationMs: 0, done: false, musicId: 42,
+      id: 'm-3',
+      type: 'music',
+      name: '571 - Tu És Digno',
+      subtitle: 'Adoradores 5',
+      durationMs: 0,
+      done: false,
+      musicId: 42
     })
     expect(withDesc.get('.liturgy-item__subtitle').text()).toBe('Adoradores 5')
 
     const withoutDesc = mountItem({
-      id: 'm-4', type: 'music', name: '571 - Tu És Digno', subtitle: '',
-      durationMs: 0, done: false, musicId: 42,
+      id: 'm-4',
+      type: 'music',
+      name: '571 - Tu És Digno',
+      subtitle: '',
+      durationMs: 0,
+      done: false,
+      musicId: 42
     })
     expect(withoutDesc.find('.liturgy-item__subtitle').exists()).toBe(false)
   })

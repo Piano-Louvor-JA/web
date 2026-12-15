@@ -64,7 +64,7 @@ let dragGhostEl: HTMLElement | null = null
 const displayName = computed(() =>
   props.item.type === 'music' && props.item.complementaryTitle?.trim()
     ? props.item.complementaryTitle.trim()
-    : props.item.name,
+    : props.item.name
 )
 const musicNameLine = computed(() => {
   if (props.item.type !== 'music') return null
