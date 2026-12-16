@@ -159,6 +159,8 @@ export default {
       categoryMomentName: 'Nombre del momento de la programación',
       categoryStartTime: 'Hora de Inicio',
       categoryEndTime: 'Hora de finalización',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'Categoría',
       categoryPlaceholder: 'Seleccione una categoría',
       categoryEmpty: 'Cree una Categoría/Separador antes de añadir otros elementos.',

@@ -160,6 +160,8 @@ export default {
       categoryMomentName: 'Nazwa punktu programu',
       categoryStartTime: 'Godzina rozpoczęcia',
       categoryEndTime: 'Godzina zakończenia',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'Kategoria',
       categoryPlaceholder: 'Wybierz kategorię',
       categoryEmpty: 'Utwórz kategorię/separator przed dodaniem innych elementów.',

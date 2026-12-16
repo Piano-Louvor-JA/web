@@ -159,6 +159,8 @@ export default {
       categoryMomentName: 'اسم لحظة البرنامج',
       categoryStartTime: 'وقت البدء',
       categoryEndTime: 'وقت النهاية',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'الفئة',
       categoryPlaceholder: 'اختر فئة',
       categoryEmpty: 'أنشئ فئة/فاصل قبل إضافة عناصر أخرى.',

@@ -652,7 +652,8 @@ export const useLiturgyStore = defineStore('liturgy', () => {
         type === 'category' ? 0 : itemDraft.value.durationMs || DEFAULT_MOMENT_DURATION_MS,
       categoryId: type === 'category' ? null : itemDraft.value.categoryId,
       startTime: type === 'category' ? itemDraft.value.startTime : '',
-      endTime: type === 'category' ? itemDraft.value.endTime : ''
+      endTime: type === 'category' ? itemDraft.value.endTime : '',
+      logoId: type === 'category' ? itemDraft.value.logoId : ''
     }
   }
 
