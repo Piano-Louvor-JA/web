@@ -19,6 +19,7 @@ import {
 } from '../types/liturgy'
 import { formatMomentDuration, isValidLiturgyUrl } from '../services/liturgy-item-helpers'
 import { normalizeLiturgyTimeHHmm } from '../services/liturgy-format'
+import { LITURGIA_LOGOS, liturgiaLogoRemoteSrc } from '../services/liturgy-logos-manifest'
 
 const props = defineProps<{
   open: boolean
@@ -267,6 +268,7 @@ function selectType(type: LiturgyItemType) {
     next.categoryId = props.draft.categoryId ?? null
     next.startTime = ''
     next.endTime = ''
+    next.logoId = ''
   }
   if (type !== 'music') {
     next.musicId = null
@@ -814,6 +816,43 @@ function isLightDot(hex: string): boolean {
             </div>
 
             <div
+              v-if="isCategory"
+              class="moment-dialog__section moment-dialog__logo"
+            >
+              <span class="moment-dialog__label">
+                {{ t('liturgy.dialog.categoryLogo') }}
+              </span>
+              <div class="moment-dialog__logo-grid">
+                <button
+                  type="button"
+                  class="moment-dialog__logo-btn"
+                  :class="{ 'moment-dialog__logo-btn--active': !draft.logoId }"
+                  data-testid="category-logo-none"
+                  @click="patch({ logoId: '' })"
+                >
+                  {{ t('liturgy.dialog.categoryLogoNone') }}
+                </button>
+                <button
+                  v-for="logo in LITURGIA_LOGOS"
+                  :key="logo.id"
+                  type="button"
+                  class="moment-dialog__logo-btn"
+                  :class="{ 'moment-dialog__logo-btn--active': draft.logoId === logo.id }"
+                  :data-testid="`category-logo-option-${logo.id}`"
+                  @click="patch({ logoId: logo.id })"
+                >
+                  <img
+                    class="moment-dialog__logo-preview"
+                    :src="liturgiaLogoRemoteSrc(logo)"
+                    alt=""
+                    @error="($event.target as HTMLImageElement).style.display = 'none'"
+                  >
+                  {{ logo.title }}
+                </button>
+              </div>
+            </div>
+
+            <div
               v-if="showCategoryField"
               class="moment-dialog__section"
             >
@@ -1274,6 +1313,36 @@ function isLightDot(hex: string): boolean {
     grid-template-columns:
       minmax(6.25rem, 7.25rem) minmax(12rem, 1.7fr) minmax(8rem, 0.95fr);
   }
+}
+
+.moment-dialog__logo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.moment-dialog__logo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--ds-color-outline-variant);
+  border-radius: var(--ds-radius-md, 8px);
+  background: transparent;
+  color: var(--ds-color-on-surface);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.moment-dialog__logo-btn--active {
+  outline: 2px solid var(--ds-color-primary);
+}
+
+.moment-dialog__logo-preview {
+  height: 1.5rem;
+  max-width: 4rem;
+  object-fit: contain;
 }
 
 .moment-dialog__times {

@@ -161,6 +161,8 @@ export default {
       categoryMomentName: 'Programdaki anın adı',
       categoryStartTime: 'Başlangıç Saati',
       categoryEndTime: 'Bitiş saati',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'Kategori',
       categoryPlaceholder: 'Bir kategori seçin',
       categoryEmpty: 'Diğer öğeleri eklemeden önce bir Kategori/Ayırıcı oluşturun.',

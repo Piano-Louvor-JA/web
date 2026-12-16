@@ -159,6 +159,8 @@ export default {
       categoryMomentName: 'プログラムの時間の名前',
       categoryStartTime: '開始時刻',
       categoryEndTime: '終了時刻',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'カテゴリ',
       categoryPlaceholder: 'カテゴリを選択',
       categoryEmpty: '他の項目を追加する前に、カテゴリ/区切りを作成してください。',

@@ -156,6 +156,8 @@ export default {
       categoryMomentName: '程序环节名称',
       categoryStartTime: '开始时间',
       categoryEndTime: '结束时间',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: '类别',
       categoryPlaceholder: '请选择类别',
       categoryEmpty: '请先创建类别/分隔符，再添加其他项目。',
