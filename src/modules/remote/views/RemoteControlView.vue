@@ -6,6 +6,10 @@ import {
 import { useBibleStore } from '@modules/bible/stores/useBibleStore'
 import { useClockStore } from '@modules/clock/stores/useClockStore'
 import { useCountdownStore } from '@modules/countdown/stores/useCountdownStore'
+import {
+  findLiturgiaLogo,
+  liturgiaLogoRemoteSrc
+} from '@modules/liturgy/services/liturgy-logos-manifest'
 import { useLiturgyStore } from '@modules/liturgy/stores/useLiturgyStore'
 import { useMediaPlayer } from '@modules/media/composables/useMediaPlayer'
 import {
@@ -67,6 +71,11 @@ let bridge: WebRemoteBridge | null = null
 let unwatchState: (() => void) | null = null
 const session = useDesktopPalcoSession()
 
+/** Logo do manifesto só em separador; id desconhecido (manifesto antigo) = sem logo. */
+function categoryLogoOf(item: { type?: string; logoId?: string }) {
+  return item.type === 'category' ? findLiturgiaLogo(item.logoId?.trim()) : undefined
+}
+
 function snapshot() {
   return {
     player: {
@@ -89,6 +98,9 @@ function snapshot() {
         subtitle: item.subtitle || null,
         isCategory: item.type === 'category',
         accentColor: item.accentColor || null,
+        // Logo do separador (SPEC liturgia v1.2.0): id + URL da API; só category.
+        logoId: categoryLogoOf(item)?.id ?? null,
+        logoUrl: categoryLogoOf(item) ? liturgiaLogoRemoteSrc(categoryLogoOf(item)!) : null,
         done: item.done === true
       }))
     },

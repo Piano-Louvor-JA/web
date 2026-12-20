@@ -158,6 +158,8 @@ export default {
       categoryMomentName: '프로그램 순간의 이름',
       categoryStartTime: '시작 시각',
       categoryEndTime: '종료 시각',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: '범주',
       categoryPlaceholder: '범주를 선택하세요',
       categoryEmpty: '다른 항목을 추가하기 전에 범주/구분을 먼저 만드세요.',

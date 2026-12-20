@@ -160,6 +160,8 @@ export default {
       categoryMomentName: 'Назва моменту програми',
       categoryStartTime: 'Час початку',
       categoryEndTime: 'Час завершення',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'Категорія',
       categoryPlaceholder: 'Виберіть категорію',
       categoryEmpty: 'Створіть категорію/роздільник, перш ніж додавати інші елементи.',

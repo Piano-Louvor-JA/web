@@ -162,6 +162,8 @@ export default {
       categoryMomentName: 'Naam van programmamoment',
       categoryStartTime: 'Begintijd',
       categoryEndTime: 'Eindtijd',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'Categorie',
       categoryPlaceholder: 'Kies een categorie',
       categoryEmpty: 'Maak een categorie/scheiding voordat u andere items toevoegt.',
