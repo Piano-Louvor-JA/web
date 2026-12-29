@@ -371,6 +371,9 @@ export function buildLiturgyItemFromDraft(
     endTime: type === 'category' ? normalizeLiturgyTimeHHmm(draft.endTime) : null
   }
 
+  const logoId = type === 'category' ? draft.logoId?.trim() : ''
+  if (logoId) item.logoId = logoId
+
   if (type === 'music') {
     applyMusicFields(item, draft, details, context.musicList)
   }
@@ -427,6 +430,7 @@ export function draftFromLiturgyItem(item: LiturgyItem): LiturgyItemDraft {
     categoryId: isCategory ? null : (item.categoryId ?? null),
     startTime: isCategory ? (normalizeLiturgyTimeHHmm(item.startTime) ?? '') : '',
     endTime: isCategory ? (normalizeLiturgyTimeHHmm(item.endTime) ?? '') : '',
+    logoId: isCategory ? (item.logoId ?? '') : '',
     musicId: item.musicId ?? null,
     musicMode: item.musicMode ?? 'audio',
     verseBookId: item.verseBookId ?? null,

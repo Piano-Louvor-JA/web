@@ -158,6 +158,8 @@ export default {
       categoryMomentName: 'कार्यक्रम क्षण का नाम',
       categoryStartTime: 'प्रारंभ समय',
       categoryEndTime: 'समाप्ति समय',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'श्रेणी',
       categoryPlaceholder: 'श्रेणी चुनें',
       categoryEmpty: 'अन्य आइटम जोड़ने से पहले श्रेणी/विभाजक बनाएँ।',

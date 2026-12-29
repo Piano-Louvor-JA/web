@@ -159,6 +159,8 @@ export default {
       categoryMomentName: 'Program moment name',
       categoryStartTime: 'Start Time',
       categoryEndTime: 'End Time',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'Category',
       categoryPlaceholder: 'Select a category',
       categoryEmpty: 'Create a Category/Divider before adding other items.',

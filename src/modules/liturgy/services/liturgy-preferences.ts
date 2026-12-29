@@ -50,6 +50,7 @@ function normalizeItem(raw: unknown): LiturgyItem | null {
   const name = asString(source.name).trim()
   if (!name) return null
 
+  const logoId = type === 'category' ? asString(source.logoId).trim() : ''
   const durationRaw = asNumberOrNull(source.durationMs)
   const durationMs =
     type === 'category'
@@ -86,7 +87,8 @@ function normalizeItem(raw: unknown): LiturgyItem | null {
       const single = asString(source.filePath).trim()
       return single ? [single] : undefined
     })(),
-    url: asString(source.url)
+    url: asString(source.url),
+    ...(logoId ? { logoId } : {})
   }
 }
 
