@@ -161,6 +161,8 @@ export default {
       categoryMomentName: 'Название момента программы',
       categoryStartTime: 'Время начала',
       categoryEndTime: 'Время окончания',
+      categoryLogo: 'Separator logo',
+      categoryLogoNone: 'None',
       categoryField: 'Категория',
       categoryPlaceholder: 'Выберите категорию',
       categoryEmpty: 'Создайте категорию/разделитель, прежде чем добавлять другие элементы.',

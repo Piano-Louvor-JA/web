@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import MusicTrackActions from '@shared/components/MusicTrackActions.vue'
 
 import { getItemTypeIcon, isExecutableItem } from '../services/liturgy-item-helpers'
+import { findLiturgiaLogo, liturgiaLogoRemoteSrc } from '../services/liturgy-logos-manifest'
 import type { LiturgyItem } from '../types/liturgy'
 
 const props = defineProps<{
@@ -58,7 +59,38 @@ const { t } = useI18n()
 const rootEl = ref<HTMLElement | null>(null)
 let dragGhostEl: HTMLElement | null = null
 
+/** SPEC liturgia v1 (A5/A7, paridade com o app): MÚSICA com título
+ * complementar mostra o complementar como nome; o nome da música
+ * (coletânea/hinário) desce para linha própria. */
+const displayName = computed(() =>
+  props.item.type === 'music' && props.item.complementaryTitle?.trim()
+    ? props.item.complementaryTitle.trim()
+    : props.item.name
+)
+const musicNameLine = computed(() => {
+  if (props.item.type !== 'music') return null
+  const name = props.item.name?.trim()
+  if (!name) return null
+  if (!props.item.complementaryTitle?.trim()) return null
+  return name
+})
+
 const isCategory = computed(() => props.item.type === 'category')
+/**
+ * Logo do separador (SPEC v1.2.0 D9): só category; src direto da API (sem fila de download).
+ * Id desconhecido ou falha de carga = oculto, título/horário intactos.
+ */
+const logoFailed = ref(false)
+const categoryLogo = computed(() => {
+  const def = isCategory.value ? findLiturgiaLogo(props.item.logoId) : undefined
+  return def && !logoFailed.value ? liturgiaLogoRemoteSrc(def) : ''
+})
+watch(
+  () => props.item.logoId,
+  () => {
+    logoFailed.value = false
+  }
+)
 const isLinked = computed(() => Boolean(props.linked))
 const executable = computed(() => isExecutableItem(props.item))
 const isMusicItem = computed(() => props.item.type === 'music' && props.item.musicId != null)
@@ -267,15 +299,24 @@ const rowHovered = ref(false)
             {{ t(`liturgy.types.${item.type}`) }}
           </p>
           <div class="liturgy-item__heading">
+            <img
+              v-if="categoryLogo"
+              class="liturgy-item__logo"
+              data-testid="liturgy-category-logo"
+              :src="categoryLogo"
+              :alt="item.name"
+              @error="logoFailed = true"
+            >
             <h3 class="liturgy-item__name">
-              {{ item.name }}
-              <span
-                v-if="item.complementaryTitle"
-                class="liturgy-item__complementary"
-              >
-                {{ item.complementaryTitle }}
-              </span>
+              {{ displayName }}
             </h3>
+            <p
+              v-if="musicNameLine"
+              class="liturgy-item__complementary"
+              data-testid="liturgy-item-music-name"
+            >
+              {{ musicNameLine }}
+            </p>
             <span
               v-if="statusKey"
               class="liturgy-item__badge"
@@ -923,6 +964,14 @@ const rowHovered = ref(false)
   gap: 0.45rem;
 }
 
+.liturgy-item__logo {
+  height: 1.5rem;
+  width: auto;
+  max-width: 4rem;
+  object-fit: contain;
+  flex: none;
+}
+
 .liturgy-item__name {
   margin: 0;
   font-size: 0.875rem;
@@ -936,15 +985,11 @@ const rowHovered = ref(false)
 }
 
 .liturgy-item__complementary {
-  margin-left: 0.35rem;
+  margin: 0.05rem 0 0;
+  flex-basis: 100%;
+  font-size: 0.78rem;
   font-weight: 500;
   color: color-mix(in srgb, var(--ds-color-on-surface) 48%, transparent);
-
-  &::before {
-    content: '·';
-    margin-right: 0.35rem;
-    color: color-mix(in srgb, var(--ds-color-on-surface) 32%, transparent);
-  }
 
   .liturgy-item--done & {
     color: color-mix(in srgb, var(--ds-color-on-surface) 28%, transparent);

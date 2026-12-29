@@ -1,6 +1,6 @@
 {
-  "version": "1.31.0",
-  "changelog": "## Novidades da versão 1.31.0\n\n### Novidades\n- Seletor de idioma no cabeçalho: troque o idioma da interface com um clique, com os nomes dos idiomas mostrados no idioma em uso.\n\n### Melhorias\n- Acessibilidade melhorada nas telas principais, com leitura mais clara para leitores de tela e navegação por teclado.\n\n### Atualizações internas\n- Atualizações internas para mais estabilidade e segurança.\n",
-  "date": "2026-12-14",
+  "version": "1.32.0",
+  "changelog": "## Novidades da versão 1.32.0\n\n### Liturgia\n- Logos dos ministérios nos separadores da programação.\n- Título complementar como nome visível da música, com o nome original em linha própria.\n\n### Melhorias\n- Atualização de dependências, mantendo compatibilidade das ferramentas de build.\n",
+  "date": "2026-12-29",
   "platform": "web"
 }
