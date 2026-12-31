@@ -105,6 +105,31 @@ export function chapterRecordKey(versionId: number, bookId: number, chapter: num
   return `bible_${versionId}_${bookId}_${chapter}`
 }
 
+/**
+ * O catálogo `{idioma}_bible_book` traz os livros de TODAS as versões do idioma.
+ * Versões v2 (id >= 200) têm faixa própria de 100 ids a partir de 2000:
+ * `2000 + (versão − 200) × 100 + (número do livro − 1)`. As demais versões do
+ * idioma compartilham os livros fora dessas faixas.
+ */
+export const BIBLE_V2_BOOK_BASE = 2000
+export const BIBLE_V2_VERSION_BASE = 200
+export const BIBLE_V2_BOOK_STRIDE = 100
+
+/** Versão v2 dona do livro, ou null quando o livro não é de faixa v2. */
+export function versionIdForBook(bookId: number): number | null {
+  if (!Number.isInteger(bookId) || bookId < BIBLE_V2_BOOK_BASE) return null
+  return BIBLE_V2_VERSION_BASE + Math.floor((bookId - BIBLE_V2_BOOK_BASE) / BIBLE_V2_BOOK_STRIDE)
+}
+
+/** Só os livros que pertencem à versão. */
+export function booksForVersion<T extends { id: number }>(
+  books: readonly T[],
+  versionId: number
+): T[] {
+  const owner = versionId >= BIBLE_V2_VERSION_BASE ? versionId : null
+  return books.filter((book) => versionIdForBook(book.id) === owner)
+}
+
 export async function loadBibleBooks(): Promise<BibleBook[]> {
   const filename = bibleCatalogFile('book')
   if (!filename) return []
