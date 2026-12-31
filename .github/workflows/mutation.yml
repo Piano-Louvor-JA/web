@@ -1,10 +1,9 @@
+# Manual: Actions → Mutation → Run workflow. Leva cerca de 30 min, por isso
+# não roda em PR nem em push.
 name: Mutation
 
 on:
-  pull_request:
-    branches: [staging]
-  push:
-    branches: [staging]
+  workflow_dispatch:
 
 permissions:
   contents: read

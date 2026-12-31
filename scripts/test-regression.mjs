@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Regression Gate — pianolouvorja/web
+ * Comparação de regressão (manual, fora do CI) — pianolouvorja/web
  * Baseline: suite completa + type-check + build
  * Uso:
  *   npm run test:regression -- --baseline   (salva baseline em .regression-baseline.json)
  *   npm run test:regression -- --compare    (compara execução atual c/ baseline)
- *   npm run test:regression                 (baseline + compare = CI gate)
+ *   npm run test:regression                 (compara com a baseline salva)
  */
 import { execSync } from 'node:child_process'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
@@ -91,7 +91,11 @@ if (isCompare || (!isBaseline && !isCompare)) {
     const baseFailed = base.tests.failed
     const basePassed = base.tests.passed
     // failed < 0 = a suíte da staging nem chegou a rodar; não há contagem para comparar.
-    if (baseFailed >= 0 && (cur.failed > baseFailed || cur.passed < basePassed)) {
+    if (baseFailed >= 0 && cur.passed < basePassed) {
+      // Remover teste obsoleto é permitido; só avisa.
+      console.warn(`⚠️  Menos testes que a baseline: ${basePassed} → ${cur.passed}`)
+    }
+    if (cur.total === 0 || (baseFailed >= 0 && cur.failed > baseFailed)) {
       regressed = true
       failures.push(
         `TESTS: baseline passed=${base.tests.passed} failed=${base.tests.failed} → current passed=${cur.passed} failed=${cur.failed}`

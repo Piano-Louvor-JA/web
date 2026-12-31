@@ -31,7 +31,7 @@ Este README cobre apenas a **versão Web**. A versão Electron é um projeto sep
 
 ## Qualidade
 
-CI em 4 portões: **Lint** (Biome) · **Type Check** · **Unit Tests** (Vitest) · **Build** — mais um **Regression Gate** anti-regressão. Verificações de segurança (Gitleaks, npm audit e Semgrep) em todo PR.
+CI em paralelo: **Lint** (Biome) · **Type Check** · **Unit Tests** (Vitest) · **Build** · contratos comuns app↔web, reunidos no **Quality Gate**. A suíte é essencial, sem meta de cobertura: crie teste para bug real ou para o que protege o usuário (Bíblia por idioma, traduções, projeção, player, liturgia, sincronização, login). Verificações de segurança (Gitleaks, npm audit e Semgrep) em todo PR.
 
 ---
 
@@ -179,7 +179,7 @@ Uma chave desconhecida ou revogada enviada à API resulta em 401.
 
 ## Contribuir
 
-Abra PRs de funcionalidades, correções e documentação para `staging`. A promoção para produção segue por PR de `staging` para `main`. Antes do merge, o CI valida lint, tipos, testes, build, contratos comuns app↔web, regressão e mutação do diff quando aplicável.
+Abra PRs de funcionalidades, correções e documentação para `staging`. A promoção para produção segue por PR de `staging` para `main`. Antes do merge, o CI valida lint, tipos, testes, build e contratos comuns app↔web.
 
 ---
 
