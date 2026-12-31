@@ -33,6 +33,8 @@ interface BibleStoreLike {
       bookNumber: number
     }>
   >
+  /** Só os livros da versão selecionada (`books` tem os de todas do idioma). */
+  versionBooks?: BibleStoreLike['books']
   selectedVersionId: RefLike<number | null>
   selectVersion(versionId: number): unknown
   selectBook(bookId: number): unknown
@@ -185,7 +187,7 @@ async function executeBible(
       if (!book) return false
       const chapter = isNum(msg.chapter) ? msg.chapter : 1
       if (chapter < 1 || chapter > book.chapters) return false
-      if (isNum(msg.versionId)) bible.selectVersion?.(msg.versionId)
+      if (isNum(msg.versionId)) await bible.selectVersion?.(msg.versionId)
       await bible.selectBook(bookId)
       await bible.selectChapter(chapter)
       // Versículo: explícito ou 1 (openProjection exige selectedVerses não
@@ -220,8 +222,8 @@ async function executeBible(
 
 function snapshotBible(bible: BibleStoreLike): Record<string, unknown> {
   // readField tolera Ref e valor desembrulhado (pinia setup-store).
-  const books =
-    readField<BibleStoreLike['books'] extends RefLike<infer T> ? T : never>(bible, 'books') ?? []
+  type Books = BibleStoreLike['books'] extends RefLike<infer T> ? T : never
+  const books = readField<Books>(bible, 'versionBooks') ?? readField<Books>(bible, 'books') ?? []
   const versions =
     readField<BibleStoreLike['versions'] extends RefLike<infer T> ? T : never>(bible, 'versions') ??
     []
