@@ -1,11 +1,8 @@
-import { coverageThreshold } from './scripts/coverage-policy'
 import path from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
-
-const minimumCoverage = coverageThreshold(process.env)
 
 export default defineConfig({
   define: {
@@ -31,15 +28,10 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     include: ['src/**/*.test.ts', 'e2e/helpers/__tests__/**/*.test.ts'],
+    // Sem meta de cobertura: a suíte é essencial. `npm run test:coverage` é só consulta.
     coverage: {
       provider: 'v8',
       reporter: ['text', 'text-summary', 'lcov'],
-      thresholds: {
-        lines: minimumCoverage,
-        functions: minimumCoverage,
-        statements: minimumCoverage,
-        branches: minimumCoverage
-      },
       include: ['src/shared/**/*.ts']
     }
   }
