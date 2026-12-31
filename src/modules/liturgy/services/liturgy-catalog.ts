@@ -1,4 +1,5 @@
 import { readOrFetchCatalogJson } from '@shared/services/remote-catalog'
+import { versionIdForBook } from '@modules/bible/services/bible-catalog'
 import { catalogMusicLang } from '@modules/albums/services/album-music-search'
 import {
   listAllCustomMusics,
@@ -343,6 +344,9 @@ export async function loadLiturgyBibleBooks(): Promise<LiturgyBibleBookOption[]>
       const name = String(row.name ?? '').trim()
       const chapters = Number(row.chapters) || 0
       if (!Number.isFinite(id) || !name || chapters <= 0) return null
+      // O catálogo repete os 66 livros por versão. O item guarda o da versão
+      // original e a Bíblia abre o equivalente na versão selecionada.
+      if (versionIdForBook(id) !== null) return null
       return { id, name, chapters } satisfies LiturgyBibleBookOption
     })
     .filter((entry): entry is LiturgyBibleBookOption => entry != null)

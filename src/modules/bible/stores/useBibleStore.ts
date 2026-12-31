@@ -11,6 +11,7 @@ import {
 import { getUserPreference, setUserPreference } from '@shared/services/user-preferences'
 
 import {
+  booksForVersion,
   loadBibleBooks,
   loadBibleVersions,
   loadChapterVerses,
@@ -94,9 +95,24 @@ export const useBibleStore = defineStore('bible', () => {
     () => versions.value.find((version) => version.id === selectedVersionId.value) ?? null
   )
 
+  /**
+   * `books` guarda os livros de todas as versões do idioma (busca por id);
+   * a tela, a busca e a navegação usam só os da versão selecionada.
+   */
+  const versionBooks = computed(() =>
+    selectedVersionId.value == null
+      ? books.value
+      : booksForVersion(books.value, selectedVersionId.value)
+  )
+
+  /** O mesmo livro (pelo número canônico) na versão selecionada. */
+  function findVersionBook(bookNumber: number | undefined): BibleBook | undefined {
+    return versionBooks.value.find((book) => book.bookNumber === bookNumber)
+  }
+
   const filteredBooks = computed(() => {
     const query = bookSearchQuery.value.trim().toLowerCase()
-    return books.value.filter((book) => {
+    return versionBooks.value.filter((book) => {
       if (resolveTestament(book.bookNumber) !== testamentFilter.value) return false
       if (!query) return true
       return (
@@ -279,6 +295,7 @@ export const useBibleStore = defineStore('bible', () => {
         loadBibleVersions()
       ])
 
+      const previousBooks = books.value
       books.value = loadedBooks
       versions.value = loadedVersions
 
@@ -300,10 +317,26 @@ export const useBibleStore = defineStore('bible', () => {
         null
       )
 
+      // O livro salvo pode ser de outra versão, ou do idioma que estava aberto:
+      // vale o número canônico dele, com o id da versão selecionada.
+      const savedNumber = [...loadedBooks, ...previousBooks].find(
+        (book) => book.id === savedBook
+      )?.bookNumber
+      const restored = findVersionBook(savedNumber)
+
       const firstVisit = savedBook === null && savedChapter === null
-      const genesis = firstVisit ? loadedBooks.find((book) => book.bookNumber === 1) : undefined
-      selectedBookId.value = genesis?.id ?? savedBook
-      selectedChapter.value = genesis ? 1 : savedChapter
+      const unknownBook = savedBook !== null && !restored
+      const genesis = firstVisit || unknownBook ? findVersionBook(1) : undefined
+      selectedBookId.value = genesis?.id ?? restored?.id ?? null
+      if (genesis) selectedChapter.value = 1
+      else if (restored && savedChapter !== null) {
+        selectedChapter.value = Math.min(savedChapter, restored.chapters)
+      } else selectedChapter.value = savedChapter
+
+      if (restored && restored.id !== savedBook) {
+        setUserPreference(USER_PREFERENCE_KEYS.bibleSelectedBook, restored.id)
+        setUserPreference(USER_PREFERENCE_KEYS.bibleSelectedChapter, selectedChapter.value)
+      }
 
       // Forçar showNavPanel como true caso não haja livro ou capítulo selecionado
       if (selectedBookId.value === null || selectedChapter.value === null) {
@@ -338,21 +371,39 @@ export const useBibleStore = defineStore('bible', () => {
 
   async function selectVersion(versionId: number) {
     if (selectedVersionId.value === versionId) return
+    if (!versions.value.some((version) => version.id === versionId)) return
+
+    const bookNumber = selectedBook.value?.bookNumber
     selectedVersionId.value = versionId
     setUserPreference(USER_PREFERENCE_KEYS.bibleSelectedVersion, versionId)
     selectedVerses.value = []
     lastVerseAnchor.value = 1
-    syncProjection()
+
+    // Mesmo livro e capítulo, com o id que o livro tem na versão nova. A divisão
+    // de capítulos pode variar entre versões (ex.: Joel e Malaquias).
+    const book = findVersionBook(bookNumber)
+    if (book && book.id !== selectedBookId.value) {
+      selectedBookId.value = book.id
+      setUserPreference(USER_PREFERENCE_KEYS.bibleSelectedBook, book.id)
+      if (selectedChapter.value != null && selectedChapter.value > book.chapters) {
+        filteredVerseSet.value = null
+        selectedChapter.value = book.chapters
+        setUserPreference(USER_PREFERENCE_KEYS.bibleSelectedChapter, book.chapters)
+      }
+    }
+
+    // Mantém o versículo projetado até escolher o próximo (ver selectBook).
     await refreshChapter()
   }
 
   async function selectBook(bookId: number) {
-    const book = books.value.find((item) => item.id === bookId)
+    // Id de outra versão (item de liturgia, controle remoto) → mesmo livro na atual.
+    const book = findVersionBook(books.value.find((item) => item.id === bookId)?.bookNumber)
     if (!book) return
 
     filteredVerseSet.value = null
-    selectedBookId.value = bookId
-    setUserPreference(USER_PREFERENCE_KEYS.bibleSelectedBook, bookId)
+    selectedBookId.value = book.id
+    setUserPreference(USER_PREFERENCE_KEYS.bibleSelectedBook, book.id)
     testamentFilter.value = resolveTestament(book.bookNumber)
     selectedChapter.value = null
     setUserPreference(USER_PREFERENCE_KEYS.bibleSelectedChapter, null)
@@ -506,12 +557,13 @@ export const useBibleStore = defineStore('bible', () => {
       return
     }
 
-    const index = books.value.findIndex((item) => item.id === book.id)
+    const list = versionBooks.value
+    const index = list.findIndex((item) => item.id === book.id)
     const nextBook = isForward
-      ? (books.value[index + 1] ?? books.value[0])
+      ? (list[index + 1] ?? list[0])
       : index > 0
-        ? books.value[index - 1]
-        : books.value[books.value.length - 1] // NOSONAR
+        ? list[index - 1]
+        : list[list.length - 1] // NOSONAR
     if (!nextBook) return
 
     await selectBook(nextBook.id)
@@ -540,6 +592,7 @@ export const useBibleStore = defineStore('bible', () => {
     projection,
     selectedBook,
     selectedVersion,
+    versionBooks,
     filteredBooks,
     chapterNumbers,
     locationLabel,
