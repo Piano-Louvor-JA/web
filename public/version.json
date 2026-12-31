@@ -1,6 +1,6 @@
 {
-  "version": "1.32.0",
-  "changelog": "## Novidades da versão 1.32.0\n\n### Liturgia\n- Logos dos ministérios nos separadores da programação.\n- Título complementar como nome visível da música, com o nome original em linha própria.\n\n### Melhorias\n- Atualização de dependências, mantendo compatibilidade das ferramentas de build.\n",
-  "date": "2026-12-29",
+  "version": "1.32.1",
+  "changelog": "## Correções da versão 1.32.1\n\n### Bíblia\n- Lista, busca e navegação mostram somente os livros da versão selecionada, evitando livros duplicados e capítulos de outra versão.\n- Ao trocar de versão, mantém o livro e ajusta o capítulo ao limite disponível.\n- Controle remoto e seletor de livros da liturgia acompanham a versão selecionada.\n\n### Melhorias internas\n- Suíte essencial de testes e checks de CI mais rápidos.\n",
+  "date": "2026-12-31",
   "platform": "web"
 }
